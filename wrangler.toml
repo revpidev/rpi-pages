@@ -7,15 +7,10 @@
 # 兜底手动部署（会覆盖 Git 集成部署，仅调试用，勿用于日常发版）：
 #   npx wrangler pages deploy . --project-name=revpi --branch main
 #
-# Optional: install-count telemetry recording (functions/api/report-install.js
-# writes into this KV namespace when bound):
-#   npx wrangler kv namespace create ANALYTICS
-# then paste the returned id below and redeploy.
+# Install-count telemetry (`/api/report-install`, KV binding `ANALYTICS`) was
+# removed with the rpi v0.1.10 alignment to Pi v1.7.0 (ADR-0051; the client
+# no longer reports installs or updates). No KV namespace is needed.
 
 name = "revpi"
 compatibility_date = "2025-01-01"
 account_id = "677ab7398364b1f673e2cf06d0a59b19"
-
-# [[kv_namespaces]]
-# binding = "ANALYTICS"
-# id = "<paste namespace id here>"

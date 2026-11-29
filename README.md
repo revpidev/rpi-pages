@@ -1,6 +1,6 @@
 # revpi.dev — rpi product endpoints (Cloudflare Pages)
 
-Since ADR-0009, the default values of rpi's product endpoints point at `revpi.dev`. This repository is the deployment repository for the rpi website / product endpoints (Cloudflare Pages project `revpi`): static directory content plus Pages Functions, with no backend. The original five endpoints (model catalog, version check, telemetry, share viewer, registry) have since grown the RC version endpoint, extension APIs, download proxies, and MCP OAuth client metadata documents.
+Since ADR-0009, the default values of rpi's product endpoints point at `revpi.dev`. This repository is the deployment repository for the rpi website / product endpoints (Cloudflare Pages project `revpi`): static directory content plus Pages Functions, with no backend. The original five endpoints (model catalog, version check, telemetry, share viewer, registry) have since grown the RC version endpoint, extension APIs, download proxies, and MCP OAuth client metadata documents; install telemetry was removed with rpi v0.1.10 (Pi v1.7.0 alignment, ADR-0051) and `GET /api/report-install` no longer exists (the SPA fallback answers it).
 
 > Repository split (the rpi source repository and this deployment repository are independent; requirements / design / ADR documents live in a private documentation repository and are not published): this site is **rpi-pages**; the rpi source lives in the **rpi** repository. The endpoint contract and deployment notes are in this README. `index.html` is the site home page (open-source project page with features / quick start / endpoint notes); `/` requests hit it directly.
 
@@ -12,7 +12,6 @@ Since ADR-0009, the default values of rpi's product endpoints point at `revpi.de
 | `GET /schemas/{settings,models,keybindings,theme}.schema.json` | `schemas/*.schema.json` (generated) | Configuration JSON Schemas referenced by `$schema` in settings, models, keybindings and theme files; generated in the rpi repository by `scripts/sync-config-schemas.py`, copied verbatim, served as `application/json` by `_headers`, and pinned by `scripts/test_schemas.py` |
 | `GET /api/latest-version` | `api/latest-version.json` (generated) | Stable version check `{"version","packageName","note"}`; updated on release; the extensionless path is rewritten by `_redirects` |
 | `GET /api/latest-rc-version.json` | `api/latest-rc-version.json` (generated) | RC (pre-release) channel endpoint probed by `rpi update --rc` and by the startup version check on pre-release builds; written only with `generate-site.py --rc-version`, never touched by a stable release |
-| `GET /api/report-install` | `functions/api/report-install.js` | Telemetry sink, 204; binding KV `ANALYTICS` records install statistics |
 | `GET /install.sh`, `GET /install.ps1` | `install.sh`, `install.ps1` (static files at the site root) | Install scripts; the single source of truth is the rpi repository, copied by `scripts/generate-site.py` |
 | `GET /releases/download/v{ver}/{file}` | `functions/releases/download/[[path]].js` | GitHub Release asset proxy on the official site (same URL shape as GitHub, only the base changes; edge nodes fetch from GitHub when it is unreachable); the key shape is validated strictly, and both misses and upstream 404s return 404; zero storage, zero extra release steps |
 | `GET /api/extensions/index.json` | `api/extensions/index.json` (generated) | Extension index (used by the directory page and `rpi install`); schema in extension-distribution §5.2; generated from `registry/*.json` entries plus each repository's GitHub Releases |
@@ -106,12 +105,6 @@ npx wrangler pages deploy . --project-name=revpi --branch main
 #   Pages console → Custom domains → add revpi.dev (already done)
 ```
 
-### (Optional) telemetry statistics
-
-```bash
-npx wrangler kv namespace create ANALYTICS   # put the id into wrangler.toml and redeploy
-```
-
 ## Client side
 
 The default endpoints already point at revpi.dev in code (ADR-0009). Each can still be overridden:
@@ -119,7 +112,6 @@ The default endpoints already point at revpi.dev in code (ADR-0009). Each can st
 ```bash
 RPI_MODEL_CATALOG_URL=https://revpi.dev        # or settings.json modelCatalogUrl
 RPI_VERSION_CHECK_URL=https://revpi.dev/api/latest-version
-RPI_TELEMETRY_URL=https://revpi.dev/api/report-install
 RPI_SHARE_VIEWER_URL=https://revpi.dev/session
 RPI_REGISTRY_URL=https://revpi.dev            # extension registry / download proxy
 # The literal value off disables the endpoint; RPI_OFFLINE disables all of them

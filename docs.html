@@ -514,8 +514,7 @@
         <span class="l-en">By default Rpi fetches model catalog updates and new-version notices online. Each can be turned off individually:</span>
       </p>
       <pre><code><span class="p">$</span> export RPI_MODEL_CATALOG_URL=off
-<span class="p">$</span> export RPI_VERSION_CHECK_URL=off
-<span class="p">$</span> export RPI_TELEMETRY_URL=off</code></pre>
+<span class="p">$</span> export RPI_VERSION_CHECK_URL=off</code></pre>
       <p class="muted">
         <span class="l-zh">全部设为 <code>off</code> 后，除你自己配置的模型服务商之外，Rpi 不发起任何网络请求。</span>
         <span class="l-en">With all three set to <code>off</code>, Rpi makes no network requests beyond the model providers you configured yourself.</span>
@@ -927,12 +926,11 @@
 
       <h2><span class="l-zh">隐私与网络</span><span class="l-en">Privacy &amp; network</span></h2>
       <p>
-        <span class="l-zh">rpi 默认只向三类官方端点发起非模型请求:模型目录更新、新版本检查、安装统计。三者都可以用设置键或同名环境变量指向自建地址,设为 <code>off</code> 整体禁用:</span>
-        <span class="l-en">Beyond your model providers, rpi contacts three house-keeping endpoints: model catalog refresh, version check, and install telemetry. Each can be pointed at a self-hosted URL via the setting or the matching env var, or disabled with <code>off</code>:</span>
+        <span class="l-zh">rpi 默认只向两类官方端点发起非模型请求:模型目录更新、新版本检查(安装统计上报已随 v0.1.10 移除)。两者都可以用设置键或同名环境变量指向自建地址,设为 <code>off</code> 整体禁用:</span>
+        <span class="l-en">Beyond your model providers, rpi contacts two house-keeping endpoints: model catalog refresh and version check (install telemetry was removed in v0.1.10). Each can be pointed at a self-hosted URL via the setting or the matching env var, or disabled with <code>off</code>:</span>
       </p>
       <pre><code><span class="p">$</span> export RPI_MODEL_CATALOG_URL=off   <span class="c"># 禁用模型目录在线更新</span>
 <span class="p">$</span> export RPI_VERSION_CHECK_URL=off   <span class="c"># 禁用新版本检查</span>
-<span class="p">$</span> export RPI_TELEMETRY_URL=off       <span class="c"># 禁用安装统计上报</span>
 <span class="p">$</span> export RPI_REGISTRY_URL=off        <span class="c"># 禁用插件 registry(rpi install 退化为直连渠道)</span></code></pre>
       <table>
         <thead>
@@ -951,16 +949,10 @@
             <td><span class="l-zh">使用统计(默认关闭)</span><span class="l-en">Usage analytics (off by default)</span></td>
           </tr>
           <tr>
-            <td><code>enableInstallTelemetry</code></td>
-            <td><span class="l-zh">布尔</span><span class="l-en">boolean</span></td>
-            <td><code>true</code></td>
-            <td><span class="l-zh">安装成功事件上报(仅一次)</span><span class="l-en">One-shot install-success event</span></td>
-          </tr>
-          <tr>
-            <td><code>modelCatalogUrl</code> / <code>versionCheckUrl</code> / <code>telemetryUrl</code></td>
+            <td><code>modelCatalogUrl</code> / <code>versionCheckUrl</code></td>
             <td><span class="l-zh">URL</span><span class="l-en">URL</span></td>
             <td><span class="l-zh">官方地址</span><span class="l-en">official</span></td>
-            <td><span class="l-zh">对应环境变量 <code>RPI_MODEL_CATALOG_URL</code> / <code>RPI_VERSION_CHECK_URL</code> / <code>RPI_TELEMETRY_URL</code></span><span class="l-en">Matching env vars: <code>RPI_MODEL_CATALOG_URL</code> / <code>RPI_VERSION_CHECK_URL</code> / <code>RPI_TELEMETRY_URL</code></span></td>
+            <td><span class="l-zh">对应环境变量 <code>RPI_MODEL_CATALOG_URL</code> / <code>RPI_VERSION_CHECK_URL</code></span><span class="l-en">Matching env vars: <code>RPI_MODEL_CATALOG_URL</code> / <code>RPI_VERSION_CHECK_URL</code></span></td>
           </tr>
         </tbody>
       </table>
