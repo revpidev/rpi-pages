@@ -20,8 +20,7 @@
       "contextWindow": 192000,
       "maxTokens": 64000,
       "compat": {
-        "supportsStrictMode": true,
-        "supportsDeveloperRole": false
+        "supportsStrictMode": true
       },
       "inputLimits": {
         "images": {
@@ -32,30 +31,6 @@
             "jpegQuality": 80
           }
         }
-      },
-      "type": "chat"
-    },
-    {
-      "id": "deepseek-ai/DeepSeek-R1",
-      "name": "DeepSeek-R1",
-      "api": "openai-completions",
-      "provider": "huggingface",
-      "baseUrl": "https://router.huggingface.co/v1",
-      "reasoning": true,
-      "input": [
-        "text"
-      ],
-      "cost": {
-        "input": 0.7,
-        "output": 2.5,
-        "cacheRead": 0,
-        "cacheWrite": 0
-      },
-      "contextWindow": 64000,
-      "maxTokens": 32768,
-      "compat": {
-        "supportsStrictMode": true,
-        "supportsDeveloperRole": false
       },
       "type": "chat"
     },
@@ -78,8 +53,7 @@
       "contextWindow": 163840,
       "maxTokens": 32768,
       "compat": {
-        "supportsStrictMode": true,
-        "supportsDeveloperRole": false
+        "supportsStrictMode": true
       },
       "type": "chat"
     },
@@ -102,8 +76,7 @@
       "contextWindow": 163840,
       "maxTokens": 8192,
       "compat": {
-        "supportsStrictMode": true,
-        "supportsDeveloperRole": false
+        "supportsStrictMode": true
       },
       "type": "chat"
     },
@@ -126,8 +99,7 @@
       "contextWindow": 131072,
       "maxTokens": 131072,
       "compat": {
-        "supportsStrictMode": true,
-        "supportsDeveloperRole": false
+        "supportsStrictMode": true
       },
       "type": "chat"
     },
@@ -150,8 +122,7 @@
       "contextWindow": 163840,
       "maxTokens": 8192,
       "compat": {
-        "supportsStrictMode": true,
-        "supportsDeveloperRole": false
+        "supportsStrictMode": true
       },
       "type": "chat"
     },
@@ -174,8 +145,7 @@
       "contextWindow": 163840,
       "maxTokens": 65536,
       "compat": {
-        "supportsStrictMode": true,
-        "supportsDeveloperRole": false
+        "supportsStrictMode": true
       },
       "type": "chat"
     },
@@ -198,8 +168,7 @@
       "contextWindow": 1048576,
       "maxTokens": 384000,
       "compat": {
-        "supportsStrictMode": true,
-        "supportsDeveloperRole": false
+        "supportsStrictMode": true
       },
       "type": "chat"
     },
@@ -222,8 +191,7 @@
       "contextWindow": 1048576,
       "maxTokens": 384000,
       "compat": {
-        "supportsStrictMode": true,
-        "supportsDeveloperRole": false
+        "supportsStrictMode": true
       },
       "thinkingLevelMap": {
         "off": null,
@@ -256,8 +224,7 @@
       "contextWindow": 1048576,
       "maxTokens": 384000,
       "compat": {
-        "supportsStrictMode": true,
-        "supportsDeveloperRole": false
+        "supportsStrictMode": true
       },
       "thinkingLevelMap": {
         "off": null,
@@ -291,16 +258,15 @@
         "text"
       ],
       "cost": {
-        "input": 0.32969,
-        "output": 1.5086,
+        "input": 0.89,
+        "output": 1.5069,
         "cacheRead": 0,
         "cacheWrite": 0
       },
       "contextWindow": 1048576,
       "maxTokens": 393216,
       "compat": {
-        "supportsStrictMode": true,
-        "supportsDeveloperRole": false
+        "supportsStrictMode": true
       },
       "thinkingLevelMap": {
         "off": null,
@@ -332,8 +298,7 @@
       "contextWindow": 1048576,
       "maxTokens": 384000,
       "compat": {
-        "supportsStrictMode": true,
-        "supportsDeveloperRole": false
+        "supportsStrictMode": true
       },
       "thinkingLevelMap": {
         "off": null,
@@ -366,8 +331,7 @@
       "contextWindow": 1048576,
       "maxTokens": 384000,
       "compat": {
-        "supportsStrictMode": true,
-        "supportsDeveloperRole": false
+        "supportsStrictMode": true
       },
       "thinkingLevelMap": {
         "off": "none",
@@ -410,8 +374,7 @@
       "contextWindow": 1048576,
       "maxTokens": 384000,
       "compat": {
-        "supportsStrictMode": true,
-        "supportsDeveloperRole": false
+        "supportsStrictMode": true
       },
       "thinkingLevelMap": {
         "off": null,
@@ -454,8 +417,7 @@
       "contextWindow": 131072,
       "maxTokens": 131072,
       "compat": {
-        "supportsStrictMode": true,
-        "supportsDeveloperRole": false
+        "supportsStrictMode": true
       },
       "inputLimits": {
         "images": {
@@ -489,8 +451,7 @@
       "contextWindow": 131072,
       "maxTokens": 131072,
       "compat": {
-        "supportsStrictMode": true,
-        "supportsDeveloperRole": false
+        "supportsStrictMode": true
       },
       "inputLimits": {
         "images": {
@@ -524,8 +485,7 @@
       "contextWindow": 131072,
       "maxTokens": 131072,
       "compat": {
-        "supportsStrictMode": true,
-        "supportsDeveloperRole": false
+        "supportsStrictMode": true
       },
       "inputLimits": {
         "images": {
@@ -559,8 +519,7 @@
       "contextWindow": 262144,
       "maxTokens": 32768,
       "compat": {
-        "supportsStrictMode": true,
-        "supportsDeveloperRole": false
+        "supportsStrictMode": true
       },
       "inputLimits": {
         "images": {
@@ -586,16 +545,15 @@
         "image"
       ],
       "cost": {
-        "input": 0.34,
-        "output": 0.1,
+        "input": 0.154,
+        "output": 0.258,
         "cacheRead": 0,
         "cacheWrite": 0
       },
       "contextWindow": 262144,
       "maxTokens": 32768,
       "compat": {
-        "supportsStrictMode": true,
-        "supportsDeveloperRole": false
+        "supportsStrictMode": true
       },
       "inputLimits": {
         "images": {
@@ -628,8 +586,7 @@
       "contextWindow": 131072,
       "maxTokens": 117964,
       "compat": {
-        "supportsStrictMode": true,
-        "supportsDeveloperRole": false
+        "supportsStrictMode": true
       },
       "thinkingLevelMap": {
         "off": "none",
@@ -661,32 +618,7 @@
       "contextWindow": 131072,
       "maxTokens": 32768,
       "compat": {
-        "supportsStrictMode": true,
-        "supportsDeveloperRole": false
-      },
-      "type": "chat"
-    },
-    {
-      "id": "inclusionAI/Ling-3.0-flash-Fin",
-      "name": "Ling 3.0 Flash Fin",
-      "api": "openai-completions",
-      "provider": "huggingface",
-      "baseUrl": "https://router.huggingface.co/v1",
-      "reasoning": true,
-      "input": [
-        "text"
-      ],
-      "cost": {
-        "input": 0.075,
-        "output": 0.22,
-        "cacheRead": 0,
-        "cacheWrite": 0
-      },
-      "contextWindow": 262144,
-      "maxTokens": 32768,
-      "compat": {
-        "supportsStrictMode": true,
-        "supportsDeveloperRole": false
+        "supportsStrictMode": true
       },
       "type": "chat"
     },
@@ -710,8 +642,7 @@
       "contextWindow": 131072,
       "maxTokens": 32768,
       "compat": {
-        "supportsStrictMode": true,
-        "supportsDeveloperRole": false
+        "supportsStrictMode": true
       },
       "inputLimits": {
         "images": {
@@ -722,30 +653,6 @@
             "jpegQuality": 80
           }
         }
-      },
-      "type": "chat"
-    },
-    {
-      "id": "inclusionAI/Ling-3.1-flash",
-      "name": "Ling 3.1 Flash",
-      "api": "openai-completions",
-      "provider": "huggingface",
-      "baseUrl": "https://router.huggingface.co/v1",
-      "reasoning": true,
-      "input": [
-        "text"
-      ],
-      "cost": {
-        "input": 0.3,
-        "output": 0.9,
-        "cacheRead": 0,
-        "cacheWrite": 0
-      },
-      "contextWindow": 1000000,
-      "maxTokens": 32768,
-      "compat": {
-        "supportsStrictMode": true,
-        "supportsDeveloperRole": false
       },
       "type": "chat"
     },
@@ -769,8 +676,7 @@
       "contextWindow": 131072,
       "maxTokens": 32768,
       "compat": {
-        "supportsStrictMode": true,
-        "supportsDeveloperRole": false
+        "supportsStrictMode": true
       },
       "inputLimits": {
         "images": {
@@ -781,6 +687,29 @@
             "jpegQuality": 80
           }
         }
+      },
+      "type": "chat"
+    },
+    {
+      "id": "LiquidAI/LFM2.5-24B-A2B",
+      "name": "LFM2.5 24B A2B",
+      "api": "openai-completions",
+      "provider": "huggingface",
+      "baseUrl": "https://router.huggingface.co/v1",
+      "reasoning": true,
+      "input": [
+        "text"
+      ],
+      "cost": {
+        "input": 0.05,
+        "output": 0.7,
+        "cacheRead": 0,
+        "cacheWrite": 0
+      },
+      "contextWindow": 128000,
+      "maxTokens": 128000,
+      "compat": {
+        "supportsStrictMode": true
       },
       "type": "chat"
     },
@@ -803,8 +732,7 @@
       "contextWindow": 131072,
       "maxTokens": 4096,
       "compat": {
-        "supportsStrictMode": true,
-        "supportsDeveloperRole": false
+        "supportsStrictMode": true
       },
       "type": "chat"
     },
@@ -827,32 +755,7 @@
       "contextWindow": 131072,
       "maxTokens": 4096,
       "compat": {
-        "supportsStrictMode": true,
-        "supportsDeveloperRole": false
-      },
-      "type": "chat"
-    },
-    {
-      "id": "meta-llama/Llama-3.2-1B-Instruct",
-      "name": "Llama 3.2 1B Instruct",
-      "api": "openai-completions",
-      "provider": "huggingface",
-      "baseUrl": "https://router.huggingface.co/v1",
-      "reasoning": false,
-      "input": [
-        "text"
-      ],
-      "cost": {
-        "input": 0.027,
-        "output": 0.201,
-        "cacheRead": 0,
-        "cacheWrite": 0
-      },
-      "contextWindow": 60000,
-      "maxTokens": 32000,
-      "compat": {
-        "supportsStrictMode": true,
-        "supportsDeveloperRole": false
+        "supportsStrictMode": true
       },
       "type": "chat"
     },
@@ -875,8 +778,7 @@
       "contextWindow": 131072,
       "maxTokens": 131072,
       "compat": {
-        "supportsStrictMode": true,
-        "supportsDeveloperRole": false
+        "supportsStrictMode": true
       },
       "type": "chat"
     },
@@ -899,8 +801,7 @@
       "contextWindow": 131072,
       "maxTokens": 4096,
       "compat": {
-        "supportsStrictMode": true,
-        "supportsDeveloperRole": false
+        "supportsStrictMode": true
       },
       "type": "chat"
     },
@@ -924,8 +825,7 @@
       "contextWindow": 524288,
       "maxTokens": 16384,
       "compat": {
-        "supportsStrictMode": true,
-        "supportsDeveloperRole": false
+        "supportsStrictMode": true
       },
       "inputLimits": {
         "images": {
@@ -959,8 +859,7 @@
       "contextWindow": 327680,
       "maxTokens": 16384,
       "compat": {
-        "supportsStrictMode": true,
-        "supportsDeveloperRole": false
+        "supportsStrictMode": true
       },
       "inputLimits": {
         "images": {
@@ -994,8 +893,7 @@
       "contextWindow": 131072,
       "maxTokens": 131072,
       "compat": {
-        "supportsStrictMode": true,
-        "supportsDeveloperRole": false
+        "supportsStrictMode": true
       },
       "thinkingLevelMap": {
         "off": null,
@@ -1038,8 +936,7 @@
       "contextWindow": 1048576,
       "maxTokens": 131072,
       "compat": {
-        "supportsStrictMode": true,
-        "supportsDeveloperRole": false
+        "supportsStrictMode": true
       },
       "thinkingLevelMap": {
         "off": null,
@@ -1063,54 +960,6 @@
       "type": "chat"
     },
     {
-      "id": "MiniMaxAI/MiniMax-M2",
-      "name": "MiniMax-M2",
-      "api": "openai-completions",
-      "provider": "huggingface",
-      "baseUrl": "https://router.huggingface.co/v1",
-      "reasoning": true,
-      "input": [
-        "text"
-      ],
-      "cost": {
-        "input": 0.3,
-        "output": 1.2,
-        "cacheRead": 0,
-        "cacheWrite": 0
-      },
-      "contextWindow": 204800,
-      "maxTokens": 131072,
-      "compat": {
-        "supportsStrictMode": true,
-        "supportsDeveloperRole": false
-      },
-      "type": "chat"
-    },
-    {
-      "id": "MiniMaxAI/MiniMax-M2.1",
-      "name": "MiniMax-M2.1",
-      "api": "openai-completions",
-      "provider": "huggingface",
-      "baseUrl": "https://router.huggingface.co/v1",
-      "reasoning": true,
-      "input": [
-        "text"
-      ],
-      "cost": {
-        "input": 0.3,
-        "output": 1.2,
-        "cacheRead": 0,
-        "cacheWrite": 0
-      },
-      "contextWindow": 204800,
-      "maxTokens": 131072,
-      "compat": {
-        "supportsStrictMode": true,
-        "supportsDeveloperRole": false
-      },
-      "type": "chat"
-    },
-    {
       "id": "MiniMaxAI/MiniMax-M2.5",
       "name": "MiniMax-M2.5",
       "api": "openai-completions",
@@ -1129,8 +978,7 @@
       "contextWindow": 65536,
       "maxTokens": 65536,
       "compat": {
-        "supportsStrictMode": true,
-        "supportsDeveloperRole": false
+        "supportsStrictMode": true
       },
       "type": "chat"
     },
@@ -1153,8 +1001,7 @@
       "contextWindow": 196608,
       "maxTokens": 131072,
       "compat": {
-        "supportsStrictMode": true,
-        "supportsDeveloperRole": false
+        "supportsStrictMode": true
       },
       "type": "chat"
     },
@@ -1178,8 +1025,7 @@
       "contextWindow": 1048576,
       "maxTokens": 512000,
       "compat": {
-        "supportsStrictMode": true,
-        "supportsDeveloperRole": false
+        "supportsStrictMode": true
       },
       "inputLimits": {
         "images": {
@@ -1213,8 +1059,7 @@
       "contextWindow": 1048576,
       "maxTokens": 512000,
       "compat": {
-        "supportsStrictMode": true,
-        "supportsDeveloperRole": false
+        "supportsStrictMode": true
       },
       "thinkingLevelMap": {
         "off": null,
@@ -1257,8 +1102,7 @@
       "contextWindow": 1048576,
       "maxTokens": 262144,
       "compat": {
-        "supportsStrictMode": true,
-        "supportsDeveloperRole": false
+        "supportsStrictMode": true
       },
       "thinkingLevelMap": {
         "off": null,
@@ -1282,78 +1126,6 @@
       "type": "chat"
     },
     {
-      "id": "moonshotai/Kimi-K2-Instruct",
-      "name": "Kimi-K2-Instruct",
-      "api": "openai-completions",
-      "provider": "huggingface",
-      "baseUrl": "https://router.huggingface.co/v1",
-      "reasoning": false,
-      "input": [
-        "text"
-      ],
-      "cost": {
-        "input": 0.57,
-        "output": 2.3,
-        "cacheRead": 0,
-        "cacheWrite": 0
-      },
-      "contextWindow": 131072,
-      "maxTokens": 16384,
-      "compat": {
-        "supportsStrictMode": true,
-        "supportsDeveloperRole": false
-      },
-      "type": "chat"
-    },
-    {
-      "id": "moonshotai/Kimi-K2-Instruct-0905",
-      "name": "Kimi-K2-Instruct-0905",
-      "api": "openai-completions",
-      "provider": "huggingface",
-      "baseUrl": "https://router.huggingface.co/v1",
-      "reasoning": false,
-      "input": [
-        "text"
-      ],
-      "cost": {
-        "input": 0.6,
-        "output": 2.5,
-        "cacheRead": 0,
-        "cacheWrite": 0
-      },
-      "contextWindow": 262144,
-      "maxTokens": 16384,
-      "compat": {
-        "supportsStrictMode": true,
-        "supportsDeveloperRole": false
-      },
-      "type": "chat"
-    },
-    {
-      "id": "moonshotai/Kimi-K2-Thinking",
-      "name": "Kimi-K2-Thinking",
-      "api": "openai-completions",
-      "provider": "huggingface",
-      "baseUrl": "https://router.huggingface.co/v1",
-      "reasoning": true,
-      "input": [
-        "text"
-      ],
-      "cost": {
-        "input": 0.6,
-        "output": 2.5,
-        "cacheRead": 0.15,
-        "cacheWrite": 0
-      },
-      "contextWindow": 262144,
-      "maxTokens": 262144,
-      "compat": {
-        "supportsStrictMode": true,
-        "supportsDeveloperRole": false
-      },
-      "type": "chat"
-    },
-    {
       "id": "moonshotai/Kimi-K2.5",
       "name": "Kimi-K2.5",
       "api": "openai-completions",
@@ -1373,8 +1145,7 @@
       "contextWindow": 262144,
       "maxTokens": 262144,
       "compat": {
-        "supportsStrictMode": true,
-        "supportsDeveloperRole": false
+        "supportsStrictMode": true
       },
       "inputLimits": {
         "images": {
@@ -1408,8 +1179,7 @@
       "contextWindow": 262144,
       "maxTokens": 262144,
       "compat": {
-        "supportsStrictMode": true,
-        "supportsDeveloperRole": false
+        "supportsStrictMode": true
       },
       "inputLimits": {
         "images": {
@@ -1443,8 +1213,7 @@
       "contextWindow": 262144,
       "maxTokens": 262144,
       "compat": {
-        "supportsStrictMode": true,
-        "supportsDeveloperRole": false
+        "supportsStrictMode": true
       },
       "inputLimits": {
         "images": {
@@ -1478,8 +1247,7 @@
       "contextWindow": 1048576,
       "maxTokens": 1048576,
       "compat": {
-        "supportsStrictMode": true,
-        "supportsDeveloperRole": false
+        "supportsStrictMode": true
       },
       "thinkingLevelMap": {
         "off": null,
@@ -1522,8 +1290,7 @@
       "contextWindow": 1048576,
       "maxTokens": 1048576,
       "compat": {
-        "supportsStrictMode": true,
-        "supportsDeveloperRole": false
+        "supportsStrictMode": true
       },
       "thinkingLevelMap": {
         "off": null,
@@ -1547,30 +1314,6 @@
       "type": "chat"
     },
     {
-      "id": "NousResearch/Hermes-3-Llama-3.1-70B",
-      "name": "Hermes 3 70B Instruct",
-      "api": "openai-completions",
-      "provider": "huggingface",
-      "baseUrl": "https://router.huggingface.co/v1",
-      "reasoning": false,
-      "input": [
-        "text"
-      ],
-      "cost": {
-        "input": 0.7,
-        "output": 0.7,
-        "cacheRead": 0,
-        "cacheWrite": 0
-      },
-      "contextWindow": 131072,
-      "maxTokens": 16384,
-      "compat": {
-        "supportsStrictMode": true,
-        "supportsDeveloperRole": false
-      },
-      "type": "chat"
-    },
-    {
       "id": "nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-BF16",
       "name": "Nemotron 3 Nano 30B A3B",
       "api": "openai-completions",
@@ -1589,8 +1332,7 @@
       "contextWindow": 262144,
       "maxTokens": 262144,
       "compat": {
-        "supportsStrictMode": true,
-        "supportsDeveloperRole": false
+        "supportsStrictMode": true
       },
       "type": "chat"
     },
@@ -1613,8 +1355,7 @@
       "contextWindow": 262144,
       "maxTokens": 262144,
       "compat": {
-        "supportsStrictMode": true,
-        "supportsDeveloperRole": false
+        "supportsStrictMode": true
       },
       "thinkingLevelMap": {
         "off": "none",
@@ -1646,8 +1387,7 @@
       "contextWindow": 262144,
       "maxTokens": 128000,
       "compat": {
-        "supportsStrictMode": true,
-        "supportsDeveloperRole": false
+        "supportsStrictMode": true
       },
       "thinkingLevelMap": {
         "off": "none",
@@ -1679,8 +1419,7 @@
       "contextWindow": 1048576,
       "maxTokens": 262144,
       "compat": {
-        "supportsStrictMode": true,
-        "supportsDeveloperRole": false
+        "supportsStrictMode": true
       },
       "type": "chat"
     },
@@ -1704,43 +1443,7 @@
       "contextWindow": 1048576,
       "maxTokens": 8192,
       "compat": {
-        "supportsStrictMode": true,
-        "supportsDeveloperRole": false
-      },
-      "inputLimits": {
-        "images": {
-          "resize": {
-            "maxWidth": 2000,
-            "maxHeight": 2000,
-            "maxBytes": 4718592,
-            "jpegQuality": 80
-          }
-        }
-      },
-      "type": "chat"
-    },
-    {
-      "id": "nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-NVFP4",
-      "name": "Nemotron 3.5 Super VL 120B A12B",
-      "api": "openai-completions",
-      "provider": "huggingface",
-      "baseUrl": "https://router.huggingface.co/v1",
-      "reasoning": true,
-      "input": [
-        "text",
-        "image"
-      ],
-      "cost": {
-        "input": 0.2,
-        "output": 0.5,
-        "cacheRead": 0,
-        "cacheWrite": 0
-      },
-      "contextWindow": 1048576,
-      "maxTokens": 8192,
-      "compat": {
-        "supportsStrictMode": true,
-        "supportsDeveloperRole": false
+        "supportsStrictMode": true
       },
       "inputLimits": {
         "images": {
@@ -1773,8 +1476,7 @@
       "contextWindow": 131072,
       "maxTokens": 131072,
       "compat": {
-        "supportsStrictMode": true,
-        "supportsDeveloperRole": false
+        "supportsStrictMode": true
       },
       "thinkingLevelMap": {
         "off": null,
@@ -1806,8 +1508,7 @@
       "contextWindow": 131072,
       "maxTokens": 131072,
       "compat": {
-        "supportsStrictMode": true,
-        "supportsDeveloperRole": false
+        "supportsStrictMode": true
       },
       "thinkingLevelMap": {
         "off": null,
@@ -1839,8 +1540,7 @@
       "contextWindow": 131072,
       "maxTokens": 131072,
       "compat": {
-        "supportsStrictMode": true,
-        "supportsDeveloperRole": false
+        "supportsStrictMode": true
       },
       "thinkingLevelMap": {
         "off": null,
@@ -1850,6 +1550,29 @@
         "high": "high",
         "xhigh": null,
         "max": null
+      },
+      "type": "chat"
+    },
+    {
+      "id": "Qwen/Qwen2.5-72B-Instruct",
+      "name": "Qwen2.5 72B Instruct",
+      "api": "openai-completions",
+      "provider": "huggingface",
+      "baseUrl": "https://router.huggingface.co/v1",
+      "reasoning": false,
+      "input": [
+        "text"
+      ],
+      "cost": {
+        "input": 0.36,
+        "output": 0.4,
+        "cacheRead": 0,
+        "cacheWrite": 0
+      },
+      "contextWindow": 32768,
+      "maxTokens": 8192,
+      "compat": {
+        "supportsStrictMode": true
       },
       "type": "chat"
     },
@@ -1872,8 +1595,7 @@
       "contextWindow": 32768,
       "maxTokens": 8192,
       "compat": {
-        "supportsStrictMode": true,
-        "supportsDeveloperRole": false
+        "supportsStrictMode": true
       },
       "type": "chat"
     },
@@ -1897,8 +1619,7 @@
       "contextWindow": 128000,
       "maxTokens": 8192,
       "compat": {
-        "supportsStrictMode": true,
-        "supportsDeveloperRole": false
+        "supportsStrictMode": true
       },
       "inputLimits": {
         "images": {
@@ -1909,6 +1630,29 @@
             "jpegQuality": 80
           }
         }
+      },
+      "type": "chat"
+    },
+    {
+      "id": "Qwen/Qwen3-14B",
+      "name": "Qwen3 14B",
+      "api": "openai-completions",
+      "provider": "huggingface",
+      "baseUrl": "https://router.huggingface.co/v1",
+      "reasoning": true,
+      "input": [
+        "text"
+      ],
+      "cost": {
+        "input": 0.1,
+        "output": 0.22,
+        "cacheRead": 0,
+        "cacheWrite": 0
+      },
+      "contextWindow": 40960,
+      "maxTokens": 32768,
+      "compat": {
+        "supportsStrictMode": true
       },
       "type": "chat"
     },
@@ -1931,32 +1675,7 @@
       "contextWindow": 262144,
       "maxTokens": 16384,
       "compat": {
-        "supportsStrictMode": true,
-        "supportsDeveloperRole": false
-      },
-      "type": "chat"
-    },
-    {
-      "id": "Qwen/Qwen3-235B-A22B-Thinking-2507",
-      "name": "Qwen3-235B-A22B-Thinking-2507",
-      "api": "openai-completions",
-      "provider": "huggingface",
-      "baseUrl": "https://router.huggingface.co/v1",
-      "reasoning": true,
-      "input": [
-        "text"
-      ],
-      "cost": {
-        "input": 0.45,
-        "output": 3.5,
-        "cacheRead": 0,
-        "cacheWrite": 0
-      },
-      "contextWindow": 128000,
-      "maxTokens": 81920,
-      "compat": {
-        "supportsStrictMode": true,
-        "supportsDeveloperRole": false
+        "supportsStrictMode": true
       },
       "type": "chat"
     },
@@ -1979,8 +1698,7 @@
       "contextWindow": 40960,
       "maxTokens": 16384,
       "compat": {
-        "supportsStrictMode": true,
-        "supportsDeveloperRole": false
+        "supportsStrictMode": true
       },
       "type": "chat"
     },
@@ -2003,8 +1721,7 @@
       "contextWindow": 262144,
       "maxTokens": 16384,
       "compat": {
-        "supportsStrictMode": true,
-        "supportsDeveloperRole": false
+        "supportsStrictMode": true
       },
       "type": "chat"
     },
@@ -2027,41 +1744,7 @@
       "contextWindow": 40960,
       "maxTokens": 16384,
       "compat": {
-        "supportsStrictMode": true,
-        "supportsDeveloperRole": false
-      },
-      "type": "chat"
-    },
-    {
-      "id": "Qwen/Qwen3-8B",
-      "name": "Qwen3 8B",
-      "api": "openai-completions",
-      "provider": "huggingface",
-      "baseUrl": "https://router.huggingface.co/v1",
-      "reasoning": true,
-      "input": [
-        "text"
-      ],
-      "cost": {
-        "input": 0.07,
-        "output": 0.18,
-        "cacheRead": 0,
-        "cacheWrite": 0
-      },
-      "contextWindow": 40960,
-      "maxTokens": 32768,
-      "compat": {
-        "supportsStrictMode": true,
-        "supportsDeveloperRole": false
-      },
-      "thinkingLevelMap": {
-        "off": "none",
-        "minimal": null,
-        "low": "low",
-        "medium": "medium",
-        "high": "high",
-        "xhigh": null,
-        "max": null
+        "supportsStrictMode": true
       },
       "type": "chat"
     },
@@ -2084,14 +1767,13 @@
       "contextWindow": 262144,
       "maxTokens": 65536,
       "compat": {
-        "supportsStrictMode": true,
-        "supportsDeveloperRole": false
+        "supportsStrictMode": true
       },
       "type": "chat"
     },
     {
       "id": "Qwen/Qwen3-Coder-480B-A35B-Instruct",
-      "name": "Qwen3-Coder-480B-A35B-Instruct",
+      "name": "Qwen3-Coder 480B-A35B Instruct",
       "api": "openai-completions",
       "provider": "huggingface",
       "baseUrl": "https://router.huggingface.co/v1",
@@ -2108,8 +1790,7 @@
       "contextWindow": 262144,
       "maxTokens": 65536,
       "compat": {
-        "supportsStrictMode": true,
-        "supportsDeveloperRole": false
+        "supportsStrictMode": true
       },
       "type": "chat"
     },
@@ -2132,8 +1813,7 @@
       "contextWindow": 262144,
       "maxTokens": 65536,
       "compat": {
-        "supportsStrictMode": true,
-        "supportsDeveloperRole": false
+        "supportsStrictMode": true
       },
       "type": "chat"
     },
@@ -2156,8 +1836,7 @@
       "contextWindow": 262144,
       "maxTokens": 32768,
       "compat": {
-        "supportsStrictMode": true,
-        "supportsDeveloperRole": false
+        "supportsStrictMode": true
       },
       "type": "chat"
     },
@@ -2181,8 +1860,7 @@
       "contextWindow": 262144,
       "maxTokens": 32768,
       "compat": {
-        "supportsStrictMode": true,
-        "supportsDeveloperRole": false
+        "supportsStrictMode": true
       },
       "inputLimits": {
         "images": {
@@ -2216,8 +1894,7 @@
       "contextWindow": 262144,
       "maxTokens": 32768,
       "compat": {
-        "supportsStrictMode": true,
-        "supportsDeveloperRole": false
+        "supportsStrictMode": true
       },
       "inputLimits": {
         "images": {
@@ -2232,27 +1909,26 @@
       "type": "chat"
     },
     {
-      "id": "Qwen/Qwen3.5-122B-A10B",
-      "name": "Qwen3.5 122B-A10B",
+      "id": "Qwen/Qwen3-VL-8B-Instruct",
+      "name": "Qwen3 VL 8B Instruct",
       "api": "openai-completions",
       "provider": "huggingface",
       "baseUrl": "https://router.huggingface.co/v1",
-      "reasoning": true,
+      "reasoning": false,
       "input": [
         "text",
         "image"
       ],
       "cost": {
-        "input": 0.4,
-        "output": 3.2,
+        "input": 0.25,
+        "output": 0.75,
         "cacheRead": 0,
         "cacheWrite": 0
       },
       "contextWindow": 262144,
-      "maxTokens": 65536,
+      "maxTokens": 32768,
       "compat": {
-        "supportsStrictMode": true,
-        "supportsDeveloperRole": false
+        "supportsStrictMode": true
       },
       "inputLimits": {
         "images": {
@@ -2286,8 +1962,7 @@
       "contextWindow": 262144,
       "maxTokens": 65536,
       "compat": {
-        "supportsStrictMode": true,
-        "supportsDeveloperRole": false
+        "supportsStrictMode": true
       },
       "inputLimits": {
         "images": {
@@ -2321,8 +1996,7 @@
       "contextWindow": 262144,
       "maxTokens": 65536,
       "compat": {
-        "supportsStrictMode": true,
-        "supportsDeveloperRole": false
+        "supportsStrictMode": true
       },
       "inputLimits": {
         "images": {
@@ -2356,8 +2030,7 @@
       "contextWindow": 262144,
       "maxTokens": 32768,
       "compat": {
-        "supportsStrictMode": true,
-        "supportsDeveloperRole": false
+        "supportsStrictMode": true
       },
       "thinkingLevelMap": {
         "off": "none",
@@ -2392,16 +2065,15 @@
         "image"
       ],
       "cost": {
-        "input": 0.075,
-        "output": 0.11,
+        "input": 0.085,
+        "output": 0.125,
         "cacheRead": 0,
         "cacheWrite": 0
       },
       "contextWindow": 262144,
       "maxTokens": 65536,
       "compat": {
-        "supportsStrictMode": true,
-        "supportsDeveloperRole": false
+        "supportsStrictMode": true
       },
       "inputLimits": {
         "images": {
@@ -2435,8 +2107,7 @@
       "contextWindow": 262144,
       "maxTokens": 65536,
       "compat": {
-        "supportsStrictMode": true,
-        "supportsDeveloperRole": false
+        "supportsStrictMode": true
       },
       "inputLimits": {
         "images": {
@@ -2462,16 +2133,15 @@
         "image"
       ],
       "cost": {
-        "input": 0.1,
-        "output": 0.89,
+        "input": 0.115,
+        "output": 0.861,
         "cacheRead": 0,
         "cacheWrite": 0
       },
       "contextWindow": 262144,
       "maxTokens": 65536,
       "compat": {
-        "supportsStrictMode": true,
-        "supportsDeveloperRole": false
+        "supportsStrictMode": true
       },
       "inputLimits": {
         "images": {
@@ -2504,8 +2174,7 @@
       "contextWindow": 1000000,
       "maxTokens": 131072,
       "compat": {
-        "supportsStrictMode": true,
-        "supportsDeveloperRole": false
+        "supportsStrictMode": true
       },
       "thinkingLevelMap": {
         "off": null,
@@ -2538,8 +2207,7 @@
       "contextWindow": 1000000,
       "maxTokens": 32768,
       "compat": {
-        "supportsStrictMode": true,
-        "supportsDeveloperRole": false
+        "supportsStrictMode": true
       },
       "thinkingLevelMap": {
         "off": null,
@@ -2582,52 +2250,7 @@
       "contextWindow": 262144,
       "maxTokens": 131072,
       "compat": {
-        "supportsStrictMode": true,
-        "supportsDeveloperRole": false
-      },
-      "thinkingLevelMap": {
-        "off": null,
-        "minimal": null,
-        "low": "low",
-        "medium": "medium",
-        "high": null,
-        "xhigh": "xhigh",
-        "max": null
-      },
-      "inputLimits": {
-        "images": {
-          "resize": {
-            "maxWidth": 2000,
-            "maxHeight": 2000,
-            "maxBytes": 4718592,
-            "jpegQuality": 80
-          }
-        }
-      },
-      "type": "chat"
-    },
-    {
-      "id": "Qwen/Qwen3.8-Flash-Next-FP8",
-      "name": "Qwen3.8 Flash Next",
-      "api": "openai-completions",
-      "provider": "huggingface",
-      "baseUrl": "https://router.huggingface.co/v1",
-      "reasoning": true,
-      "input": [
-        "text",
-        "image"
-      ],
-      "cost": {
-        "input": 0.15,
-        "output": 0.47,
-        "cacheRead": 0,
-        "cacheWrite": 0
-      },
-      "contextWindow": 1048576,
-      "maxTokens": 131072,
-      "compat": {
-        "supportsStrictMode": true,
-        "supportsDeveloperRole": false
+        "supportsStrictMode": true
       },
       "thinkingLevelMap": {
         "off": null,
@@ -2669,8 +2292,7 @@
       "contextWindow": 1048576,
       "maxTokens": 131072,
       "compat": {
-        "supportsStrictMode": true,
-        "supportsDeveloperRole": false
+        "supportsStrictMode": true
       },
       "thinkingLevelMap": {
         "off": null,
@@ -2703,8 +2325,7 @@
       "contextWindow": 16384,
       "maxTokens": 14745,
       "compat": {
-        "supportsStrictMode": true,
-        "supportsDeveloperRole": false
+        "supportsStrictMode": true
       },
       "inputLimits": {
         "images": {
@@ -2715,107 +2336,6 @@
             "jpegQuality": 80
           }
         }
-      },
-      "type": "chat"
-    },
-    {
-      "id": "stepfun-ai/Step-3.5-Flash",
-      "name": "Step 3.5 Flash",
-      "api": "openai-completions",
-      "provider": "huggingface",
-      "baseUrl": "https://router.huggingface.co/v1",
-      "reasoning": true,
-      "input": [
-        "text"
-      ],
-      "cost": {
-        "input": 0.1,
-        "output": 0.3,
-        "cacheRead": 0,
-        "cacheWrite": 0
-      },
-      "contextWindow": 262144,
-      "maxTokens": 256000,
-      "compat": {
-        "supportsStrictMode": true,
-        "supportsDeveloperRole": false
-      },
-      "type": "chat"
-    },
-    {
-      "id": "stepfun-ai/Step-3.7-Flash",
-      "name": "Step 3.7 Flash",
-      "api": "openai-completions",
-      "provider": "huggingface",
-      "baseUrl": "https://router.huggingface.co/v1",
-      "reasoning": true,
-      "input": [
-        "text",
-        "image"
-      ],
-      "cost": {
-        "input": 0.2,
-        "output": 1.15,
-        "cacheRead": 0,
-        "cacheWrite": 0
-      },
-      "contextWindow": 262144,
-      "maxTokens": 256000,
-      "compat": {
-        "supportsStrictMode": true,
-        "supportsDeveloperRole": false
-      },
-      "thinkingLevelMap": {
-        "off": null,
-        "minimal": null,
-        "low": "low",
-        "medium": "medium",
-        "high": "high",
-        "xhigh": null,
-        "max": null
-      },
-      "inputLimits": {
-        "images": {
-          "resize": {
-            "maxWidth": 2000,
-            "maxHeight": 2000,
-            "maxBytes": 4718592,
-            "jpegQuality": 80
-          }
-        }
-      },
-      "type": "chat"
-    },
-    {
-      "id": "tencent/Hy3",
-      "name": "Hy3",
-      "api": "openai-completions",
-      "provider": "huggingface",
-      "baseUrl": "https://router.huggingface.co/v1",
-      "reasoning": true,
-      "input": [
-        "text"
-      ],
-      "cost": {
-        "input": 0.14,
-        "output": 0.58,
-        "cacheRead": 0,
-        "cacheWrite": 0
-      },
-      "contextWindow": 262144,
-      "maxTokens": 128000,
-      "compat": {
-        "supportsStrictMode": true,
-        "supportsDeveloperRole": false
-      },
-      "thinkingLevelMap": {
-        "off": "none",
-        "minimal": null,
-        "low": "low",
-        "medium": null,
-        "high": "high",
-        "xhigh": null,
-        "max": null
       },
       "type": "chat"
     },
@@ -2831,16 +2351,15 @@
         "image"
       ],
       "cost": {
-        "input": 0.7089,
-        "output": 2.12585,
+        "input": 0.834,
+        "output": 2.501,
         "cacheRead": 0,
         "cacheWrite": 0
       },
       "contextWindow": 1048576,
       "maxTokens": 65536,
       "compat": {
-        "supportsStrictMode": true,
-        "supportsDeveloperRole": false
+        "supportsStrictMode": true
       },
       "thinkingLevelMap": {
         "off": "none",
@@ -2883,8 +2402,7 @@
       "contextWindow": 1048576,
       "maxTokens": 65536,
       "compat": {
-        "supportsStrictMode": true,
-        "supportsDeveloperRole": false
+        "supportsStrictMode": true
       },
       "thinkingLevelMap": {
         "off": "none",
@@ -2926,8 +2444,7 @@
       "contextWindow": 1048576,
       "maxTokens": 65536,
       "compat": {
-        "supportsStrictMode": true,
-        "supportsDeveloperRole": false
+        "supportsStrictMode": true
       },
       "thinkingLevelMap": {
         "off": "none",
@@ -2960,8 +2477,7 @@
       "contextWindow": 1048576,
       "maxTokens": 1048576,
       "compat": {
-        "supportsStrictMode": true,
-        "supportsDeveloperRole": false
+        "supportsStrictMode": true
       },
       "thinkingLevelMap": {
         "off": null,
@@ -3004,8 +2520,7 @@
       "contextWindow": 1048576,
       "maxTokens": 65536,
       "compat": {
-        "supportsStrictMode": true,
-        "supportsDeveloperRole": false
+        "supportsStrictMode": true
       },
       "thinkingLevelMap": {
         "off": "none",
@@ -3048,8 +2563,7 @@
       "contextWindow": 1048576,
       "maxTokens": 131072,
       "compat": {
-        "supportsStrictMode": true,
-        "supportsDeveloperRole": false
+        "supportsStrictMode": true
       },
       "thinkingLevelMap": {
         "off": "none",
@@ -3092,8 +2606,7 @@
       "contextWindow": 524288,
       "maxTokens": 524288,
       "compat": {
-        "supportsStrictMode": true,
-        "supportsDeveloperRole": false
+        "supportsStrictMode": true
       },
       "inputLimits": {
         "images": {
@@ -3104,72 +2617,6 @@
             "jpegQuality": 80
           }
         }
-      },
-      "type": "chat"
-    },
-    {
-      "id": "XiaomiMiMo/MiMo-V2.5",
-      "name": "MiMo-V2.5",
-      "api": "openai-completions",
-      "provider": "huggingface",
-      "baseUrl": "https://router.huggingface.co/v1",
-      "reasoning": true,
-      "input": [
-        "text"
-      ],
-      "cost": {
-        "input": 0.14,
-        "output": 0.28,
-        "cacheRead": 0,
-        "cacheWrite": 0
-      },
-      "contextWindow": 262144,
-      "maxTokens": 131072,
-      "compat": {
-        "supportsStrictMode": true,
-        "supportsDeveloperRole": false
-      },
-      "thinkingLevelMap": {
-        "off": "none",
-        "minimal": null,
-        "low": "low",
-        "medium": "medium",
-        "high": "high",
-        "xhigh": "xhigh",
-        "max": null
-      },
-      "type": "chat"
-    },
-    {
-      "id": "XiaomiMiMo/MiMo-V2.5-Pro",
-      "name": "MiMo-V2.5-Pro",
-      "api": "openai-completions",
-      "provider": "huggingface",
-      "baseUrl": "https://router.huggingface.co/v1",
-      "reasoning": true,
-      "input": [
-        "text"
-      ],
-      "cost": {
-        "input": 1,
-        "output": 3,
-        "cacheRead": 0,
-        "cacheWrite": 0
-      },
-      "contextWindow": 1048576,
-      "maxTokens": 131072,
-      "compat": {
-        "supportsStrictMode": true,
-        "supportsDeveloperRole": false
-      },
-      "thinkingLevelMap": {
-        "off": "none",
-        "minimal": null,
-        "low": "low",
-        "medium": "medium",
-        "high": "high",
-        "xhigh": "xhigh",
-        "max": null
       },
       "type": "chat"
     },
@@ -3192,8 +2639,7 @@
       "contextWindow": 1048576,
       "maxTokens": 131072,
       "compat": {
-        "supportsStrictMode": true,
-        "supportsDeveloperRole": false
+        "supportsStrictMode": true
       },
       "thinkingLevelMap": {
         "off": "none",
@@ -3225,8 +2671,7 @@
       "contextWindow": 1048576,
       "maxTokens": 131072,
       "compat": {
-        "supportsStrictMode": true,
-        "supportsDeveloperRole": false
+        "supportsStrictMode": true
       },
       "thinkingLevelMap": {
         "off": "none",
@@ -3258,8 +2703,7 @@
       "contextWindow": 1048576,
       "maxTokens": 131072,
       "compat": {
-        "supportsStrictMode": true,
-        "supportsDeveloperRole": false
+        "supportsStrictMode": true
       },
       "thinkingLevelMap": {
         "off": "none",
@@ -3269,89 +2713,6 @@
         "high": "high",
         "xhigh": "xhigh",
         "max": null
-      },
-      "type": "chat"
-    },
-    {
-      "id": "zai-org/GLM-4.5",
-      "name": "GLM-4.5",
-      "api": "openai-completions",
-      "provider": "huggingface",
-      "baseUrl": "https://router.huggingface.co/v1",
-      "reasoning": true,
-      "input": [
-        "text"
-      ],
-      "cost": {
-        "input": 0.6,
-        "output": 2.2,
-        "cacheRead": 0,
-        "cacheWrite": 0
-      },
-      "contextWindow": 131072,
-      "maxTokens": 98304,
-      "compat": {
-        "supportsStrictMode": true,
-        "supportsDeveloperRole": false
-      },
-      "type": "chat"
-    },
-    {
-      "id": "zai-org/GLM-4.5-Air",
-      "name": "GLM-4.5-Air",
-      "api": "openai-completions",
-      "provider": "huggingface",
-      "baseUrl": "https://router.huggingface.co/v1",
-      "reasoning": true,
-      "input": [
-        "text"
-      ],
-      "cost": {
-        "input": 0.13,
-        "output": 0.85,
-        "cacheRead": 0,
-        "cacheWrite": 0
-      },
-      "contextWindow": 131072,
-      "maxTokens": 98304,
-      "compat": {
-        "supportsStrictMode": true,
-        "supportsDeveloperRole": false
-      },
-      "type": "chat"
-    },
-    {
-      "id": "zai-org/GLM-4.5V",
-      "name": "GLM-4.5V",
-      "api": "openai-completions",
-      "provider": "huggingface",
-      "baseUrl": "https://router.huggingface.co/v1",
-      "reasoning": true,
-      "input": [
-        "text",
-        "image"
-      ],
-      "cost": {
-        "input": 0.6,
-        "output": 1.8,
-        "cacheRead": 0,
-        "cacheWrite": 0
-      },
-      "contextWindow": 65536,
-      "maxTokens": 16384,
-      "compat": {
-        "supportsStrictMode": true,
-        "supportsDeveloperRole": false
-      },
-      "inputLimits": {
-        "images": {
-          "resize": {
-            "maxWidth": 2000,
-            "maxHeight": 2000,
-            "maxBytes": 4718592,
-            "jpegQuality": 80
-          }
-        }
       },
       "type": "chat"
     },
@@ -3374,78 +2735,7 @@
       "contextWindow": 202752,
       "maxTokens": 131072,
       "compat": {
-        "supportsStrictMode": true,
-        "supportsDeveloperRole": false
-      },
-      "type": "chat"
-    },
-    {
-      "id": "zai-org/GLM-4.6V",
-      "name": "GLM-4.6V",
-      "api": "openai-completions",
-      "provider": "huggingface",
-      "baseUrl": "https://router.huggingface.co/v1",
-      "reasoning": true,
-      "input": [
-        "text",
-        "image"
-      ],
-      "cost": {
-        "input": 0.3,
-        "output": 0.9,
-        "cacheRead": 0,
-        "cacheWrite": 0
-      },
-      "contextWindow": 131072,
-      "maxTokens": 32768,
-      "compat": {
-        "supportsStrictMode": true,
-        "supportsDeveloperRole": false
-      },
-      "inputLimits": {
-        "images": {
-          "resize": {
-            "maxWidth": 2000,
-            "maxHeight": 2000,
-            "maxBytes": 4718592,
-            "jpegQuality": 80
-          }
-        }
-      },
-      "type": "chat"
-    },
-    {
-      "id": "zai-org/GLM-4.6V-Flash",
-      "name": "GLM-4.6V-Flash",
-      "api": "openai-completions",
-      "provider": "huggingface",
-      "baseUrl": "https://router.huggingface.co/v1",
-      "reasoning": true,
-      "input": [
-        "text",
-        "image"
-      ],
-      "cost": {
-        "input": 0.3,
-        "output": 0.9,
-        "cacheRead": 0,
-        "cacheWrite": 0
-      },
-      "contextWindow": 131072,
-      "maxTokens": 32768,
-      "compat": {
-        "supportsStrictMode": true,
-        "supportsDeveloperRole": false
-      },
-      "inputLimits": {
-        "images": {
-          "resize": {
-            "maxWidth": 2000,
-            "maxHeight": 2000,
-            "maxBytes": 4718592,
-            "jpegQuality": 80
-          }
-        }
+        "supportsStrictMode": true
       },
       "type": "chat"
     },
@@ -3468,8 +2758,7 @@
       "contextWindow": 202752,
       "maxTokens": 131072,
       "compat": {
-        "supportsStrictMode": true,
-        "supportsDeveloperRole": false
+        "supportsStrictMode": true
       },
       "type": "chat"
     },
@@ -3492,8 +2781,7 @@
       "contextWindow": 131072,
       "maxTokens": 128000,
       "compat": {
-        "supportsStrictMode": true,
-        "supportsDeveloperRole": false
+        "supportsStrictMode": true
       },
       "type": "chat"
     },
@@ -3516,32 +2804,7 @@
       "contextWindow": 202752,
       "maxTokens": 131072,
       "compat": {
-        "supportsStrictMode": true,
-        "supportsDeveloperRole": false
-      },
-      "type": "chat"
-    },
-    {
-      "id": "zai-org/GLM-5.1",
-      "name": "GLM-5.1",
-      "api": "openai-completions",
-      "provider": "huggingface",
-      "baseUrl": "https://router.huggingface.co/v1",
-      "reasoning": true,
-      "input": [
-        "text"
-      ],
-      "cost": {
-        "input": 1,
-        "output": 3.2,
-        "cacheRead": 0.2,
-        "cacheWrite": 0
-      },
-      "contextWindow": 202752,
-      "maxTokens": 131072,
-      "compat": {
-        "supportsStrictMode": true,
-        "supportsDeveloperRole": false
+        "supportsStrictMode": true
       },
       "type": "chat"
     },
@@ -3564,8 +2827,7 @@
       "contextWindow": 1048576,
       "maxTokens": 131072,
       "compat": {
-        "supportsStrictMode": true,
-        "supportsDeveloperRole": false
+        "supportsStrictMode": true
       },
       "type": "chat"
     },
@@ -3588,8 +2850,7 @@
       "contextWindow": 1048576,
       "maxTokens": 131072,
       "compat": {
-        "supportsStrictMode": true,
-        "supportsDeveloperRole": false
+        "supportsStrictMode": true
       },
       "thinkingLevelMap": {
         "off": null,
@@ -3622,8 +2883,7 @@
       "contextWindow": 1048576,
       "maxTokens": 131072,
       "compat": {
-        "supportsStrictMode": true,
-        "supportsDeveloperRole": false
+        "supportsStrictMode": true
       },
       "thinkingLevelMap": {
         "off": null,

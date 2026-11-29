@@ -14,15 +14,15 @@
       "cost": {
         "input": 0.1,
         "output": 0,
-        "cacheRead": 0,
-        "cacheWrite": 0,
+        "cacheRead": 0.1,
+        "cacheWrite": 0.1,
         "tiers": [
           {
             "inputTokensAbove": 272000,
             "input": 0.2,
             "output": 0,
-            "cacheRead": 0,
-            "cacheWrite": 0
+            "cacheRead": 0.2,
+            "cacheWrite": 0.2
           }
         ]
       },
@@ -307,46 +307,6 @@
         "high": "high",
         "xhigh": null,
         "max": null
-      },
-      "compat": {
-        "supportsStrictMode": true,
-        "supportsOpenAIGrammarTools": true
-      },
-      "inputLimits": {
-        "maxRequestBytes": 536870912,
-        "images": {
-          "maxPerRequest": 1500,
-          "resize": {
-            "maxWidth": 2000,
-            "maxHeight": 2000,
-            "maxBytes": 4718592,
-            "jpegQuality": 80
-          }
-        }
-      },
-      "type": "chat"
-    },
-    {
-      "id": "gpt-5-chat-latest",
-      "name": "GPT-5 Chat Latest",
-      "api": "openai-responses",
-      "baseUrl": "https://api.openai.com/v1",
-      "provider": "openai",
-      "reasoning": false,
-      "input": [
-        "text",
-        "image"
-      ],
-      "cost": {
-        "input": 1.25,
-        "output": 10,
-        "cacheRead": 0.125,
-        "cacheWrite": 0
-      },
-      "contextWindow": 128000,
-      "maxTokens": 16384,
-      "thinkingLevelMap": {
-        "off": null
       },
       "compat": {
         "supportsStrictMode": true,
@@ -1720,7 +1680,7 @@
           }
         ]
       },
-      "contextWindow": 1050000,
+      "contextWindow": 272000,
       "maxTokens": 128000,
       "thinkingLevelMap": {
         "off": null,
@@ -1734,7 +1694,11 @@
       "compat": {
         "supportsStrictMode": true,
         "supportsOpenAIGrammarTools": true,
-        "supportsExplicitPromptCacheMode": true
+        "supportsAdditionalTools": true,
+        "supportsToolSearch": true,
+        "supportsMidConvoSystemMessages": true,
+        "supportsExplicitPromptCacheMode": true,
+        "supportsMidConvoEffort": true
       },
       "inputLimits": {
         "maxRequestBytes": 536870912,
@@ -1832,7 +1796,7 @@
           }
         ]
       },
-      "contextWindow": 1050000,
+      "contextWindow": 272000,
       "maxTokens": 128000,
       "thinkingLevelMap": {
         "off": null,
@@ -1846,7 +1810,11 @@
       "compat": {
         "supportsStrictMode": true,
         "supportsOpenAIGrammarTools": true,
-        "supportsExplicitPromptCacheMode": true
+        "supportsAdditionalTools": true,
+        "supportsToolSearch": true,
+        "supportsMidConvoSystemMessages": true,
+        "supportsExplicitPromptCacheMode": true,
+        "supportsMidConvoEffort": true
       },
       "inputLimits": {
         "maxRequestBytes": 536870912,

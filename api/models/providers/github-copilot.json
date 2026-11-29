@@ -25,14 +25,20 @@
         "Editor-Plugin-Version": "copilot-chat/0.35.0",
         "Copilot-Integration-Id": "vscode-chat"
       },
-      "thinkingLevelMap": {
-        "off": null,
-        "xhigh": "xhigh",
-        "max": "max"
-      },
       "compat": {
+        "supportsStrictTools": true,
         "forceAdaptiveThinking": true,
-        "supportsMidConvoSystemMessages": true
+        "supportsMidConvoSystemMessages": true,
+        "supportsMidConvoToolChanges": true
+      },
+      "thinkingLevelMap": {
+        "xhigh": "xhigh",
+        "max": "max",
+        "off": null
+      },
+      "promptCache": {
+        "short": 300,
+        "long": 3600
       },
       "inputLimits": {
         "images": {
@@ -71,14 +77,21 @@
         "Editor-Plugin-Version": "copilot-chat/0.35.0",
         "Copilot-Integration-Id": "vscode-chat"
       },
-      "thinkingLevelMap": {
-        "off": null,
-        "xhigh": "xhigh",
-        "max": "max"
-      },
       "compat": {
+        "supportsStrictTools": true,
         "forceAdaptiveThinking": true,
-        "supportsMidConvoSystemMessages": true
+        "supportsMidConvoEffort": true,
+        "supportsMidConvoSystemMessages": true,
+        "supportsMidConvoToolChanges": true
+      },
+      "thinkingLevelMap": {
+        "xhigh": "xhigh",
+        "max": "max",
+        "off": null
+      },
+      "promptCache": {
+        "short": 300,
+        "long": 3600
       },
       "inputLimits": {
         "images": {
@@ -117,14 +130,21 @@
         "Editor-Plugin-Version": "copilot-chat/0.35.0",
         "Copilot-Integration-Id": "vscode-chat"
       },
-      "thinkingLevelMap": {
-        "off": null,
-        "xhigh": "xhigh",
-        "max": "max"
-      },
       "compat": {
+        "supportsStrictTools": true,
         "forceAdaptiveThinking": true,
-        "supportsMidConvoSystemMessages": true
+        "supportsMidConvoEffort": true,
+        "supportsMidConvoSystemMessages": true,
+        "supportsMidConvoToolChanges": true
+      },
+      "thinkingLevelMap": {
+        "xhigh": "xhigh",
+        "max": "max",
+        "off": null
+      },
+      "promptCache": {
+        "short": 300,
+        "long": 3600
       },
       "inputLimits": {
         "images": {
@@ -164,7 +184,12 @@
         "Copilot-Integration-Id": "vscode-chat"
       },
       "compat": {
+        "supportsStrictTools": true,
         "supportsEagerToolInputStreaming": false
+      },
+      "promptCache": {
+        "short": 300,
+        "long": 3600
       },
       "inputLimits": {
         "images": {
@@ -212,14 +237,21 @@
         "Editor-Plugin-Version": "copilot-chat/0.35.0",
         "Copilot-Integration-Id": "vscode-chat"
       },
+      "compat": {
+        "supportsStrictTools": true,
+        "forceAdaptiveThinking": true,
+        "supportsTemperature": false,
+        "supportsMidConvoEffort": true,
+        "supportsMidConvoSystemMessages": true,
+        "supportsMidConvoToolChanges": true
+      },
       "thinkingLevelMap": {
         "xhigh": "xhigh",
         "max": "max"
       },
-      "compat": {
-        "forceAdaptiveThinking": true,
-        "supportsTemperature": false,
-        "supportsMidConvoSystemMessages": true
+      "promptCache": {
+        "short": 300,
+        "long": 3600
       },
       "inputLimits": {
         "images": {
@@ -258,15 +290,21 @@
         "Editor-Plugin-Version": "copilot-chat/0.35.0",
         "Copilot-Integration-Id": "vscode-chat"
       },
+      "compat": {
+        "supportsStrictTools": true,
+        "forceAdaptiveThinking": true,
+        "supportsTemperature": false,
+        "supportsMidConvoSystemMessages": true,
+        "supportsMidConvoToolChanges": true
+      },
       "thinkingLevelMap": {
         "xhigh": "xhigh",
         "max": "max",
         "minimal": "low"
       },
-      "compat": {
-        "forceAdaptiveThinking": true,
-        "supportsTemperature": false,
-        "supportsMidConvoSystemMessages": true
+      "promptCache": {
+        "short": 300,
+        "long": 3600
       },
       "inputLimits": {
         "images": {
@@ -306,18 +344,25 @@
         "Copilot-Integration-Id": "vscode-chat"
       },
       "thinkingLevelMap": {
-        "off": null,
         "minimal": null,
         "low": "low",
         "medium": "medium",
         "high": "high",
         "xhigh": "xhigh",
-        "max": "max"
+        "max": "max",
+        "off": null
       },
       "compat": {
+        "supportsStrictTools": true,
         "forceAdaptiveThinking": true,
         "supportsTemperature": false,
-        "supportsMidConvoSystemMessages": true
+        "supportsMidConvoEffort": true,
+        "supportsMidConvoSystemMessages": true,
+        "supportsMidConvoToolChanges": true
+      },
+      "promptCache": {
+        "short": 300,
+        "long": 3600
       },
       "inputLimits": {
         "images": {
@@ -356,12 +401,17 @@
         "Editor-Plugin-Version": "copilot-chat/0.35.0",
         "Copilot-Integration-Id": "vscode-chat"
       },
+      "compat": {
+        "supportsStrictTools": true,
+        "forceAdaptiveThinking": true
+      },
       "thinkingLevelMap": {
         "max": "max",
         "minimal": "low"
       },
-      "compat": {
-        "forceAdaptiveThinking": true
+      "promptCache": {
+        "short": 300,
+        "long": 3600
       },
       "inputLimits": {
         "images": {
@@ -400,13 +450,18 @@
         "Editor-Plugin-Version": "copilot-chat/0.35.0",
         "Copilot-Integration-Id": "vscode-chat"
       },
+      "compat": {
+        "supportsStrictTools": true,
+        "forceAdaptiveThinking": true,
+        "supportsTemperature": false
+      },
       "thinkingLevelMap": {
         "xhigh": "xhigh",
         "max": "max"
       },
-      "compat": {
-        "forceAdaptiveThinking": true,
-        "supportsTemperature": false
+      "promptCache": {
+        "short": 300,
+        "long": 3600
       },
       "inputLimits": {
         "images": {
@@ -445,14 +500,22 @@
         "Editor-Plugin-Version": "copilot-chat/0.35.0",
         "Copilot-Integration-Id": "vscode-chat"
       },
-      "thinkingLevelMap": {
-        "xhigh": "xhigh",
-        "max": "max"
-      },
       "compat": {
+        "supportsStrictTools": true,
         "forceAdaptiveThinking": true,
         "supportsTemperature": false,
-        "supportsMidConvoSystemMessages": true
+        "supportsMidConvoEffort": true,
+        "supportsMidConvoSystemMessages": true,
+        "supportsMidConvoToolChanges": true
+      },
+      "thinkingLevelMap": {
+        "xhigh": "xhigh",
+        "max": "max",
+        "off": null
+      },
+      "promptCache": {
+        "short": 300,
+        "long": 3600
       },
       "inputLimits": {
         "images": {
@@ -494,8 +557,16 @@
       "compat": {
         "supportsStrictMode": true,
         "supportsStore": false,
-        "supportsDeveloperRole": false,
-        "supportsReasoningEffort": false
+        "supportsReasoningEffort": true
+      },
+      "thinkingLevelMap": {
+        "off": null,
+        "minimal": null,
+        "low": "low",
+        "medium": "medium",
+        "high": "high",
+        "xhigh": null,
+        "max": null
       },
       "inputLimits": {
         "images": {
@@ -537,8 +608,16 @@
       "compat": {
         "supportsStrictMode": true,
         "supportsStore": false,
-        "supportsDeveloperRole": false,
-        "supportsReasoningEffort": false
+        "supportsReasoningEffort": true
+      },
+      "thinkingLevelMap": {
+        "off": null,
+        "minimal": null,
+        "low": "low",
+        "medium": "medium",
+        "high": "high",
+        "xhigh": null,
+        "max": null
       },
       "inputLimits": {
         "images": {
@@ -580,8 +659,16 @@
       "compat": {
         "supportsStrictMode": true,
         "supportsStore": false,
-        "supportsDeveloperRole": false,
-        "supportsReasoningEffort": false
+        "supportsReasoningEffort": true
+      },
+      "thinkingLevelMap": {
+        "off": null,
+        "minimal": null,
+        "low": "low",
+        "medium": "medium",
+        "high": "high",
+        "xhigh": null,
+        "max": null
       },
       "inputLimits": {
         "images": {
@@ -623,8 +710,16 @@
       "compat": {
         "supportsStrictMode": true,
         "supportsStore": false,
-        "supportsDeveloperRole": false,
-        "supportsReasoningEffort": false
+        "supportsReasoningEffort": true
+      },
+      "thinkingLevelMap": {
+        "off": null,
+        "minimal": null,
+        "low": "low",
+        "medium": "medium",
+        "high": "high",
+        "xhigh": "xhigh",
+        "max": null
       },
       "inputLimits": {
         "images": {
@@ -666,8 +761,16 @@
       "compat": {
         "supportsStrictMode": true,
         "supportsStore": false,
-        "supportsDeveloperRole": false,
-        "supportsReasoningEffort": false
+        "supportsReasoningEffort": true
+      },
+      "thinkingLevelMap": {
+        "off": null,
+        "minimal": null,
+        "low": "low",
+        "medium": "medium",
+        "high": "high",
+        "xhigh": "xhigh",
+        "max": null
       },
       "inputLimits": {
         "images": {
@@ -709,9 +812,17 @@
       "compat": {
         "supportsStrictMode": true,
         "supportsStore": false,
-        "supportsDeveloperRole": false,
-        "supportsReasoningEffort": false,
+        "supportsReasoningEffort": true,
         "supportsMidConvoSystemMessages": true
+      },
+      "thinkingLevelMap": {
+        "off": null,
+        "minimal": null,
+        "low": "low",
+        "medium": null,
+        "high": "high",
+        "xhigh": null,
+        "max": "max"
       },
       "inputLimits": {
         "images": {
@@ -724,6 +835,40 @@
         }
       },
       "type": "chat"
+    },
+    {
+      "type": "classifier",
+      "id": "gpt-6-luna-decisions",
+      "name": "GPT-6 Luna Decisions",
+      "api": "openai-decisions",
+      "provider": "github-copilot",
+      "baseUrl": "https://api.individual.githubcopilot.com",
+      "input": [
+        "text",
+        "image"
+      ],
+      "cost": {
+        "input": 0.1,
+        "output": 0,
+        "cacheRead": 0.1,
+        "cacheWrite": 0.1,
+        "tiers": [
+          {
+            "inputTokensAbove": 272000,
+            "input": 0.2,
+            "output": 0,
+            "cacheRead": 0.2,
+            "cacheWrite": 0.2
+          }
+        ]
+      },
+      "contextWindow": 872000,
+      "headers": {
+        "User-Agent": "GitHubCopilotChat/0.35.0",
+        "Editor-Version": "vscode/1.107.0",
+        "Editor-Plugin-Version": "copilot-chat/0.35.0",
+        "Copilot-Integration-Id": "vscode-chat"
+      }
     },
     {
       "id": "gpt-5.3-codex",
@@ -750,6 +895,11 @@
         "Editor-Plugin-Version": "copilot-chat/0.35.0",
         "Copilot-Integration-Id": "vscode-chat"
       },
+      "compat": {
+        "supportsStrictMode": true,
+        "supportsMidConvoSystemMessages": true,
+        "supportsOpenAIGrammarTools": true
+      },
       "thinkingLevelMap": {
         "off": null,
         "minimal": "low",
@@ -758,9 +908,6 @@
         "high": "high",
         "xhigh": "xhigh",
         "max": null
-      },
-      "compat": {
-        "supportsOpenAIGrammarTools": true
       },
       "inputLimits": {
         "images": {
@@ -799,6 +946,10 @@
         "Editor-Plugin-Version": "copilot-chat/0.35.0",
         "Copilot-Integration-Id": "vscode-chat"
       },
+      "compat": {
+        "supportsStrictMode": true,
+        "supportsOpenAIGrammarTools": true
+      },
       "thinkingLevelMap": {
         "off": null,
         "minimal": "low",
@@ -807,9 +958,6 @@
         "high": "high",
         "xhigh": "xhigh",
         "max": null
-      },
-      "compat": {
-        "supportsOpenAIGrammarTools": true
       },
       "inputLimits": {
         "images": {
@@ -857,6 +1005,12 @@
         "Editor-Plugin-Version": "copilot-chat/0.35.0",
         "Copilot-Integration-Id": "vscode-chat"
       },
+      "compat": {
+        "supportsStrictMode": true,
+        "supportsMidConvoSystemMessages": true,
+        "supportsAdditionalTools": true,
+        "supportsOpenAIGrammarTools": true
+      },
       "thinkingLevelMap": {
         "off": null,
         "minimal": "low",
@@ -865,11 +1019,6 @@
         "high": "high",
         "xhigh": "xhigh",
         "max": "max"
-      },
-      "compat": {
-        "supportsMidConvoSystemMessages": true,
-        "supportsAdditionalTools": true,
-        "supportsOpenAIGrammarTools": true
       },
       "inputLimits": {
         "images": {
@@ -917,6 +1066,12 @@
         "Editor-Plugin-Version": "copilot-chat/0.35.0",
         "Copilot-Integration-Id": "vscode-chat"
       },
+      "compat": {
+        "supportsStrictMode": true,
+        "supportsMidConvoSystemMessages": true,
+        "supportsAdditionalTools": true,
+        "supportsOpenAIGrammarTools": true
+      },
       "thinkingLevelMap": {
         "off": null,
         "minimal": "low",
@@ -925,11 +1080,6 @@
         "high": "high",
         "xhigh": "xhigh",
         "max": "max"
-      },
-      "compat": {
-        "supportsMidConvoSystemMessages": true,
-        "supportsAdditionalTools": true,
-        "supportsOpenAIGrammarTools": true
       },
       "inputLimits": {
         "images": {
@@ -977,6 +1127,13 @@
         "Editor-Plugin-Version": "copilot-chat/0.35.0",
         "Copilot-Integration-Id": "vscode-chat"
       },
+      "compat": {
+        "supportsStrictMode": true,
+        "supportsMidConvoSystemMessages": true,
+        "supportsAdditionalTools": true,
+        "supportsOpenAIGrammarTools": true,
+        "supportsMidConvoEffort": true
+      },
       "thinkingLevelMap": {
         "off": null,
         "minimal": null,
@@ -985,11 +1142,6 @@
         "high": "high",
         "xhigh": "xhigh",
         "max": "max"
-      },
-      "compat": {
-        "supportsMidConvoSystemMessages": true,
-        "supportsAdditionalTools": true,
-        "supportsOpenAIGrammarTools": true
       },
       "inputLimits": {
         "images": {
@@ -1037,6 +1189,13 @@
         "Editor-Plugin-Version": "copilot-chat/0.35.0",
         "Copilot-Integration-Id": "vscode-chat"
       },
+      "compat": {
+        "supportsStrictMode": true,
+        "supportsMidConvoSystemMessages": true,
+        "supportsAdditionalTools": true,
+        "supportsOpenAIGrammarTools": true,
+        "supportsMidConvoEffort": true
+      },
       "thinkingLevelMap": {
         "off": "none",
         "minimal": null,
@@ -1045,11 +1204,6 @@
         "high": "high",
         "xhigh": "xhigh",
         "max": "max"
-      },
-      "compat": {
-        "supportsMidConvoSystemMessages": true,
-        "supportsAdditionalTools": true,
-        "supportsOpenAIGrammarTools": true
       },
       "inputLimits": {
         "images": {
@@ -1097,6 +1251,13 @@
         "Editor-Plugin-Version": "copilot-chat/0.35.0",
         "Copilot-Integration-Id": "vscode-chat"
       },
+      "compat": {
+        "supportsStrictMode": true,
+        "supportsMidConvoSystemMessages": true,
+        "supportsAdditionalTools": true,
+        "supportsOpenAIGrammarTools": true,
+        "supportsMidConvoEffort": true
+      },
       "thinkingLevelMap": {
         "off": "none",
         "minimal": null,
@@ -1105,11 +1266,6 @@
         "high": "high",
         "xhigh": "xhigh",
         "max": "max"
-      },
-      "compat": {
-        "supportsMidConvoSystemMessages": true,
-        "supportsAdditionalTools": true,
-        "supportsOpenAIGrammarTools": true
       },
       "inputLimits": {
         "images": {
@@ -1157,6 +1313,13 @@
         "Editor-Plugin-Version": "copilot-chat/0.35.0",
         "Copilot-Integration-Id": "vscode-chat"
       },
+      "compat": {
+        "supportsStrictMode": true,
+        "supportsMidConvoSystemMessages": true,
+        "supportsAdditionalTools": true,
+        "supportsOpenAIGrammarTools": true,
+        "supportsMidConvoEffort": true
+      },
       "thinkingLevelMap": {
         "off": null,
         "minimal": null,
@@ -1165,11 +1328,6 @@
         "high": "high",
         "xhigh": "xhigh",
         "max": "max"
-      },
-      "compat": {
-        "supportsMidConvoSystemMessages": true,
-        "supportsAdditionalTools": true,
-        "supportsOpenAIGrammarTools": true
       },
       "inputLimits": {
         "images": {
@@ -1217,6 +1375,13 @@
         "Editor-Plugin-Version": "copilot-chat/0.35.0",
         "Copilot-Integration-Id": "vscode-chat"
       },
+      "compat": {
+        "supportsStrictMode": true,
+        "supportsMidConvoSystemMessages": true,
+        "supportsAdditionalTools": true,
+        "supportsOpenAIGrammarTools": true,
+        "supportsMidConvoEffort": true
+      },
       "thinkingLevelMap": {
         "off": "none",
         "minimal": null,
@@ -1225,11 +1390,6 @@
         "high": "high",
         "xhigh": "xhigh",
         "max": "max"
-      },
-      "compat": {
-        "supportsMidConvoSystemMessages": true,
-        "supportsAdditionalTools": true,
-        "supportsOpenAIGrammarTools": true
       },
       "inputLimits": {
         "images": {
@@ -1277,6 +1437,13 @@
         "Editor-Plugin-Version": "copilot-chat/0.35.0",
         "Copilot-Integration-Id": "vscode-chat"
       },
+      "compat": {
+        "supportsStrictMode": true,
+        "supportsMidConvoSystemMessages": true,
+        "supportsAdditionalTools": true,
+        "supportsOpenAIGrammarTools": true,
+        "supportsMidConvoEffort": true
+      },
       "thinkingLevelMap": {
         "off": null,
         "minimal": null,
@@ -1285,9 +1452,6 @@
         "high": "high",
         "xhigh": "xhigh",
         "max": "max"
-      },
-      "compat": {
-        "supportsOpenAIGrammarTools": true
       },
       "inputLimits": {
         "images": {
@@ -1335,6 +1499,13 @@
         "Editor-Plugin-Version": "copilot-chat/0.35.0",
         "Copilot-Integration-Id": "vscode-chat"
       },
+      "compat": {
+        "supportsStrictMode": true,
+        "supportsMidConvoSystemMessages": true,
+        "supportsAdditionalTools": true,
+        "supportsOpenAIGrammarTools": true,
+        "supportsMidConvoEffort": true
+      },
       "thinkingLevelMap": {
         "off": null,
         "minimal": null,
@@ -1343,9 +1514,6 @@
         "high": "high",
         "xhigh": "xhigh",
         "max": "max"
-      },
-      "compat": {
-        "supportsOpenAIGrammarTools": true
       },
       "inputLimits": {
         "images": {
@@ -1392,6 +1560,9 @@
         "Editor-Version": "vscode/1.107.0",
         "Editor-Plugin-Version": "copilot-chat/0.35.0",
         "Copilot-Integration-Id": "vscode-chat"
+      },
+      "compat": {
+        "supportsStrictMode": true
       },
       "thinkingLevelMap": {
         "off": null,
@@ -1448,6 +1619,9 @@
         "Editor-Plugin-Version": "copilot-chat/0.35.0",
         "Copilot-Integration-Id": "vscode-chat"
       },
+      "compat": {
+        "supportsStrictMode": true
+      },
       "thinkingLevelMap": {
         "off": null,
         "minimal": null,
@@ -1503,6 +1677,9 @@
         "Editor-Plugin-Version": "copilot-chat/0.35.0",
         "Copilot-Integration-Id": "vscode-chat"
       },
+      "compat": {
+        "supportsStrictMode": true
+      },
       "thinkingLevelMap": {
         "off": null,
         "minimal": null,
@@ -1548,6 +1725,10 @@
         "Editor-Version": "vscode/1.107.0",
         "Editor-Plugin-Version": "copilot-chat/0.35.0",
         "Copilot-Integration-Id": "vscode-chat"
+      },
+      "compat": {
+        "supportsStrictMode": true,
+        "supportsMidConvoSystemMessages": true
       },
       "thinkingLevelMap": {
         "off": null,
@@ -1595,6 +1776,10 @@
         "Editor-Plugin-Version": "copilot-chat/0.35.0",
         "Copilot-Integration-Id": "vscode-chat"
       },
+      "compat": {
+        "supportsStrictMode": true,
+        "supportsMidConvoSystemMessages": true
+      },
       "thinkingLevelMap": {
         "off": null,
         "minimal": null,
@@ -1640,6 +1825,10 @@
         "Editor-Version": "vscode/1.107.0",
         "Editor-Plugin-Version": "copilot-chat/0.35.0",
         "Copilot-Integration-Id": "vscode-chat"
+      },
+      "compat": {
+        "supportsStrictMode": true,
+        "supportsMidConvoSystemMessages": true
       },
       "thinkingLevelMap": {
         "off": null,

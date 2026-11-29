@@ -237,9 +237,9 @@
         "image"
       ],
       "cost": {
-        "input": 2,
-        "output": 10,
-        "cacheRead": 0.1,
+        "input": 4,
+        "output": 20,
+        "cacheRead": 0.2,
         "cacheWrite": 0
       },
       "contextWindow": 1048576,
@@ -285,7 +285,6 @@
       "maxTokens": 131072,
       "compat": {
         "supportsStore": false,
-        "supportsDeveloperRole": false,
         "supportsStrictMode": true,
         "maxTokensField": "max_tokens"
       },
@@ -320,7 +319,6 @@
       "maxTokens": 384000,
       "compat": {
         "supportsStore": false,
-        "supportsDeveloperRole": false,
         "supportsStrictMode": true,
         "maxTokensField": "max_tokens",
         "requiresReasoningContentOnAssistantMessages": true,
@@ -365,7 +363,6 @@
       },
       "compat": {
         "supportsStore": false,
-        "supportsDeveloperRole": false,
         "supportsStrictMode": true,
         "maxTokensField": "max_tokens",
         "requiresReasoningContentOnAssistantMessages": true,
@@ -403,7 +400,6 @@
       "maxTokens": 131072,
       "compat": {
         "supportsStore": false,
-        "supportsDeveloperRole": false,
         "supportsStrictMode": true,
         "maxTokensField": "max_tokens"
       },
@@ -439,7 +435,6 @@
       "maxTokens": 131072,
       "compat": {
         "supportsStore": false,
-        "supportsDeveloperRole": false,
         "supportsStrictMode": true,
         "maxTokensField": "max_tokens"
       },
@@ -485,7 +480,6 @@
       "maxTokens": 65536,
       "compat": {
         "supportsStore": false,
-        "supportsDeveloperRole": false,
         "supportsStrictMode": true,
         "maxTokensField": "max_tokens"
       },
@@ -521,7 +515,6 @@
       "maxTokens": 128000,
       "compat": {
         "supportsStore": false,
-        "supportsDeveloperRole": false,
         "supportsStrictMode": true,
         "maxTokensField": "max_tokens"
       },
@@ -557,7 +550,6 @@
       "maxTokens": 65536,
       "compat": {
         "supportsStore": false,
-        "supportsDeveloperRole": false,
         "supportsStrictMode": true,
         "maxTokensField": "max_tokens"
       },
@@ -603,7 +595,6 @@
       "maxTokens": 65536,
       "compat": {
         "supportsStore": false,
-        "supportsDeveloperRole": false,
         "supportsStrictMode": true,
         "maxTokensField": "max_tokens"
       },
@@ -648,7 +639,6 @@
       "maxTokens": 65536,
       "compat": {
         "supportsStore": false,
-        "supportsDeveloperRole": false,
         "supportsStrictMode": true,
         "maxTokensField": "max_tokens"
       },
@@ -683,7 +673,6 @@
       "maxTokens": 131072,
       "compat": {
         "supportsStore": false,
-        "supportsDeveloperRole": false,
         "supportsStrictMode": true,
         "maxTokensField": "max_tokens"
       },
@@ -710,7 +699,6 @@
       "maxTokens": 262144,
       "compat": {
         "supportsStore": false,
-        "supportsDeveloperRole": false,
         "supportsStrictMode": true,
         "maxTokensField": "max_tokens"
       },
@@ -747,7 +735,6 @@
       "maxTokens": 1048576,
       "compat": {
         "supportsStore": false,
-        "supportsDeveloperRole": false,
         "supportsStrictMode": true,
         "maxTokensField": "max_tokens",
         "supportsMidConvoSystemMessages": true,
@@ -795,7 +782,6 @@
       "maxTokens": 1048576,
       "compat": {
         "supportsStore": false,
-        "supportsDeveloperRole": false,
         "supportsStrictMode": true,
         "maxTokensField": "max_tokens",
         "supportsMidConvoSystemMessages": true,
@@ -843,7 +829,6 @@
       "maxTokens": 262144,
       "compat": {
         "supportsStore": false,
-        "supportsDeveloperRole": false,
         "supportsStrictMode": true,
         "maxTokensField": "max_tokens"
       },
@@ -880,7 +865,6 @@
       "maxTokens": 131072,
       "compat": {
         "supportsStore": false,
-        "supportsDeveloperRole": false,
         "supportsStrictMode": true,
         "maxTokensField": "max_tokens"
       },
@@ -917,7 +901,6 @@
       "maxTokens": 131072,
       "compat": {
         "supportsStore": false,
-        "supportsDeveloperRole": false,
         "supportsStrictMode": true,
         "maxTokensField": "max_tokens"
       },
@@ -954,7 +937,6 @@
       "maxTokens": 512000,
       "compat": {
         "supportsStore": false,
-        "supportsDeveloperRole": false,
         "supportsStrictMode": true,
         "maxTokensField": "max_tokens"
       },
@@ -1000,7 +982,6 @@
       "maxTokens": 65536,
       "compat": {
         "supportsStore": false,
-        "supportsDeveloperRole": false,
         "supportsStrictMode": true,
         "maxTokensField": "max_tokens"
       },

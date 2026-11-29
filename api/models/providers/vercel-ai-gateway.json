@@ -897,9 +897,9 @@
       "contextWindow": 1000000,
       "maxTokens": 128000,
       "thinkingLevelMap": {
-        "off": null,
         "xhigh": "xhigh",
-        "max": "max"
+        "max": "max",
+        "off": null
       },
       "inputLimits": {
         "images": {
@@ -937,9 +937,9 @@
       "contextWindow": 1000000,
       "maxTokens": 128000,
       "thinkingLevelMap": {
-        "off": null,
         "xhigh": "xhigh",
-        "max": "max"
+        "max": "max",
+        "off": null
       },
       "inputLimits": {
         "images": {
@@ -977,9 +977,9 @@
       "contextWindow": 1000000,
       "maxTokens": 128000,
       "thinkingLevelMap": {
-        "off": null,
         "xhigh": "xhigh",
-        "max": "max"
+        "max": "max",
+        "off": null
       },
       "inputLimits": {
         "images": {
@@ -1017,9 +1017,9 @@
       "contextWindow": 1000000,
       "maxTokens": 128000,
       "thinkingLevelMap": {
-        "off": null,
         "xhigh": "xhigh",
-        "max": "max"
+        "max": "max",
+        "off": null
       },
       "inputLimits": {
         "images": {
@@ -1057,9 +1057,9 @@
       "contextWindow": 1000000,
       "maxTokens": 128000,
       "thinkingLevelMap": {
-        "off": null,
         "xhigh": "xhigh",
-        "max": "max"
+        "max": "max",
+        "off": null
       },
       "inputLimits": {
         "images": {
@@ -1097,9 +1097,9 @@
       "contextWindow": 1000000,
       "maxTokens": 128000,
       "thinkingLevelMap": {
-        "off": null,
         "xhigh": "xhigh",
-        "max": "max"
+        "max": "max",
+        "off": null
       },
       "inputLimits": {
         "images": {
@@ -1137,9 +1137,9 @@
       "contextWindow": 1000000,
       "maxTokens": 128000,
       "thinkingLevelMap": {
-        "off": null,
         "xhigh": "xhigh",
-        "max": "max"
+        "max": "max",
+        "off": null
       },
       "inputLimits": {
         "images": {
@@ -1809,7 +1809,8 @@
       "maxTokens": 128000,
       "thinkingLevelMap": {
         "xhigh": "xhigh",
-        "max": "max"
+        "max": "max",
+        "off": null
       },
       "inputLimits": {
         "images": {
@@ -1849,7 +1850,8 @@
       "maxTokens": 128000,
       "thinkingLevelMap": {
         "xhigh": "xhigh",
-        "max": "max"
+        "max": "max",
+        "off": null
       },
       "inputLimits": {
         "images": {
@@ -1889,7 +1891,8 @@
       "maxTokens": 128000,
       "thinkingLevelMap": {
         "xhigh": "xhigh",
-        "max": "max"
+        "max": "max",
+        "off": null
       },
       "inputLimits": {
         "images": {
@@ -2128,7 +2131,8 @@
       "maxTokens": 128000,
       "thinkingLevelMap": {
         "xhigh": "xhigh",
-        "max": "max"
+        "max": "max",
+        "off": null
       },
       "inputLimits": {
         "images": {
@@ -2168,7 +2172,8 @@
       "maxTokens": 128000,
       "thinkingLevelMap": {
         "xhigh": "xhigh",
-        "max": "max"
+        "max": "max",
+        "off": null
       },
       "inputLimits": {
         "images": {

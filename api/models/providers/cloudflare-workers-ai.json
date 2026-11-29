@@ -130,7 +130,6 @@
       "maxTokens": 262140,
       "compat": {
         "supportsStore": false,
-        "supportsDeveloperRole": false,
         "supportsStrictMode": true,
         "supportsLongCacheRetention": false,
         "sendSessionAffinityHeaders": true
@@ -158,7 +157,6 @@
       "maxTokens": 1048576,
       "compat": {
         "supportsStore": false,
-        "supportsDeveloperRole": false,
         "supportsStrictMode": true,
         "supportsLongCacheRetention": false,
         "sendSessionAffinityHeaders": true,
@@ -205,7 +203,6 @@
       "maxTokens": 16384,
       "compat": {
         "supportsStore": false,
-        "supportsDeveloperRole": false,
         "supportsStrictMode": true,
         "supportsLongCacheRetention": false,
         "sendSessionAffinityHeaders": true
@@ -242,10 +239,10 @@
       "maxTokens": 131000,
       "compat": {
         "supportsStore": false,
-        "supportsDeveloperRole": false,
         "supportsStrictMode": true,
         "supportsLongCacheRetention": false,
-        "sendSessionAffinityHeaders": true
+        "sendSessionAffinityHeaders": true,
+        "requiresNonNullAssistantContent": true
       },
       "type": "chat"
     },
@@ -269,10 +266,10 @@
       "maxTokens": 24000,
       "compat": {
         "supportsStore": false,
-        "supportsDeveloperRole": false,
         "supportsStrictMode": true,
         "supportsLongCacheRetention": false,
-        "sendSessionAffinityHeaders": true
+        "sendSessionAffinityHeaders": true,
+        "requiresNonNullAssistantContent": true
       },
       "type": "chat"
     },
@@ -297,7 +294,6 @@
       "maxTokens": 16384,
       "compat": {
         "supportsStore": false,
-        "supportsDeveloperRole": false,
         "supportsStrictMode": true,
         "supportsLongCacheRetention": false,
         "sendSessionAffinityHeaders": true
@@ -335,7 +331,6 @@
       "maxTokens": 128000,
       "compat": {
         "supportsStore": false,
-        "supportsDeveloperRole": false,
         "supportsStrictMode": true,
         "supportsLongCacheRetention": false,
         "sendSessionAffinityHeaders": true
@@ -372,10 +367,10 @@
       "maxTokens": 16384,
       "compat": {
         "supportsStore": false,
-        "supportsDeveloperRole": false,
         "supportsStrictMode": true,
         "supportsLongCacheRetention": false,
-        "sendSessionAffinityHeaders": true
+        "sendSessionAffinityHeaders": true,
+        "requiresNonNullAssistantContent": true
       },
       "thinkingLevelMap": {
         "off": null,
@@ -408,10 +403,10 @@
       "maxTokens": 16384,
       "compat": {
         "supportsStore": false,
-        "supportsDeveloperRole": false,
         "supportsStrictMode": true,
         "supportsLongCacheRetention": false,
-        "sendSessionAffinityHeaders": true
+        "sendSessionAffinityHeaders": true,
+        "requiresNonNullAssistantContent": true
       },
       "thinkingLevelMap": {
         "off": null,
@@ -445,7 +440,6 @@
       "maxTokens": 262144,
       "compat": {
         "supportsStore": false,
-        "supportsDeveloperRole": false,
         "supportsStrictMode": true,
         "supportsLongCacheRetention": false,
         "sendSessionAffinityHeaders": true
@@ -492,7 +486,6 @@
       "maxTokens": 1048576,
       "compat": {
         "supportsStore": false,
-        "supportsDeveloperRole": false,
         "supportsStrictMode": true,
         "supportsLongCacheRetention": false,
         "sendSessionAffinityHeaders": true
@@ -538,7 +531,6 @@
       "maxTokens": 131072,
       "compat": {
         "supportsStore": false,
-        "supportsDeveloperRole": false,
         "supportsStrictMode": true,
         "supportsLongCacheRetention": false,
         "sendSessionAffinityHeaders": true
@@ -565,7 +557,6 @@
       "maxTokens": 1048576,
       "compat": {
         "supportsStore": false,
-        "supportsDeveloperRole": false,
         "supportsStrictMode": true,
         "supportsLongCacheRetention": false,
         "sendSessionAffinityHeaders": true

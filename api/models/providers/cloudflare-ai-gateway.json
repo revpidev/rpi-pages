@@ -24,9 +24,9 @@
         "forceAdaptiveThinking": true
       },
       "thinkingLevelMap": {
-        "off": null,
         "xhigh": "xhigh",
-        "max": "max"
+        "max": "max",
+        "off": null
       },
       "inputLimits": {
         "images": {
@@ -64,9 +64,9 @@
         "forceAdaptiveThinking": true
       },
       "thinkingLevelMap": {
-        "off": null,
         "xhigh": "xhigh",
-        "max": "max"
+        "max": "max",
+        "off": null
       },
       "inputLimits": {
         "images": {
@@ -104,9 +104,9 @@
         "forceAdaptiveThinking": true
       },
       "thinkingLevelMap": {
-        "off": null,
         "xhigh": "xhigh",
-        "max": "max"
+        "max": "max",
+        "off": null
       },
       "inputLimits": {
         "images": {
@@ -421,7 +421,8 @@
       },
       "thinkingLevelMap": {
         "xhigh": "xhigh",
-        "max": "max"
+        "max": "max",
+        "off": null
       },
       "inputLimits": {
         "images": {
@@ -573,7 +574,8 @@
       },
       "thinkingLevelMap": {
         "xhigh": "xhigh",
-        "max": "max"
+        "max": "max",
+        "off": null
       },
       "inputLimits": {
         "images": {
@@ -607,7 +609,6 @@
       "maxTokens": 262140,
       "compat": {
         "supportsStore": false,
-        "supportsDeveloperRole": false,
         "supportsReasoningEffort": false,
         "maxTokensField": "max_tokens",
         "supportsLongCacheRetention": false,
@@ -636,7 +637,6 @@
       "maxTokens": 1048576,
       "compat": {
         "supportsStore": false,
-        "supportsDeveloperRole": false,
         "supportsReasoningEffort": false,
         "maxTokensField": "max_tokens",
         "supportsLongCacheRetention": false,
@@ -684,7 +684,6 @@
       "maxTokens": 16384,
       "compat": {
         "supportsStore": false,
-        "supportsDeveloperRole": false,
         "supportsReasoningEffort": false,
         "maxTokensField": "max_tokens",
         "supportsLongCacheRetention": false,
@@ -722,7 +721,6 @@
       "maxTokens": 131000,
       "compat": {
         "supportsStore": false,
-        "supportsDeveloperRole": false,
         "supportsReasoningEffort": false,
         "maxTokensField": "max_tokens",
         "supportsLongCacheRetention": false,
@@ -750,7 +748,6 @@
       "maxTokens": 24000,
       "compat": {
         "supportsStore": false,
-        "supportsDeveloperRole": false,
         "supportsReasoningEffort": false,
         "maxTokensField": "max_tokens",
         "supportsLongCacheRetention": false,
@@ -779,7 +776,6 @@
       "maxTokens": 16384,
       "compat": {
         "supportsStore": false,
-        "supportsDeveloperRole": false,
         "supportsReasoningEffort": false,
         "maxTokensField": "max_tokens",
         "supportsLongCacheRetention": false,
@@ -818,7 +814,6 @@
       "maxTokens": 128000,
       "compat": {
         "supportsStore": false,
-        "supportsDeveloperRole": false,
         "supportsReasoningEffort": false,
         "maxTokensField": "max_tokens",
         "supportsLongCacheRetention": false,
@@ -856,7 +851,6 @@
       "maxTokens": 16384,
       "compat": {
         "supportsStore": false,
-        "supportsDeveloperRole": false,
         "supportsReasoningEffort": false,
         "maxTokensField": "max_tokens",
         "supportsLongCacheRetention": false,
@@ -884,7 +878,6 @@
       "maxTokens": 16384,
       "compat": {
         "supportsStore": false,
-        "supportsDeveloperRole": false,
         "supportsReasoningEffort": false,
         "maxTokensField": "max_tokens",
         "supportsLongCacheRetention": false,
@@ -913,7 +906,6 @@
       "maxTokens": 262144,
       "compat": {
         "supportsStore": false,
-        "supportsDeveloperRole": false,
         "supportsReasoningEffort": false,
         "maxTokensField": "max_tokens",
         "supportsLongCacheRetention": false,
@@ -952,7 +944,6 @@
       "maxTokens": 1048576,
       "compat": {
         "supportsStore": false,
-        "supportsDeveloperRole": false,
         "supportsReasoningEffort": false,
         "maxTokensField": "max_tokens",
         "supportsLongCacheRetention": false,
@@ -990,7 +981,6 @@
       "maxTokens": 131072,
       "compat": {
         "supportsStore": false,
-        "supportsDeveloperRole": false,
         "supportsReasoningEffort": false,
         "maxTokensField": "max_tokens",
         "supportsLongCacheRetention": false,
@@ -1018,7 +1008,6 @@
       "maxTokens": 1048576,
       "compat": {
         "supportsStore": false,
-        "supportsDeveloperRole": false,
         "supportsReasoningEffort": false,
         "maxTokensField": "max_tokens",
         "supportsLongCacheRetention": false,
@@ -2079,17 +2068,17 @@
         "tiers": [
           {
             "inputTokensAbove": 272000,
-            "input": 12,
+            "input": 16,
             "output": 60,
-            "cacheRead": 0.6,
-            "cacheWrite": 15
+            "cacheRead": 0.8,
+            "cacheWrite": 20
           }
         ]
       },
       "contextWindow": 1050000,
       "maxTokens": 128000,
       "thinkingLevelMap": {
-        "off": "none",
+        "off": null,
         "minimal": null,
         "low": "low",
         "medium": "medium",
@@ -2132,17 +2121,17 @@
         "tiers": [
           {
             "inputTokensAbove": 272000,
-            "input": 3,
+            "input": 4,
             "output": 15,
-            "cacheRead": 0.15,
-            "cacheWrite": 3.75
+            "cacheRead": 0.2,
+            "cacheWrite": 5
           }
         ]
       },
       "contextWindow": 1050000,
       "maxTokens": 128000,
       "thinkingLevelMap": {
-        "off": "none",
+        "off": null,
         "minimal": null,
         "low": "low",
         "medium": "medium",

@@ -1,6 +1,467 @@
 {
   "models": [
     {
+      "id": "clef",
+      "name": "Clef",
+      "type": "classifier",
+      "input": [
+        "text",
+        "image"
+      ],
+      "contextWindow": 65537,
+      "cost": {
+        "input": 0.24,
+        "output": 0,
+        "cacheRead": 0,
+        "cacheWrite": 0
+      },
+      "lab": "Cloudflare",
+      "enabled": true,
+      "providers": [
+        {
+          "id": "openrouter",
+          "name": "OpenRouter",
+          "credential": "radius",
+          "source": "radius"
+        }
+      ],
+      "api": "pi-decision",
+      "provider": "radius",
+      "baseUrl": "https://radius.pi.dev/v1"
+    },
+    {
+      "id": "clef-flash",
+      "name": "Clef Flash",
+      "type": "classifier",
+      "input": [
+        "text",
+        "image"
+      ],
+      "contextWindow": 24576,
+      "cost": {
+        "input": 0.038,
+        "output": 0,
+        "cacheRead": 0,
+        "cacheWrite": 0
+      },
+      "lab": "Cloudflare",
+      "enabled": true,
+      "providers": [
+        {
+          "id": "openrouter",
+          "name": "OpenRouter",
+          "credential": "radius",
+          "source": "radius"
+        }
+      ],
+      "api": "pi-decision",
+      "provider": "radius",
+      "baseUrl": "https://radius.pi.dev/v1"
+    },
+    {
+      "id": "gemini-decision-1",
+      "name": "Gemini Decision 1",
+      "type": "classifier",
+      "input": [
+        "text",
+        "image"
+      ],
+      "contextWindow": 262144,
+      "cost": {
+        "input": 0.1,
+        "output": 0,
+        "cacheRead": 0,
+        "cacheWrite": 0
+      },
+      "lab": "Google",
+      "enabled": true,
+      "providers": [
+        {
+          "id": "openrouter",
+          "name": "OpenRouter",
+          "credential": "radius",
+          "source": "radius"
+        }
+      ],
+      "api": "pi-decision",
+      "provider": "radius",
+      "baseUrl": "https://radius.pi.dev/v1"
+    },
+    {
+      "id": "gpt-6-luna-decisions",
+      "name": "GPT 6 Luna Decisions",
+      "type": "classifier",
+      "input": [
+        "text",
+        "image"
+      ],
+      "contextWindow": 1050000,
+      "cost": {
+        "input": 0.1,
+        "output": 0,
+        "cacheRead": 0,
+        "cacheWrite": 0
+      },
+      "lab": "OpenAI",
+      "enabled": true,
+      "providers": [
+        {
+          "id": "openrouter",
+          "name": "OpenRouter",
+          "credential": "radius",
+          "source": "radius"
+        }
+      ],
+      "api": "pi-decision",
+      "provider": "radius",
+      "baseUrl": "https://radius.pi.dev/v1"
+    },
+    {
+      "id": "jev",
+      "name": "Jev",
+      "type": "classifier",
+      "input": [
+        "text",
+        "image"
+      ],
+      "contextWindow": 262144,
+      "cost": {
+        "input": 0.042,
+        "output": 0,
+        "cacheRead": 0,
+        "cacheWrite": 0
+      },
+      "lab": "TypeSafe",
+      "enabled": true,
+      "providers": [
+        {
+          "id": "openrouter",
+          "name": "OpenRouter",
+          "credential": "radius",
+          "source": "radius"
+        }
+      ],
+      "api": "pi-decision",
+      "provider": "radius",
+      "baseUrl": "https://radius.pi.dev/v1"
+    },
+    {
+      "id": "microsoft-decision-1.1",
+      "name": "Decision 1.1",
+      "type": "classifier",
+      "input": [
+        "text",
+        "image"
+      ],
+      "contextWindow": 32768,
+      "cost": {
+        "input": 0.042,
+        "output": 0,
+        "cacheRead": 0,
+        "cacheWrite": 0
+      },
+      "lab": "Microsoft",
+      "enabled": true,
+      "providers": [
+        {
+          "id": "openrouter",
+          "name": "OpenRouter",
+          "credential": "radius",
+          "source": "radius"
+        }
+      ],
+      "api": "pi-decision",
+      "provider": "radius",
+      "baseUrl": "https://radius.pi.dev/v1"
+    },
+    {
+      "id": "pplx-decider-flash",
+      "name": "Decider Flash",
+      "type": "classifier",
+      "input": [
+        "text",
+        "image"
+      ],
+      "contextWindow": 262144,
+      "cost": {
+        "input": 0.01,
+        "output": 0,
+        "cacheRead": 0,
+        "cacheWrite": 0
+      },
+      "lab": "Perplexity",
+      "enabled": true,
+      "providers": [
+        {
+          "id": "openrouter",
+          "name": "OpenRouter",
+          "credential": "radius",
+          "source": "radius"
+        }
+      ],
+      "api": "pi-decision",
+      "provider": "radius",
+      "baseUrl": "https://radius.pi.dev/v1"
+    },
+    {
+      "id": "gemini-3-pro-image",
+      "name": "Nano Banana Pro",
+      "type": "image",
+      "input": [
+        "text",
+        "image"
+      ],
+      "output": [
+        "image",
+        "text"
+      ],
+      "cost": {
+        "input": 2,
+        "output": 12,
+        "imageOutput": 120,
+        "cacheRead": 0.2,
+        "cacheWrite": 0.375
+      },
+      "lab": "Google",
+      "enabled": true,
+      "providers": [
+        {
+          "id": "openrouter",
+          "name": "OpenRouter",
+          "credential": "radius",
+          "source": "radius"
+        }
+      ],
+      "api": "pi-image",
+      "provider": "radius",
+      "baseUrl": "https://radius.pi.dev/v1",
+      "inputLimits": {
+        "images": {
+          "resize": {
+            "maxWidth": 2000,
+            "maxHeight": 2000,
+            "maxBytes": 4718592,
+            "jpegQuality": 80
+          }
+        }
+      }
+    },
+    {
+      "id": "gemini-3.1-flash-image",
+      "name": "Nano Banana 2",
+      "type": "image",
+      "input": [
+        "text",
+        "image"
+      ],
+      "output": [
+        "image",
+        "text"
+      ],
+      "cost": {
+        "input": 0.5,
+        "output": 3,
+        "imageOutput": 60,
+        "cacheRead": 0,
+        "cacheWrite": 0
+      },
+      "lab": "Google",
+      "enabled": true,
+      "providers": [
+        {
+          "id": "openrouter",
+          "name": "OpenRouter",
+          "credential": "radius",
+          "source": "radius"
+        }
+      ],
+      "api": "pi-image",
+      "provider": "radius",
+      "baseUrl": "https://radius.pi.dev/v1",
+      "inputLimits": {
+        "images": {
+          "resize": {
+            "maxWidth": 2000,
+            "maxHeight": 2000,
+            "maxBytes": 4718592,
+            "jpegQuality": 80
+          }
+        }
+      }
+    },
+    {
+      "id": "gemini-3.1-flash-lite-image",
+      "name": "Nano Banana 2 Lite",
+      "type": "image",
+      "input": [
+        "text",
+        "image"
+      ],
+      "output": [
+        "image",
+        "text"
+      ],
+      "cost": {
+        "input": 0.25,
+        "output": 1.5,
+        "imageOutput": 30,
+        "cacheRead": 0,
+        "cacheWrite": 0
+      },
+      "lab": "Google",
+      "enabled": true,
+      "providers": [
+        {
+          "id": "openrouter",
+          "name": "OpenRouter",
+          "credential": "radius",
+          "source": "radius"
+        }
+      ],
+      "api": "pi-image",
+      "provider": "radius",
+      "baseUrl": "https://radius.pi.dev/v1",
+      "inputLimits": {
+        "images": {
+          "resize": {
+            "maxWidth": 2000,
+            "maxHeight": 2000,
+            "maxBytes": 4718592,
+            "jpegQuality": 80
+          }
+        }
+      }
+    },
+    {
+      "id": "gemini-nano-banana-2.1",
+      "name": "Nano Banana 2.1",
+      "type": "image",
+      "input": [
+        "text",
+        "image"
+      ],
+      "output": [
+        "image",
+        "text"
+      ],
+      "cost": {
+        "input": 1.5,
+        "output": 7.5,
+        "imageOutput": 30,
+        "cacheRead": 0,
+        "cacheWrite": 0
+      },
+      "lab": "Google",
+      "enabled": true,
+      "providers": [
+        {
+          "id": "openrouter",
+          "name": "OpenRouter",
+          "credential": "radius",
+          "source": "radius"
+        }
+      ],
+      "api": "pi-image",
+      "provider": "radius",
+      "baseUrl": "https://radius.pi.dev/v1",
+      "inputLimits": {
+        "images": {
+          "resize": {
+            "maxWidth": 2000,
+            "maxHeight": 2000,
+            "maxBytes": 4718592,
+            "jpegQuality": 80
+          }
+        }
+      }
+    },
+    {
+      "id": "gpt-5-image-mini",
+      "name": "GPT-5 Image Mini",
+      "type": "image",
+      "input": [
+        "text",
+        "image"
+      ],
+      "output": [
+        "image",
+        "text"
+      ],
+      "cost": {
+        "input": 2.5,
+        "output": 2,
+        "imageOutput": 8,
+        "cacheRead": 0.25,
+        "cacheWrite": 0
+      },
+      "lab": "OpenAI",
+      "enabled": true,
+      "providers": [
+        {
+          "id": "openrouter",
+          "name": "OpenRouter",
+          "credential": "radius",
+          "source": "radius"
+        }
+      ],
+      "api": "pi-image",
+      "provider": "radius",
+      "baseUrl": "https://radius.pi.dev/v1",
+      "inputLimits": {
+        "images": {
+          "resize": {
+            "maxWidth": 2000,
+            "maxHeight": 2000,
+            "maxBytes": 4718592,
+            "jpegQuality": 80
+          }
+        }
+      }
+    },
+    {
+      "id": "gpt-5.4-image-2",
+      "name": "GPT-5.4 Image 2",
+      "type": "image",
+      "input": [
+        "text",
+        "image"
+      ],
+      "output": [
+        "image",
+        "text"
+      ],
+      "cost": {
+        "input": 8,
+        "output": 15,
+        "imageOutput": 30,
+        "cacheRead": 2,
+        "cacheWrite": 0
+      },
+      "lab": "OpenAI",
+      "enabled": true,
+      "providers": [
+        {
+          "id": "openrouter",
+          "name": "OpenRouter",
+          "credential": "radius",
+          "source": "radius"
+        }
+      ],
+      "api": "pi-image",
+      "provider": "radius",
+      "baseUrl": "https://radius.pi.dev/v1",
+      "inputLimits": {
+        "images": {
+          "resize": {
+            "maxWidth": 2000,
+            "maxHeight": 2000,
+            "maxBytes": 4718592,
+            "jpegQuality": 80
+          }
+        }
+      }
+    },
+    {
       "id": "balanced",
       "name": "Balanced",
       "reasoning": true,
