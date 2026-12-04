@@ -772,10 +772,10 @@
         </div>
         <div class="step">
           <h3><span class="num">4</span><span class="l-zh">（可选）关掉网络请求</span><span class="l-en">(Optional) Disable requests</span></h3>
-          <pre class="l-zh"><code><span class="c"># 不需要模型目录更新 / 版本检查时，逐项关闭（安装统计上报已随 v0.1.10 移除）：</span>
+          <pre class="l-zh"><code><span class="c"># 不需要模型目录更新 / 版本检查时，逐项关闭（v0.1.10 起安装统计上报已移除；v0.1.9 及更早可用 RPI_TELEMETRY_URL=off）：</span>
 <span class="p">$</span> export RPI_MODEL_CATALOG_URL=off
 <span class="p">$</span> export RPI_VERSION_CHECK_URL=off</code></pre>
-          <pre class="l-en"><code><span class="c"># Turn off catalog updates / version checks individually (install telemetry was removed in v0.1.10):</span>
+          <pre class="l-en"><code><span class="c"># Turn off catalog updates / version checks individually (install telemetry is removed from v0.1.10; on v0.1.9 and earlier, RPI_TELEMETRY_URL=off also works):</span>
 <span class="p">$</span> export RPI_MODEL_CATALOG_URL=off
 <span class="p">$</span> export RPI_VERSION_CHECK_URL=off</code></pre>
         </div>
