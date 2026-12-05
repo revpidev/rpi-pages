@@ -8,6 +8,54 @@
   "official": true,
   "versions": [
     {
+      "version": "0.1.10-rc.2",
+      "rpiAbi": 1,
+      "minHostVersion": "0.1.10-rc.2",
+      "capabilities": [
+        "tools",
+        "session"
+      ],
+      "yanked": false,
+      "artifacts": [
+        {
+          "target": "aarch64-apple-darwin",
+          "file": "rpi-smart-fetch-0.1.10-rc.2-aarch64-apple-darwin.rpix",
+          "sha256": "d53ee7a4e1245d27fa5b7f1531d2c721e29809165f1146a65a3a9a7bc4df16ed",
+          "release": "v0.1.10-rc.2"
+        },
+        {
+          "target": "aarch64-unknown-linux-gnu",
+          "file": "rpi-smart-fetch-0.1.10-rc.2-aarch64-unknown-linux-gnu.rpix",
+          "sha256": "b4f6af0445baaf188b97af0412fb7eddacb5841b30fedc84014f3b5ccb23fc8d",
+          "release": "v0.1.10-rc.2"
+        },
+        {
+          "target": "aarch64-unknown-linux-musl",
+          "file": "rpi-smart-fetch-0.1.10-rc.2-aarch64-unknown-linux-musl.rpix",
+          "sha256": "e5470ba123cec183138bb7b2921099c16083907e71f47a4b7d2ec89cd730c3fa",
+          "release": "v0.1.10-rc.2"
+        },
+        {
+          "target": "x86_64-pc-windows-msvc",
+          "file": "rpi-smart-fetch-0.1.10-rc.2-x86_64-pc-windows-msvc.rpix",
+          "sha256": "4b8f83f141e8c347863dfe56779872c10adbe3ba09eda8fec9eaaffa0d737740",
+          "release": "v0.1.10-rc.2"
+        },
+        {
+          "target": "x86_64-unknown-linux-gnu",
+          "file": "rpi-smart-fetch-0.1.10-rc.2-x86_64-unknown-linux-gnu.rpix",
+          "sha256": "56a7f2872517e3877eb2aeacfbcbb6c19a9300a2898cce63c41399113cb154fd",
+          "release": "v0.1.10-rc.2"
+        },
+        {
+          "target": "x86_64-unknown-linux-musl",
+          "file": "rpi-smart-fetch-0.1.10-rc.2-x86_64-unknown-linux-musl.rpix",
+          "sha256": "4454be6ab55ce5941bed86fcba6850667d0d980c7089662b781bfd6a04ef17e1",
+          "release": "v0.1.10-rc.2"
+        }
+      ]
+    },
+    {
       "version": "0.1.10-rc.1",
       "rpiAbi": 1,
       "minHostVersion": "0.1.10-rc.1",

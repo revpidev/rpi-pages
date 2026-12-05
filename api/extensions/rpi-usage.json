@@ -8,6 +8,56 @@
   "official": true,
   "versions": [
     {
+      "version": "0.1.10-rc.2",
+      "rpiAbi": 1,
+      "minHostVersion": "0.1.10-rc.2",
+      "capabilities": [
+        "commands",
+        "ui",
+        "session",
+        "events"
+      ],
+      "yanked": false,
+      "artifacts": [
+        {
+          "target": "aarch64-apple-darwin",
+          "file": "rpi-usage-0.1.10-rc.2-aarch64-apple-darwin.rpix",
+          "sha256": "59f8e0724e3fa6a699e721a63957d47ad3f48f4c1bacb3442779ed72e6f30c5a",
+          "release": "v0.1.10-rc.2"
+        },
+        {
+          "target": "aarch64-unknown-linux-gnu",
+          "file": "rpi-usage-0.1.10-rc.2-aarch64-unknown-linux-gnu.rpix",
+          "sha256": "18328c5608cb6318dadaefdb622ec6fdced9c46bca7705902c36c0688a80e9cf",
+          "release": "v0.1.10-rc.2"
+        },
+        {
+          "target": "aarch64-unknown-linux-musl",
+          "file": "rpi-usage-0.1.10-rc.2-aarch64-unknown-linux-musl.rpix",
+          "sha256": "adef21a1d4f29ed2f8d5b89395dc9863241e80ebc09e451ae2abbc91e1e37542",
+          "release": "v0.1.10-rc.2"
+        },
+        {
+          "target": "x86_64-pc-windows-msvc",
+          "file": "rpi-usage-0.1.10-rc.2-x86_64-pc-windows-msvc.rpix",
+          "sha256": "12a4abaced44a3b4692b9970d8048d324fe709260cd3b1b870f24c34e1b11a34",
+          "release": "v0.1.10-rc.2"
+        },
+        {
+          "target": "x86_64-unknown-linux-gnu",
+          "file": "rpi-usage-0.1.10-rc.2-x86_64-unknown-linux-gnu.rpix",
+          "sha256": "410865e390cffd40cbb3c7625a2e895dcd6dec63b7b3297208eb44c393b48242",
+          "release": "v0.1.10-rc.2"
+        },
+        {
+          "target": "x86_64-unknown-linux-musl",
+          "file": "rpi-usage-0.1.10-rc.2-x86_64-unknown-linux-musl.rpix",
+          "sha256": "17606bb8109a37510fcab00b26833949165213f4ff3a9f1ec67cefce3262646e",
+          "release": "v0.1.10-rc.2"
+        }
+      ]
+    },
+    {
       "version": "0.1.10-rc.1",
       "rpiAbi": 1,
       "minHostVersion": "0.1.10-rc.1",

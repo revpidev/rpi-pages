@@ -8,6 +8,57 @@
   "official": true,
   "versions": [
     {
+      "version": "0.1.10-rc.2",
+      "rpiAbi": 1,
+      "minHostVersion": "0.1.10-rc.2",
+      "capabilities": [
+        "tools",
+        "commands",
+        "ui",
+        "session",
+        "events"
+      ],
+      "yanked": false,
+      "artifacts": [
+        {
+          "target": "aarch64-apple-darwin",
+          "file": "rpi-todo-0.1.10-rc.2-aarch64-apple-darwin.rpix",
+          "sha256": "8bfbb83d99ab00d72db4aae922746d5716b08da7fe845e7892283b9c42525d63",
+          "release": "v0.1.10-rc.2"
+        },
+        {
+          "target": "aarch64-unknown-linux-gnu",
+          "file": "rpi-todo-0.1.10-rc.2-aarch64-unknown-linux-gnu.rpix",
+          "sha256": "7f1d90cadb392560a0ffffc6976bf96909369f6da4127c2fbf6b19cd489f7843",
+          "release": "v0.1.10-rc.2"
+        },
+        {
+          "target": "aarch64-unknown-linux-musl",
+          "file": "rpi-todo-0.1.10-rc.2-aarch64-unknown-linux-musl.rpix",
+          "sha256": "10a7362d8439e26681a30203e2a430afa8d7fb75c8088978eaffc7392af65e30",
+          "release": "v0.1.10-rc.2"
+        },
+        {
+          "target": "x86_64-pc-windows-msvc",
+          "file": "rpi-todo-0.1.10-rc.2-x86_64-pc-windows-msvc.rpix",
+          "sha256": "2683d74f3b06f266ea615970d7e41d3a65a83e29934f9345a8c841b1a310502d",
+          "release": "v0.1.10-rc.2"
+        },
+        {
+          "target": "x86_64-unknown-linux-gnu",
+          "file": "rpi-todo-0.1.10-rc.2-x86_64-unknown-linux-gnu.rpix",
+          "sha256": "3eb05f3d99f01df0c4f8fb686eb9eacb55c01ae6ef587f82b189f5ac2ac11ec4",
+          "release": "v0.1.10-rc.2"
+        },
+        {
+          "target": "x86_64-unknown-linux-musl",
+          "file": "rpi-todo-0.1.10-rc.2-x86_64-unknown-linux-musl.rpix",
+          "sha256": "8b21c7e5a8a5814bbe5bcfe5fcc2f9a5e621474ba968b576db4e0874e0eef962",
+          "release": "v0.1.10-rc.2"
+        }
+      ]
+    },
+    {
       "version": "0.1.10-rc.1",
       "rpiAbi": 1,
       "minHostVersion": "0.1.10-rc.1",
