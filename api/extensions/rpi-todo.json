@@ -8,6 +8,57 @@
   "official": true,
   "versions": [
     {
+      "version": "0.1.10-rc.1",
+      "rpiAbi": 1,
+      "minHostVersion": "0.1.10-rc.1",
+      "capabilities": [
+        "tools",
+        "commands",
+        "ui",
+        "session",
+        "events"
+      ],
+      "yanked": false,
+      "artifacts": [
+        {
+          "target": "aarch64-apple-darwin",
+          "file": "rpi-todo-0.1.10-rc.1-aarch64-apple-darwin.rpix",
+          "sha256": "bc49461418001723d9908583f31e5a664eac2f0a4a857e3c18c886ce4ece081a",
+          "release": "v0.1.10-rc.1"
+        },
+        {
+          "target": "aarch64-unknown-linux-gnu",
+          "file": "rpi-todo-0.1.10-rc.1-aarch64-unknown-linux-gnu.rpix",
+          "sha256": "2b5b067d40baba63e55884556ebb60aea13043c3b5871130e6eabf66c4ad29f4",
+          "release": "v0.1.10-rc.1"
+        },
+        {
+          "target": "aarch64-unknown-linux-musl",
+          "file": "rpi-todo-0.1.10-rc.1-aarch64-unknown-linux-musl.rpix",
+          "sha256": "721807aad61ae712a43806a1c8b03329f0caf38d8a7dae62d4925539ffa0b45e",
+          "release": "v0.1.10-rc.1"
+        },
+        {
+          "target": "x86_64-pc-windows-msvc",
+          "file": "rpi-todo-0.1.10-rc.1-x86_64-pc-windows-msvc.rpix",
+          "sha256": "1309d17dce7c73bb7b4cb934329f366c55a22c41a6d41e6048492708121af114",
+          "release": "v0.1.10-rc.1"
+        },
+        {
+          "target": "x86_64-unknown-linux-gnu",
+          "file": "rpi-todo-0.1.10-rc.1-x86_64-unknown-linux-gnu.rpix",
+          "sha256": "61055e4a7f21cf44ca5fe4e28bece3524c32423b055d9f74a15c9c03ea529222",
+          "release": "v0.1.10-rc.1"
+        },
+        {
+          "target": "x86_64-unknown-linux-musl",
+          "file": "rpi-todo-0.1.10-rc.1-x86_64-unknown-linux-musl.rpix",
+          "sha256": "e9474ae302203be816c1f4f9b8d81ee3a0c0fa375adb4955898f26f188c38a0a",
+          "release": "v0.1.10-rc.1"
+        }
+      ]
+    },
+    {
       "version": "0.1.9",
       "rpiAbi": 1,
       "minHostVersion": "0.1.9",

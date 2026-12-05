@@ -8,6 +8,54 @@
   "official": true,
   "versions": [
     {
+      "version": "0.1.10-rc.1",
+      "rpiAbi": 1,
+      "minHostVersion": "0.1.10-rc.1",
+      "capabilities": [
+        "tools",
+        "session"
+      ],
+      "yanked": false,
+      "artifacts": [
+        {
+          "target": "aarch64-apple-darwin",
+          "file": "rpi-smart-fetch-0.1.10-rc.1-aarch64-apple-darwin.rpix",
+          "sha256": "3e2e3ee1d6f351a67345c6e91509612da93b2e3d613b6dcaed5c1a5fe45340ca",
+          "release": "v0.1.10-rc.1"
+        },
+        {
+          "target": "aarch64-unknown-linux-gnu",
+          "file": "rpi-smart-fetch-0.1.10-rc.1-aarch64-unknown-linux-gnu.rpix",
+          "sha256": "ba06926a9aed51f8da83b0e999e1bfac2dc827a249e7269196c2cf2b409e34c9",
+          "release": "v0.1.10-rc.1"
+        },
+        {
+          "target": "aarch64-unknown-linux-musl",
+          "file": "rpi-smart-fetch-0.1.10-rc.1-aarch64-unknown-linux-musl.rpix",
+          "sha256": "446ef57eebbd6a8cbf2a304ebdeb4907321c93e7b76182213f8409c7665f19dc",
+          "release": "v0.1.10-rc.1"
+        },
+        {
+          "target": "x86_64-pc-windows-msvc",
+          "file": "rpi-smart-fetch-0.1.10-rc.1-x86_64-pc-windows-msvc.rpix",
+          "sha256": "244b40972e4a56078cbb489beaefef3c081cf1ce0aec0be301c47a0575c5f933",
+          "release": "v0.1.10-rc.1"
+        },
+        {
+          "target": "x86_64-unknown-linux-gnu",
+          "file": "rpi-smart-fetch-0.1.10-rc.1-x86_64-unknown-linux-gnu.rpix",
+          "sha256": "0f0f703af200883b5be33bf29332ae56b7ed26b48d6a1438e2fc55015208beb8",
+          "release": "v0.1.10-rc.1"
+        },
+        {
+          "target": "x86_64-unknown-linux-musl",
+          "file": "rpi-smart-fetch-0.1.10-rc.1-x86_64-unknown-linux-musl.rpix",
+          "sha256": "658014f37337e093c6bd6648b27312727988d34343d75cea9c70f58a11422d9e",
+          "release": "v0.1.10-rc.1"
+        }
+      ]
+    },
+    {
       "version": "0.1.9",
       "rpiAbi": 1,
       "minHostVersion": "0.1.9",

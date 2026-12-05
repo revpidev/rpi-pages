@@ -8,6 +8,56 @@
   "official": true,
   "versions": [
     {
+      "version": "0.1.10-rc.1",
+      "rpiAbi": 1,
+      "minHostVersion": "0.1.10-rc.1",
+      "capabilities": [
+        "commands",
+        "ui",
+        "session",
+        "events"
+      ],
+      "yanked": false,
+      "artifacts": [
+        {
+          "target": "aarch64-apple-darwin",
+          "file": "rpi-statusline-0.1.10-rc.1-aarch64-apple-darwin.rpix",
+          "sha256": "fce1a60c678df2c974d7403e7663269db5716ddb82e97eb80d70e96c75da6567",
+          "release": "v0.1.10-rc.1"
+        },
+        {
+          "target": "aarch64-unknown-linux-gnu",
+          "file": "rpi-statusline-0.1.10-rc.1-aarch64-unknown-linux-gnu.rpix",
+          "sha256": "ba4998066d7fe97ad956cfa9bd6691c06703c958f882480a0f1993f5215e5201",
+          "release": "v0.1.10-rc.1"
+        },
+        {
+          "target": "aarch64-unknown-linux-musl",
+          "file": "rpi-statusline-0.1.10-rc.1-aarch64-unknown-linux-musl.rpix",
+          "sha256": "d090b455ead13d4db848b78451765f14989042bf59a05bdd593dfa0426de98c2",
+          "release": "v0.1.10-rc.1"
+        },
+        {
+          "target": "x86_64-pc-windows-msvc",
+          "file": "rpi-statusline-0.1.10-rc.1-x86_64-pc-windows-msvc.rpix",
+          "sha256": "eb3ee4a2471e393b384d6878d0b0e3507c79e04ddf5d9a40841d410a24b14e3c",
+          "release": "v0.1.10-rc.1"
+        },
+        {
+          "target": "x86_64-unknown-linux-gnu",
+          "file": "rpi-statusline-0.1.10-rc.1-x86_64-unknown-linux-gnu.rpix",
+          "sha256": "10536fcdb7467a485d4a41cc000f68ede02c213d2524e157cd49b3af1eb7ef6e",
+          "release": "v0.1.10-rc.1"
+        },
+        {
+          "target": "x86_64-unknown-linux-musl",
+          "file": "rpi-statusline-0.1.10-rc.1-x86_64-unknown-linux-musl.rpix",
+          "sha256": "36c79ca5787985c0e216dfdb832b163596b6c3bf9df4d3b0056a1f977a87101c",
+          "release": "v0.1.10-rc.1"
+        }
+      ]
+    },
+    {
       "version": "0.1.9",
       "rpiAbi": 1,
       "minHostVersion": "0.1.9",
