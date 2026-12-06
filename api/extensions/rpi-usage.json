@@ -8,6 +8,56 @@
   "official": true,
   "versions": [
     {
+      "version": "0.1.10-rc.3",
+      "rpiAbi": 1,
+      "minHostVersion": "0.1.10-rc.3",
+      "capabilities": [
+        "commands",
+        "ui",
+        "session",
+        "events"
+      ],
+      "yanked": false,
+      "artifacts": [
+        {
+          "target": "aarch64-apple-darwin",
+          "file": "rpi-usage-0.1.10-rc.3-aarch64-apple-darwin.rpix",
+          "sha256": "c057cd7a00db94316811a9098d35ab3c298007da64f0e5e97e079829a6e25eb0",
+          "release": "v0.1.10-rc.3"
+        },
+        {
+          "target": "aarch64-unknown-linux-gnu",
+          "file": "rpi-usage-0.1.10-rc.3-aarch64-unknown-linux-gnu.rpix",
+          "sha256": "6c08a3dbbeffe10b0c775169be9c80b44fbb586c4352b37e8405f847539e2c1a",
+          "release": "v0.1.10-rc.3"
+        },
+        {
+          "target": "aarch64-unknown-linux-musl",
+          "file": "rpi-usage-0.1.10-rc.3-aarch64-unknown-linux-musl.rpix",
+          "sha256": "1c193a0cad12ace62ade67449594a04450c89893dc4c631f0529200470b574e2",
+          "release": "v0.1.10-rc.3"
+        },
+        {
+          "target": "x86_64-pc-windows-msvc",
+          "file": "rpi-usage-0.1.10-rc.3-x86_64-pc-windows-msvc.rpix",
+          "sha256": "3310478b3e88a4ab9eecc42cda06097c1be8fb68aa9f20d1431f78dde7e09339",
+          "release": "v0.1.10-rc.3"
+        },
+        {
+          "target": "x86_64-unknown-linux-gnu",
+          "file": "rpi-usage-0.1.10-rc.3-x86_64-unknown-linux-gnu.rpix",
+          "sha256": "573a0ba24625ce831ee0a7c2cab3167d922aec9bc048a92d7acec888eb860379",
+          "release": "v0.1.10-rc.3"
+        },
+        {
+          "target": "x86_64-unknown-linux-musl",
+          "file": "rpi-usage-0.1.10-rc.3-x86_64-unknown-linux-musl.rpix",
+          "sha256": "ab544ca93c918139f06e3f61339fd4f231acc96504be54efe140223e0a24a949",
+          "release": "v0.1.10-rc.3"
+        }
+      ]
+    },
+    {
       "version": "0.1.10-rc.2",
       "rpiAbi": 1,
       "minHostVersion": "0.1.10-rc.2",

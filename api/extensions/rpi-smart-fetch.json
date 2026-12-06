@@ -8,6 +8,54 @@
   "official": true,
   "versions": [
     {
+      "version": "0.1.10-rc.3",
+      "rpiAbi": 1,
+      "minHostVersion": "0.1.10-rc.3",
+      "capabilities": [
+        "tools",
+        "session"
+      ],
+      "yanked": false,
+      "artifacts": [
+        {
+          "target": "aarch64-apple-darwin",
+          "file": "rpi-smart-fetch-0.1.10-rc.3-aarch64-apple-darwin.rpix",
+          "sha256": "4aa1cba3eaa871d823cef3e4aed19d23cacffd540858564da6046b7d8c575ce6",
+          "release": "v0.1.10-rc.3"
+        },
+        {
+          "target": "aarch64-unknown-linux-gnu",
+          "file": "rpi-smart-fetch-0.1.10-rc.3-aarch64-unknown-linux-gnu.rpix",
+          "sha256": "0e2c2f07bfbfe08e120faa9e943dc419fee8d79eb2042409de2b4ba8033f225d",
+          "release": "v0.1.10-rc.3"
+        },
+        {
+          "target": "aarch64-unknown-linux-musl",
+          "file": "rpi-smart-fetch-0.1.10-rc.3-aarch64-unknown-linux-musl.rpix",
+          "sha256": "0c93af2cba1fbdb10850dfc4817836c99c12ca898e1bcb13c9c779c98f3c9ba3",
+          "release": "v0.1.10-rc.3"
+        },
+        {
+          "target": "x86_64-pc-windows-msvc",
+          "file": "rpi-smart-fetch-0.1.10-rc.3-x86_64-pc-windows-msvc.rpix",
+          "sha256": "29d2004e3ac2d258b3288c780ffa9369d893f49c9a944ebad3101d46df2720b5",
+          "release": "v0.1.10-rc.3"
+        },
+        {
+          "target": "x86_64-unknown-linux-gnu",
+          "file": "rpi-smart-fetch-0.1.10-rc.3-x86_64-unknown-linux-gnu.rpix",
+          "sha256": "98ce13bfeada75ad50bd894a03fe02bc36d557a74f6c873436e412f71d3fd597",
+          "release": "v0.1.10-rc.3"
+        },
+        {
+          "target": "x86_64-unknown-linux-musl",
+          "file": "rpi-smart-fetch-0.1.10-rc.3-x86_64-unknown-linux-musl.rpix",
+          "sha256": "7e374796b4ff5a3d21d4631956897c85a3f7237e5fded6a42bdd609a6e267346",
+          "release": "v0.1.10-rc.3"
+        }
+      ]
+    },
+    {
       "version": "0.1.10-rc.2",
       "rpiAbi": 1,
       "minHostVersion": "0.1.10-rc.2",
