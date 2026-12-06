@@ -8,6 +8,57 @@
   "official": true,
   "versions": [
     {
+      "version": "0.1.10-rc.4",
+      "rpiAbi": 1,
+      "minHostVersion": "0.1.10-rc.4",
+      "capabilities": [
+        "tools",
+        "commands",
+        "session",
+        "events",
+        "ui"
+      ],
+      "yanked": false,
+      "artifacts": [
+        {
+          "target": "aarch64-apple-darwin",
+          "file": "rpi-subagents-0.1.10-rc.4-aarch64-apple-darwin.rpix",
+          "sha256": "c30b9d4f1dcc0b0631430f2777dd80f0e3bd44455475a519d9fab81eb3a186ae",
+          "release": "v0.1.10-rc.4"
+        },
+        {
+          "target": "aarch64-unknown-linux-gnu",
+          "file": "rpi-subagents-0.1.10-rc.4-aarch64-unknown-linux-gnu.rpix",
+          "sha256": "996063cb72f6f70b97b7f4c447e53416200cef6d1527932c0b8dd41a0c8c40e8",
+          "release": "v0.1.10-rc.4"
+        },
+        {
+          "target": "aarch64-unknown-linux-musl",
+          "file": "rpi-subagents-0.1.10-rc.4-aarch64-unknown-linux-musl.rpix",
+          "sha256": "6d843f9823dfc4f765219de34af843e35bd9418389960e1e4fe32e924b4baf05",
+          "release": "v0.1.10-rc.4"
+        },
+        {
+          "target": "x86_64-pc-windows-msvc",
+          "file": "rpi-subagents-0.1.10-rc.4-x86_64-pc-windows-msvc.rpix",
+          "sha256": "421dbbc06a92f9498d97b2038ffc7abb6847549ffce8aa6b0438b2d7fb440925",
+          "release": "v0.1.10-rc.4"
+        },
+        {
+          "target": "x86_64-unknown-linux-gnu",
+          "file": "rpi-subagents-0.1.10-rc.4-x86_64-unknown-linux-gnu.rpix",
+          "sha256": "180862bb1b7e8d7d059f11c12172a313d796f4253e396e620b309710a06474dc",
+          "release": "v0.1.10-rc.4"
+        },
+        {
+          "target": "x86_64-unknown-linux-musl",
+          "file": "rpi-subagents-0.1.10-rc.4-x86_64-unknown-linux-musl.rpix",
+          "sha256": "fa18cec257f601a4b8ecdb60e9e1c1b71af59b3078abff0dfb8e6e19250b9bfd",
+          "release": "v0.1.10-rc.4"
+        }
+      ]
+    },
+    {
       "version": "0.1.10-rc.3",
       "rpiAbi": 1,
       "minHostVersion": "0.1.10-rc.3",

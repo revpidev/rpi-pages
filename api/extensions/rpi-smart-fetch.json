@@ -8,6 +8,54 @@
   "official": true,
   "versions": [
     {
+      "version": "0.1.10-rc.4",
+      "rpiAbi": 1,
+      "minHostVersion": "0.1.10-rc.4",
+      "capabilities": [
+        "tools",
+        "session"
+      ],
+      "yanked": false,
+      "artifacts": [
+        {
+          "target": "aarch64-apple-darwin",
+          "file": "rpi-smart-fetch-0.1.10-rc.4-aarch64-apple-darwin.rpix",
+          "sha256": "b7bae96ac0fee2d5ec50eeb829452ae194e4731247b22b52a283c6dd703256e4",
+          "release": "v0.1.10-rc.4"
+        },
+        {
+          "target": "aarch64-unknown-linux-gnu",
+          "file": "rpi-smart-fetch-0.1.10-rc.4-aarch64-unknown-linux-gnu.rpix",
+          "sha256": "3e819643c015c69fe52d06dbb3089f63c576fe14a9fe54eebd03d4cacd9470c8",
+          "release": "v0.1.10-rc.4"
+        },
+        {
+          "target": "aarch64-unknown-linux-musl",
+          "file": "rpi-smart-fetch-0.1.10-rc.4-aarch64-unknown-linux-musl.rpix",
+          "sha256": "298ffd03a1af49c40bd08e7c825cce039c30d1057b96111b24bde35f4ac5cd37",
+          "release": "v0.1.10-rc.4"
+        },
+        {
+          "target": "x86_64-pc-windows-msvc",
+          "file": "rpi-smart-fetch-0.1.10-rc.4-x86_64-pc-windows-msvc.rpix",
+          "sha256": "48fcd5bdcf456b2276514110c5e4231c00f10af94f8e7c924a8640fbe260a98b",
+          "release": "v0.1.10-rc.4"
+        },
+        {
+          "target": "x86_64-unknown-linux-gnu",
+          "file": "rpi-smart-fetch-0.1.10-rc.4-x86_64-unknown-linux-gnu.rpix",
+          "sha256": "45c5ee5c4a17aace2e8f90db069153d787f77adaf92c284bb1fa3cab8629c21e",
+          "release": "v0.1.10-rc.4"
+        },
+        {
+          "target": "x86_64-unknown-linux-musl",
+          "file": "rpi-smart-fetch-0.1.10-rc.4-x86_64-unknown-linux-musl.rpix",
+          "sha256": "56f1d85a95ef83a8c95bdf5d319c84899a0990265a379523de96d9b15292fccb",
+          "release": "v0.1.10-rc.4"
+        }
+      ]
+    },
+    {
       "version": "0.1.10-rc.3",
       "rpiAbi": 1,
       "minHostVersion": "0.1.10-rc.3",
