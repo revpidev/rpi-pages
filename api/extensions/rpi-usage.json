@@ -8,6 +8,56 @@
   "official": true,
   "versions": [
     {
+      "version": "0.1.10-rc.5",
+      "rpiAbi": 1,
+      "minHostVersion": "0.1.10-rc.5",
+      "capabilities": [
+        "commands",
+        "ui",
+        "session",
+        "events"
+      ],
+      "yanked": false,
+      "artifacts": [
+        {
+          "target": "aarch64-apple-darwin",
+          "file": "rpi-usage-0.1.10-rc.5-aarch64-apple-darwin.rpix",
+          "sha256": "e142df159d4eb5856c55dd13df4a17730c1fbcb858670f6ee5022de51ae35d1e",
+          "release": "v0.1.10-rc.5"
+        },
+        {
+          "target": "aarch64-unknown-linux-gnu",
+          "file": "rpi-usage-0.1.10-rc.5-aarch64-unknown-linux-gnu.rpix",
+          "sha256": "2c8887fe0d7857b4f97939de0c232a49b87e8f8758f113a6d162e28419d64bba",
+          "release": "v0.1.10-rc.5"
+        },
+        {
+          "target": "aarch64-unknown-linux-musl",
+          "file": "rpi-usage-0.1.10-rc.5-aarch64-unknown-linux-musl.rpix",
+          "sha256": "f2433b7d7e1eeb09d8b926d05dba9bcb5b647d1bcf5f1ed6c8fa213df46ac478",
+          "release": "v0.1.10-rc.5"
+        },
+        {
+          "target": "x86_64-pc-windows-msvc",
+          "file": "rpi-usage-0.1.10-rc.5-x86_64-pc-windows-msvc.rpix",
+          "sha256": "ebc33080d3f53ec3ad052a0b6f29a7cc896a55faf32d77e7d582dc04e1a1a416",
+          "release": "v0.1.10-rc.5"
+        },
+        {
+          "target": "x86_64-unknown-linux-gnu",
+          "file": "rpi-usage-0.1.10-rc.5-x86_64-unknown-linux-gnu.rpix",
+          "sha256": "47b0e1885f2803fdc8c09beda250a56f2fc944e6d6259530dddc3234fa90358a",
+          "release": "v0.1.10-rc.5"
+        },
+        {
+          "target": "x86_64-unknown-linux-musl",
+          "file": "rpi-usage-0.1.10-rc.5-x86_64-unknown-linux-musl.rpix",
+          "sha256": "db9062505ff74a62be2ba49932e03a5da2790a028bb0b1c0e26b168639b7456b",
+          "release": "v0.1.10-rc.5"
+        }
+      ]
+    },
+    {
       "version": "0.1.10-rc.4",
       "rpiAbi": 1,
       "minHostVersion": "0.1.10-rc.4",
