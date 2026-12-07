@@ -8,6 +8,54 @@
   "official": true,
   "versions": [
     {
+      "version": "0.1.10-rc.6",
+      "rpiAbi": 1,
+      "minHostVersion": "0.1.10-rc.6",
+      "capabilities": [
+        "tools",
+        "session"
+      ],
+      "yanked": false,
+      "artifacts": [
+        {
+          "target": "aarch64-apple-darwin",
+          "file": "rpi-smart-fetch-0.1.10-rc.6-aarch64-apple-darwin.rpix",
+          "sha256": "56270831b7c9d9ba74f96d0558908bd4085815830f44eafffef1cf4b85a3e010",
+          "release": "v0.1.10-rc.6"
+        },
+        {
+          "target": "aarch64-unknown-linux-gnu",
+          "file": "rpi-smart-fetch-0.1.10-rc.6-aarch64-unknown-linux-gnu.rpix",
+          "sha256": "e6a5b0bba66ac0e142b6cfc9c7f1102fb3f15a225cfb4ebf9aa922723a520e02",
+          "release": "v0.1.10-rc.6"
+        },
+        {
+          "target": "aarch64-unknown-linux-musl",
+          "file": "rpi-smart-fetch-0.1.10-rc.6-aarch64-unknown-linux-musl.rpix",
+          "sha256": "5d66025bf707167fa33850f801a84ff5066537996025e5e7d4d22aedfbf207ef",
+          "release": "v0.1.10-rc.6"
+        },
+        {
+          "target": "x86_64-pc-windows-msvc",
+          "file": "rpi-smart-fetch-0.1.10-rc.6-x86_64-pc-windows-msvc.rpix",
+          "sha256": "6722963ba50cdf6b141b0881f08c8ec06d014366b5af81ebe797fa75cc7efe16",
+          "release": "v0.1.10-rc.6"
+        },
+        {
+          "target": "x86_64-unknown-linux-gnu",
+          "file": "rpi-smart-fetch-0.1.10-rc.6-x86_64-unknown-linux-gnu.rpix",
+          "sha256": "dfcbe93ce2592a76d19e4a2e1accbf226068e2cb9b98c67b38713e7a40a6ec65",
+          "release": "v0.1.10-rc.6"
+        },
+        {
+          "target": "x86_64-unknown-linux-musl",
+          "file": "rpi-smart-fetch-0.1.10-rc.6-x86_64-unknown-linux-musl.rpix",
+          "sha256": "9947fcdd09b765899681061031d96b7b697863958d6f954094ccf999bfd98102",
+          "release": "v0.1.10-rc.6"
+        }
+      ]
+    },
+    {
       "version": "0.1.10-rc.5",
       "rpiAbi": 1,
       "minHostVersion": "0.1.10-rc.5",

@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "version": "0.1.10-rc.6",
+  "assets": {
+    "rpi-0.1.10-rc.6-aarch64-apple-darwin-full.tar.gz": "640f7a968ea6fc40ce10de9f241932a651a2be09f98fbd8681272a8a7c168920",
+    "rpi-0.1.10-rc.6-aarch64-apple-darwin-standard.tar.gz": "a05f0f088169bf156622a06c79106c1ee8449f9c6bcb686f011616472b90316e",
+    "rpi-0.1.10-rc.6-aarch64-unknown-linux-gnu-full.tar.gz": "d316b5fe3953b598c97a98b13278a508e0cac77bfa8245815145f398f5093741",
+    "rpi-0.1.10-rc.6-aarch64-unknown-linux-gnu-standard.tar.gz": "c7e5e6156888eba707a9dfd70017beac53da626207a3c4720db6b2646ebaaca9",
+    "rpi-0.1.10-rc.6-aarch64-unknown-linux-musl-full.tar.gz": "c84dd523200a34f1862bae488efc76f4029002c90804a93902bdf2dc33aa0cdf",
+    "rpi-0.1.10-rc.6-aarch64-unknown-linux-musl-standard.tar.gz": "d9f6cd4329642046af1224b7f20e233612493be5a43c36b02cc4a5e0a8463ca1",
+    "rpi-0.1.10-rc.6-x86_64-pc-windows-msvc-full.zip": "b9dc9cd55aedaac4b02538bda71e337ada62b2aefe347ce34eb76d1111e7bdec",
+    "rpi-0.1.10-rc.6-x86_64-pc-windows-msvc-standard.zip": "d59141e8d0e62fbd4dcf411d971c84f0dfa4e1c5465f850221631b7f0767d024",
+    "rpi-0.1.10-rc.6-x86_64-unknown-linux-gnu-full.tar.gz": "f674bef36b62786ce131c4ee74af2e5a406f6f74b47abd846ce15ee33d8b8dc7",
+    "rpi-0.1.10-rc.6-x86_64-unknown-linux-gnu-standard.tar.gz": "62d163cac1bec35b3bacc95694a3c06d89be668fb1b16c8ea1b175351b24913e",
+    "rpi-0.1.10-rc.6-x86_64-unknown-linux-musl-full.tar.gz": "bb36a0a4c981ed3a2828e71eefc2be02e1cf51a6d09ea2a11fbf3f5059d80eb2",
+    "rpi-0.1.10-rc.6-x86_64-unknown-linux-musl-standard.tar.gz": "895ef37c0a1f133d41aa0f7ea7e5f709e11c50dbf81e10d4df76ca368ae9e4ad"
+  },
+  "sizes": {
+    "rpi-0.1.10-rc.6-aarch64-apple-darwin-full.tar.gz": 44716746,
+    "rpi-0.1.10-rc.6-aarch64-apple-darwin-standard.tar.gz": 44159450,
+    "rpi-0.1.10-rc.6-aarch64-unknown-linux-gnu-full.tar.gz": 46145079,
+    "rpi-0.1.10-rc.6-aarch64-unknown-linux-gnu-standard.tar.gz": 45576197,
+    "rpi-0.1.10-rc.6-aarch64-unknown-linux-musl-full.tar.gz": 45197819,
+    "rpi-0.1.10-rc.6-aarch64-unknown-linux-musl-standard.tar.gz": 44767490,
+    "rpi-0.1.10-rc.6-x86_64-pc-windows-msvc-full.zip": 52685412,
+    "rpi-0.1.10-rc.6-x86_64-pc-windows-msvc-standard.zip": 51857290,
+    "rpi-0.1.10-rc.6-x86_64-unknown-linux-gnu-full.tar.gz": 54900124,
+    "rpi-0.1.10-rc.6-x86_64-unknown-linux-gnu-standard.tar.gz": 53484363,
+    "rpi-0.1.10-rc.6-x86_64-unknown-linux-musl-full.tar.gz": 48549673,
+    "rpi-0.1.10-rc.6-x86_64-unknown-linux-musl-standard.tar.gz": 48083450
+  }
+}
