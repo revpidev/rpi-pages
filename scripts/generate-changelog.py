@@ -20,10 +20,10 @@ override with `--rpi-repo`):
 
 - `changes/v<version>.md` — the version list (every file is a version) and the
   complete notes of that version (the changelog single source of truth).
-- `changelog-sections/v<version>.html` — optional bilingual summaries written
+- `scripts/changelog-sections/v<version>.html` — optional bilingual summaries written
   for the site (the `<h2>` carries `version-tag` plus `l-zh`/`l-en` titles).
-  The fragments are not deployed (`.assetsignore`); only the generated pages
-  are. A new release adds a fragment (optional) and re-runs this script.
+  The fragments live under `scripts/` (not deployed: `.assetsignore` and the
+  `/scripts/*` route-level 404); only the generated pages are. A new release adds a fragment (optional) and re-runs this script.
 
 Usage:
 
@@ -44,7 +44,7 @@ import sys
 SITE = pathlib.Path(__file__).resolve().parent.parent  # rpi-pages repository root
 DEFAULT_RPI_REPO = SITE.parent / "rpi"  # sibling rpi source repository
 TEMPLATE = SITE / "scripts" / "changelog-template.html"
-SECTIONS = SITE / "changelog-sections"
+SECTIONS = SITE / "scripts" / "changelog-sections"
 EXPANDED_STABLE = 3  # newest stable versions left open on the main page
 
 
