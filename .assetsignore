@@ -4,3 +4,4 @@ wrangler.toml
 .assetsignore
 scripts/
 .github/
+changelog-sections/

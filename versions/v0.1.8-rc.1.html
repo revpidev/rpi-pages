@@ -1,0 +1,532 @@
+<!doctype html>
+<html lang="zh-CN" data-lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <title>v0.1.8-rc.1 — 更新记录 — Rpi 文档</title>
+  <meta name="description" content="Rpi v0.1.8-rc.1 的变更记录(2026-11-03)。">
+  <script>
+    (function () {
+      var l;
+      try { l = localStorage.getItem("rpi-lang"); } catch (e) {}
+      if (!l) { l = ((navigator.language || "").toLowerCase().indexOf("zh") === 0) ? "zh" : "en"; }
+      document.documentElement.dataset.lang = l;
+      document.documentElement.lang = (l === "zh") ? "zh-CN" : "en";
+    })();
+  </script>
+  <style>
+    :root {
+      --bg: #0b0e14;
+      --bg-soft: #11151d;
+      --bg-code: #080b10;
+      --border: #212833;
+      --border-soft: #1a212c;
+      --text: #e8eef6;
+      --muted: #8a94a3;
+      --green: #4ade80;
+      --green-deep: #22c55e;
+      --blue: #60a5fa;
+      --yellow: #fbbf24;
+      --purple: #c084fc;
+      --mono: ui-monospace, "SF Mono", "Cascadia Code", "JetBrains Mono", Menlo, Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+    }
+    ::selection { background: rgba(74, 222, 128, 0.25); }
+    a { color: var(--blue); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    code {
+      font-family: var(--mono);
+      font-size: 0.88em;
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 0.12em 0.4em;
+    }
+    .container { max-width: 1060px; margin: 0 auto; padding: 0 1.5rem; }
+
+    /* ---------- i18n ---------- */
+    html[data-lang="zh"] .l-en { display: none !important; }
+    html[data-lang="en"] .l-zh { display: none !important; }
+
+    /* ---------- nav ---------- */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(11, 14, 20, 0.88);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-soft);
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 58px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-weight: 700;
+      font-size: 1.08rem;
+      color: var(--text);
+      letter-spacing: -0.01em;
+    }
+    .brand:hover { text-decoration: none; }
+    .brand .logo {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: var(--green);
+      color: #0b0e14;
+      font-family: Georgia, "Times New Roman", serif;
+      font-style: italic;
+      font-weight: 700;
+      font-size: 1.15rem;
+      line-height: 1;
+      padding-bottom: 2px;
+    }
+    .nav-links { display: flex; align-items: center; gap: 1.5rem; font-size: 0.92rem; }
+    .nav-links a { color: var(--muted); }
+    .nav-links a:hover, .nav-links a.active { color: var(--text); text-decoration: none; }
+    .lang-toggle {
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      color: var(--muted);
+      background: none;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 0.3rem 0.7rem;
+      cursor: pointer;
+      transition: border-color 0.15s ease, color 0.15s ease;
+    }
+    .lang-toggle:hover { border-color: var(--muted); color: var(--text); }
+    .nav-gh {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      color: var(--text) !important;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 0.3rem 0.8rem;
+      transition: border-color 0.15s ease;
+    }
+    .nav-gh:hover { border-color: var(--muted); }
+    .nav-gh svg { width: 15px; height: 15px; fill: currentColor; }
+    .menu-toggle { display: none; }
+    .mobile-menu { display: none; }
+
+    /* ---------- docs layout ---------- */
+    .docs-layout {
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 3rem;
+      padding-top: 3rem;
+      padding-bottom: 4.5rem;
+    }
+    .docs-nav {
+      position: sticky;
+      top: 90px;
+      align-self: start;
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+    }
+    .docs-nav .nav-caption {
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 0.7rem;
+      padding-left: 0.8rem;
+    }
+    .docs-nav a {
+      display: block;
+      color: var(--muted);
+      font-size: 0.93rem;
+      padding: 0.42rem 0.8rem;
+      border-radius: 8px;
+      border-left: 2px solid transparent;
+      transition: color 0.15s ease, background 0.15s ease;
+    }
+    .docs-nav a:hover { color: var(--text); text-decoration: none; background: var(--bg-soft); }
+    .docs-nav a.active {
+      color: var(--green);
+      background: rgba(74, 222, 128, 0.08);
+      border-left-color: var(--green);
+    }
+
+    /* ---------- article ---------- */
+    article { max-width: 720px; }
+    article h1 {
+      font-size: 1.9rem;
+      font-weight: 750;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.6rem;
+    }
+    article h1 + .sub { color: var(--muted); margin-bottom: 2rem; }
+    article h2 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin: 2.2rem 0 0.7rem;
+      padding-top: 1.4rem;
+      border-top: 1px solid var(--border-soft);
+    }
+    article h2:first-of-type { border-top: none; padding-top: 0; }
+    article h3 { font-size: 1.02rem; font-weight: 700; margin: 1.4rem 0 0.5rem; }
+    article p { margin-bottom: 0.9rem; color: #c4cdd9; }
+    article ul, article ol { margin: 0 0 1rem 1.3rem; color: #c4cdd9; }
+    article li { margin: 0.35rem 0; }
+    article .muted { color: var(--muted); }
+    .version-tag {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      color: var(--green);
+      background: rgba(74, 222, 128, 0.1);
+      border: 1px solid rgba(74, 222, 128, 0.3);
+      border-radius: 6px;
+      padding: 0.05rem 0.5rem;
+      margin-right: 0.5rem;
+      vertical-align: 2px;
+    }
+
+    /* ---------- footer ---------- */
+    footer {
+      border-top: 1px solid var(--border-soft);
+      padding: 2.8rem 0;
+      color: var(--muted);
+      font-size: 0.89rem;
+    }
+    footer .container { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.8rem 2rem; }
+    footer a { color: var(--muted); }
+    footer a:hover { color: var(--text); text-decoration: none; }
+
+    @media (max-width: 860px) {
+      .container { padding: 0 1.1rem; }
+      .docs-layout { grid-template-columns: 1fr; gap: 1.6rem; padding-top: 2rem; }
+      .docs-content { min-width: 0; }
+      .docs-nav {
+        position: static;
+        flex-direction: row;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        gap: 0.4rem;
+        padding-bottom: 0.3rem;
+      }
+      .docs-nav .nav-caption { display: none; }
+      .docs-nav a { border-left: none; border: 1px solid var(--border); white-space: nowrap; flex-shrink: 0; }
+      .docs-nav a.active { border-color: rgba(74, 222, 128, 0.45); }
+      .nav-links { gap: 0.8rem; font-size: 0.86rem; }
+      .nav-links a:not(.nav-gh) { display: none; }
+      .nav-gh-label { display: none; }
+      .menu-toggle {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 34px;
+        height: 32px;
+        flex-direction: column;
+        gap: 4px;
+        color: var(--muted);
+        background: none;
+        border: 1px solid var(--border);
+        border-radius: 7px;
+        cursor: pointer;
+      }
+      .menu-toggle span { display: block; width: 14px; height: 1.6px; background: currentColor; border-radius: 1px; }
+      .menu-toggle:hover { border-color: var(--muted); color: var(--text); }
+      .mobile-menu {
+        position: absolute;
+        top: 58px;
+        left: 0;
+        right: 0;
+        background: var(--bg);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid var(--border-soft);
+        padding: 0.4rem 1.1rem 0.7rem;
+        flex-direction: column;
+      }
+      .mobile-menu.open { display: flex; }
+      .mobile-menu a {
+        display: block;
+        color: var(--muted);
+        font-size: 0.95rem;
+        padding: 0.6rem 0.2rem;
+        border-bottom: 1px solid var(--border-soft);
+      }
+      .mobile-menu a:last-child { border-bottom: none; }
+      .mobile-menu a:hover { color: var(--text); text-decoration: none; }
+      article h1 { font-size: 1.55rem; }
+      article h2 { font-size: 1.12rem; }
+      article code { word-break: break-all; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+    }
+
+    /* ---- changelog pages: folded older versions, version history, rendered notes ---- */
+    details.changelog-older > summary { cursor: pointer; list-style: none; }
+    details.changelog-older > summary::-webkit-details-marker { display: none; }
+    details.changelog-older > summary h2 { display: flex; align-items: baseline; flex-wrap: wrap; }
+    details.changelog-older > summary h2::before {
+      content: "▸"; color: var(--muted); font-size: 0.85rem; width: 1.1rem; flex: none;
+    }
+    details.changelog-older[open] > summary h2::before { content: "▾"; }
+    details.changelog-older > summary h2:hover .l-zh,
+    details.changelog-older > summary h2:hover .l-en { color: var(--text); }
+    .section-links { margin: -0.3rem 0 1rem; font-size: 0.84rem; color: var(--muted); }
+    .section-links a { color: var(--muted); }
+    .section-links a:hover { color: var(--blue); }
+    .fold-note { font-size: 0.86rem; color: var(--muted); margin: 1.5rem 0 0; }
+    .version-tag.rc { color: var(--yellow); background: rgba(251, 191, 36, 0.1); border-color: rgba(251, 191, 36, 0.35); }
+    .version-tag.nofrag { color: var(--muted); background: rgba(138, 148, 163, 0.08); border-color: rgba(138, 148, 163, 0.3); }
+    .crumbs { font-size: 0.86rem; color: var(--muted); margin-bottom: 1.2rem; }
+    table.versions { width: 100%; border-collapse: collapse; font-size: 0.92rem; margin: 1rem 0 2rem; }
+    table.versions th, table.versions td { text-align: left; vertical-align: top; padding: 0.5rem 0.6rem; border-bottom: 1px solid var(--border-soft); }
+    table.versions th { color: var(--muted); font-weight: 600; font-size: 0.84rem; }
+    table.versions td.date, table.versions th.date { white-space: nowrap; font-family: var(--mono); font-size: 0.84rem; color: var(--muted); }
+    table.versions tr.rc td { color: var(--muted); }
+    table.versions td.summary { color: #c4cdd9; }
+    table.versions tr.rc td.summary { color: var(--muted); }
+    .md h3 { font-size: 1.05rem; font-weight: 700; margin: 1.8rem 0 0.6rem; padding-top: 1rem; border-top: 1px solid var(--border-soft); }
+    .md h4 { font-size: 0.98rem; font-weight: 700; margin: 1.3rem 0 0.4rem; }
+    .md h5 { font-size: 0.94rem; font-weight: 700; margin: 1rem 0 0.3rem; }
+    .md p, .md li { color: #c4cdd9; }
+    .md ul, .md ol { margin: 0 0 1rem 1.3rem; }
+    .md li { margin: 0.35rem 0; }
+    .md table { width: 100%; border-collapse: collapse; font-size: 0.84rem; margin: 0.8rem 0 1.4rem; display: block; overflow-x: auto; }
+    .md th, .md td { text-align: left; padding: 0.3rem 0.5rem; border: 1px solid var(--border-soft); white-space: nowrap; }
+    .md th { color: var(--muted); font-weight: 600; }
+    .md blockquote { margin: 0.8rem 0 1rem; padding: 0.4rem 1rem; border-left: 3px solid var(--border); color: var(--muted); }
+    .src-note { font-size: 0.86rem; color: var(--muted); margin: -0.4rem 0 1.4rem; }
+
+  </style>
+
+</head>
+<body>
+
+<header>
+  <div class="container nav">
+    <a class="brand" href="/">
+      <span class="logo">π</span> Rpi
+    </a>
+    <nav class="nav-links">
+      <a href="/"><span class="l-zh">首页</span><span class="l-en">Home</span></a>
+      <a href="/#features"><span class="l-zh">特性</span><span class="l-en">Features</span></a>
+      <a href="/#quickstart"><span class="l-zh">快速开始</span><span class="l-en">Quickstart</span></a>
+      <a href="/extensions"><span class="l-zh">插件</span><span class="l-en">Extensions</span></a>
+      <a href="/docs"><span class="l-zh">文档</span><span class="l-en">Docs</span></a>
+      <a href="/changelog" class="active"><span class="l-zh">更新日志</span><span class="l-en">Changelog</span></a>
+      <button class="lang-toggle" id="lang-toggle" type="button" aria-label="Switch language">
+        <span class="l-zh">EN</span><span class="l-en">中文</span>
+      </button>
+      <a class="nav-gh" href="https://github.com/revpidev/rpi">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+        <span class="nav-gh-label">GitHub</span>
+      </a>
+      <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Menu"><span></span><span></span><span></span></button>
+    </nav>
+  </div>
+  <div class="mobile-menu" id="mobile-menu">
+    <a href="/"><span class="l-zh">首页</span><span class="l-en">Home</span></a>
+    <a href="/#features"><span class="l-zh">特性</span><span class="l-en">Features</span></a>
+    <a href="/#quickstart"><span class="l-zh">快速开始</span><span class="l-en">Quickstart</span></a>
+    <a href="/extensions"><span class="l-zh">插件</span><span class="l-en">Extensions</span></a>
+    <a href="/docs"><span class="l-zh">文档</span><span class="l-en">Docs</span></a>
+    <a href="/changelog"><span class="l-zh">更新日志</span><span class="l-en">Changelog</span></a>
+  </div>
+</header>
+<div class="container docs-layout">
+
+  <aside class="docs-nav" id="docs-nav">
+    <p class="nav-caption"><span class="l-zh">文档</span><span class="l-en">Docs</span></p>
+    <a href="/docs#/intro"><span class="l-zh">项目介绍</span><span class="l-en">Introduction</span></a>
+    <a href="/docs#/quickstart"><span class="l-zh">快速开始</span><span class="l-en">Quickstart</span></a>
+    <a href="/docs#/settings"><span class="l-zh">配置参考</span><span class="l-en">Configuration</span></a>
+    <a href="/changelog"><span class="l-zh">更新记录（正式版）</span><span class="l-en">Changelog (stable)</span></a>
+    <a href="/versions/" class="active"><span class="l-zh">完整版本历史（含 RC）</span><span class="l-en">Full version history (incl. RC)</span></a>
+    <a href="/docs#/extensions"><span class="l-zh">插件开发指南</span><span class="l-en">Plugin guide</span></a>
+  </aside>
+
+  <div class="docs-content">
+
+    <article>
+      <p class="crumbs"><a href="/versions/"><span class="l-zh">← 完整版本历史</span><span class="l-en">← Full version history</span></a> · <a href="/changelog"><span class="l-zh">更新记录</span><span class="l-en">Changelog</span></a></p>
+      <h1><span class="version-tag">0.1.8-rc.1</span><span class="l-zh">上游追平 v1.4.0 + issue #72/#73/#76 + durable 运行时 + 插件重定基(2026-11-03,RC 候选)</span><span class="l-en">Upstream parity to v1.4.0 + issues #72/#73/#76 + durable runtime + plugin rebase (2026-11-03, RC candidate)</span></h1>
+      <p>
+        <span class="l-zh">本 RC 候选与源码仓库 <code>changes/v0.1.8.md</code>、<code>changes/v0.1.8-rc.1.md</code> 同源:行为金标准升级至 Pi v1.4.0(<code>4a080252f</code>,ADR-0038,含 v1.2.0&ndash;v1.4.0 增量);issue 线 #72/#73/#76;durable 运行时/存储增量(experimental);扩展/session/settings 家族;TE51&ndash;TE53 插件重定基。破坏性变更(Kimi <code>/v1</code>、durable schema v2/API、扩展启动与 dialog 语义、subagents 配置/历史)与迁移指引见发布说明;本 RC 不更新 stable 端点、registry 与 schema 文件。</span>
+        <span class="l-en">This RC candidate mirrors <code>changes/v0.1.8.md</code> and <code>changes/v0.1.8-rc.1.md</code> in the source repository: the behavioral gold standard moves to Pi v1.4.0 (<code>4a080252f</code>, ADR-0038; the v1.2.0&ndash;v1.4.0 windows folded in); the issue line #72/#73/#76; the durable runtime/storage increments (experimental); the extension/session/settings family; and the TE51&ndash;TE53 plugin rebase. Breaking changes (Kimi <code>/v1</code>, durable schema v2/API, extension startup/dialog semantics, subagent configuration/history) and migration guidance live in the release notes; this RC does not move the stable endpoint, registry or schema files.</span>
+      </p>
+      <ul>
+        <li>
+          <span class="l-zh"><b>上游追平 Pi v1.4.0</b>:目录刷新为 42 providers / 1718 entries(Kimi K3.1 Pro、MiniMax M3.1 Flash、Grok <code>xhigh</code>、Codex 上下文修正);OpenCode Zen/Go 改用 <code>/inference</code>,OpenRouter 按 key 个性化 <code>/models/user</code>;compat/client identity/auth origin 贯穿 chat、image/classifier、扩展与 durable;四份 typed 配置 schema 由模型生成并发布到 <code>revpi.dev/schemas/</code>,启动/reload 校验同源;设置写入统一 host <code>fs2</code> 锁 + <code>.write-lock</code> 租约;resume 恢复工具装载、压缩摘要不再固定输出上限;codemode 声明渲染 schema 约束、MCP <code>structuredContent</code> 任意 JSON 且缺 metadata 的 <code>iss</code> fail closed;TUI/CLI/平台修复族含 print 截断退出 1、CJK Markdown、Rex/Herdr、剪贴板进程组与 OSC 52、Windows shell 解析与 CJK 导出资产。</span>
+          <span class="l-en"><b>Upstream parity to Pi v1.4.0</b>: the catalog holds 42 providers / 1718 entries (Kimi K3.1 Pro, MiniMax M3.1 Flash, Grok <code>xhigh</code>, corrected Codex windows); OpenCode Zen/Go use <code>/inference</code> and OpenRouter personalizes <code>/models/user</code>; compatibility, client identity and auth origins reach chat, image/classifier, extension and durable calls; four typed configuration schemas are generated from the models and published at <code>revpi.dev/schemas/</code> with the same startup/reload validation; settings writes share the host <code>fs2</code> lock plus <code>.write-lock</code> lease; resume restores the tool loadout and compaction summaries use the provider's output budget; codemode declarations render schema constraints, MCP accepts arbitrary <code>structuredContent</code> and fails an authorization <code>iss</code> closed without metadata; the TUI/CLI/platform family covers print-mode output-limit exit 1, CJK Markdown, Rex/Herdr, clipboard process groups and OSC 52, Windows shell resolution and the CJK export assets.</span>
+        </li>
+        <li>
+          <span class="l-zh"><b>issue 线 #72/#73/#76</b>:<code>modelThinkingLevels</code> 在会话解析初始模型时生效(<code>--thinking</code> 与 resume 记录优先);<code>/export</code>、<code>/import</code>、<code>/compact</code> 重新携带参数(<code>/import</code> 是 v0.1.7 回归);<code>/model</code> 搜索把最佳匹配高亮在首行,后台目录刷新后重新应用查询,持久默认模型排在当前模型之后。</span>
+          <span class="l-en"><b>Issue line #72/#73/#76</b>: <code>modelThinkingLevels</code> applies when a session resolves its initial model (<code>--thinking</code> and a resumed entry still win); <code>/export</code>, <code>/import</code> and <code>/compact</code> carry their arguments again (<code>/import</code> was a v0.1.7 regression); the <code>/model</code> search highlights the best match on row 0, a background catalog refresh re-applies the query, and the persisted default sorts after the current model.</span>
+        </li>
+        <li>
+          <span class="l-zh"><b>Durable 运行时与存储</b>(<code>rpi-durable</code>,experimental):SQLite schema v2 与 namespaced 存储、<code>chord/sqlite</code> 驱动、25 例存储 conformance、<code>sleepUntil</code>/pacing timer/<code>wake</code>/<code>onWake</code>、crash-loop restart limit、Task v2 sleeping、nested <code>executeTool</code> 与结构化输出、确定性 codemode replay 与 guarded storage、文档 retention、task-graph blocked reason、图片处理、<code>listFiles</code> gitignore 语义与无内容 telemetry span;默认 CLI 路径仍不依赖该 crate。</span>
+          <span class="l-en"><b>Durable runtime and storage</b> (<code>rpi-durable</code>, experimental): SQLite schema v2 and namespaced storage, the <code>chord/sqlite</code> driver, the 25-case storage conformance matrix, <code>sleepUntil</code>/pacing timers/<code>wake</code>/<code>onWake</code>, crash-loop restart limits, Task v2 with sleeping tasks, nested <code>executeTool</code> with structured output, deterministic codemode replay and guarded storage, document retention, task-graph blocked reasons, image handling, <code>listFiles</code> gitignore semantics and content-free telemetry spans; the default CLI path still does not depend on the crate.</span>
+        </li>
+        <li>
+          <span class="l-zh"><b>扩展、session 与 settings</b>:additive <code>ctx.sessionStats</code>、<code>ui.emitText</code>、<code>ui.emitStructured</code>、<code>ui.hasOverlay</code>、<code>ctx.usage.cached</code>/<code>fetchDetailed</code>(<code>rpiAbi</code> 维持 1);typed usage envelope、按 credential generation + effective origin 的 60 秒缓存与 <code>RPI_OFFLINE</code> 前置拦截;扩展启动 busy/dialog 栈与跨 owner overlay;工具 reachability 与 namespace alias;status 行按宽度换行不截断;mcp-adapter 启动/update 指引移除但不删除用户文件、registry 不恢复。</span>
+          <span class="l-en"><b>Extensions, session and settings</b>: additive <code>ctx.sessionStats</code>, <code>ui.emitText</code>, <code>ui.emitStructured</code>, <code>ui.hasOverlay</code>, <code>ctx.usage.cached</code>/<code>fetchDetailed</code> (<code>rpiAbi</code> stays 1); typed usage envelopes with 60-second identity-keyed caching and offline gating; extension startup/busy/dialog stacks and cross-owner overlays; tool reachability and namespace aliases; wrap-not-truncate status rows; and the retired mcp-adapter's startup/update guidance removed without deleting user files or restoring its registry entry.</span>
+        </li>
+        <li>
+          <span class="l-zh"><b>Provider 修复</b>:classifier 图片/compat 分派、五个流式适配器拒绝畸形 final tool arguments、Anthropic strict-tool 回退收窄、Copilot 超限进入 overflow 恢复、workspace/quota 不计入瞬时重试、tool-result 图片顺序、空白输出、Mistral header 超时、Gemini/OpenAI-compatible thinking 顺序。</span>
+          <span class="l-en"><b>Provider fixes</b>: classifier image/compat dispatch, malformed final tool arguments rejected across all five streaming adapters, narrowed Anthropic strict-tool fallback, Copilot overflow recovery, workspace/quota responses excluded from transient retries, tool-result image ordering, whitespace-only output, Mistral header timeouts and the Gemini/OpenAI-compatible thinking order cases.</span>
+        </li>
+        <li>
+          <span class="l-zh"><b>破坏性变更与迁移</b>:Kimi Code 改 OpenAI Chat Completions 且自定义 <code>baseUrl</code> 必须含 <code>/v1</code>;durable schema v2 不可回退(<code>pi.tool</code> v2、<code>output</code>/<code>structuredOutput</code>、<code>sleepUntil</code>、<code>checkpointWhen</code>、<code>terminate</code>、models/settings 函数、<code>StorageRequestError</code>、<code>create_task</code>/<code>idle</code>);<code>before_agent_start</code> 为 <code>user</code>/<code>custom</code> union、busy 从 setup 起算、dialog 栈化;subagents 拒绝未知 override/非法 <code>thinking</code>/<code>+name</code>/<code>-name</code>、replace-mode 不再继承 <code>APPEND_SYSTEM.md</code>、旧布局 run 不可恢复。升级前请备份 durable 数据库。</span>
+          <span class="l-en"><b>Breaking changes and migration</b>: Kimi Code uses OpenAI Chat Completions and a custom <code>baseUrl</code> must contain <code>/v1</code>; durable schema v2 cannot be rolled back (<code>pi.tool</code> v2, <code>output</code>/<code>structuredOutput</code>, <code>sleepUntil</code>, <code>checkpointWhen</code>, <code>terminate</code>, models/settings functions, <code>StorageRequestError</code>, <code>create_task</code>/<code>idle</code>); <code>before_agent_start</code> is a <code>user</code>/<code>custom</code> union, busy starts at setup and dialogs stack; subagents reject unknown overrides, illegal <code>thinking</code> and <code>+name</code>/<code>-name</code> tools entries, a replace-mode child no longer inherits <code>APPEND_SYSTEM.md</code>, and an older-layout run cannot be resumed. Back up a durable database before upgrading.</span>
+        </li>
+        <li>
+          <span class="l-zh"><b>插件线(七插件 lockstep)</b>:<code>rpi-subagents</code> 收编 pi-subagents v0.83.0(fail-fast、long-running guard、project trust、parallel workflow、chain step 结算、前台/复合 run 历史与按 <code>index</code> resume、compaction/steer 有界 drain);<code>rpi-ask-user-question</code>/<code>rpi-todo</code> 收编 rpiv-mono v2.15.0(receipt、<code>toolCallId</code> 答案通道、批量创建、replay 校验);<code>rpi-statusline</code> 新增 21 字段 items 与 <code>/statusline</code> 编辑器;<code>rpi-usage</code> 八家 typed provider、<code>/usage</code> 语法、typed footer 与本地 token 回退。七款 <code>.rpix</code> 随 Release 发布,<code>minHostVersion</code> 取打包版本(本 RC 为 <code>0.1.8-rc.1</code>,stable 折叠为 <code>0.1.8</code>)。</span>
+          <span class="l-en"><b>Plugin line (seven-plugin lockstep)</b>: <code>rpi-subagents</code> adopts pi-subagents v0.83.0 (fail-fast settings, long-running guard, project trust, parallel workflow, chain step settlement, foreground/composite run history with per-index resume, bounded compaction/steer drains); <code>rpi-ask-user-question</code>/<code>rpi-todo</code> adopt rpiv-mono v2.15.0 (receipt, <code>toolCallId</code> answer channel, batch create, replay guards); <code>rpi-statusline</code> adds the 21-field items mode and the <code>/statusline</code> editor; <code>rpi-usage</code> ships eight typed providers, the <code>/usage</code> grammar, the typed footer and the local-token fallback. The seven <code>.rpix</code> archives ride this Release with the pack-time <code>minHostVersion</code> (<code>0.1.8-rc.1</code> for this RC; <code>0.1.8</code> at the stable fold).</span>
+        </li>
+        <li>
+          <span class="l-zh"><b>补充修复:终端颜色查询/恢复</b>(rpi#77,ADR-0045):启动 OSC 10/11/4 + DA1 查询不再被零回复 DA1 提前判空;无 background 的首次结果重试一次;超时按 SSH 放宽(本地 100ms / SSH 500ms,<code>RPI_TUI_COLOR_TIMEOUT</code> 可覆盖);早到 DA1 后的 grace 超时不丢弃 late-reply 订阅,迟到的 OSC 11 仍会重新生成 panel 背景;panic/signal 恢复以 <code>?2026l</code> 开头,SIGINT 会恢复终端而非在重绘中直接退出,退出前 drain 队列中的迟到响应。修复 fullscreen Ctrl+C 后首次启动 <code>system</code> 主题丢失全部 panel 背景,包括 rc.4 后发现的迟到响应路径。</span>
+          <span class="l-en"><b>Supplement: terminal color query and restore</b> (rpi#77, ADR-0045): a zero-reply DA1 no longer closes the startup OSC 10/11/4 + DA1 query empty; a background-less first report retries once; the deadline is SSH-aware (100ms local / 500ms SSH, overridable with <code>RPI_TUI_COLOR_TIMEOUT</code>); a grace-deadline expiry after an early DA1 keeps the late-reply subscription, so a delayed OSC 11 still regenerates panel backgrounds; the panic/signal restore starts with <code>?2026l</code>, SIGINT restores the terminal instead of dying mid-reprint, and shutdown drains queued late replies. This fixes <code>system</code> losing every panel background on the first launch after a fullscreen Ctrl+C exit, including the late-reply path found after rc.4.</span>
+        </li>
+        <li>
+          <span class="l-zh"><b>补充修复:statusline 安装与升级默认值</b>(rpi#2,ADR-0046):扩展 manifest 支持可选 <code>defaultSettings</code>;<code>rpi install</code> 在持久化 <code>packages</code> 后只补齐 global settings 中缺失的顶层键,已有用户值与项目级安装不受影响。additive <code>defaultSettingsMigration</code> 按配置键记录整数迁移版本,全局 update 只在新版本号升高时补齐缺失键;旧 RC 与已受影响的 rc.4 均按版本 0 迁移一次,后续同版本 update 不会重新开启用户删除的配置。<code>rpi-statusline</code> 以 <code>statusLine</code> 迁移版本 1 携带 realtime token 对,新装与老 RC 升级均无需先打开编辑器即可显示 token 行;/statusline 也会明确提示未配置草稿。</span>
+          <span class="l-en"><b>Supplement: statusline install and upgrade defaults</b> (rpi#2, ADR-0046): extension manifests may declare optional <code>defaultSettings</code>; after persisting <code>packages</code>, <code>rpi install</code> seeds only absent global settings keys, leaving existing values and project-local installs untouched. The additive <code>defaultSettingsMigration</code> object assigns per-key integer versions, so a global update seeds a missing key only when its version increases. Legacy and already-affected rc.4 installs migrate once from version zero, while later updates at the same version never re-enable a deleted key. <code>rpi-statusline</code> ships the realtime token pair with <code>statusLine</code> migration version 1, so fresh installs and old-RC upgrades show the token rows without opening the editor first; <code>/statusline</code> also labels an unconfigured draft.</span>
+        </li>
+        <li>
+          <span class="l-zh"><b>内部与边界</b>:workspace 版本 <code>0.1.8-rc.1</code>(<code>Cargo.lock</code> 同步);v0.1.8 host-call 全部 additive(<code>rpiAbi: 1</code>);偏离 D-107&ndash;D-110 与 TE-D47&ndash;TE-D55 均已登记;私有 usage 端点仅以离线 fixture/loopback 验证(不声称真实账号),Windows/pwsh 路径未在本地实测,<code>rpi-durable</code> 仍为 experimental,menu/settings、跨周期 token activity、<code>titleItems</code> 与第三方 CLI 凭据不在本版范围。</span>
+          <span class="l-en"><b>Internal and boundaries</b>: workspace version <code>0.1.8-rc.1</code> (<code>Cargo.lock</code> synced); every v0.1.8 host-call is additive (<code>rpiAbi: 1</code>); deviations D-107&ndash;D-110 and TE-D47&ndash;TE-D55 are registered; the private usage endpoints were verified only with offline fixtures/loopback (no real-account claim); Windows/pwsh paths were not exercised locally; <code>rpi-durable</code> remains experimental; menu/settings, cross-period token activity, <code>titleItems</code> and third-party CLI credentials are out of scope.</span>
+        </li>
+      </ul>
+      <h2><span class="l-zh">完整说明</span><span class="l-en">Complete notes</span> <span class="muted">— <code>changes/v0.1.8-rc.1.md</code></span></h2>
+      <p class="src-note"><span class="l-zh">以下为源码仓库 <code>changes/v0.1.8-rc.1.md</code>(tag <code>v0.1.8-rc.1</code>)的全文,英文,是该版本 GitHub Release 正文的来源;在 <a href="https://github.com/revpidev/rpi/blob/v0.1.8-rc.1/changes/v0.1.8-rc.1.md">GitHub 上查看原文</a>。</span><span class="l-en">The full text of <code>changes/v0.1.8-rc.1.md</code> at tag <code>v0.1.8-rc.1</code> — the source of that version's GitHub Release notes; <a href="https://github.com/revpidev/rpi/blob/v0.1.8-rc.1/changes/v0.1.8-rc.1.md">read it on GitHub</a>.</span></p>
+      <div class="md">
+<p><strong>Pre-release (pre-release channel)</strong>: candidate for the <code>0.1.8</code> stable release, published ahead of it for verification. Content matches <code>changes/v0.1.8.md</code> (upstream parity to Pi v1.4.0, the issue line #72/#73/#76, the durable runtime/storage increments, the extension/session/settings family, and the TE51/TE52/TE53 plugin rebase); at stable-release time this file&#x27;s entries fold into <code>v0.1.8.md</code>. Install: existing rpi users run <code>rpi update --rc</code> (or <code>rpi update --all --rc</code> to also update the seven lockstep extensions to <code>0.1.8-rc.1</code>); install.sh does not serve RCs (<code>releases/latest</code> stays stable at <code>0.1.7</code>). This RC does not change any registry, schema, model-catalog or version endpoint: those move only after the manually started build has uploaded the assets.</p>
+<h3>New in this RC (first release of the v0.1.8 window)</h3>
+<ul>
+<li>
+<strong>Upstream parity to Pi v1.4.0</strong> (ADR-0038; behavioral gold standard <code>4a080252f</code>, the v1.2.0–v1.4.0 windows folded in): provider catalog refresh (42 catalogs / 1718 entries, Kimi K3.1 Pro, MiniMax M3.1 Flash, Grok <code>xhigh</code>, corrected Codex context windows), the OpenCode <code>/inference</code> and OpenRouter per-key catalog transports, shared compatibility/identity/auth-origin handling, the classifier and tool-argument fix families, the typed configuration schemas served at <code>revpi.dev/schemas/</code>, coordinated settings writes, resumed-session tool loadouts, compaction summaries without fixed output caps, the codemode/MCP increments (declaration constraints, worker capacity, arbitrary <code>structuredContent</code>, resource capability reporting, OAuth <code>iss</code> fail-closed), the TUI/CLI/platform fix family (CJK Markdown, terminals, clipboard process groups, print-mode output limits, <code>rg --no-config</code>), and the CJK-friendly HTML export assets. Per-domain summaries and anchors are in <code>changes/v0.1.8.md</code>.
+</li>
+<li>
+<strong>Issue line #72/#73/#76</strong> (V18-07–V18-09): the per-model thinking override now applies when a session resolves its initial model (<code>--thinking</code> and a resumed session still win; <code>medium</code> still applies to provider defaults); <code>/export</code>, <code>/import</code> and <code>/compact</code> carry their arguments again (<code>/import</code> was a v0.1.7 regression and <code>/export</code> could not reach its <code>.jsonl</code> branch); the <code>/model</code> search highlights the best match on row 0 and a background catalog refresh re-applies the query, with the persisted default model sorted right after the current one.
+</li>
+<li>
+<strong>Durable runtime and storage</strong> (<code>rpi-durable</code>, experimental): SQLite schema v2 plus namespaced storage, the portable driver/migration layout under <code>chord/sqlite</code>, the 25-case storage conformance matrix, <code>sleepUntil</code>/timers/<code>wake</code>/<code>onWake</code>, crash-loop restart limits, Task v2 with <code>sleeping</code>, nested <code>executeTool</code> calls with structured output, deterministic code-mode replay and guarded storage, document retention, task-graph blocked reasons, and content-free telemetry spans. The default CLI path still does not depend on the crate.
+</li>
+<li>
+<strong>Extensions, session and settings</strong>: additive host calls <code>ctx.sessionStats</code>, <code>ui.emitText</code>, <code>ui.emitStructured</code>, <code>ui.hasOverlay</code> and <code>ctx.usage.cached</code>/<code>fetchDetailed</code> (all <code>rpiAbi: 1</code>), the extension startup/busy/dialog-stack semantics, tool reachability declarations and namespace aliases, wrap-not-truncate extension status rows, <code>/share</code> honoring <code>sessionShareDestination</code>, and the removal of the retired mcp-adapter&#x27;s startup/update guidance without deleting user files.
+</li>
+<li>
+<strong>Plugin line</strong>: <code>rpi-subagents</code> rebased to pi-subagents v0.83.0 (fail-fast overrides, long-running guard, project-trust boundaries, the built-in <code>workflow:&quot;parallel&quot;</code>, foreground/composite run history and per-index resume, chain step settlement, bounded post-final compaction and steer drains); <code>rpi-ask-user-question</code>/<code>rpi-todo</code> rebased to rpiv-mono v2.15.0 (compact receipt, <code>toolCallId</code> answer channel, batch create, replay guards); <code>rpi-statusline</code> gains the 26-field declarative items mode (tiered live token stats; default install enables only the realtime token pair) and <code>/statusline</code> editor; <code>rpi-usage</code> ships eight typed providers, the <code>/usage</code> command grammar, the typed footer and the local-session-token fallback. The seven <code>.rpix</code> archives ride this Release with the pack-time <code>minHostVersion</code> (<code>0.1.8-rc.1</code> for this RC; <code>0.1.8</code> at the stable fold).
+</li>
+</ul>
+<h3>Breaking changes in this RC</h3>
+<ul>
+<li>
+<strong>Durable storage and API</strong> (V18-05/V18-06): opening a version 1 durable SQLite database migrates it to schema v2 (the <code>sleeping</code> status), after which rpi 0.1.7 and earlier cannot open it — keep a copy before opening a valuable database with this build. <code>pi.tool</code> is version 2 with a tagged <code>ToolTaskInput</code>/<code>ToolTaskResult</code> (<code>kind: &quot;model&quot; | &quot;nested&quot;</code>), <code>ToolExecutionResult.content</code> is now <code>output</code> with <code>structuredOutput</code> beside it, <code>StorageRejected</code> is replaced by <code>StorageRequestError</code> plus session failure, <code>TaskRuntime.sleep()</code> is replaced by <code>sleepUntil</code>, <code>defineDoc()</code>/<code>defineDocFamily()</code> require <code>checkpointWhen</code>, <code>ToolControl.terminate</code> is a boolean, <code>HarnessOptions.models</code>/<code>settings</code> accept functions, and external <code>ToolExecutionApi</code>/<code>CodemodeHost</code> implementations must add <code>create_task</code>/<code>idle</code> (hand-written Harness fakes must also add <code>sleepUntil</code>/<code>setTimer</code>/<code>now</code>). JSONL needs no migration.
+</li>
+<li>
+<strong>Kimi Code transport and configuration</strong> (V18-01): the provider uses OpenAI Chat Completions and requires an explicit <code>/v1</code> in a custom <code>baseUrl</code> (<code>https://api.kimi.com/coding/v1</code> is the built-in endpoint); a legacy <code>https://api.kimi.com/coding</code> override is rejected before any request with the provider, model, configuration key and a migration example. rpi never appends the suffix or falls back to the old transport.
+</li>
+<li>
+<strong>Extension startup and dialog behavior</strong> (V18-02, ADR-0044): <code>before_agent_start</code> carries <code>messageType:&quot;user&quot;|&quot;custom&quot;</code> and also fires for idle <code>sendMessage(..., { triggerTurn: true })</code>; the session is busy from setup; concurrent dialogs stack, and overlays from different owners can stay mounted together. Handlers that assumed the previous untyped payload or replace-on-open dialogs must be updated.
+</li>
+<li>
+<strong>Subagent configuration and history</strong> (TE51): <code>subagents.*</code> and the agent override maps reject unknown fields and an illegal <code>thinking</code> value at load or write time instead of degrading silently, an agent <code>tools</code> entry using <code>+name</code>/<code>-name</code> is rejected, a replace-mode child no longer inherits <code>APPEND_SYSTEM.md</code>, upstream&#x27;s retired <code>run-history.jsonl</code> is neither written nor read, and only the current child-directory layout can be resumed (an older layout is reported as unrecoverable, not migrated). Existing history files are not deleted.
+</li>
+</ul>
+<h3>Verification requests (the point of the RC)</h3>
+<ul>
+<li>
+Self-update on all six targets (<code>rpi update --rc</code>: download + sha256 verification + atomic replacement; Windows gets manual-replacement instructions), and <code>rpi update --extensions --rc</code> moving the seven lockstep extensions to <code>0.1.8-rc.1</code> while a <code>0.1.7</code> install keeps working.
+</li>
+<li>
+The four BREAKING surfaces: the Kimi <code>/v1</code> diagnostic and a successful Kimi request, the schema v2 database upgrade on a disposable copy (old rpi must refuse the migrated file), the extension <code>before_agent_start</code> union plus two simultaneous dialogs/overlays, and a subagent config with an unknown override field / illegal <code>thinking</code> / <code>+name</code> tools entry failing with its path and field.
+</li>
+<li>
+The durable crate: <code>cargo test -p rpi-durable</code> (conformance, sleeping, replay, telemetry) and the default CLI path still not depending on <code>rpi-durable</code>.
+</li>
+<li>
+The plugin line: <code>/statusline</code> items + editor, <code>/usage</code> with <code>--cached</code>/<code>--json</code>/<code>list</code>/<code>help</code> and a provider without a quota script showing the local-session report, <code>--offline</code> running zero usage scripts, and the subagent guard/<code>parallel</code>/resume paths on a real install.
+</li>
+<li>
+The v0.1.7 MCP OAuth issuer deferral is closed: a sign-in whose authorization response carries <code>iss</code> but has no discovered authorization-server metadata fails closed before any token request.
+</li>
+</ul>
+<p>Known boundary: the RC endpoint (<code>https://revpi.dev/api/latest-rc-version.json</code>) goes live only after the Release assets are in place; the stable endpoint (<code>latest-version</code>), the schema/model-catalog files and the extension registry stay at their current stable values for this RC. Real private-subscription endpoints and the Windows/pwsh paths were exercised only with offline fixtures/loopback and the documented CI environment, not with real accounts or a local pwsh.</p>
+      </div>
+
+    </article>
+
+  </div>
+</div>
+
+
+<footer>
+  <div class="container">
+    <div>
+      <strong style="color: var(--text)">Rpi</strong> ·
+      <span class="l-zh">用 Rust 编写的终端 AI 编程助手</span>
+      <span class="l-en">a terminal AI coding assistant written in Rust</span>
+    </div>
+    <div>
+      <a href="https://github.com/revpidev/rpi">GitHub</a> ·
+      <a href="/"><span class="l-zh">首页</span><span class="l-en">Home</span></a> ·
+      <span>MIT License</span> ·
+      <span class="l-zh">致谢上游 </span><span class="l-en">Thanks to upstream </span><a href="https://github.com/earendil-works/pi">earendil-works/pi</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // 语言切换
+  (function () {
+    function updateTitle() {
+      var en = document.documentElement.dataset.lang === "en";
+      document.title = en ? "v0.1.8-rc.1 — Changelog — Rpi Docs" : "v0.1.8-rc.1 — 更新记录 — Rpi 文档";
+    }
+    function setLang(l) {
+      document.documentElement.dataset.lang = l;
+      document.documentElement.lang = (l === "zh") ? "zh-CN" : "en";
+      try { localStorage.setItem("rpi-lang", l); } catch (e) {}
+      updateTitle();
+    }
+    window.__setLang = setLang;
+    document.getElementById("lang-toggle").addEventListener("click", function () {
+      setLang(document.documentElement.dataset.lang === "zh" ? "en" : "zh");
+    });
+    updateTitle();
+  })();
+
+  // 移动端汉堡菜单
+  (function () {
+    var btn = document.getElementById("menu-toggle");
+    var menu = document.getElementById("mobile-menu");
+    if (!btn || !menu) { return; }
+    btn.addEventListener("click", function () { menu.classList.toggle("open"); });
+    menu.addEventListener("click", function (e) {
+      if (e.target.closest && e.target.closest("a")) { menu.classList.remove("open"); }
+    });
+  })();
+</script>
+</body>
+</html>

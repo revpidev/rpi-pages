@@ -1,0 +1,25 @@
+      <h2><span class="version-tag">0.1.2</span><span class="l-zh">statusline 插件与修复簇(2026-08-19)</span><span class="l-en">statusline plugin &amp; fix wave (2026-08-19)</span></h2>
+      <p>
+        <span class="l-zh">主线:第四个第一方插件 rpi-ext-statusline 落地、一批交互与模型运行时缺陷修复、<code>/changelog</code> 接入真实更新日志、subagents skill 文档按结构化入口本地化(ADR-0021)。</span>
+        <span class="l-en">Highlights: the fourth official plugin <code>rpi-ext-statusline</code>, a wave of interactive and model-runtime fixes, a real <code>/changelog</code>, and the subagents skill docs localized to the structured entry points (ADR-0021).</span>
+      </p>
+
+      <h3><span class="l-zh">第一方插件(新)</span><span class="l-en">Official plugin (new)</span></h3>
+      <ul>
+        <li><span class="l-zh"><strong>rpi-ext-statusline</strong>:CC 兼容脚本式自定义 statusline(L0 原生插件)。<code>settings.json</code> 写 <code>statusLine</code> 键即启用(命令 + padding/裁剪参数),两档 placement;脚本按 CC statusline JSON 协议 stdin/stdout 驱动,零新增 ABI。含实机追补:切换模型/思考档位/分支即时刷新、新会话 transcript latch 竞态修复、数据指纹轮询自愈。</span><span class="l-en"><strong>rpi-ext-statusline</strong>: a Claude-Code-compatible script-driven statusline (native L0 plugin). Adding a <code>statusLine</code> key to <code>settings.json</code> enables it (command plus padding/trim options) with two placements; the script speaks the CC statusline JSON protocol over stdin/stdout with zero new ABI. Hardened in the field: instant refresh on model / thinking-level / branch switches, a transcript latch race fix for new sessions, and data-fingerprint polling self-healing.</span></li>
+      </ul>
+
+      <h3><span class="l-zh">修复</span><span class="l-en">Fixes</span></h3>
+      <ul>
+        <li><span class="l-zh"><code>/new</code> 与 <code>/resume</code> 切换 session 后 extension host 丢失 UI bridge——mcp 状态栏消失、MCP 工具审批被静默拒绝(<a href="https://github.com/revpidev/rpi/issues/1">#1</a>)。</span><span class="l-en">Extension host lost the UI bridge after <code>/new</code> / <code>/resume</code> session switches — the mcp status line disappeared and MCP tool approvals were silently rejected (<a href="https://github.com/revpidev/rpi/issues/1">#1</a>).</span></li>
+        <li><span class="l-zh"><code>models.json</code> 配置 apiKey 后仍强制要求 <code>auth.json</code>——字面 key 被误当环境变量名,改按上游 config-value DSL 解析(<a href="https://github.com/revpidev/rpi/issues/3">#3</a>)。</span><span class="l-en">A literal <code>apiKey</code> in <code>models.json</code> still required <code>auth.json</code> — literal keys were misread as environment-variable names; now parsed with the upstream config-value DSL (<a href="https://github.com/revpidev/rpi/issues/3">#3</a>).</span></li>
+        <li><span class="l-zh"><code>/changelog</code> 恒显示 "No changelog entries found."——changelog 资产从未落地;现 <code>CHANGELOG.md</code> 嵌入二进制 + <code>parseChangelog</code> 移植 + onboarding 显示半链(<a href="https://github.com/revpidev/rpi/issues/5">#5</a>)。</span><span class="l-en"><code>/changelog</code> always showed "No changelog entries found." — the changelog asset never shipped. <code>CHANGELOG.md</code> is now embedded into the binary, with the <code>parseChangelog</code> port and the onboarding display half-chain (<a href="https://github.com/revpidev/rpi/issues/5">#5</a>).</span></li>
+        <li><span class="l-zh"><code>model_select</code> 事件从未发出——切换后捕获 previous 恒等短路。</span><span class="l-en">The <code>model_select</code> event was never emitted — the post-switch capture short-circuited on an identical <code>previous</code>.</span></li>
+        <li><span class="l-zh">onboarding 启动 header 品牌残留:上游 "Pi" 逐字文案改 rpi 实际能力表述,去掉 rpi 未带的 docs 查询承诺、指向官网(<a href="https://github.com/revpidev/rpi/issues/7">#7</a>)。</span><span class="l-en">Onboarding header branding leftovers: verbatim upstream "Pi" copy rewritten to Rpi's actual capabilities, dropping the docs-query promise Rpi does not ship and pointing to the website (<a href="https://github.com/revpidev/rpi/issues/7">#7</a>).</span></li>
+      </ul>
+
+      <h3><span class="l-zh">内部</span><span class="l-en">Internal</span></h3>
+      <ul>
+        <li><span class="l-zh">subagents 编排 skill 文档与 prompt 模板按结构化入口本地化(ADR-0021):去除 <code>workflowScript</code> 教学与未实现机制段落,安装侧 <code>.rpi-layout-version</code> marker 自动升级旧版;工具描述补齐 <code>tasks</code>/<code>steps</code> 组合入口(ADR-0018 决策 5)。</span><span class="l-en">Subagents orchestration skill docs and prompt templates localized to the structured entry points (ADR-0021): <code>workflowScript</code> teaching and unimplemented-mechanism sections removed, an install-side <code>.rpi-layout-version</code> marker upgrades older copies automatically; tool descriptions now document the <code>tasks</code>/<code>steps</code> composition entries (ADR-0018 decision 5).</span></li>
+        <li><span class="l-zh">registry / package_manager / package_command rustfmt 清账(纯格式化)。</span><span class="l-en">rustfmt cleanup across registry / package_manager / package_command (formatting only).</span></li>
+      </ul>

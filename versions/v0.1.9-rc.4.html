@@ -1,0 +1,502 @@
+<!doctype html>
+<html lang="zh-CN" data-lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <title>v0.1.9-rc.4 — 更新记录 — Rpi 文档</title>
+  <meta name="description" content="Rpi v0.1.9-rc.4 的变更记录(2026-11-28)。">
+  <script>
+    (function () {
+      var l;
+      try { l = localStorage.getItem("rpi-lang"); } catch (e) {}
+      if (!l) { l = ((navigator.language || "").toLowerCase().indexOf("zh") === 0) ? "zh" : "en"; }
+      document.documentElement.dataset.lang = l;
+      document.documentElement.lang = (l === "zh") ? "zh-CN" : "en";
+    })();
+  </script>
+  <style>
+    :root {
+      --bg: #0b0e14;
+      --bg-soft: #11151d;
+      --bg-code: #080b10;
+      --border: #212833;
+      --border-soft: #1a212c;
+      --text: #e8eef6;
+      --muted: #8a94a3;
+      --green: #4ade80;
+      --green-deep: #22c55e;
+      --blue: #60a5fa;
+      --yellow: #fbbf24;
+      --purple: #c084fc;
+      --mono: ui-monospace, "SF Mono", "Cascadia Code", "JetBrains Mono", Menlo, Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+    }
+    ::selection { background: rgba(74, 222, 128, 0.25); }
+    a { color: var(--blue); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    code {
+      font-family: var(--mono);
+      font-size: 0.88em;
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 0.12em 0.4em;
+    }
+    .container { max-width: 1060px; margin: 0 auto; padding: 0 1.5rem; }
+
+    /* ---------- i18n ---------- */
+    html[data-lang="zh"] .l-en { display: none !important; }
+    html[data-lang="en"] .l-zh { display: none !important; }
+
+    /* ---------- nav ---------- */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(11, 14, 20, 0.88);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-soft);
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 58px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-weight: 700;
+      font-size: 1.08rem;
+      color: var(--text);
+      letter-spacing: -0.01em;
+    }
+    .brand:hover { text-decoration: none; }
+    .brand .logo {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: var(--green);
+      color: #0b0e14;
+      font-family: Georgia, "Times New Roman", serif;
+      font-style: italic;
+      font-weight: 700;
+      font-size: 1.15rem;
+      line-height: 1;
+      padding-bottom: 2px;
+    }
+    .nav-links { display: flex; align-items: center; gap: 1.5rem; font-size: 0.92rem; }
+    .nav-links a { color: var(--muted); }
+    .nav-links a:hover, .nav-links a.active { color: var(--text); text-decoration: none; }
+    .lang-toggle {
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      color: var(--muted);
+      background: none;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 0.3rem 0.7rem;
+      cursor: pointer;
+      transition: border-color 0.15s ease, color 0.15s ease;
+    }
+    .lang-toggle:hover { border-color: var(--muted); color: var(--text); }
+    .nav-gh {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      color: var(--text) !important;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 0.3rem 0.8rem;
+      transition: border-color 0.15s ease;
+    }
+    .nav-gh:hover { border-color: var(--muted); }
+    .nav-gh svg { width: 15px; height: 15px; fill: currentColor; }
+    .menu-toggle { display: none; }
+    .mobile-menu { display: none; }
+
+    /* ---------- docs layout ---------- */
+    .docs-layout {
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 3rem;
+      padding-top: 3rem;
+      padding-bottom: 4.5rem;
+    }
+    .docs-nav {
+      position: sticky;
+      top: 90px;
+      align-self: start;
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+    }
+    .docs-nav .nav-caption {
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 0.7rem;
+      padding-left: 0.8rem;
+    }
+    .docs-nav a {
+      display: block;
+      color: var(--muted);
+      font-size: 0.93rem;
+      padding: 0.42rem 0.8rem;
+      border-radius: 8px;
+      border-left: 2px solid transparent;
+      transition: color 0.15s ease, background 0.15s ease;
+    }
+    .docs-nav a:hover { color: var(--text); text-decoration: none; background: var(--bg-soft); }
+    .docs-nav a.active {
+      color: var(--green);
+      background: rgba(74, 222, 128, 0.08);
+      border-left-color: var(--green);
+    }
+
+    /* ---------- article ---------- */
+    article { max-width: 720px; }
+    article h1 {
+      font-size: 1.9rem;
+      font-weight: 750;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.6rem;
+    }
+    article h1 + .sub { color: var(--muted); margin-bottom: 2rem; }
+    article h2 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin: 2.2rem 0 0.7rem;
+      padding-top: 1.4rem;
+      border-top: 1px solid var(--border-soft);
+    }
+    article h2:first-of-type { border-top: none; padding-top: 0; }
+    article h3 { font-size: 1.02rem; font-weight: 700; margin: 1.4rem 0 0.5rem; }
+    article p { margin-bottom: 0.9rem; color: #c4cdd9; }
+    article ul, article ol { margin: 0 0 1rem 1.3rem; color: #c4cdd9; }
+    article li { margin: 0.35rem 0; }
+    article .muted { color: var(--muted); }
+    .version-tag {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      color: var(--green);
+      background: rgba(74, 222, 128, 0.1);
+      border: 1px solid rgba(74, 222, 128, 0.3);
+      border-radius: 6px;
+      padding: 0.05rem 0.5rem;
+      margin-right: 0.5rem;
+      vertical-align: 2px;
+    }
+
+    /* ---------- footer ---------- */
+    footer {
+      border-top: 1px solid var(--border-soft);
+      padding: 2.8rem 0;
+      color: var(--muted);
+      font-size: 0.89rem;
+    }
+    footer .container { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.8rem 2rem; }
+    footer a { color: var(--muted); }
+    footer a:hover { color: var(--text); text-decoration: none; }
+
+    @media (max-width: 860px) {
+      .container { padding: 0 1.1rem; }
+      .docs-layout { grid-template-columns: 1fr; gap: 1.6rem; padding-top: 2rem; }
+      .docs-content { min-width: 0; }
+      .docs-nav {
+        position: static;
+        flex-direction: row;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        gap: 0.4rem;
+        padding-bottom: 0.3rem;
+      }
+      .docs-nav .nav-caption { display: none; }
+      .docs-nav a { border-left: none; border: 1px solid var(--border); white-space: nowrap; flex-shrink: 0; }
+      .docs-nav a.active { border-color: rgba(74, 222, 128, 0.45); }
+      .nav-links { gap: 0.8rem; font-size: 0.86rem; }
+      .nav-links a:not(.nav-gh) { display: none; }
+      .nav-gh-label { display: none; }
+      .menu-toggle {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 34px;
+        height: 32px;
+        flex-direction: column;
+        gap: 4px;
+        color: var(--muted);
+        background: none;
+        border: 1px solid var(--border);
+        border-radius: 7px;
+        cursor: pointer;
+      }
+      .menu-toggle span { display: block; width: 14px; height: 1.6px; background: currentColor; border-radius: 1px; }
+      .menu-toggle:hover { border-color: var(--muted); color: var(--text); }
+      .mobile-menu {
+        position: absolute;
+        top: 58px;
+        left: 0;
+        right: 0;
+        background: var(--bg);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid var(--border-soft);
+        padding: 0.4rem 1.1rem 0.7rem;
+        flex-direction: column;
+      }
+      .mobile-menu.open { display: flex; }
+      .mobile-menu a {
+        display: block;
+        color: var(--muted);
+        font-size: 0.95rem;
+        padding: 0.6rem 0.2rem;
+        border-bottom: 1px solid var(--border-soft);
+      }
+      .mobile-menu a:last-child { border-bottom: none; }
+      .mobile-menu a:hover { color: var(--text); text-decoration: none; }
+      article h1 { font-size: 1.55rem; }
+      article h2 { font-size: 1.12rem; }
+      article code { word-break: break-all; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+    }
+
+    /* ---- changelog pages: folded older versions, version history, rendered notes ---- */
+    details.changelog-older > summary { cursor: pointer; list-style: none; }
+    details.changelog-older > summary::-webkit-details-marker { display: none; }
+    details.changelog-older > summary h2 { display: flex; align-items: baseline; flex-wrap: wrap; }
+    details.changelog-older > summary h2::before {
+      content: "▸"; color: var(--muted); font-size: 0.85rem; width: 1.1rem; flex: none;
+    }
+    details.changelog-older[open] > summary h2::before { content: "▾"; }
+    details.changelog-older > summary h2:hover .l-zh,
+    details.changelog-older > summary h2:hover .l-en { color: var(--text); }
+    .section-links { margin: -0.3rem 0 1rem; font-size: 0.84rem; color: var(--muted); }
+    .section-links a { color: var(--muted); }
+    .section-links a:hover { color: var(--blue); }
+    .fold-note { font-size: 0.86rem; color: var(--muted); margin: 1.5rem 0 0; }
+    .version-tag.rc { color: var(--yellow); background: rgba(251, 191, 36, 0.1); border-color: rgba(251, 191, 36, 0.35); }
+    .version-tag.nofrag { color: var(--muted); background: rgba(138, 148, 163, 0.08); border-color: rgba(138, 148, 163, 0.3); }
+    .crumbs { font-size: 0.86rem; color: var(--muted); margin-bottom: 1.2rem; }
+    table.versions { width: 100%; border-collapse: collapse; font-size: 0.92rem; margin: 1rem 0 2rem; }
+    table.versions th, table.versions td { text-align: left; vertical-align: top; padding: 0.5rem 0.6rem; border-bottom: 1px solid var(--border-soft); }
+    table.versions th { color: var(--muted); font-weight: 600; font-size: 0.84rem; }
+    table.versions td.date, table.versions th.date { white-space: nowrap; font-family: var(--mono); font-size: 0.84rem; color: var(--muted); }
+    table.versions tr.rc td { color: var(--muted); }
+    table.versions td.summary { color: #c4cdd9; }
+    table.versions tr.rc td.summary { color: var(--muted); }
+    .md h3 { font-size: 1.05rem; font-weight: 700; margin: 1.8rem 0 0.6rem; padding-top: 1rem; border-top: 1px solid var(--border-soft); }
+    .md h4 { font-size: 0.98rem; font-weight: 700; margin: 1.3rem 0 0.4rem; }
+    .md h5 { font-size: 0.94rem; font-weight: 700; margin: 1rem 0 0.3rem; }
+    .md p, .md li { color: #c4cdd9; }
+    .md ul, .md ol { margin: 0 0 1rem 1.3rem; }
+    .md li { margin: 0.35rem 0; }
+    .md table { width: 100%; border-collapse: collapse; font-size: 0.84rem; margin: 0.8rem 0 1.4rem; display: block; overflow-x: auto; }
+    .md th, .md td { text-align: left; padding: 0.3rem 0.5rem; border: 1px solid var(--border-soft); white-space: nowrap; }
+    .md th { color: var(--muted); font-weight: 600; }
+    .md blockquote { margin: 0.8rem 0 1rem; padding: 0.4rem 1rem; border-left: 3px solid var(--border); color: var(--muted); }
+    .src-note { font-size: 0.86rem; color: var(--muted); margin: -0.4rem 0 1.4rem; }
+
+  </style>
+
+</head>
+<body>
+
+<header>
+  <div class="container nav">
+    <a class="brand" href="/">
+      <span class="logo">π</span> Rpi
+    </a>
+    <nav class="nav-links">
+      <a href="/"><span class="l-zh">首页</span><span class="l-en">Home</span></a>
+      <a href="/#features"><span class="l-zh">特性</span><span class="l-en">Features</span></a>
+      <a href="/#quickstart"><span class="l-zh">快速开始</span><span class="l-en">Quickstart</span></a>
+      <a href="/extensions"><span class="l-zh">插件</span><span class="l-en">Extensions</span></a>
+      <a href="/docs"><span class="l-zh">文档</span><span class="l-en">Docs</span></a>
+      <a href="/changelog" class="active"><span class="l-zh">更新日志</span><span class="l-en">Changelog</span></a>
+      <button class="lang-toggle" id="lang-toggle" type="button" aria-label="Switch language">
+        <span class="l-zh">EN</span><span class="l-en">中文</span>
+      </button>
+      <a class="nav-gh" href="https://github.com/revpidev/rpi">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+        <span class="nav-gh-label">GitHub</span>
+      </a>
+      <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Menu"><span></span><span></span><span></span></button>
+    </nav>
+  </div>
+  <div class="mobile-menu" id="mobile-menu">
+    <a href="/"><span class="l-zh">首页</span><span class="l-en">Home</span></a>
+    <a href="/#features"><span class="l-zh">特性</span><span class="l-en">Features</span></a>
+    <a href="/#quickstart"><span class="l-zh">快速开始</span><span class="l-en">Quickstart</span></a>
+    <a href="/extensions"><span class="l-zh">插件</span><span class="l-en">Extensions</span></a>
+    <a href="/docs"><span class="l-zh">文档</span><span class="l-en">Docs</span></a>
+    <a href="/changelog"><span class="l-zh">更新日志</span><span class="l-en">Changelog</span></a>
+  </div>
+</header>
+<div class="container docs-layout">
+
+  <aside class="docs-nav" id="docs-nav">
+    <p class="nav-caption"><span class="l-zh">文档</span><span class="l-en">Docs</span></p>
+    <a href="/docs#/intro"><span class="l-zh">项目介绍</span><span class="l-en">Introduction</span></a>
+    <a href="/docs#/quickstart"><span class="l-zh">快速开始</span><span class="l-en">Quickstart</span></a>
+    <a href="/docs#/settings"><span class="l-zh">配置参考</span><span class="l-en">Configuration</span></a>
+    <a href="/changelog"><span class="l-zh">更新记录（正式版）</span><span class="l-en">Changelog (stable)</span></a>
+    <a href="/versions/" class="active"><span class="l-zh">完整版本历史（含 RC）</span><span class="l-en">Full version history (incl. RC)</span></a>
+    <a href="/docs#/extensions"><span class="l-zh">插件开发指南</span><span class="l-en">Plugin guide</span></a>
+  </aside>
+
+  <div class="docs-content">
+
+    <article>
+      <p class="crumbs"><a href="/versions/"><span class="l-zh">← 完整版本历史</span><span class="l-en">← Full version history</span></a> · <a href="/changelog"><span class="l-zh">更新记录</span><span class="l-en">Changelog</span></a></p>
+      <h1><span class="version-tag">0.1.9-rc.4</span><span class="l-zh">rc.3 + Windows 启动时自更新(候选版 2026-11-28)</span><span class="l-en">rc.3 + the Windows startup self-update (release candidate 2026-11-28)</span></h1>
+      <p>
+        <span class="l-zh">第四个 v0.1.9 候选版(预发布通道),新增 Windows 启动时自更新(ADR-0050);rc.1 的功能集、rc.2 与 rc.3 的修复不变,完整说明见下方各 RC 节与源码仓库 <code>changes/v0.1.9-rc.4.md</code>;stable 发布时折叠为 0.1.9。已安装用户运行 <code>rpi update --rc</code>(<code>rpi update --all --rc</code> 同时把七款锁步扩展更新到 <code>0.1.9-rc.4</code>);install.sh 不提供 RC。除本 RC 的 RC 端点与 profile 索引外,不改动 registry、schema、模型目录或 stable 版本端点。</span>
+        <span class="l-en">The fourth v0.1.9 release candidate (pre-release channel), adding the Windows startup self-update (ADR-0050); the rc.1 feature set and the rc.2 and rc.3 fixes are unchanged — see the RC sections below and <code>changes/v0.1.9-rc.4.md</code> in the source repository; it folds into 0.1.9 at stable-release time. Existing users run <code>rpi update --rc</code> (or <code>rpi update --all --rc</code> to also move the seven lockstep extensions to <code>0.1.9-rc.4</code>); install.sh does not serve RCs. Beyond this RC's RC endpoint and profile index, no registry, schema, model-catalog or stable version endpoint changes.</span>
+      </p>
+      <ul>
+        <li>
+          <span class="l-zh"><b>Windows:更新在下次启动时生效</b>:Windows 不能替换运行中的程序,此前 <code>rpi update --self</code> 只打印手动步骤并以 1 退出。现在它把发布包下载并校验到 <code>rpi.exe</code> 旁的 <code>.update\staging\</code>,写出 <code>pending.json</code>,输出「Downloaded rpi &lt;version&gt;. It takes effect the next time rpi starts.」并返回 0(<code>--all</code> 时同批扩展一并暂存)。下次启动在参数分发与扩展加载之前取得 OS 级排他锁,重验每个暂存文件,用一个带 journal 的事务依次换入扩展、指针、可执行文件(两次相邻改名,运行中的旧映像停在 <code>rpi.exe.old-&lt;version&gt;</code>)与安装清单;随后旧进程用原始命令行启动新的 <code>rpi.exe</code> 并等待它——shell 提示符(cmd、PowerShell、Windows Terminal、VS Code)在 rpi 退出后才返回,退出码透传,Ctrl+C 只交给新实例,新实例位于 kill-on-close job 中。在等待首启确认的更新之上再执行 <code>rpi update</code>,输出已下载等待首启确认并返回 0。</span>
+          <span class="l-en"><b>Windows: an update takes effect at the next start</b>: a running program cannot be replaced on Windows, so <code>rpi update --self</code> used to print manual steps and exit 1. It now downloads and verifies the release into <code>.update\staging\</code> next to <code>rpi.exe</code>, writes <code>pending.json</code> and prints <code>Downloaded rpi &lt;version&gt;. It takes effect the next time rpi starts.</code> (exit 0; with <code>--all</code> the extensions of the same batch are staged with it). The next start — before argument dispatch and before any extension loads — takes an OS-level exclusive lock, re-verifies every staged file and swaps the extensions, their pointers, the executable (two back-to-back renames: the running image is parked as <code>rpi.exe.old-&lt;version&gt;</code>) and the install manifest in one journaled transaction; the old process then starts the new <code>rpi.exe</code> with the original command line and waits for it, so the shell prompt (cmd, PowerShell, Windows Terminal, VS Code) returns only when rpi exits, the exit code passes through and Ctrl+C reaches the new instance only; the new instance sits in a kill-on-close job. <code>rpi update</code> on top of an update that already waits for its first start says so and exits 0.</span>
+        </li>
+        <li>
+          <span class="l-zh"><b>首启确认与自动回滚</b>:新版本在已知良好的时点确认自己(<code>--help</code>、<code>--version</code>、参数错误、以 0 退出的一次性命令、TUI 主循环与 <code>rpc</code> 模式;<code>--mode json</code> 以成功退出确认)。在此之前终止(崩溃或被结束)时,恢复旧的可执行文件、扩展指针与安装清单,把失败的版本写入禁用清单并提示「The update to rpi &lt;new&gt; failed and was rolled back to rpi &lt;old&gt;」;<code>rpi update --self --version &lt;版本&gt; --force</code> 才能再次暂存该版本(不带 <code>--version</code> 的 <code>rpi update --self --force</code> 跟随通道最新版)。每个事件写入 <code>%LOCALAPPDATA%\rpi\logs\update.log</code>(1 MiB 轮转)。<b>扩展分代目录</b>:<code>rpi install</code>、<code>rpi update --extensions</code> 与安装器把插件放到 <code>&lt;extensions&gt;\&lt;name&gt;\&lt;version&gt;\</code> 并原子翻转 <code>current.json</code> 指针,不再替换运行中实例可能已加载的文件;旧版本写入的扁平布局照常加载,<code>/reload</code> 保持在实例启动时的代,<code>rpi remove</code> 让整个容器退役,每个运行中的 rpi 进程登记 pin,在用的代不会被删除;安装器只对能读取该布局的版本(<code>0.1.9-rc.4</code> 起)写入新布局,并在 <code>rpi.exe</code> 缺失而存在 <code>rpi.exe.old-*</code> 时先恢复再安装。<b>启动清理与提示</b>:每次启动删除不再被任何运行中实例使用的旧版本文件,并在交互模式的启动通知中提示一次「Updated rpi &lt;old&gt; → &lt;new&gt;」(以及旧版本已清理,或其他运行中的实例仍在使用),旧文件仍被占用或无法删除时给出警告;非交互模式只写 stderr。<code>rpi update --cleanup</code> 重试清理(无残留返回 0,否则 1);<code>rpi self-uninstall</code> 在其他 rpi 实例仍在使用该安装时拒绝执行并列出更新遗留物。Linux 与 macOS 无变化。</span>
+          <span class="l-en"><b>First-start confirmation and automatic rollback</b>: the new version confirms itself at known-good points (<code>--help</code>, <code>--version</code>, an argument error, a one-shot command that exits 0, the TUI main loop and the <code>rpc</code> mode; a <code>--mode json</code> run confirms through its successful exit). If it terminates before that (a crash, a kill), the previous executable, extension pointers and install manifest are restored, the failed version is written to the block list and rpi says <code>The update to rpi &lt;new&gt; failed and was rolled back to rpi &lt;old&gt;</code>; <code>rpi update --self --version &lt;version&gt; --force</code> stages that blocked version again (a plain <code>rpi update --self --force</code> follows the channel's latest). Every event goes to <code>%LOCALAPPDATA%\rpi\logs\update.log</code> (rotated at 1 MiB). <b>Versioned extension directories</b>: <code>rpi install</code>, <code>rpi update --extensions</code> and the installer place a package under <code>&lt;extensions&gt;\&lt;name&gt;\&lt;version&gt;\</code> and flip an atomically written <code>current.json</code> pointer instead of replacing files a running instance may have loaded; layouts written by earlier versions keep loading, <code>/reload</code> stays on the generation the instance started with, <code>rpi remove</code> retires the whole container, and each running rpi process registers a pin so a generation in use is never deleted; the installer writes the new layout only for versions that read it (<code>0.1.9-rc.4</code> and later) and repairs a missing <code>rpi.exe</code> before installing when a parked <code>rpi.exe.old-*</code> exists. <b>Startup cleanup and notices</b>: every start removes old-version files that no running instance uses any more and, in the interactive startup notice, says <code>Updated rpi &lt;old&gt; → &lt;new&gt;</code> once (and whether the previous version was already removed or other running instances still use it), or warns while old files are still in use or could not be deleted; non-interactive runs write those warnings to stderr only. <code>rpi update --cleanup</code> retries the cleanup (exit 0 when nothing remains, 1 otherwise); <code>rpi self-uninstall</code> refuses while other rpi instances use the installation and lists the update leftovers. Nothing changes on Linux and macOS.</span>
+        </li>
+        <li>
+          <span class="l-zh"><b>验证请求</b>:本 RC 的 Windows 运行期行为是在没有 Windows 机器的条件下开发的——状态机、journal、回滚、pins、清理与指针逻辑在 Linux 上以逐步故障注入做了单元测试,两套 PowerShell 安装器测试在 Linux pwsh 7 上通过,<code>#[cfg(windows)]</code> 代码对 <code>x86_64-pc-windows-gnu</code> 交叉编译与 lint 通过;下列各项尚未在 Windows 上执行,均为请求:先关闭 rpi 用 <code>install.ps1</code> 从 rc.3 装到 rc.4(旧版本没有暂存代码,其 <code>rpi update --self</code> 仍以手动步骤结束),确认 <code>extensions\&lt;name&gt;\current.json</code> 指向 rc.4 且插件照常加载;之后从 rc.4 运行 <code>rpi update --self --rc</code> 升到更新的版本(期望「Downloaded rpi &lt;version&gt;. …」与返回 0,<code>rpi.exe</code> 不变),再分别从 cmd、PowerShell、Windows Terminal 与 VS Code 终端启动 rpi——新版本启动、提示符只在 rpi 退出后返回、退出码透传、Ctrl+C 只到达新实例;另开一个窗口保持 rc.4 运行时执行 <code>rpi update --all --rc</code> 并再启动一个 rpi(双实例共存,旧实例退出后 <code>rpi.exe.old-&lt;old&gt;</code> 在下次启动消失);在 TUI 起来之前结束最新的 <code>rpi.exe</code>(跳板的子进程)以验证自动回滚、禁用清单与 <code>--force</code> 再次暂存,并确认 <code>rpi --version</code>、<code>--help</code>、错误参数、失败的一次性命令、首启期间 Ctrl+C 与取消的 <code>rpi --resume</code> 不触发回滚;<code>rpi update --cleanup</code> 的退出码。低于 rc.4 的运行实例不写 pin,更新扩展前请先关闭它们。rc.3 及更早的请求仍然开放。</span>
+          <span class="l-en"><b>Verification requests</b>: this RC's Windows runtime behavior was developed without a Windows machine — the state machine, journal, rollback, pins, cleanup and pointer logic are unit-tested on Linux with per-step fault injection, both PowerShell installer suites pass on Linux pwsh 7, and the <code>#[cfg(windows)]</code> code cross-compiles and lints for <code>x86_64-pc-windows-gnu</code>; none of the following has been executed on Windows yet, every item is a request: with rpi closed, upgrade from rc.3 to rc.4 with <code>install.ps1</code> (the older version has no staging code, so its <code>rpi update --self</code> still ends with the manual steps) and check that <code>extensions\&lt;name&gt;\current.json</code> names rc.4 and the plugins load; then from rc.4 run <code>rpi update --self --rc</code> to a newer release (expect <code>Downloaded rpi &lt;version&gt;. …</code> and exit 0, <code>rpi.exe</code> unchanged), then start rpi from cmd, PowerShell, Windows Terminal and the VS Code terminal — the new version comes up, the prompt returns only when rpi exits, the exit code passes through, Ctrl+C reaches the new instance only; with the rc.4 instance still open in another window run <code>rpi update --all --rc</code> and start a second rpi (both instances coexist; <code>rpi.exe.old-&lt;old&gt;</code> disappears at the first start after the old one exited); end the newest <code>rpi.exe</code> (the trampoline's child) before the TUI is up to exercise the automatic rollback, the block list and <code>--force</code>, and confirm that <code>rpi --version</code>, <code>--help</code>, a mistyped command, a failing one-shot command, Ctrl+C during the first start and a cancelled <code>rpi --resume</code> do not roll back; the exit codes of <code>rpi update --cleanup</code>. Instances older than rc.4 write no pins: close them before updating extensions. The rc.3 and earlier requests remain open.</span>
+        </li>
+      </ul>
+      <h2><span class="l-zh">完整说明</span><span class="l-en">Complete notes</span> <span class="muted">— <code>changes/v0.1.9-rc.4.md</code></span></h2>
+      <p class="src-note"><span class="l-zh">以下为源码仓库 <code>changes/v0.1.9-rc.4.md</code>(tag <code>v0.1.9-rc.4</code>)的全文,英文,是该版本 GitHub Release 正文的来源;在 <a href="https://github.com/revpidev/rpi/blob/v0.1.9-rc.4/changes/v0.1.9-rc.4.md">GitHub 上查看原文</a>。</span><span class="l-en">The full text of <code>changes/v0.1.9-rc.4.md</code> at tag <code>v0.1.9-rc.4</code> — the source of that version's GitHub Release notes; <a href="https://github.com/revpidev/rpi/blob/v0.1.9-rc.4/changes/v0.1.9-rc.4.md">read it on GitHub</a>.</span></p>
+      <div class="md">
+<p><strong>Pre-release (pre-release channel)</strong>: the fourth candidate for the <code>0.1.9</code> stable release, adding the Windows startup self-update (ADR-0050). The rc.1 feature set (upstream parity to Pi v1.5.2, the streaming-performance and Linux-memory main line, the statusline <code>estimate</code> calculation mode, the provider/MCP/coding-agent increments and the <code>rpi-subagents</code> / <code>rpi-smart-fetch</code> rebase), the rc.2 fix and the rc.3 fix are unchanged — see <code>changes/v0.1.9-rc.1.md</code>, <code>changes/v0.1.9-rc.2.md</code>, <code>changes/v0.1.9-rc.3.md</code> and <code>changes/v0.1.9.md</code>; at stable-release time this file&#x27;s entries fold into <code>changes/v0.1.9.md</code>. Install: existing rpi users run <code>rpi update --rc</code> (or <code>rpi update --all --rc</code> to also move the seven lockstep extensions to <code>0.1.9-rc.4</code>); install.sh does not serve RCs (<code>releases/latest</code> stays stable at <code>0.1.8</code>). This RC does not change any registry, schema, model-catalog or version endpoint beyond the RC endpoint and the profile index of this RC (ADR-0042: assets before endpoints).</p>
+<h3>New in this RC</h3>
+<ul>
+<li>
+<strong>Windows: <code>rpi update</code> takes effect at the next start instead of stopping at manual steps</strong> (<code>rpi</code>, ADR-0050). A running program cannot be replaced on Windows, so until now <code>rpi update --self</code> printed instructions and exited 1. It now downloads and verifies the release into <code>.update\staging\</code> next to <code>rpi.exe</code>, writes <code>pending.json</code> and prints <code>Downloaded rpi &lt;version&gt;. It takes effect the next time rpi starts.</code> (exit 0); with <code>--all</code> the extensions of the same batch are staged with it. The next start — before argument dispatch and before any extension loads — takes an OS-level exclusive lock, re-verifies every staged file (sha256, and that the installation was not changed by a re-run of the installer in between), and swaps the extensions, their pointers, the executable (two back-to-back renames: the running image is parked as <code>rpi.exe.old-&lt;version&gt;</code>) and the install manifest in one journaled transaction whose undo data is persisted before the first change. The old process then starts the new <code>rpi.exe</code> with the original command line and waits for it, so the shell prompt (cmd, PowerShell, Windows Terminal, VS Code) returns only when rpi exits, the exit code passes through and Ctrl+C reaches the new instance only; the new instance sits in a kill-on-close job, so closing the terminal ends it too. <code>rpi update</code> on top of an update that already waits for its first start prints <code>rpi &lt;version&gt; is already downloaded and waits for its first start to be confirmed</code> and exits 0.
+</li>
+<li>
+<strong>First-start confirmation and automatic rollback</strong> (<code>rpi</code>): the new version confirms itself at known-good points (<code>--help</code>, <code>--version</code>, an argument error, a one-shot command that exits 0, the TUI main loop, the <code>rpc</code> mode (a <code>--mode json</code> run confirms through its successful exit)). If it terminates before that — a crash, a kill — the previous executable, extension pointers and install manifest are restored, the failed version is written to the block list and rpi says <code>The update to rpi &lt;new&gt; failed and was rolled back to rpi &lt;old&gt;</code>; <code>rpi update --self --version &lt;version&gt; --force</code> stages that blocked version again (a plain <code>rpi update --self --force</code> follows the channel&#x27;s latest). Every event goes to <code>%LOCALAPPDATA%\rpi\logs\update.log</code> (rotated at 1 MiB).
+</li>
+<li>
+<strong>Extensions install as versioned directories on Windows</strong> (<code>rpi</code>, <code>install.ps1</code>): <code>rpi install</code>, <code>rpi update --extensions</code> and the installer place a package under <code>&lt;extensions&gt;\&lt;name&gt;\&lt;version&gt;\</code> and flip an atomically written <code>current.json</code> pointer instead of replacing files a running instance may have loaded. Layouts written by earlier versions keep loading (<code>rpi list</code>, <code>rpi update --extensions</code> and the loader resolve both), <code>/reload</code> stays on the generation the instance started with, <code>rpi remove</code> retires the whole container, and each running rpi process registers a pin so a generation in use is never deleted. The installer only writes the new layout for versions that read it (<code>0.1.9-rc.4</code> and later) and repairs a missing <code>rpi.exe</code> before installing when a parked <code>rpi.exe.old-*</code> exists.
+</li>
+<li>
+<strong>Startup cleanup and notices</strong> (<code>rpi</code>): every start removes old-version files that no running instance uses any more and, in the interactive startup notice, says <code>Updated rpi &lt;old&gt; → &lt;new&gt;</code> once (and whether the previous version was already removed or other running instances still use it), or warns while old files are still in use or could not be deleted; non-interactive runs write those warnings to stderr only. <code>rpi update --cleanup</code> retries the cleanup (exit 0 when nothing remains, 1 otherwise); <code>rpi self-uninstall</code> refuses while other rpi instances use the installation and lists the update leftovers.
+</li>
+<li>
+Nothing changes on Linux and macOS: the startup path, the in-place self-update, the in-place extension replacement and <code>install.sh</code> are byte-for-byte the rc.3 behavior.
+</li>
+</ul>
+<h3>Breaking changes in this RC</h3>
+<p>None for Linux/macOS. On Windows the on-disk layout gains <code>.update\</code> state files, <code>rpi.exe.old-&lt;version&gt;</code> / <code>rpi.exe.bad-&lt;version&gt;</code> images, versioned extension directories with <code>current.json</code> pointers, <code>.pins\</code> registrations and <code>%LOCALAPPDATA%\rpi\logs\update.log</code>; the pre-<code>0.1.9-rc.4</code> flat extension layout stays readable. A <code>rpi</code> older than <code>0.1.9-rc.4</code> does not read the generational layout: after updating extensions on Windows, keep running <code>0.1.9-rc.4</code> or later (downgrading the host below it needs <code>rpi update --self --version &lt;old&gt;</code>, whose extensions then have to be reinstalled flat by that older version&#x27;s installer).</p>
+<h3>Verification requests (the point of this RC)</h3>
+<p>This RC&#x27;s Windows runtime behavior was developed without a Windows machine: the state machine, journal, rollback, pins, cleanup and pointer logic are unit-tested on Linux with per-step fault injection, both PowerShell installer suites run on Linux pwsh 7 and the <code>#[cfg(windows)]</code> code is cross-compiled and linted for <code>x86_64-pc-windows-gnu</code> (plus a small in-tree ZIP reader checked byte-for-byte against the published rc.3 Windows asset). None of the following has been executed on Windows yet — every item is a request:</p>
+<ul>
+<li>
+<strong>Getting to rc.4</strong>: an installed <code>0.1.9-rc.3</code> or older has no staging code, so its <code>rpi update --self</code> still prints the manual instructions — install <code>0.1.9-rc.4</code> with <code>install.ps1</code> (rpi closed) and check <code>%USERPROFILE%\.rpi\agent\extensions\&lt;name&gt;\current.json</code> names <code>0.1.9-rc.4</code> and that the plugins load.
+</li>
+<li>
+<strong>Update and switch-over</strong> (needs a release newer than the installed one: the stable <code>0.1.9</code> once published, or a later RC): run <code>rpi update --self --rc</code> (expect the <code>Downloaded rpi &lt;version&gt;. It takes effect the next time rpi starts.</code> line and exit 0, <code>rpi.exe</code> unchanged, <code>.update\pending.json</code> present), then start rpi from cmd, from PowerShell, from Windows Terminal and from the VS Code terminal: the new version must come up, <code>rpi --version</code> must print the new version afterwards, the prompt must return only when rpi exits, and the exit code must pass through (<code>rpi --version; echo %ERRORLEVEL%</code>). Ctrl+C must reach the new instance only. Then <code>rpi update --all --rc</code> for the extensions: after the next start, <code>%USERPROFILE%\.rpi\agent\extensions\&lt;name&gt;\current.json</code> must name the new version and the plugins must load. <code>rpi update --all</code> while rpi is already current applies the extension updates right away.
+</li>
+<li>
+<strong>Two instances</strong>: with one rpi (<code>0.1.9-rc.4</code> or later) still open in another window, run <code>rpi update --all --rc</code> and start a second rpi: the second runs the new version with the new extension generation, the first keeps running undisturbed and switches over after it restarts; while it is open, the second instance&#x27;s startup shows <code>1 other running rpi instance is still on rpi &lt;old&gt;</code> on the first-start notice and then the in-use warning on later starts, and <code>rpi.exe.old-&lt;old&gt;</code> disappears at the first start after the old instance has exited. Instances older than <code>0.1.9-rc.4</code> write no pins: close them before updating extensions.
+</li>
+<li>
+<strong>Rollback</strong>: after staging an update (from the newer installed version to a yet newer one, or with <code>rpi update --self --version &lt;installed&gt; --force</code> to re-stage the current version), start rpi and end the <em>new</em> process (Task Manager → end the newest <code>rpi.exe</code>, the child — not the trampoline) before the TUI is up: rpi must report <code>The update to rpi &lt;new&gt; failed and was rolled back to rpi &lt;old&gt;</code> (for the same-version re-stage <code>&lt;new&gt;</code> and <code>&lt;old&gt;</code> are the same version), restart on the previous image, <code>rpi --version</code> must print it, and <code>rpi update --self --version &lt;blocked version&gt;</code> (or, for a cross-version rollback, a plain <code>rpi update --self</code> when the channel&#x27;s latest is the blocked version) must refuse with the block-list message until <code>--force</code> is added. Counter-cases that must not roll back: <code>rpi --version</code> / <code>rpi --help</code> / a mistyped command as the first start, a one-shot command that fails, Ctrl+C during the first start, <code>rpi --resume</code> with the picker cancelled.
+</li>
+<li>
+<strong>Cleanup</strong>: <code>rpi update --cleanup</code> exits 0 with <code>Nothing left to clean up</code> on a settled installation and 1 while an old instance keeps files in use; <code>rpi self-uninstall</code> refuses while another rpi is open.
+</li>
+<li>
+<strong>Installer</strong>: <code>install.ps1</code> on a machine with <code>0.1.9-rc.3</code> installed (rpi closed) upgrades to rc.4 with the generational plugin layout (<code>extensions\rpi-todo\0.1.9-rc.4\</code> and <code>current.json</code>); re-running it with <code>rpi.exe</code> renamed away but a <code>rpi.exe.old-*</code> present prints <code>restored the parked executable ...</code> and installs.
+</li>
+<li>
+The earlier verification requests remain open: from rc.3, <code>edit</code> on CJK text in fullscreen and regular mode; from rc.2, fullscreen mode over a restored session; from rc.1, the BREAKING surfaces on real providers, the performance main line on real hardware and the plugin line.
+</li>
+<li>
+<code>scripts\windows-update-verify.ps1</code> (<code>-List</code> prints this matrix with its phases) drives the automatable steps and asserts the on-disk state of each phase.
+</li>
+</ul>
+<p>Known limits (design §11.7): shutting Windows down before the new version confirmed its first start counts as that crash (rollback, block list); a crash after the confirmation is not rolled back — the previous image stays as <code>rpi.exe.old-&lt;version&gt;</code> until the next normal exit, and <code>install.ps1</code> or a manual rename restores it; targets older than <code>0.1.9-rc.4</code> switch without the first-start check; subagent children spawned by an instance that predates the update run the new version; if rpi dies exactly between its two renames, <code>rpi.exe</code> is missing until <code>install.ps1</code> or a manual rename restores it.</p>
+<p>Known boundary: the RC endpoint (<code>https://revpi.dev/api/latest-rc-version.json</code>) and the <code>0.1.9-rc.4</code> profile index go live only after the Release assets are in place; the stable endpoint (<code>latest-version</code>), the schema/model-catalog files and the extension registry entries for stable stay at their current values. The rc.4 source — after the independent review rounds and their remediations — passed the local Linux gates before tagging — <code>cargo fmt --check</code>, <code>cargo clippy --workspace --all-targets -- -D warnings</code>, <code>cargo check --workspace --all-targets --locked</code> on the stable toolchain (rustc 1.98.1) and on 1.95.0, <code>cargo test --workspace</code> (253 result lines, 9606 passed, 0 failed, 9 ignored), the <code>install.sh</code> suite (275 checks) and the PowerShell installer suites on Linux pwsh 7 (253 and 69 checks) — and its <code>#[cfg(windows)]</code> code cross-compiles and lints cleanly for <code>x86_64-pc-windows-gnu</code> (rpi and every workspace crate except <code>rpi-ext-smart-fetch</code>, whose BoringSSL build does not cross-compile, and <code>rpi-durable</code>, which does not compile on Windows at all); the new manually dispatched <code>windows-tests</code> workflow (format, clippy, check, the update tests, the Windows-only probes and both PowerShell installer suites under PowerShell 7 and Windows PowerShell 5.1) has not been run on a Windows runner yet, and neither has the Windows matrix above.</p>
+      </div>
+
+    </article>
+
+  </div>
+</div>
+
+
+<footer>
+  <div class="container">
+    <div>
+      <strong style="color: var(--text)">Rpi</strong> ·
+      <span class="l-zh">用 Rust 编写的终端 AI 编程助手</span>
+      <span class="l-en">a terminal AI coding assistant written in Rust</span>
+    </div>
+    <div>
+      <a href="https://github.com/revpidev/rpi">GitHub</a> ·
+      <a href="/"><span class="l-zh">首页</span><span class="l-en">Home</span></a> ·
+      <span>MIT License</span> ·
+      <span class="l-zh">致谢上游 </span><span class="l-en">Thanks to upstream </span><a href="https://github.com/earendil-works/pi">earendil-works/pi</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // 语言切换
+  (function () {
+    function updateTitle() {
+      var en = document.documentElement.dataset.lang === "en";
+      document.title = en ? "v0.1.9-rc.4 — Changelog — Rpi Docs" : "v0.1.9-rc.4 — 更新记录 — Rpi 文档";
+    }
+    function setLang(l) {
+      document.documentElement.dataset.lang = l;
+      document.documentElement.lang = (l === "zh") ? "zh-CN" : "en";
+      try { localStorage.setItem("rpi-lang", l); } catch (e) {}
+      updateTitle();
+    }
+    window.__setLang = setLang;
+    document.getElementById("lang-toggle").addEventListener("click", function () {
+      setLang(document.documentElement.dataset.lang === "zh" ? "en" : "zh");
+    });
+    updateTitle();
+  })();
+
+  // 移动端汉堡菜单
+  (function () {
+    var btn = document.getElementById("menu-toggle");
+    var menu = document.getElementById("mobile-menu");
+    if (!btn || !menu) { return; }
+    btn.addEventListener("click", function () { menu.classList.toggle("open"); });
+    menu.addEventListener("click", function (e) {
+      if (e.target.closest && e.target.closest("a")) { menu.classList.remove("open"); }
+    });
+  })();
+</script>
+</body>
+</html>

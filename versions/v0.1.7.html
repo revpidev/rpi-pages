@@ -1,0 +1,737 @@
+<!doctype html>
+<html lang="zh-CN" data-lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <title>v0.1.7 — 更新记录 — Rpi 文档</title>
+  <meta name="description" content="Rpi v0.1.7 的变更记录(2026-10-19)。">
+  <script>
+    (function () {
+      var l;
+      try { l = localStorage.getItem("rpi-lang"); } catch (e) {}
+      if (!l) { l = ((navigator.language || "").toLowerCase().indexOf("zh") === 0) ? "zh" : "en"; }
+      document.documentElement.dataset.lang = l;
+      document.documentElement.lang = (l === "zh") ? "zh-CN" : "en";
+    })();
+  </script>
+  <style>
+    :root {
+      --bg: #0b0e14;
+      --bg-soft: #11151d;
+      --bg-code: #080b10;
+      --border: #212833;
+      --border-soft: #1a212c;
+      --text: #e8eef6;
+      --muted: #8a94a3;
+      --green: #4ade80;
+      --green-deep: #22c55e;
+      --blue: #60a5fa;
+      --yellow: #fbbf24;
+      --purple: #c084fc;
+      --mono: ui-monospace, "SF Mono", "Cascadia Code", "JetBrains Mono", Menlo, Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+    }
+    ::selection { background: rgba(74, 222, 128, 0.25); }
+    a { color: var(--blue); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    code {
+      font-family: var(--mono);
+      font-size: 0.88em;
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 0.12em 0.4em;
+    }
+    .container { max-width: 1060px; margin: 0 auto; padding: 0 1.5rem; }
+
+    /* ---------- i18n ---------- */
+    html[data-lang="zh"] .l-en { display: none !important; }
+    html[data-lang="en"] .l-zh { display: none !important; }
+
+    /* ---------- nav ---------- */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(11, 14, 20, 0.88);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-soft);
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 58px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-weight: 700;
+      font-size: 1.08rem;
+      color: var(--text);
+      letter-spacing: -0.01em;
+    }
+    .brand:hover { text-decoration: none; }
+    .brand .logo {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: var(--green);
+      color: #0b0e14;
+      font-family: Georgia, "Times New Roman", serif;
+      font-style: italic;
+      font-weight: 700;
+      font-size: 1.15rem;
+      line-height: 1;
+      padding-bottom: 2px;
+    }
+    .nav-links { display: flex; align-items: center; gap: 1.5rem; font-size: 0.92rem; }
+    .nav-links a { color: var(--muted); }
+    .nav-links a:hover, .nav-links a.active { color: var(--text); text-decoration: none; }
+    .lang-toggle {
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      color: var(--muted);
+      background: none;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 0.3rem 0.7rem;
+      cursor: pointer;
+      transition: border-color 0.15s ease, color 0.15s ease;
+    }
+    .lang-toggle:hover { border-color: var(--muted); color: var(--text); }
+    .nav-gh {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      color: var(--text) !important;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 0.3rem 0.8rem;
+      transition: border-color 0.15s ease;
+    }
+    .nav-gh:hover { border-color: var(--muted); }
+    .nav-gh svg { width: 15px; height: 15px; fill: currentColor; }
+    .menu-toggle { display: none; }
+    .mobile-menu { display: none; }
+
+    /* ---------- docs layout ---------- */
+    .docs-layout {
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 3rem;
+      padding-top: 3rem;
+      padding-bottom: 4.5rem;
+    }
+    .docs-nav {
+      position: sticky;
+      top: 90px;
+      align-self: start;
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+    }
+    .docs-nav .nav-caption {
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 0.7rem;
+      padding-left: 0.8rem;
+    }
+    .docs-nav a {
+      display: block;
+      color: var(--muted);
+      font-size: 0.93rem;
+      padding: 0.42rem 0.8rem;
+      border-radius: 8px;
+      border-left: 2px solid transparent;
+      transition: color 0.15s ease, background 0.15s ease;
+    }
+    .docs-nav a:hover { color: var(--text); text-decoration: none; background: var(--bg-soft); }
+    .docs-nav a.active {
+      color: var(--green);
+      background: rgba(74, 222, 128, 0.08);
+      border-left-color: var(--green);
+    }
+
+    /* ---------- article ---------- */
+    article { max-width: 720px; }
+    article h1 {
+      font-size: 1.9rem;
+      font-weight: 750;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.6rem;
+    }
+    article h1 + .sub { color: var(--muted); margin-bottom: 2rem; }
+    article h2 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin: 2.2rem 0 0.7rem;
+      padding-top: 1.4rem;
+      border-top: 1px solid var(--border-soft);
+    }
+    article h2:first-of-type { border-top: none; padding-top: 0; }
+    article h3 { font-size: 1.02rem; font-weight: 700; margin: 1.4rem 0 0.5rem; }
+    article p { margin-bottom: 0.9rem; color: #c4cdd9; }
+    article ul, article ol { margin: 0 0 1rem 1.3rem; color: #c4cdd9; }
+    article li { margin: 0.35rem 0; }
+    article .muted { color: var(--muted); }
+    .version-tag {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      color: var(--green);
+      background: rgba(74, 222, 128, 0.1);
+      border: 1px solid rgba(74, 222, 128, 0.3);
+      border-radius: 6px;
+      padding: 0.05rem 0.5rem;
+      margin-right: 0.5rem;
+      vertical-align: 2px;
+    }
+
+    /* ---------- footer ---------- */
+    footer {
+      border-top: 1px solid var(--border-soft);
+      padding: 2.8rem 0;
+      color: var(--muted);
+      font-size: 0.89rem;
+    }
+    footer .container { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.8rem 2rem; }
+    footer a { color: var(--muted); }
+    footer a:hover { color: var(--text); text-decoration: none; }
+
+    @media (max-width: 860px) {
+      .container { padding: 0 1.1rem; }
+      .docs-layout { grid-template-columns: 1fr; gap: 1.6rem; padding-top: 2rem; }
+      .docs-content { min-width: 0; }
+      .docs-nav {
+        position: static;
+        flex-direction: row;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        gap: 0.4rem;
+        padding-bottom: 0.3rem;
+      }
+      .docs-nav .nav-caption { display: none; }
+      .docs-nav a { border-left: none; border: 1px solid var(--border); white-space: nowrap; flex-shrink: 0; }
+      .docs-nav a.active { border-color: rgba(74, 222, 128, 0.45); }
+      .nav-links { gap: 0.8rem; font-size: 0.86rem; }
+      .nav-links a:not(.nav-gh) { display: none; }
+      .nav-gh-label { display: none; }
+      .menu-toggle {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 34px;
+        height: 32px;
+        flex-direction: column;
+        gap: 4px;
+        color: var(--muted);
+        background: none;
+        border: 1px solid var(--border);
+        border-radius: 7px;
+        cursor: pointer;
+      }
+      .menu-toggle span { display: block; width: 14px; height: 1.6px; background: currentColor; border-radius: 1px; }
+      .menu-toggle:hover { border-color: var(--muted); color: var(--text); }
+      .mobile-menu {
+        position: absolute;
+        top: 58px;
+        left: 0;
+        right: 0;
+        background: var(--bg);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid var(--border-soft);
+        padding: 0.4rem 1.1rem 0.7rem;
+        flex-direction: column;
+      }
+      .mobile-menu.open { display: flex; }
+      .mobile-menu a {
+        display: block;
+        color: var(--muted);
+        font-size: 0.95rem;
+        padding: 0.6rem 0.2rem;
+        border-bottom: 1px solid var(--border-soft);
+      }
+      .mobile-menu a:last-child { border-bottom: none; }
+      .mobile-menu a:hover { color: var(--text); text-decoration: none; }
+      article h1 { font-size: 1.55rem; }
+      article h2 { font-size: 1.12rem; }
+      article code { word-break: break-all; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+    }
+
+    /* ---- changelog pages: folded older versions, version history, rendered notes ---- */
+    details.changelog-older > summary { cursor: pointer; list-style: none; }
+    details.changelog-older > summary::-webkit-details-marker { display: none; }
+    details.changelog-older > summary h2 { display: flex; align-items: baseline; flex-wrap: wrap; }
+    details.changelog-older > summary h2::before {
+      content: "▸"; color: var(--muted); font-size: 0.85rem; width: 1.1rem; flex: none;
+    }
+    details.changelog-older[open] > summary h2::before { content: "▾"; }
+    details.changelog-older > summary h2:hover .l-zh,
+    details.changelog-older > summary h2:hover .l-en { color: var(--text); }
+    .section-links { margin: -0.3rem 0 1rem; font-size: 0.84rem; color: var(--muted); }
+    .section-links a { color: var(--muted); }
+    .section-links a:hover { color: var(--blue); }
+    .fold-note { font-size: 0.86rem; color: var(--muted); margin: 1.5rem 0 0; }
+    .version-tag.rc { color: var(--yellow); background: rgba(251, 191, 36, 0.1); border-color: rgba(251, 191, 36, 0.35); }
+    .version-tag.nofrag { color: var(--muted); background: rgba(138, 148, 163, 0.08); border-color: rgba(138, 148, 163, 0.3); }
+    .crumbs { font-size: 0.86rem; color: var(--muted); margin-bottom: 1.2rem; }
+    table.versions { width: 100%; border-collapse: collapse; font-size: 0.92rem; margin: 1rem 0 2rem; }
+    table.versions th, table.versions td { text-align: left; vertical-align: top; padding: 0.5rem 0.6rem; border-bottom: 1px solid var(--border-soft); }
+    table.versions th { color: var(--muted); font-weight: 600; font-size: 0.84rem; }
+    table.versions td.date, table.versions th.date { white-space: nowrap; font-family: var(--mono); font-size: 0.84rem; color: var(--muted); }
+    table.versions tr.rc td { color: var(--muted); }
+    table.versions td.summary { color: #c4cdd9; }
+    table.versions tr.rc td.summary { color: var(--muted); }
+    .md h3 { font-size: 1.05rem; font-weight: 700; margin: 1.8rem 0 0.6rem; padding-top: 1rem; border-top: 1px solid var(--border-soft); }
+    .md h4 { font-size: 0.98rem; font-weight: 700; margin: 1.3rem 0 0.4rem; }
+    .md h5 { font-size: 0.94rem; font-weight: 700; margin: 1rem 0 0.3rem; }
+    .md p, .md li { color: #c4cdd9; }
+    .md ul, .md ol { margin: 0 0 1rem 1.3rem; }
+    .md li { margin: 0.35rem 0; }
+    .md table { width: 100%; border-collapse: collapse; font-size: 0.84rem; margin: 0.8rem 0 1.4rem; display: block; overflow-x: auto; }
+    .md th, .md td { text-align: left; padding: 0.3rem 0.5rem; border: 1px solid var(--border-soft); white-space: nowrap; }
+    .md th { color: var(--muted); font-weight: 600; }
+    .md blockquote { margin: 0.8rem 0 1rem; padding: 0.4rem 1rem; border-left: 3px solid var(--border); color: var(--muted); }
+    .src-note { font-size: 0.86rem; color: var(--muted); margin: -0.4rem 0 1.4rem; }
+
+  </style>
+
+</head>
+<body>
+
+<header>
+  <div class="container nav">
+    <a class="brand" href="/">
+      <span class="logo">π</span> Rpi
+    </a>
+    <nav class="nav-links">
+      <a href="/"><span class="l-zh">首页</span><span class="l-en">Home</span></a>
+      <a href="/#features"><span class="l-zh">特性</span><span class="l-en">Features</span></a>
+      <a href="/#quickstart"><span class="l-zh">快速开始</span><span class="l-en">Quickstart</span></a>
+      <a href="/extensions"><span class="l-zh">插件</span><span class="l-en">Extensions</span></a>
+      <a href="/docs"><span class="l-zh">文档</span><span class="l-en">Docs</span></a>
+      <a href="/changelog" class="active"><span class="l-zh">更新日志</span><span class="l-en">Changelog</span></a>
+      <button class="lang-toggle" id="lang-toggle" type="button" aria-label="Switch language">
+        <span class="l-zh">EN</span><span class="l-en">中文</span>
+      </button>
+      <a class="nav-gh" href="https://github.com/revpidev/rpi">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+        <span class="nav-gh-label">GitHub</span>
+      </a>
+      <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Menu"><span></span><span></span><span></span></button>
+    </nav>
+  </div>
+  <div class="mobile-menu" id="mobile-menu">
+    <a href="/"><span class="l-zh">首页</span><span class="l-en">Home</span></a>
+    <a href="/#features"><span class="l-zh">特性</span><span class="l-en">Features</span></a>
+    <a href="/#quickstart"><span class="l-zh">快速开始</span><span class="l-en">Quickstart</span></a>
+    <a href="/extensions"><span class="l-zh">插件</span><span class="l-en">Extensions</span></a>
+    <a href="/docs"><span class="l-zh">文档</span><span class="l-en">Docs</span></a>
+    <a href="/changelog"><span class="l-zh">更新日志</span><span class="l-en">Changelog</span></a>
+  </div>
+</header>
+<div class="container docs-layout">
+
+  <aside class="docs-nav" id="docs-nav">
+    <p class="nav-caption"><span class="l-zh">文档</span><span class="l-en">Docs</span></p>
+    <a href="/docs#/intro"><span class="l-zh">项目介绍</span><span class="l-en">Introduction</span></a>
+    <a href="/docs#/quickstart"><span class="l-zh">快速开始</span><span class="l-en">Quickstart</span></a>
+    <a href="/docs#/settings"><span class="l-zh">配置参考</span><span class="l-en">Configuration</span></a>
+    <a href="/changelog"><span class="l-zh">更新记录（正式版）</span><span class="l-en">Changelog (stable)</span></a>
+    <a href="/versions/" class="active"><span class="l-zh">完整版本历史（含 RC）</span><span class="l-en">Full version history (incl. RC)</span></a>
+    <a href="/docs#/extensions"><span class="l-zh">插件开发指南</span><span class="l-en">Plugin guide</span></a>
+  </aside>
+
+  <div class="docs-content">
+
+    <article>
+      <p class="crumbs"><a href="/versions/"><span class="l-zh">← 完整版本历史</span><span class="l-en">← Full version history</span></a> · <a href="/changelog"><span class="l-zh">更新记录</span><span class="l-en">Changelog</span></a></p>
+      <h1><span class="version-tag">0.1.7</span><span class="l-zh">上游追平 v1.1.0 + issue #57–#71 + durable 栈 + mcp-adapter 移除 + 安装器加固(2026-10-19)</span><span class="l-en">Upstream parity to v1.1.0 + issues #57&ndash;#71 + durable stack + mcp-adapter removal + installer hardening (2026-10-19)</span></h1>
+      <p>
+        <span class="l-zh">主线:行为金标准升级至 v1.1.0(abe508e1b,ADR-0036,含 v1.0.1–v1.1.0 增量);issue 线 #57–#71 十五条修复;mcp-adapter 移除(ADR-0037);durable 栈首次落地(rpi-durable:存储/运行时/工具链,experimental,默认 CLI 路径零变化);插件线:subagents v0.76.1 与 ask-user-question/todo rpiv-mono v2.13.8 重定基、usage footer 紧凑化、mcp-adapter 退役;安装器/卸载与模型目录同步加固。正式版经 rc.1…rc.3 三轮预发布验证。安装:老用户 rpi update(或 rpi update --all 同时升级七款锁步插件);新用户运行下方安装脚本。多处 Breaking,见下。</span>
+        <span class="l-en">Highlights: the behavioral gold standard moves to v1.1.0 (abe508e1b, ADR-0036; the v1.0.1&ndash;v1.1.0 windows folded in); the issue line #57&ndash;#71 (fifteen fixes); the mcp-adapter removal (ADR-0037); the first cut of the durable stack (rpi-durable: storage/runtime/tools, experimental, zero default-CLI change); plugin line: the subagents v0.76.1 and ask-user-question/todo rpiv-mono v2.13.8 rebases, the compact usage footer, and the mcp-adapter retirement; installer/uninstall and model-catalog hardening. The stable release went through three RC rounds (rc.1&hellip;rc.3). Install: existing users run rpi update (or rpi update --all to also update the seven lockstep extensions); new users run the install script below. Several breaking changes &mdash; see below.</span>
+      </p>
+      <ul>
+        <li>
+          <span class="l-zh"><b>Providers、认证与目录</b>:<b>Breaking</b>——Azure provider id 改名 azure(原 azure-openai-responses;api id 与 AZURE_OPENAI_* 环境变量不变),旧键诊断报错并给出文件与键位(绝不改写/不别名),旧会话照上游回退;Azure Foundry Chat Completions 与 Responses 双面;OpenAI Decisions 分类器(openai/gpt-6-luna,choice/score/bool 结构化问题、可选图片);samplingParamsByThinkingLevel;Anthropic inline tools;Bedrock/Cloudflare/Radius/Codex 修复族与 server_busy、"at capacity"、HTTP-2 pending stream 重试。内置目录刷新至 2026-10-19 快照(42 providers / 1644→1731 模型:chat 1551→1622、image 61→63、classifier 32→46):Gemini 4 Argon、Cloudflare AI Gateway 的 Claude Haiku 5.5、DeepSeek V4.1 Flash 1017、Muse Wonder / Muse Spark Open、Vercel AI Gateway batch 线;Xiaomi 的 mimo-v2.5 族退役、默认模型改为 mimo-v2.6-pro,opencode-go 新增 google-generative-ai 分发。</span>
+          <span class="l-en"><b>Providers, auth &amp; catalog</b>: <b>breaking</b> &mdash; the Azure provider id is now azure (from azure-openai-responses; the api id and AZURE_OPENAI_* env vars are unchanged), with a diagnostic that names the file and key position (never rewritten or aliased) and the upstream session fallback; Azure Foundry Chat Completions alongside the Responses API; the OpenAI Decisions classifier (openai/gpt-6-luna, structured choice/score/bool questions, optional images); samplingParamsByThinkingLevel; Anthropic inline tools; the Bedrock/Cloudflare/Radius/Codex fix family and retried server_busy / "at capacity" / HTTP-2 pending-stream failures. The built-in catalog is refreshed to the 2026-10-19 snapshot (42 providers / 1644&rarr;1731 models: chat 1551&rarr;1622, image 61&rarr;63, classifier 32&rarr;46): Gemini 4 Argon, Claude Haiku 5.5 on Cloudflare AI Gateway, DeepSeek V4.1 Flash 1017, Muse Wonder / Muse Spark Open, the Vercel AI Gateway batch line; Xiaomi's mimo-v2.5 family retires with mimo-v2.6-pro as the default, and opencode-go gains google-generative-ai dispatch.</span>
+        </li>
+        <li>
+          <span class="l-zh"><b>工具与 CLI</b>:<b>Breaking</b>——--tools 接受 * 模式与 +name/-name 调整,且不再移除 MCP 工具,除非条目以 mcp__ 开头(用 --no-mcp 或 --exclude-tools 'mcp__*' 移除;空列表/--no-tools 全移);--models 空条目不再匹配所有模型;上下文估算改为 3.5 字符/token;隐藏工具不再进入系统提示词规则与 skills 提示。</span>
+          <span class="l-en"><b>Tools &amp; CLI</b>: <b>breaking</b> &mdash; --tools accepts * patterns and +name/-name adjustments and no longer removes MCP tools unless one of its entries starts with mcp__ (use --no-mcp or --exclude-tools 'mcp__*' to drop them; an empty list or --no-tools removes everything); --models empty entries no longer match every model; context estimates use 3.5 characters per token; hidden tools stay out of the system prompt rules and the skills hint.</span>
+        </li>
+        <li>
+          <span class="l-zh"><b>扩展 API</b>(additive):pi.registerToolRenderer()(含续接会话的 MCP resolver)、渲染上下文 durationMs/outputPad、tool_execution_end.durationMs、agent_settled.aborted、ToolLoadout.getPromptGuidelines();rpiAbi 维持 1、事件表 42 项不变,版本级 ABI bump 记录于 extension-abi.md §8.4。</span>
+          <span class="l-en"><b>Extension API</b> (additive): pi.registerToolRenderer() (including an MCP resolver for resumed sessions), render-context durationMs/outputPad, tool_execution_end.durationMs, agent_settled.aborted, and ToolLoadout.getPromptGuidelines(); rpiAbi stays 1, the event table is unchanged, and the version-level ABI bump is recorded in extension-abi.md &sect;8.4.</span>
+        </li>
+        <li>
+          <span class="l-zh"><b>TUI</b>:OSC 7501 程序状态(working/blocked/done/error/idle,RPI_PROGRAM_STATUS 覆盖);outputPad 覆盖所有 transcript 块;<b>Breaking</b>——Home/End 归编辑器,Ctrl+Home/Ctrl+End 走 transcript;Kitty/WezTerm/Herdr/Termux 修复族与全屏选区清除;!! 头部 dim 与 Took 时长恢复。</span>
+          <span class="l-en"><b>TUI</b>: program status over OSC 7501 (working/blocked/done/error/idle, RPI_PROGRAM_STATUS override); outputPad applies to every transcript block; <b>breaking</b> &mdash; Home/End belong to the editor while Ctrl+Home/Ctrl+End drive the transcript; the Kitty/WezTerm/Herdr/Termux fix family and the fullscreen selection reset; the !! header dim and restored Took durations.</span>
+        </li>
+        <li>
+          <span class="l-zh"><b>codemode 与内建 MCP</b>:内建冻结与 16M 字符/10 万项输出限额、image() 落盘、read() 图像块、查询辅助标注 async;项目 mcp.json override、CIMD(Client ID Metadata Document)、sign-in 可取消与 15s 超时、连接中的服务器不再阻塞 /mcp 管理器、--no-mcp 消费面。</span>
+          <span class="l-en"><b>Codemode &amp; built-in MCP</b>: frozen built-ins with 16M-character / 100000-item output limits, saved image() files, read() image blocks, and async-annotated lookup helpers; project mcp.json overrides, CIMD (Client ID Metadata Documents), cancellable sign-ins with 15-second timeouts, a /mcp manager that stays responsive while servers connect, and the --no-mcp surface.</span>
+        </li>
+        <li>
+          <span class="l-zh"><b>issue 线 #57–#71</b>(十五条):#57 cache 未命中提示、#58 markdown.codeBlockIndent、#67 Anthropic 订阅额外用量警告、#68 启动 What's New;#60 /tree 分支摘要与 label、#63 交互命令五缺口、#64 会话选择器删除链;#59 设置即时生效五臂、#62 autocomplete 四缺口;#65 tmux 键盘检查、#66 剪贴板粘贴三段链、#69 平台 native helpers;#61 flushCompactionQueue willRetry、#70 ADR-0007 扩展 API 五缺口、#71 诊断/主题定时器等杂项四条。</span>
+          <span class="l-en"><b>Issue line #57&ndash;#71</b> (fifteen): #57 cache-miss notices, #58 markdown.codeBlockIndent, #67 the Anthropic subscription extra-usage warning, #68 the startup What's New notice; #60 /tree branch summarization and labels, #63 the interactive command-surface gaps, #64 the session-picker deletion chain; #59 live settings toggles, #62 the autocomplete gaps (git scope, conflict diagnostics, /login completions, fd); #65 the tmux keyboard check, #66 the clipboard paste chain, #69 the platform native helpers; #61 flushCompactionQueue willRetry, #70 the ADR-0007 extension-API gaps, and #71 the diagnostics/theme/timer fixes.</span>
+        </li>
+        <li>
+          <span class="l-zh"><b>durable 栈</b>(rpi-durable,experimental):存储栈(async SQLite facade、Memory/JSONL/SQLite 三后端、24 用例 conformance 套件)、运行时核心(事务/分支/document/每会话 agent/submissions/scheduler/task graph)、工具链(本地 ExecutionEnv + read/write/edit/bash/powershell)。不在默认 CLI 路径(crates/rpi 不依赖之,无命令、无宿主会话代码改动);API 在版本间随时变化。</span>
+          <span class="l-en"><b>Durable stack</b> (rpi-durable, experimental): the storage stack (async SQLite facade, Memory/JSONL/SQLite backends, the ported 24-case conformance suite), the runtime core (transactions, forks, documents, per-conversation agents, submissions/scheduler/task graph) and the tool chain (local ExecutionEnv + read/write/edit/bash/powershell). Off the default CLI path (crates/rpi does not depend on it; no command or host session code is touched); the API changes without notice between releases.</span>
+        </li>
+        <li>
+          <span class="l-zh"><b>插件线(七插件锁步)</b>:rpi-subagents 重定基 pi-subagents v0.76.1(child 边界指令跟随基座 prompt、超时/出错返回 partial output、settings 原子写与跨会话租约、多行 agent 描述);rpi-ask-user-question/rpi-todo 重定基 rpiv-mono v2.13.8(内联问卷、RPC 回复与 unanswered、多选自定义文本、saved note、todo 快照持久化);rpi-usage footer 紧凑化(5h 39%(~48m) / 7d 31%(~3d22h));<b>Breaking</b>——rpi-mcp-adapter 移除:rpi install 404、update 链消失、已装实例仍可加载但启动/更新提示 rpi remove rpi-mcp-adapter,替代 = 内建 builtin:mcp(布局不变)。</span>
+          <span class="l-en"><b>Plugin line (seven-plugin lockstep)</b>: rpi-subagents rebased to pi-subagents v0.76.1 (child boundary instructions follow the base prompt, partial child output on timeout/error, atomic settings writes with a cross-session lease, multiline agent descriptions); rpi-ask-user-question/rpi-todo rebased to rpiv-mono v2.13.8 (inline questionnaire, typed RPC replies with unanswered, multi-select custom text, saved notes, todo snapshot persistence); the compact rpi-usage footer (5h 39%(~48m) / 7d 31%(~3d22h)); <b>breaking</b> &mdash; rpi-mcp-adapter removed: rpi install 404s, the update chain is gone, installed copies still load but startup/update recommend rpi remove rpi-mcp-adapter, and the replacement is the built-in builtin:mcp over the unchanged layout.</span>
+        </li>
+        <li>
+          <span class="l-zh"><b>安装器/卸载加固</b>:install.sh 原位改写 <code># rpi</code> 块(软链 dotfile 与文件模式/属主保留),幂等 <code>case ":$PATH:"</code> 守卫,显式 shell 检测(fish/zsh/bash/POSIX;不支持的 shell 只打印手动说明);提示仅在有终端、可用 <code>/dev/tty</code>、且未设置 <code>CI</code>/<code>RPI_NONINTERACTIVE</code>/<code>TERM=dumb</code> 时出现,<code>read -t</code> 在 <code>RPI_INSTALL_PROMPT_TIMEOUT</code>(默认 60s)后按“否”,<code>--add-path</code>/<code>--no-add-path</code> 互斥、<code>RPI_INSTALL_ADD_PATH=0|1</code> 直接指定;Windows 保留 registry value kind、按展开后的 <code>%VAR%</code> 去重、盘根保持 <code>C:\</code>、广播 <code>WM_SETTINGCHANGE</code>,机器级 rpi 仍优先时给出警告;self-uninstall 覆盖软链 HOME/安装目录、ZDOTDIR/XDG_CONFIG_HOME 变化、CRLF 与转义路径,且不触碰无标记的手动 PATH 行。测试:POSIX 95 项、Linux pwsh 45 项、Windows PowerShell 5.1 46 项(含 ASCII-only 解析守卫)。README/README.zh-CN、站点 quickstart 与 changelog 已同步。</span>
+          <span class="l-en"><b>Installer/uninstall hardening</b>: install.sh rewrites the marked <code># rpi</code> block in place (symlinked dotfiles and file mode/owner preserved), adds an idempotent <code>case ":$PATH:"</code> guard, and performs explicit shell detection (fish/zsh/bash/POSIX; unsupported shells only get manual guidance); prompting requires a terminal, a usable <code>/dev/tty</code>, and no <code>CI</code>/<code>RPI_NONINTERACTIVE</code>/<code>TERM=dumb</code>, with <code>read -t</code> treating an unanswered prompt as "no" after <code>RPI_INSTALL_PROMPT_TIMEOUT</code> (default 60s), mutually exclusive <code>--add-path</code>/<code>--no-add-path</code>, and <code>RPI_INSTALL_ADD_PATH=0|1</code> forcing the branch; Windows preserves the registry value kind, deduplicates expanded <code>%VAR%</code> spellings, keeps drive roots, broadcasts <code>WM_SETTINGCHANGE</code>, and warns when a machine-level rpi still wins; self-uninstall covers symlinked HOME/install directories, ZDOTDIR/XDG_CONFIG_HOME changes, CRLF and escaped paths, and never touches unmarked manual PATH lines. Tests: 95 POSIX checks, 45 on Linux pwsh and 46 on Windows PowerShell 5.1 (including the ASCII-only parser guard). README/README.zh-CN, the site quickstart and this changelog are synced.</span>
+        </li>
+        <li>
+          <span class="l-zh"><b>发布前审查加固</b>:Windows 剪贴板文本/文件拖放读取(Get-Clipboard -Raw、FileDropList、离线程读取、0600 临时文件);compaction 队列消息并入首轮;/usage all 增加 provider 标签;durable SQLite 事务取消/关闭安全与 0700/0600 临时文件;MCP close 终态;无 * 的字面量工具模式重新锚定;测试 flake 修复;MSRV 1.95 与 wasmtime 48.0.6 / rustls 0.23.46 / quinn-proto 0.11.18 安全升级。已知问题:MCP OAuth issuer binding 延至 v0.1.8(GHSA-6qxp-vccf-f47h)。</span>
+          <span class="l-en"><b>Pre-stable review hardening</b>: Windows clipboard text/file-drop reads (Get-Clipboard -Raw, FileDropList, off-thread reads, 0600 temp files); compaction-queue messages join the first run; /usage all adds provider labels; durable SQLite transaction cancellation/close safety with 0700/0600 temp files; terminal MCP close state; literal tool patterns without a * are anchored again; test-flake fixes; MSRV 1.95 and the wasmtime 48.0.6 / rustls 0.23.46 / quinn-proto 0.11.18 security updates. Known issue: the MCP OAuth issuer binding is deferred to v0.1.8 (GHSA-6qxp-vccf-f47h).</span>
+        </li>
+      </ul>
+      <h2><span class="l-zh">完整说明</span><span class="l-en">Complete notes</span> <span class="muted">— <code>changes/v0.1.7.md</code></span></h2>
+      <p class="src-note"><span class="l-zh">以下为源码仓库 <code>changes/v0.1.7.md</code>(tag <code>v0.1.7</code>)的全文,英文,是该版本 GitHub Release 正文的来源;在 <a href="https://github.com/revpidev/rpi/blob/v0.1.7/changes/v0.1.7.md">GitHub 上查看原文</a>。</span><span class="l-en">The full text of <code>changes/v0.1.7.md</code> at tag <code>v0.1.7</code> — the source of that version's GitHub Release notes; <a href="https://github.com/revpidev/rpi/blob/v0.1.7/changes/v0.1.7.md">read it on GitHub</a>.</span></p>
+      <div class="md">
+<p>The main line of this release: <strong>upstream parity to v1.1.0</strong> (behavioral gold standard <code>abe508e1b</code>, ADR-0036; the v1.0.1–v1.1.0 windows folded in), the <strong>issue line #57–#71</strong> (fifteen fixes across startup notices, interactive commands, settings/autocomplete, the platform/terminal layer and the extension pipeline), the <strong>rpi-mcp-adapter removal</strong> (ADR-0037), and the first cut of the <strong>durable stack</strong> (<code>rpi-durable</code>: storage, runtime and tools — experimental, off the default CLI path). Plugin line: <code>rpi-subagents</code> rebased to pi-subagents v0.76.1 and <code>rpi-ask-user-question</code>/<code>rpi-todo</code> to rpiv-mono v2.13.8, the compact usage footer, and the mcp-adapter retirement. Task-level details and evidence live in <code>rpi-docs/plan/v0.1.7/</code>.</p>
+<h3>Breaking Changes</h3>
+<ul>
+<li>
+<strong>Azure provider renamed to <code>azure</code></strong> (<a href="https://github.com/earendil-works/pi/pull/9714">#9714</a>, V17-01): the provider id changed from <code>azure-openai-responses</code> to <code>azure</code>, since the provider now serves Azure Foundry Chat Completions deployments in addition to the Responses API. <code>auth.json</code> and <code>models.json</code> entries keyed on the old id no longer match, and existing sessions see the provider as gone on their next turn (the saved model no longer exists, so the session falls back to another available model with the usual &quot;Could not restore model …&quot; notice). Update the keys to <code>azure</code> or run <code>/login</code> again. The <code>azure-openai-responses</code> <strong>api id</strong> and the <code>AZURE_OPENAI_*</code> environment variables are unchanged. rpi reports the old keys explicitly — a diagnostic naming the file and key position (settings.json <code>defaultProvider</code> / <code>enabledModels</code> / <code>modelThinkingLevels</code>, models.json <code>providers</code>, auth.json credential keys) with this migration guidance — but never rewrites the files and never aliases the old id ([VARIANT]: upstream fails silently; ADR-0036 decision ④).
+</li>
+</ul>
+<ul>
+<li>
+<strong><code>--tools</code> keeps MCP tools</strong> (<a href="https://github.com/earendil-works/pi/issues/10325">#10325</a>, V17-04): <code>--tools</code> no longer removes MCP tools unless one of its entries starts with <code>mcp__</code>, so <code>rpi --tools codemode</code> still reaches every MCP server from codemode scripts. MCP tools the list does not name are never declared to the model directly; only <code>tool_search</code> can load them. The exact rules: a non-empty <code>--tools</code> list without <code>mcp__</code> entries keeps the whole MCP tool set; once an entry starts with <code>mcp__</code> (including patterns such as <code>mcp__radius__*</code>), the list filters MCP tools too; an empty <code>--tools</code> list or <code>--no-tools</code> removes everything. <code>--exclude-tools</code> applies to MCP tools as before. Use <code>--exclude-tools &#x27;mcp__*&#x27;</code> or the new <code>--no-mcp</code> to remove MCP tools. The list also accepts <code>*</code> patterns and <code>+name</code>/<code>-name</code> entries that adjust the default selection instead of replacing it.
+</li>
+</ul>
+<ul>
+<li>
+<strong>Home/End belong to the editor; the transcript uses Ctrl+Home/Ctrl+End</strong> (<a href="https://github.com/earendil-works/pi/issues/10314">#10314</a>, V17-05): in fullscreen mode <code>Home</code>/<code>End</code> now reach the focused component like in the regular TUI — they move the editor cursor to the line start/end instead of scrolling the transcript. The transcript top/bottom moved to <code>Ctrl+Home</code>/<code>Ctrl+End</code>. Custom keybindings are untouched; a configuration that explicitly pinned the old editor defaults (<code>[&quot;home&quot;,&quot;ctrl+home&quot;,&quot;ctrl+a&quot;]</code> / <code>[&quot;end&quot;,&quot;ctrl+end&quot;,&quot;ctrl+e&quot;]</code>) is migrated to the new defaults so <code>Ctrl+Home</code>/<code>Ctrl+End</code> do not double-bind.
+</li>
+</ul>
+<ul>
+<li>
+<strong><code>rpi-mcp-adapter</code> is removed</strong> (ADR-0037, TE49): the deprecated first-party MCP adapter extension is retired, closing the explicit-install escape hatch documented for v0.1.6 — <code>rpi install rpi-mcp-adapter</code> now fails with a registry 404, and its update chain is gone. The supported replacement has been built in since v0.1.6: the <code>builtin:mcp</code> extension reads <code>~/.rpi/agent/mcp.json</code> and <code>&lt;cwd&gt;/.rpi/mcp.json</code> and serves <code>mcp__*</code> tools plus <code>/mcp</code>; the <code>mcp.json</code> layout is unchanged. Already-installed copies keep loading, but <code>rpi update</code> never touches them and the startup pipeline keeps recommending removal. Uninstall with <code>rpi remove rpi-mcp-adapter</code> (append <code>-l</code> for a project-scoped install); everything the adapter did that is still supported has a built-in equivalent.
+</li>
+</ul>
+<h3>Changed</h3>
+<ul>
+<li>
+<strong>Program status via OSC 7501</strong> (<a href="https://github.com/earendil-works/pi/issues/10607">#10607</a>, V17-05): terminals that answer the program status query see <code>working</code>, <code>blocked</code> (extension dialogs and logins), <code>done</code>, <code>error</code>, and <code>idle</code> reported for the interactive mode; the status clears while the terminal is stopped. <code>RPI_PROGRAM_STATUS=1|0</code> overrides the probe (ADR-0001 rename of <code>PI_PROGRAM_STATUS</code>); terminals without OSC 7501 support see no change.
+</li>
+<li>
+<strong><code>outputPad</code> applies to every transcript block</strong> (<a href="https://github.com/earendil-works/pi/issues/10557">#10557</a>, <a href="https://github.com/earendil-works/pi/issues/9946">#9946</a>, V17-05): the setting now pads tool executions, <code>!</code> command output, and the branch/compaction/skill summaries as well as messages, and changing it repads the visible transcript in place instead of rebuilding it.
+</li>
+<li>
+<strong>Context estimates reserve more room for new text</strong> (<a href="https://github.com/earendil-works/pi/issues/10497">#10497</a>, V17-04): request context is estimated at 3.5 characters per token instead of 4 when calculating output limits, so large new inputs are not overestimated. Long-context pricing and compaction estimates are unaffected.
+</li>
+<li>
+<strong>Built-in model catalog refreshed to the 2026-10-19 snapshot</strong>: 42 provider catalogs, 1644 → 1731 models (chat 1551 → 1622, image 61 → 63, classifier 32 → 46), generated from the pinned upstream generator against live models.dev / OpenRouter / Vercel AI Gateway / NVIDIA / Radius data. New faces: Gemini 4 Argon (google/vertex/copilot/opencode/openrouter/vercel/opencode-go), Claude Haiku 5.5 on Cloudflare AI Gateway, DeepSeek V4.1 Flash 1017, Muse Wonder / Muse Spark Open, Nemotron 3.5 Super VL, and the Vercel AI Gateway batch line; OpenRouter adds 29 and retires 9 entries. Xiaomi&#x27;s <code>mimo-v2.5</code> family is retired (the default model moves to <code>mimo-v2.6-pro</code>), and <code>opencode-go</code> now dispatches <code>google-generative-ai</code> for its new <code>gemini-4-argon-contributor</code> entry.
+</li>
+<li>
+<strong>OpenAI Decisions classifier</strong> (V17-04): <code>openai/gpt-6-luna</code> classifies through OpenAI&#x27;s Decisions API with structured <code>choice</code>, <code>score</code>, and <code>bool</code> questions, optional images, usage/cost accounting, and a specific error when the gateway&#x27;s 5-second limit rejects very large inputs. <code>models.classify()</code> in codemode accepts images for models whose catalog entry allows them; Sign in with ChatGPT credentials hide the classifier because the Decisions API only accepts API keys.
+</li>
+<li>
+<strong>Login strings carry rpi&#x27;s name</strong> (V17-04): the Sign in with ChatGPT consent screen shows <code>rpi</code> as the agent name and the Codex browser login sends <code>originator=rpi</code>; the new SDK <code>LoginOptions.agentName</code> lets apps override both (upstream defaults to its own brand name).
+</li>
+<li>
+<strong>Bash output strips escapes that arrive split across chunks</strong> (<a href="https://github.com/earendil-works/pi/issues/10504">#10504</a>, V17-04): an ANSI/OSC sequence cut at a chunk boundary is held back until the next chunk completes it, so colors no longer leak into recorded <code>!</code> output. The Termux clipboard is read on Android/Termux (which reports platform <code>android</code>) and a failed Termux copy names the Termux:API packages (<a href="https://github.com/earendil-works/pi/issues/10391">#10391</a>).
+</li>
+<li>
+<strong>Project <code>mcp.json</code> can override global servers</strong> (<a href="https://github.com/earendil-works/pi/issues/10277">#10277</a>, V17-03): an entry without <code>command</code>, <code>url</code>, or <code>type</code> in <code>&lt;cwd&gt;/.rpi/mcp.json</code> changes only <code>enabled</code>, <code>exposure</code>, and <code>toolExposure</code> of the global server with the same name, so a project can turn a global server off (or change its exposure) without copying its command or credentials. <code>/mcp</code> offers &quot;Enable/Disable in this project&quot; and writes a project override instead of the user&#x27;s <code>mcp.json</code>; <code>rpi mcp list</code> shows the override file.
+</li>
+<li>
+<strong>MCP OAuth can identify with a Client ID Metadata Document</strong> (<a href="https://github.com/earendil-works/pi/issues/10302">#10302</a>, V17-03): <code>oauth.clientRegistration: &quot;cimd&quot;</code> skips dynamic client registration and identifies with rpi&#x27;s Client ID Metadata Document for authorization servers that allow it for public clients. Without the <code>iss</code> parameter (RFC 9207), the document and callback path are specific to the MCP server.
+</li>
+<li>
+<strong>The <code>/mcp</code> manager stays usable while servers connect</strong> (<a href="https://github.com/earendil-works/pi/issues/10562">#10562</a>, V17-03): opening <code>/mcp</code> does not wait for the connection set, and enable/disable/reconnect run in the background, with the result shown in the server&#x27;s entry.
+</li>
+<li>
+<strong>Codemode <code>image()</code> saves its output</strong> (<a href="https://github.com/earendil-works/pi/issues/10310">#10310</a>, V17-02): each image is also written to a user-only temp file and the result names the path right before the image, so later turns can copy or move generated images. Output files (the full text of truncated tool output, binary MCP resources, and codemode images) are now readable only by the user.
+</li>
+<li>
+<strong>Codemode output items are separated</strong> (V17-02): with several <code>text()</code> items each starts with a <code>==&gt; text N/M &lt;==</code> line, and <code>console.*</code> lines follow the other output in one <code>&lt;console_output&gt;</code> block instead of running into it.
+</li>
+<li>
+<strong>Extension surfaces stay additive</strong> (V17-06): <code>pi.registerToolRenderer()</code> lets an extension choose how calls to a tool are drawn — including tools that are not registered, such as a resumed session&#x27;s MCP tool calls; tool render contexts gain <code>durationMs</code> (the recorded execution time of a final result) and <code>outputPad</code>; <code>tool_execution_end</code> extension events and tool-result messages carry <code>durationMs</code> (absent when the tool did not run); <code>agent_settled</code> carries <code>aborted</code> on the session, extension, and JSON/RPC faces, so integrations can tell a cancelled run from a finished one; and <code>prepareLoadout</code> hooks read a tool&#x27;s <code>promptGuidelines</code> through <code>ToolLoadout.getPromptGuidelines()</code>. <code>rpiAbi</code> stays <code>1</code>, the event list is unchanged, and extensions that do not read the new fields are unaffected (<a href="https://github.com/earendil-works/pi/issues/10285">#10285</a>, <a href="https://github.com/earendil-works/pi/issues/10549">#10549</a>, <a href="https://github.com/earendil-works/pi/issues/10557">#10557</a>, <a href="https://github.com/earendil-works/pi/issues/10607">#10607</a>, <a href="https://github.com/earendil-works/pi/issues/10343">#10343</a>).
+</li>
+<li>
+<strong>llama.cpp decision models are classifiers</strong> (<a href="https://github.com/earendil-works/pi/issues/10382">#10382</a>, V17-16): models llama.cpp reports as native decision models (<code>architecture.outputModalities</code> with <code>decisions</code>) are now registered as <code>typesafe-system-one</code> classifier entries whose base URL is the server&#x27;s inference URL, so <code>models.classify()</code> reaches them through <code>/v1/systemone</code>; the refreshed catalog persists and restores them alongside the chat models. Chat lists are unchanged, and the label-probability fallback for chat models remains unavailable in rpi.
+</li>
+<li>
+<strong>The startup &quot;What&#x27;s New&quot; notice renders</strong> (#68, V17-07): the changelog notice shows at startup in both forms — a condensed single line, or the full block with <code>collapseChangelog</code> read at render time — at the upstream position (after the loaded-resources panel, before the initial messages).
+</li>
+<li>
+<strong>Anthropic subscription extra-usage warning</strong> (#67, V17-07): the warning for subscription/OAuth sign-ins (<code>sk-ant-oat</code>) is ported with the upstream wording, once-per-session gate and <code>warnings.anthropicExtraUsage</code> setting, wired at all six upstream call sites (startup, model cycle, direct search, selector choice and persist, login branches).
+</li>
+<li>
+<strong>Settings toggles apply live</strong> (#59, V17-09): transport, <code>httpIdleTimeoutMs</code>, <code>showImages</code>/<code>imageWidthCells</code> propagation and the skill-commands autocomplete all take effect through the single <code>apply_settings_change</code> point — mounted components update in place (a streaming tool keeps its partial output), the transport switch reaches the live agent, and the HTTP idle timeout is read per request from a shared dispatcher slot reseeded on session creation, settings change, rebind and reload.
+</li>
+<li>
+<strong>Autocomplete gaps</strong> (#62, V17-09): git sources render as <code>scope:git:host/path@ref</code>, built-in command conflicts produce the upstream diagnostics (startup and <code>/reload</code>; the filter matches by command name), <code>/login</code> completes provider names, and <code>fd</code> resolves through the managed bin directory and <code>PATH</code> (<code>fd</code>/<code>fdfind</code>) with a clean <code>None</code> fallback when missing.
+</li>
+<li>
+<strong>Clipboard paste chain</strong> (#66, V17-10): pasting follows files → image → text. File paths (control-character guard, bash quoting, cursor spacing), images (wl-paste/xclip on Linux, <code>osascript</code> on macOS, PowerShell on Windows/WSL; preferred-MIME order; extension derived from the MIME type; non-PNG input converted with the existing <code>image</code> crate), and the unchanged text fallback. The reader uses platform command equivalents of upstream&#x27;s native helper ([RPI-OWN], D-106).
+</li>
+<li>
+<strong>Platform native helpers</strong> (#69, V17-10): macOS native-modifier detection reads the real CoreGraphics event-source flags (no new dependency beyond the platform link), and Windows enables <code>ENABLE_VIRTUAL_TERMINAL_INPUT</code> after raw mode (restored on stop) so Shift+Tab arrives as the key it is instead of a tab; the key-parsing layer is untouched. The tmux keyboard-setup check (#65, V17-10) queries <code>extended-keys</code> and <code>extended-keys-format</code> in parallel when <code>$TMUX</code> is set (2 s timeout, silent on a missing binary, non-zero exit or empty output counted as a misconfiguration) and shows the two upstream warnings at startup without blocking the UI.
+</li>
+</ul>
+<ul>
+<li>
+<strong>Durable storage stack</strong> (V17-13, experimental): the new <code>rpi-durable</code> crate ships the async database facade (a dedicated worker thread, serially queued operations, transactions that queue unrelated work, and a rollback failure reported as both errors), the Memory/JSONL/SQLite backends on <code>rusqlite</code> (bundled), and the ported 24-case storage conformance suite that all three pass, including reopen continuation for JSONL and SQLite. The crate is experimental and off the default CLI path (<code>crates/rpi</code> does not depend on it; no command or session code is touched).
+</li>
+<li>
+<strong>Durable runtime core</strong> (V17-14, experimental): the durable crate now carries sessions with atomic transactions (uncommitted entries are never shown), fork as-of/current/initial, document incarnations with migration checkpoints, and the harness surface — locks/registry, per-conversation agents (<code>pi.agent</code> with <code>configure()</code>), usage/provider/inbox/submissions, task graph, scheduler, generation, tool and compaction scopes — on top of the storage stack. Model calls reuse <code>rpi-ai</code> (the coupling check found no v1.1.0 gap). Experimental; off the default CLI path.
+</li>
+<li>
+<strong>Durable tool chain and local environment</strong> (V17-15, experimental): the durable crate now carries the upstream tool set (<code>read</code>/<code>write</code>/<code>edit</code>/<code>bash</code>, plus <code>powershell</code>), the full <code>ExecutionEnv</code> surface (result-shaped file system and shell with argv exec, output spill and retained windows, streaming UTF-8 decoders, line scanner, snapshot watcher) and the local <code>NodeExecutionEnv</code>, the tool task&#x27;s bounded output buffer and throttled progress pump, and the ported execution-environment conformance suite. The crate stays out of the default CLI path (<code>crates/rpi</code> does not depend on <code>rpi-durable</code>; no command is registered and no host session code is touched), and its new runtime dependencies are <code>notify</code> (native file-change events) plus the already-vendored <code>sha2</code>/<code>unicode-normalization</code>. Experimental: the API changes without notice between releases.
+</li>
+<li>
+<strong>Extension session commands work in the interactive TUI</strong> (#70, V17-11): an extension command&#x27;s <code>ctx.newSession()</code>, <code>ctx.fork()</code>, <code>ctx.switchSession()</code>, <code>ctx.reload()</code>, and <code>ctx.navigateTree()</code> are now queued to the interactive run loop and applied — previously they silently did nothing outside RPC mode. The fork path refills the editor with the forked branch&#x27;s text, session replacement rebinds the UI and extension host, and tree navigation issues the same non-retry compaction-queue flush as <code>/tree</code>.
+</li>
+<li>
+<strong>Declarative extension channels round-trip</strong> (#70, V17-11): <code>ctx.ui.custom()</code> mounts the declarative tree with keyboard focus and resolves an interaction result — top-level children with a <code>done</code> prop are selectable (Up/Down + Enter resolves that value, Escape resolves <code>undefined</code>) — instead of displaying the tree and resolving immediately. <code>ctx.ui.setEditorComponent()</code> mounts the descriptor tree in the editor region until un-set (a declarative tree still cannot handle typing; use the interactive UI ABI for a live editor), <code>ctx.ui.addAutocompleteProvider()</code> accepts a declarative <code>{trigger, items}</code> source whose items complete after the trigger, and a <code>user_bash</code> handler can return declarative <code>operations.rules</code> (<code>allow</code>/<code>deny</code>/<code>rewrite</code>, <code>*</code>/<code>?</code> patterns) instead of a closure bundle — matching rules execute locally, rewrites run the replacement command, unmatched commands are denied, and a malformed policy still fails the command closed.
+</li>
+<li>
+<strong>Loaded-resources diagnostics are split into four categories</strong> (#71, V17-11): the panel now renders <code>[Skill conflicts]</code>, <code>[Prompt conflicts]</code>, <code>[Extension issues]</code>, and <code>[Theme conflicts]</code> (collisions grouped by name with winner/loser marks) instead of one merged <code>[Resource issues]</code> block, and the Skills/Prompts/Extensions sections expand into the upstream scope groups (project → user → path, with package sources listed under their source).
+</li>
+<li>
+<strong>rpi-subagents rebased to pi-subagents v0.76.1</strong> (TE48, ADR-0036): three release windows of upstream hardening land in the Rust port — child boundary instructions now follow Pi&#x27;s base prompt so providers that recognize it by its opening sentence keep doing so (#2693), a child that times out or errors returns the text it was still streaming, labeled <code>Partial output before timeout:</code> / <code>Partial output before child error:</code> and marked <code>outputPartial</code> (#2653), built-in agent overrides are saved atomically and serialized across sessions through the shared settings lease (#2627/#2680), and multiline agent descriptions are written as a YAML literal block so every line survives rediscovery (#2681). The parity harness rotates to v0.76.1 (target) / v0.74.0 (regression), both MATCH.
+</li>
+<li>
+<strong>rpi-ask-user-question and rpi-todo rebased to rpiv-mono v2.13.8</strong> (TE48, ADR-0036 annex): the questionnaire opens inline in the editor slot with a 70%/12-row budget instead of an overlay (#253), RPC hosts can return a typed reply instead of an option and partial submits name the questions left blank with an <code>unanswered:</code> segment (#299/#142/#194/#291/#244), a multi-select answer keeps the checked options and the custom text together (#188), a saved note stays visible after its editor closes with its own edit affordance (#197), and <code>todo</code> snapshots changed through codemode are persisted as custom entries so they survive resume, reload, tree navigation and compaction (#290). The parity harness pin follows to v2.13.8 with a full MATCH.
+</li>
+<li>
+<strong>The usage footer is compact</strong> (TE50): the built-in rpi-usage scripts render each quota window as <code>&lt;label&gt; &lt;pct&gt;%(~&lt;reset-in&gt;)</code> — for example <code>5h 39%(~48m) / 7d 31%(~3d22h)</code> — with the windows joined by <code> / </code> and without the provider prefix (the footer already belongs to the current model&#x27;s provider). The countdown is computed at fetch time, capped at two units (<code>~3d22h</code>, <code>~2h5m</code>, <code>~48m</code>), and omitted when the window ships no reset; MiniMax&#x27;s unlimited windows show <code>&lt;label&gt; unlimited</code>. DeepSeek shows <code>&lt;currency&gt; &lt;total&gt;</code> entries joined by <code> / </code> and keeps the <code> (unavailable)</code> mark. <code>/usage</code> repeats the same first line and keeps its multi-line detail; third-party provider scripts keep their free-form <code>displayText</code>.
+</li>
+</ul>
+<h3>Fixed</h3>
+<ul>
+<li>
+<strong>Cache-miss notices render again</strong> (#57, V17-07): <code>core/cache_stats.rs</code> ports the upstream state machine, thresholds and all eleven upstream cases; the live hook, the restore-path re-derivation (keyed by <code>MessageEntry.id</code>, not persisted) and the <code>/session</code> &quot;Cache Re-billed&quot; line (coexisting with &quot;Cache miss penalty&quot;) are wired, and the gap-locking regression test is a positive assertion now.
+</li>
+<li>
+<strong><code>markdown.codeBlockIndent</code> is wired</strong> (#58, V17-07): the setting reaches the markdown renderer at both construction points and on theme re-apply; snapshot/identity themes keep the explicit <code>None</code> (byte-stable).
+</li>
+<li>
+<strong><code>/tree</code> branch summarization asks and labels edit</strong> (#60, V17-08): the <code>branchSummary.skipPrompt</code> gate and the three-choice ask loop (Escape reopens the tree, cancelling the custom prompt loops back), custom instructions pass through, the branch-summary state is indicated and Escape aborts it, and the label edit now persists through the session manager.
+</li>
+<li>
+<strong>Interactive command-surface gaps</strong> (#63, V17-08): <code>/debug</code> renders its full section (a read-only render facade, the real total line count and <code>[idx] (w=vw) &lt;json&gt;</code> rows), <code>/hotkeys</code> gains its Extensions section, <code>/import</code> asks for confirmation and recovers a missing session cwd (typed error, retry with cwd or cancel), <code>/reload</code> mounts and removes a reload box, and <code>/model</code> aborts per waiter with a 15-second aggregate timeout (per-attempt 4 s unchanged).
+</li>
+<li>
+<strong>Session deletion in the picker works</strong> (#64, V17-08): the trash→unlink chain moved into the selector component (a <code>--</code> guard, &quot;already gone counts as trashed&quot;, observer semantics, one status message per action), so confirming deletion deletes instead of silently doing nothing — including from the CLI picker without a hook.
+</li>
+<li>
+Fixed messages queued during compaction being flushed into an aborted run: the flush signal now carries the <code>compaction_end</code> event&#x27;s <code>willRetry</code>, and a retry re-queues every message into the retry turn (extension commands through the extension path, steer/follow-up by mode) (#61, V17-11). Session-tree navigation also flushes the queue through the two explicit non-retry call sites.
+</li>
+<li>
+Fixed session-picker status messages never disappearing: the header status auto-hides after 2 seconds for info, 3 seconds for errors, and 4 seconds for load failures, and a new message cancels the previous timer (#71, V17-11).
+</li>
+<li>
+Fixed a theme hot reload leaving the transcript and footer in the previous palette: the history is rebuilt with the new theme (mid-stream, the streaming component and the current turn&#x27;s tool components are preserved) and the footer repaints immediately (#71, V17-11).
+</li>
+<li>
+<strong>Non-PNG images render on Kitty terminals</strong> (<a href="https://github.com/earendil-works/pi/issues/10292">#10292</a>, V17-05): JPEG/GIF/WebP images are transcoded to PNG (with EXIF orientation) before the Kitty graphics protocol sees them, including images rendered by extensions through the <code>Image</code> component; without a transcoder they show the text fallback.
+</li>
+<li>
+<strong>WezTerm keeps images while scrolling</strong> (<a href="https://github.com/earendil-works/pi/issues/10319">#10319</a>, V17-05): a write to a row covered by a Kitty image redraws the placement after the text, so scrollbar and transcript updates no longer erase it.
+</li>
+<li>
+<strong>Fullscreen selection does not survive transcript rebuilds</strong> (<a href="https://github.com/earendil-works/pi/issues/9311">#9311</a>, <a href="https://github.com/earendil-works/pi/issues/10567">#10567</a>, V17-05): switching sessions clears the selection and multi-click state before re-rendering, so stale coordinates cannot highlight unrelated text.
+</li>
+<li>
+<strong>Herdr is detected as OSC 8 capable</strong> (<a href="https://github.com/earendil-works/pi/issues/10573">#10573</a>, V17-05): <code>TERM_PROGRAM=herdr</code> enables hyperlinks without enabling images, even when a leaked <code>KITTY_WINDOW_ID</code> suggests otherwise.
+</li>
+<li>
+Fixed the <code>!!</code> command header losing its dim color after the first update (<a href="https://github.com/earendil-works/pi/issues/10557">#10557</a>, V17-05), and reloaded bash results restoring their recorded <code>Took</code> duration (<a href="https://github.com/earendil-works/pi/issues/10549">#10549</a>, V17-05).
+</li>
+<li>
+<strong>MCP OAuth dynamic registration sends an <code>application_type</code></strong> (<a href="https://github.com/earendil-works/pi/issues/10493">#10493</a>, V17-03): native for loopback redirect URIs and custom schemes, web otherwise (derived from <code>redirect_uris</code> unless set). OpenID Connect authorization servers no longer reject the loopback redirect with <code>invalid_redirect_uri</code>.
+</li>
+<li>
+<strong>Closing an MCP server waits for a connect still in progress</strong> (<a href="https://github.com/earendil-works/pi/issues/10249">#10249</a>, V17-03): shutdown aborts the in-flight connect (including the wait between HTTP retries), closes its client, and returns once the attempt settled.
+</li>
+<li>
+<strong>MCP sign-ins can be cancelled and cannot hang shutdown</strong> (<a href="https://github.com/earendil-works/pi/issues/10565">#10565</a>, V17-03): Esc cancels the sign-in, a session shutdown aborts a running sign-in and waits for its cleanup, requests to the authorization server time out after 15 seconds, an aborted refresh never falls back to a new authorization, and closing a streamable HTTP session reuses the last request&#x27;s token instead of triggering a refresh. <code>rpi mcp login --timeout</code> now limits the whole sign-in, not only the redirect prompt. Credentials written by earlier versions without the stored authorization-server discovery state should sign in again: a refresh for them re-discovers the authorization server from the MCP server before sending the stored tokens (<a href="https://github.com/advisories/GHSA-6qxp-vccf-f47h">GHSA-6qxp-vccf-f47h</a>; the issuer binding itself is tracked for v0.1.8).
+</li>
+<li>
+<strong>Codemode survives scripts that patch built-ins</strong> (<a href="https://github.com/earendil-works/pi/issues/10444">#10444</a>, V17-02): built-ins are frozen and built-in globals made read-only before the script runs, so patches such as <code>Array.prototype.toJSON = ...</code> have no effect, while instances can still override <code>constructor</code>, <code>name</code>, <code>message</code>, <code>toString</code>, <code>toLocaleString</code>, <code>valueOf</code>, <code>toJSON</code>, and <code>Object.prototype</code> members.
+</li>
+<li>
+<strong>Codemode scripts cannot exhaust host memory with output</strong> (<a href="https://github.com/earendil-works/pi/issues/10283">#10283</a>, V17-02): <code>text()</code>, <code>image()</code>, and <code>console.*</code> fail the script with a <code>RangeError</code> past 16M characters or 100000 items.
+</li>
+<li>
+<strong>Codemode <code>tools.read()</code> resolves image files to image blocks</strong> (<a href="https://github.com/earendil-works/pi/issues/10251">#10251</a>, V17-02), so scripts can show them with <code>image(block)</code>.
+</li>
+<li>
+<strong>Codemode lookup helpers are documented as async</strong> (<a href="https://github.com/earendil-works/pi/issues/10555">#10555</a>, V17-02): <code>searchTools()</code>, <code>describeTool()</code>, and <code>describeNamespace()</code> are shown as <code>await …</code>, so models no longer serialize an unawaited promise as <code>{}</code>.
+</li>
+<li>
+<strong>Hidden tools stay out of the system prompt rules and the skills hint</strong> (<a href="https://github.com/earendil-works/pi/issues/10343">#10343</a>, V17-02): tools hidden by <code>prepareLoadout</code> are left out of the tool list and rules, the skills hint names no tool when the file reader is hidden, and <code>codemode</code> shows each tool&#x27;s prompt guidelines with its declaration.
+</li>
+<li>
+Fixed provider errors such as &quot;Selected model is at capacity&quot;, <code>server_busy</code>, and &quot;servers are currently busy&quot; ending the turn instead of being retried (<a href="https://github.com/earendil-works/pi/issues/10278">#10278</a>, <a href="https://github.com/earendil-works/pi/issues/10543">#10543</a>, V17-04), and retried HTTP/2 &quot;pending stream has been canceled&quot; failures that arrive after a stalled connection (<a href="https://github.com/earendil-works/pi/issues/10379">#10379</a>).
+</li>
+<li>
+Fixed Mistral reporting a transient failure as <code>finish_reason: &quot;error&quot;</code> without a retryable message (<a href="https://github.com/earendil-works/pi/issues/10487">#10487</a>, V17-04).
+</li>
+<li>
+Fixed Sign in with ChatGPT falling back to a paste prompt when the callback port is held by another login: the browser callback would reach the other listener and be rejected with a state mismatch, so login now fails before opening the browser with a clear error (<a href="https://github.com/earendil-works/pi/issues/10265">#10265</a>, V17-04). The Anthropic browser login instead falls back to a free loopback port (<a href="https://github.com/earendil-works/pi/issues/10571">#10571</a>).
+</li>
+<li>
+Fixed a cancelled or superseded OAuth refresh discarding the rotated credential: the refresh now completes and persists once started, bounded by its timeout (<a href="https://github.com/earendil-works/pi/commit/bde882c74"><code>bde882c74</code></a>, V17-04).
+</li>
+<li>
+Fixed Bedrock Claude replays failing after the system prompt or tools changed: Opus 4.7+, Sonnet 5+, and Fable 5 send <code>thinking.block_binding</code> with the <code>drop_block</code> behavior and its beta (<a href="https://github.com/earendil-works/pi/issues/10324">#10324</a>, V17-04), and the configured thinking level now reaches OpenAI models on Bedrock as <code>reasoning.effort</code>/<code>reasoning_effort</code> (<a href="https://github.com/earendil-works/pi/issues/9331">#9331</a>, <a href="https://github.com/earendil-works/pi/issues/10142">#10142</a>). Bedrock OpenAI models keep their models.dev pricing tiers, so long-context requests bill the long-context rate (<a href="https://github.com/earendil-works/pi/issues/10326">#10326</a>).
+</li>
+<li>
+Fixed Cloudflare AI Gateway Claude model ids using dotted versions the <code>/anthropic</code> passthrough rejects; the catalog now ships dashed ids (<a href="https://github.com/earendil-works/pi/commit/c10bfb0d7"><code>c10bfb0d7</code></a>, V17-04).
+</li>
+<li>
+Fixed Radius listing models an organization owner disabled: the gateway catalog replaces the shipped baseline once known (<a href="https://github.com/earendil-works/pi/commit/43d376399"><code>43d376399</code></a>, V17-04).
+</li>
+<li>
+Fixed the Codex provider forcing its own <code>originator</code> and <code>User-Agent</code> over caller headers (<a href="https://github.com/earendil-works/pi/issues/10429">#10429</a>, V17-04).
+</li>
+<li>
+Fixed a trailing comma in <code>--models</code> adding an empty pattern that matched every model by substring and added an extra model to the model cycle (<a href="https://github.com/earendil-works/pi/issues/10334">#10334</a>, V17-04).
+</li>
+<li>
+<strong>Windows clipboard paste works for text and file drops</strong>: plain text now reads through <code>Get-Clipboard -Raw</code> (UTF-8), and <code>FileDropList</code> emits <code>FileInfo.FullName</code> instead of PowerShell&#x27;s table formatting. The read runs off the TUI thread, so slow PowerShell/xclip probes no longer freeze input; Linux text reads also fall back to <code>xsel</code>, and pasted images go to private <code>0600</code> temp files with random names.
+</li>
+<li>
+<strong>Installer and uninstall hardening</strong>: <code>install.sh</code> now rewrites the marked <code># rpi</code> block in place (symlinked dotfiles stay symlinks, file mode/owner kept), emits an idempotent <code>case &quot;:$PATH:&quot; in …</code> guard, recognizes the legacy absolute PATH line, and performs explicit shell detection (fish/zsh/bash/POSIX; unsupported shells only get manual guidance). Prompting is automation-safe: it requires terminal stdout, a usable <code>/dev/tty</code>, and no <code>CI</code>/<code>RPI_NONINTERACTIVE</code>/<code>TERM=dumb</code>; <code>read -t</code> shells treat an unanswered prompt as &quot;no&quot; after <code>RPI_INSTALL_PROMPT_TIMEOUT</code> (default 60s), <code>--add-path</code>/<code>--no-add-path</code> are mutually exclusive, and <code>RPI_INSTALL_ADD_PATH=0|1</code> forces the branch. Windows PATH updates preserve the registry value kind, deduplicate expanded <code>%VAR%</code> spellings while writing the original text, keep drive roots, broadcast <code>WM_SETTINGCHANGE</code>, and warn when a machine-level <code>rpi</code> still wins in a new terminal. <code>rpi self-uninstall</code> reliably removes the installer block across symlinked HOME/install directories, <code>ZDOTDIR</code>/<code>XDG_CONFIG_HOME</code> changes, escaped paths and CRLF profiles, while never touching manual PATH lines without the marker. <code>scripts/test-install-sh.sh</code> grows to 95 checks and the new <code>scripts/test-install-ps1.ps1</code> to 45 checks on Linux <code>pwsh</code> / 46 on Windows PowerShell 5.1 (including the ASCII-only parser guard). README, README.zh-CN, the site quickstart and the site changelog describe the new behavior.
+</li>
+<li>
+<strong>Compaction-queue messages join the first run</strong>: the flush now runs the prompt preflight, queues the remaining steer/follow-up messages, and then awaits the run, matching upstream <code>flushCompactionQueue</code>. Messages queued during compaction no longer wait for the next user input.
+</li>
+<li>
+<strong><code>/usage all</code> labels each provider</strong>: TE50 removed the provider prefix from footer text, so <code>all</code> now adds a <code>provider:</code> heading before each successful section.
+</li>
+<li>
+<strong>Durable transaction cancellation is safe</strong>: a cancelled SQLite transaction queues a <code>ROLLBACK</code> before releasing the access mutex; close paths reset their &quot;done&quot; flag on cancellation/failure; temp dirs/files are <code>0700</code>/<code>0600</code> and use random names.
+</li>
+<li>
+<strong>MCP close state is terminal</strong>: <code>close()</code> restores <code>Closed</code> after a setup that raced it, and a late client-close callback no longer overwrites it.
+</li>
+<li>
+<strong>Literal tool patterns are anchored again</strong>: <code>tool_pattern_matches(&quot;aa&quot;, &quot;aaa&quot;)</code> is false; without a <code>*</code>, a pattern matches only its exact value, and the empty pattern matches only the empty value.
+</li>
+</ul>
+<h3>Known Issues</h3>
+<ul>
+<li>
+<strong>MCP OAuth issuer binding is deferred to v0.1.8</strong> (<a href="https://github.com/advisories/GHSA-6qxp-vccf-f47h">GHSA-6qxp-vccf-f47h</a>): credentials written by earlier versions without the stored authorization-server discovery state re-discover the authorization server from the MCP server on refresh; the issuer binding itself is not yet enforced.
+</li>
+</ul>
+<h3>Internal</h3>
+<ul>
+<li>
+Workspace version bumped through <code>0.1.7-rc.1</code> → <code>0.1.7</code> after the rc.3 verification round (Cargo.lock synced; the seven lockstep extension crates follow <code>version.workspace</code>).
+</li>
+<li>
+Installer/uninstall hardening: profile-preserving idempotent PATH blocks, automation-safe prompts, explicit shell detection, registry-kind-preserving Windows PATH updates, and <code>self-uninstall</code> PATH-block cleanup; the installer suites (95 POSIX checks, 45-46 PowerShell checks) run in CI.
+</li>
+<li>
+Security audit: <code>cargo audit</code> reports <strong>0 vulnerabilities</strong> after upgrading wasmtime 47 → 48.0.6, rustls 0.23.43 → 0.23.46, and quinn-proto 0.11.16 → 0.11.18. Six advisory warnings remain (unmaintained transitive crates: <code>bincode</code>, <code>fxhash</code>, <code>generational-arena</code>, <code>paste</code>, <code>unsafe-libyaml</code>; the yanked <code>chacha20 0.10.1</code>), none with a known exploit path in this application.
+</li>
+<li>
+MSRV raised to <strong>1.95</strong> (the actual minimum with the locked dependency set; let-chains require 1.88 and wasmtime 48 requires 1.95). G15 now points at 1.95 and a dedicated CI job compiles the workspace with that toolchain.
+</li>
+<li>
+Deviations: <strong>D-106</strong> promoted (V17-10 — the clipboard file/image reader uses platform command equivalents of upstream&#x27;s native helper, <code>[RPI-OWN]</code>); the plugin-side <strong>TE-D47+</strong> range stays reserved and unused.
+</li>
+<li>
+Test hardening: the shared parity normalizer handles <code>wall_time_seconds</code>; the rpi-todo/rpi-plan-mode test directories use process-wide counters; the usage-provider timeout test no longer races the fast control fetch.
+</li>
+<li>
+The version-level ABI minor bump (V17-06) is recorded in <code>extension-abi.md</code> §8.4; <code>rpiAbi</code> stays <code>1</code> (purely additive).
+</li>
+</ul>
+      </div>
+
+    </article>
+
+  </div>
+</div>
+
+
+<footer>
+  <div class="container">
+    <div>
+      <strong style="color: var(--text)">Rpi</strong> ·
+      <span class="l-zh">用 Rust 编写的终端 AI 编程助手</span>
+      <span class="l-en">a terminal AI coding assistant written in Rust</span>
+    </div>
+    <div>
+      <a href="https://github.com/revpidev/rpi">GitHub</a> ·
+      <a href="/"><span class="l-zh">首页</span><span class="l-en">Home</span></a> ·
+      <span>MIT License</span> ·
+      <span class="l-zh">致谢上游 </span><span class="l-en">Thanks to upstream </span><a href="https://github.com/earendil-works/pi">earendil-works/pi</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // 语言切换
+  (function () {
+    function updateTitle() {
+      var en = document.documentElement.dataset.lang === "en";
+      document.title = en ? "v0.1.7 — Changelog — Rpi Docs" : "v0.1.7 — 更新记录 — Rpi 文档";
+    }
+    function setLang(l) {
+      document.documentElement.dataset.lang = l;
+      document.documentElement.lang = (l === "zh") ? "zh-CN" : "en";
+      try { localStorage.setItem("rpi-lang", l); } catch (e) {}
+      updateTitle();
+    }
+    window.__setLang = setLang;
+    document.getElementById("lang-toggle").addEventListener("click", function () {
+      setLang(document.documentElement.dataset.lang === "zh" ? "en" : "zh");
+    });
+    updateTitle();
+  })();
+
+  // 移动端汉堡菜单
+  (function () {
+    var btn = document.getElementById("menu-toggle");
+    var menu = document.getElementById("mobile-menu");
+    if (!btn || !menu) { return; }
+    btn.addEventListener("click", function () { menu.classList.toggle("open"); });
+    menu.addEventListener("click", function (e) {
+      if (e.target.closest && e.target.closest("a")) { menu.classList.remove("open"); }
+    });
+  })();
+</script>
+</body>
+</html>

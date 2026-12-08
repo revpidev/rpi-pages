@@ -1,0 +1,43 @@
+      <h2><span class="version-tag">0.1.3</span><span class="l-zh">性能与并发治理(2026-09-03)</span><span class="l-en">Performance &amp; concurrency governance (2026-09-03)</span></h2>
+      <p>
+        <span class="l-zh">主线:全仓审计驱动的 7 项性能/并发治理任务(V13-01…07)+ 两支先行 PR 收口(流式请求超时空闲语义 / write 流式渲染 O(n²))。断裂修复:长推理总超时误杀、write 大文件卡顿、扩展 UI 换装撕帧、statusline 双开串数据。零新 ABI、零新 ADR。</span>
+        <span class="l-en">Highlights: seven audit-driven performance and concurrency tasks (V13-01…07) plus two lead-in PRs (idle-timeout streaming semantics / O(n²) write rendering fix). Notable fixes: long-inference total-timeout kills, write rendering stalls, extension UI swap tearing, and the dual-instance statusline data-mixup. Zero new ABI or ADR.</span>
+      </p>
+      <ul>
+        <li>
+          <span class="l-zh"><b>父会话权威定位</b>:subagents 用 <code>ctx.sessionFile</code> 权威值替代目录启发式(双开同 cwd / fork 自污染不再误锁),兜底加 mtime 下界与 stem 形状过滤(关闭 TE-D16)。</span>
+          <span class="l-en"><b>Authoritative parent session</b>: subagents now prefer <code>ctx.sessionFile</code> over the directory heuristic (fixes dual-instance same-cwd / fork self-pollution); the fallback gains an mtime floor and a stem-shape filter (closes TE-D16).</span>
+        </li>
+        <li>
+          <span class="l-zh"><b>子进程事件落盘与帧节流</b>:events/transcript 改每 child 单持久句柄 + 50MiB 上限;status.json 100ms 写入门控;update 帧签名门控 + subagent_wait 轮询脏检查——50 个相同事件 toolUpdate 从 50 帧压到 3 帧。</span>
+          <span class="l-en"><b>Child event persistence &amp; frame throttling</b>: per-child persistent JSONL handles with a 50MiB ceiling; 100ms status-write coalescing; signature-gated streaming frames and a wait-poll dirty check — 50 identical events now push 3 toolUpdate frames instead of 50.</span>
+        </li>
+        <li>
+          <span class="l-zh"><b>smart-fetch 进度节流</b>:下载进度 100ms/64KiB 双阈值门控 + batch 快照 1% 签名短路;终态帧与帧形状零变化(TE08 对拍口径缩减中间帧)。</span>
+          <span class="l-en"><b>smart-fetch progress throttling</b>: 100ms/64KiB dual-threshold gating for body progress plus a 1%-granularity batch-snapshot dirty check; terminal frames and shapes stay byte-exact.</span>
+        </li>
+        <li>
+          <span class="l-zh"><b>TUI 换装原子化与热路径</b>:widget/selector 换装单临界区化(不再闪缺失帧/裸 editor);流式 MessageUpdate 队列同帧折叠保尾 + 借用化消除深拷贝。</span>
+          <span class="l-en"><b>Atomic UI swaps &amp; streaming hot path</b>: single-critical-section widget/selector swaps (no more missing/bare frames); same-frame MessageUpdate folding plus borrow-based <code>update_content</code>.</span>
+        </li>
+        <li>
+          <span class="l-zh"><b>扩展升级漏掉未跟踪插件</b>:<code>rpi update --extensions</code> 只认 settings 的 packages 条目,而加载器加载安装目录下全部插件——早期版本安装/手工复制的未跟踪插件被静默跳过,多插件场景即“只升级一个”;update 现与加载器发现对齐(identity 去重并入、不回写 settings),<code>rpi update &lt;name&gt;</code> 可命中,<code>rpi list</code> 标注 (untracked);registry 批量单个失败不再阻断其余,未收录(404)的未跟踪安装降级为跳过提示。</span>
+          <span class="l-en"><b>update --extensions missed untracked installs</b>: update/list only iterated the settings <code>packages</code> entries while the loader loads every manifest directory under the install roots — untracked installs (legacy versions / hand-copied) were silently skipped, so a multi-extension setup updated just one. update now matches the loader's discovery (identity-deduped, never writes settings), <code>rpi update &lt;name&gt;</code> can target them, and <code>rpi list</code> marks them <code>(untracked)</code>; a failing registry source no longer blocks the rest of the batch, and an untracked install absent from the registry (404) downgrades to a skip note.</span>
+        </li>
+        <li>
+          <span class="l-zh"><b>edit 误报 Could not find edits[N] 但编辑实际成功</b>:预览竞态(UI 排空滞后于 agent 写盘时,预览对已编辑文件找 oldText 必失败)叠加移植回归——上游 renderResult 回填后就地重建 call 组件,rpi 的 update_display 先建 call 后回填,同帧太迟且此后无重建,红色错误永久残留;修复为 result 组件先构建(回填先落地)、call 后构建,add 顺序不变,竞态伤害降为与上游一致的“一闪而过”(竞态本身上游固有不修)。</span>
+          <span class="l-en"><b>edit falsely reported "Could not edits[N]" while the edit landed</b>: a preview race (the UI drains slower than the agent writes, so the preview looks for oldText in the already-edited file) stacked with a port regression — upstream rebuilds the call component in place after backfilling the result diff, while rpi's update_display built the call component before the backfill could land, freezing the error on screen forever. The fix builds the result component first (backfill lands) then the call component, adding order unchanged; the race now self-corrects within one frame, matching upstream (the race itself is inherent upstream and stays).</span>
+        </li>
+        <li>
+          <span class="l-zh"><b>/resume 后「🔌 MCP」状态行消失(且 MCP 扩展整体缺失)</b>:会话替换(/resume /new /fork /clone /import)重建扩展宿主并按同一路径重载插件 cdylib——dlopen 按路径记忆化,插件进程级静态跨宿主存活,mcp-adapter 第二次 install 撞上 OnceLock 报 "plugin already initialized":新会话里 mcp 工具、flag、事件与状态行全部静默缺失(状态行在旧宿主 session_shutdown 已清空且无人重推)。修复:宿主通道(fn 指针+cookie)改 RwLock 可重绑——rebind 保留进程级 runtime/dispatcher,在新宿主重注册 flag/事件、重置 direct 工具面、按新会话 cwd 重发现配置、重推状态行并重臂 bridge-retry(新宿主 UI 桥后接,直推会被 null bridge 丢弃);所有调用点调用时读当前通道,旧宿主 rebind 后零推送。</span>
+          <span class="l-en"><b>"🔌 MCP" footer vanished after /resume (and the whole MCP extension went missing)</b>: session replacement rebuilds the extension host and re-loads the same plugin cdylib — dlopen memoizes per path, so plugin statics survive across hosts, and mcp-adapter's second install hit the OnceLock with "plugin already initialized": the mcp tool, flag, event handlers and the footer entry all silently vanished from the new session (the footer was already cleared by the outgoing host's session_shutdown with nothing left to re-push it). The host channel (fn pointer + cookie) is now rebindable: the rebind keeps the process-lifetime runtime and dispatcher, re-registers flags/events on the new host, resets the direct-tool surface, re-discovers config from the new session cwd, re-pushes the footer and re-arms the bridge retry (the new host's UI bridge attaches only after switch_session returns); every call site reads the current channel, so the retired host receives nothing afterwards.</span>
+        </li>
+        <li>
+          <span class="l-zh"><b>statusline / smart-fetch 同族修复</b>:statusline 二次 install 早退——新宿主零事件订阅(footer 冻结)、刷新循环持旧通道且 poll 定时器烧悬垂 cookie、旧循环已在 session_shutdown 退出且无人重启;smart-fetch 工具虽重注册但宿主通道冻结在首个宿主——每次 web_fetch 的 ctx.cwd/settings 解析与流式 toolUpdate 推送走旧 cookie。两者随 mcp-adapter 一并改用可重绑通道(事件订阅无条件化 + 重启刷新循环 / STATE.set 失败即 rebind),各补双宿主回归测试(已验证还原修复后变红)。</span>
+          <span class="l-en"><b>statusline / smart-fetch same-family fixes</b>: statusline's second install returned early — zero event subscriptions on the new host (the footer froze), the refresh loop kept the retired channel with its unconditional poll timer burning a dangling cookie, and the loop had already exited on session_shutdown with nothing to restart it; smart-fetch re-registered its tools but froze the host channel on the first host, so every web_fetch ctx.cwd/settings lookup and streaming toolUpdate push went through the old cookie. Both now follow the same rebindable-channel discipline (unconditional event subscriptions plus a loop restart / rebind on the second install), each with a two-host regression test verified red against the pre-fix code.</span>
+        </li>
+        <li>
+          <span class="l-zh"><b>低档杂项</b>:mcp-adapter 秘钥解析改阻塞池、无 UI 期免推 status bar、<code>getAllTools</code> 惰性查询;statusline 变化 tick 复用 ctx 取数;TUI 每帧尺寸读取 4→1 次 ioctl。</span>
+          <span class="l-en"><b>Misc cleanup</b>: blocking-pool secret resolution, no wasted status-bar pushes without a UI, lazy <code>getAllTools</code>, ctx-fetch reuse on statusline change ticks, and 4→1 terminal size reads per TUI frame.</span>
+        </li>
+      </ul>

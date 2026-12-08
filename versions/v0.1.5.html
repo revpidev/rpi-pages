@@ -1,0 +1,662 @@
+<!doctype html>
+<html lang="zh-CN" data-lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <title>v0.1.5 — 更新记录 — Rpi 文档</title>
+  <meta name="description" content="Rpi v0.1.5 的变更记录(2026-09-29)。">
+  <script>
+    (function () {
+      var l;
+      try { l = localStorage.getItem("rpi-lang"); } catch (e) {}
+      if (!l) { l = ((navigator.language || "").toLowerCase().indexOf("zh") === 0) ? "zh" : "en"; }
+      document.documentElement.dataset.lang = l;
+      document.documentElement.lang = (l === "zh") ? "zh-CN" : "en";
+    })();
+  </script>
+  <style>
+    :root {
+      --bg: #0b0e14;
+      --bg-soft: #11151d;
+      --bg-code: #080b10;
+      --border: #212833;
+      --border-soft: #1a212c;
+      --text: #e8eef6;
+      --muted: #8a94a3;
+      --green: #4ade80;
+      --green-deep: #22c55e;
+      --blue: #60a5fa;
+      --yellow: #fbbf24;
+      --purple: #c084fc;
+      --mono: ui-monospace, "SF Mono", "Cascadia Code", "JetBrains Mono", Menlo, Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+    }
+    ::selection { background: rgba(74, 222, 128, 0.25); }
+    a { color: var(--blue); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    code {
+      font-family: var(--mono);
+      font-size: 0.88em;
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 0.12em 0.4em;
+    }
+    .container { max-width: 1060px; margin: 0 auto; padding: 0 1.5rem; }
+
+    /* ---------- i18n ---------- */
+    html[data-lang="zh"] .l-en { display: none !important; }
+    html[data-lang="en"] .l-zh { display: none !important; }
+
+    /* ---------- nav ---------- */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(11, 14, 20, 0.88);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-soft);
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 58px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-weight: 700;
+      font-size: 1.08rem;
+      color: var(--text);
+      letter-spacing: -0.01em;
+    }
+    .brand:hover { text-decoration: none; }
+    .brand .logo {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: var(--green);
+      color: #0b0e14;
+      font-family: Georgia, "Times New Roman", serif;
+      font-style: italic;
+      font-weight: 700;
+      font-size: 1.15rem;
+      line-height: 1;
+      padding-bottom: 2px;
+    }
+    .nav-links { display: flex; align-items: center; gap: 1.5rem; font-size: 0.92rem; }
+    .nav-links a { color: var(--muted); }
+    .nav-links a:hover, .nav-links a.active { color: var(--text); text-decoration: none; }
+    .lang-toggle {
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      color: var(--muted);
+      background: none;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 0.3rem 0.7rem;
+      cursor: pointer;
+      transition: border-color 0.15s ease, color 0.15s ease;
+    }
+    .lang-toggle:hover { border-color: var(--muted); color: var(--text); }
+    .nav-gh {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      color: var(--text) !important;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 0.3rem 0.8rem;
+      transition: border-color 0.15s ease;
+    }
+    .nav-gh:hover { border-color: var(--muted); }
+    .nav-gh svg { width: 15px; height: 15px; fill: currentColor; }
+    .menu-toggle { display: none; }
+    .mobile-menu { display: none; }
+
+    /* ---------- docs layout ---------- */
+    .docs-layout {
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 3rem;
+      padding-top: 3rem;
+      padding-bottom: 4.5rem;
+    }
+    .docs-nav {
+      position: sticky;
+      top: 90px;
+      align-self: start;
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+    }
+    .docs-nav .nav-caption {
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 0.7rem;
+      padding-left: 0.8rem;
+    }
+    .docs-nav a {
+      display: block;
+      color: var(--muted);
+      font-size: 0.93rem;
+      padding: 0.42rem 0.8rem;
+      border-radius: 8px;
+      border-left: 2px solid transparent;
+      transition: color 0.15s ease, background 0.15s ease;
+    }
+    .docs-nav a:hover { color: var(--text); text-decoration: none; background: var(--bg-soft); }
+    .docs-nav a.active {
+      color: var(--green);
+      background: rgba(74, 222, 128, 0.08);
+      border-left-color: var(--green);
+    }
+
+    /* ---------- article ---------- */
+    article { max-width: 720px; }
+    article h1 {
+      font-size: 1.9rem;
+      font-weight: 750;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.6rem;
+    }
+    article h1 + .sub { color: var(--muted); margin-bottom: 2rem; }
+    article h2 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin: 2.2rem 0 0.7rem;
+      padding-top: 1.4rem;
+      border-top: 1px solid var(--border-soft);
+    }
+    article h2:first-of-type { border-top: none; padding-top: 0; }
+    article h3 { font-size: 1.02rem; font-weight: 700; margin: 1.4rem 0 0.5rem; }
+    article p { margin-bottom: 0.9rem; color: #c4cdd9; }
+    article ul, article ol { margin: 0 0 1rem 1.3rem; color: #c4cdd9; }
+    article li { margin: 0.35rem 0; }
+    article .muted { color: var(--muted); }
+    .version-tag {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      color: var(--green);
+      background: rgba(74, 222, 128, 0.1);
+      border: 1px solid rgba(74, 222, 128, 0.3);
+      border-radius: 6px;
+      padding: 0.05rem 0.5rem;
+      margin-right: 0.5rem;
+      vertical-align: 2px;
+    }
+
+    /* ---------- footer ---------- */
+    footer {
+      border-top: 1px solid var(--border-soft);
+      padding: 2.8rem 0;
+      color: var(--muted);
+      font-size: 0.89rem;
+    }
+    footer .container { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.8rem 2rem; }
+    footer a { color: var(--muted); }
+    footer a:hover { color: var(--text); text-decoration: none; }
+
+    @media (max-width: 860px) {
+      .container { padding: 0 1.1rem; }
+      .docs-layout { grid-template-columns: 1fr; gap: 1.6rem; padding-top: 2rem; }
+      .docs-content { min-width: 0; }
+      .docs-nav {
+        position: static;
+        flex-direction: row;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        gap: 0.4rem;
+        padding-bottom: 0.3rem;
+      }
+      .docs-nav .nav-caption { display: none; }
+      .docs-nav a { border-left: none; border: 1px solid var(--border); white-space: nowrap; flex-shrink: 0; }
+      .docs-nav a.active { border-color: rgba(74, 222, 128, 0.45); }
+      .nav-links { gap: 0.8rem; font-size: 0.86rem; }
+      .nav-links a:not(.nav-gh) { display: none; }
+      .nav-gh-label { display: none; }
+      .menu-toggle {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 34px;
+        height: 32px;
+        flex-direction: column;
+        gap: 4px;
+        color: var(--muted);
+        background: none;
+        border: 1px solid var(--border);
+        border-radius: 7px;
+        cursor: pointer;
+      }
+      .menu-toggle span { display: block; width: 14px; height: 1.6px; background: currentColor; border-radius: 1px; }
+      .menu-toggle:hover { border-color: var(--muted); color: var(--text); }
+      .mobile-menu {
+        position: absolute;
+        top: 58px;
+        left: 0;
+        right: 0;
+        background: var(--bg);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid var(--border-soft);
+        padding: 0.4rem 1.1rem 0.7rem;
+        flex-direction: column;
+      }
+      .mobile-menu.open { display: flex; }
+      .mobile-menu a {
+        display: block;
+        color: var(--muted);
+        font-size: 0.95rem;
+        padding: 0.6rem 0.2rem;
+        border-bottom: 1px solid var(--border-soft);
+      }
+      .mobile-menu a:last-child { border-bottom: none; }
+      .mobile-menu a:hover { color: var(--text); text-decoration: none; }
+      article h1 { font-size: 1.55rem; }
+      article h2 { font-size: 1.12rem; }
+      article code { word-break: break-all; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+    }
+
+    /* ---- changelog pages: folded older versions, version history, rendered notes ---- */
+    details.changelog-older > summary { cursor: pointer; list-style: none; }
+    details.changelog-older > summary::-webkit-details-marker { display: none; }
+    details.changelog-older > summary h2 { display: flex; align-items: baseline; flex-wrap: wrap; }
+    details.changelog-older > summary h2::before {
+      content: "▸"; color: var(--muted); font-size: 0.85rem; width: 1.1rem; flex: none;
+    }
+    details.changelog-older[open] > summary h2::before { content: "▾"; }
+    details.changelog-older > summary h2:hover .l-zh,
+    details.changelog-older > summary h2:hover .l-en { color: var(--text); }
+    .section-links { margin: -0.3rem 0 1rem; font-size: 0.84rem; color: var(--muted); }
+    .section-links a { color: var(--muted); }
+    .section-links a:hover { color: var(--blue); }
+    .fold-note { font-size: 0.86rem; color: var(--muted); margin: 1.5rem 0 0; }
+    .version-tag.rc { color: var(--yellow); background: rgba(251, 191, 36, 0.1); border-color: rgba(251, 191, 36, 0.35); }
+    .version-tag.nofrag { color: var(--muted); background: rgba(138, 148, 163, 0.08); border-color: rgba(138, 148, 163, 0.3); }
+    .crumbs { font-size: 0.86rem; color: var(--muted); margin-bottom: 1.2rem; }
+    table.versions { width: 100%; border-collapse: collapse; font-size: 0.92rem; margin: 1rem 0 2rem; }
+    table.versions th, table.versions td { text-align: left; vertical-align: top; padding: 0.5rem 0.6rem; border-bottom: 1px solid var(--border-soft); }
+    table.versions th { color: var(--muted); font-weight: 600; font-size: 0.84rem; }
+    table.versions td.date, table.versions th.date { white-space: nowrap; font-family: var(--mono); font-size: 0.84rem; color: var(--muted); }
+    table.versions tr.rc td { color: var(--muted); }
+    table.versions td.summary { color: #c4cdd9; }
+    table.versions tr.rc td.summary { color: var(--muted); }
+    .md h3 { font-size: 1.05rem; font-weight: 700; margin: 1.8rem 0 0.6rem; padding-top: 1rem; border-top: 1px solid var(--border-soft); }
+    .md h4 { font-size: 0.98rem; font-weight: 700; margin: 1.3rem 0 0.4rem; }
+    .md h5 { font-size: 0.94rem; font-weight: 700; margin: 1rem 0 0.3rem; }
+    .md p, .md li { color: #c4cdd9; }
+    .md ul, .md ol { margin: 0 0 1rem 1.3rem; }
+    .md li { margin: 0.35rem 0; }
+    .md table { width: 100%; border-collapse: collapse; font-size: 0.84rem; margin: 0.8rem 0 1.4rem; display: block; overflow-x: auto; }
+    .md th, .md td { text-align: left; padding: 0.3rem 0.5rem; border: 1px solid var(--border-soft); white-space: nowrap; }
+    .md th { color: var(--muted); font-weight: 600; }
+    .md blockquote { margin: 0.8rem 0 1rem; padding: 0.4rem 1rem; border-left: 3px solid var(--border); color: var(--muted); }
+    .src-note { font-size: 0.86rem; color: var(--muted); margin: -0.4rem 0 1.4rem; }
+
+  </style>
+
+</head>
+<body>
+
+<header>
+  <div class="container nav">
+    <a class="brand" href="/">
+      <span class="logo">π</span> Rpi
+    </a>
+    <nav class="nav-links">
+      <a href="/"><span class="l-zh">首页</span><span class="l-en">Home</span></a>
+      <a href="/#features"><span class="l-zh">特性</span><span class="l-en">Features</span></a>
+      <a href="/#quickstart"><span class="l-zh">快速开始</span><span class="l-en">Quickstart</span></a>
+      <a href="/extensions"><span class="l-zh">插件</span><span class="l-en">Extensions</span></a>
+      <a href="/docs"><span class="l-zh">文档</span><span class="l-en">Docs</span></a>
+      <a href="/changelog" class="active"><span class="l-zh">更新日志</span><span class="l-en">Changelog</span></a>
+      <button class="lang-toggle" id="lang-toggle" type="button" aria-label="Switch language">
+        <span class="l-zh">EN</span><span class="l-en">中文</span>
+      </button>
+      <a class="nav-gh" href="https://github.com/revpidev/rpi">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+        <span class="nav-gh-label">GitHub</span>
+      </a>
+      <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Menu"><span></span><span></span><span></span></button>
+    </nav>
+  </div>
+  <div class="mobile-menu" id="mobile-menu">
+    <a href="/"><span class="l-zh">首页</span><span class="l-en">Home</span></a>
+    <a href="/#features"><span class="l-zh">特性</span><span class="l-en">Features</span></a>
+    <a href="/#quickstart"><span class="l-zh">快速开始</span><span class="l-en">Quickstart</span></a>
+    <a href="/extensions"><span class="l-zh">插件</span><span class="l-en">Extensions</span></a>
+    <a href="/docs"><span class="l-zh">文档</span><span class="l-en">Docs</span></a>
+    <a href="/changelog"><span class="l-zh">更新日志</span><span class="l-en">Changelog</span></a>
+  </div>
+</header>
+<div class="container docs-layout">
+
+  <aside class="docs-nav" id="docs-nav">
+    <p class="nav-caption"><span class="l-zh">文档</span><span class="l-en">Docs</span></p>
+    <a href="/docs#/intro"><span class="l-zh">项目介绍</span><span class="l-en">Introduction</span></a>
+    <a href="/docs#/quickstart"><span class="l-zh">快速开始</span><span class="l-en">Quickstart</span></a>
+    <a href="/docs#/settings"><span class="l-zh">配置参考</span><span class="l-en">Configuration</span></a>
+    <a href="/changelog"><span class="l-zh">更新记录（正式版）</span><span class="l-en">Changelog (stable)</span></a>
+    <a href="/versions/" class="active"><span class="l-zh">完整版本历史（含 RC）</span><span class="l-en">Full version history (incl. RC)</span></a>
+    <a href="/docs#/extensions"><span class="l-zh">插件开发指南</span><span class="l-en">Plugin guide</span></a>
+  </aside>
+
+  <div class="docs-content">
+
+    <article>
+      <p class="crumbs"><a href="/versions/"><span class="l-zh">← 完整版本历史</span><span class="l-en">← Full version history</span></a> · <a href="/changelog"><span class="l-zh">更新记录</span><span class="l-en">Changelog</span></a></p>
+      <h1><span class="version-tag">0.1.5</span><span class="l-zh">上游追平 v0.86.1 + rpi-todo + 6 轮 RC 验证(2026-09-29)</span><span class="l-en">Upstream parity to v0.86.1 + rpi-todo + 6 RC rounds (2026-09-29)</span></h1>
+      <p>
+        <span class="l-zh">主线:行为金标准从 v0.85.0+ 升级到 v0.86.1+(19451accd,ADR-0029 + ADR-0031),15 个主机任务恢复行为对拍绿,渲染面首次跑字节等值门(零快照重录);新第六个第一方插件 rpi-todo;rpi 原生修复 #52/#53/#54/#55。正式版经 6 轮 RC 预发布验证(rc.1…rc.6)与两轮发布前全面审查(rc.3/rc.4),见下方各条。</span>
+        <span class="l-en">Highlights: the behavioral gold standard moves from v0.85.0+ to v0.86.1+ (19451accd, ADR-0029 + ADR-0031); fifteen host tasks restore behavioral parity, and the render plane runs the byte-equality gate for the first time (zero snapshot re-records); rpi-todo joins as the sixth first-party plugin; rpi-native fixes for #52/#53/#54/#55. The stable release went through six RC rounds (rc.1&hellip;rc.6) plus two full pre-stable review batches (rc.3/rc.4) &mdash; see the entries below.</span>
+      </p>
+      <ul>
+        <li>
+          <span class="l-zh"><b>协议与会话</b>:<b>Breaking</b>——mid-conversation system messages:系统提示词与工具清单改由 transcript 携带声明(切换会话/分支重放精确状态,provider 收增量工具变化;TranscriptContext 品牌收窄 provider trait 面,deferred-tools 机制退役);per-model compaction 预算(compaction.modelOverrides);prompt cache warming(cacheWarming 设置 + cache_warming_decision 扩展事件);ctx.sessionToolResults additive ABI(ADR-0030);agent 重试退避封顶(新设置 retry.maxAgentDelayMs,默认 60s);compaction 取消竞态闭环(#8826/#9340/#9777)。</span>
+          <span class="l-en"><b>Protocol &amp; sessions</b>: <b>breaking</b> &mdash; mid-conversation system messages: the system prompt and tool loadout are declared by transcript-carried entries (switching sessions/branches replays the exact state; providers receive incremental tool changes; the TranscriptContext brand narrows the provider trait surface and the deferred-tools mechanism retires); per-model compaction budgets (compaction.modelOverrides); prompt cache warming (cacheWarming setting + the cache_warming_decision extension event); the ctx.sessionToolResults additive ABI (ADR-0030); agent retry backoff capped by the new retry.maxAgentDelayMs setting (default 60s); compaction cancellation races closed (#8826/#9340/#9777).</span>
+        </li>
+        <li>
+          <span class="l-zh"><b>Providers 与模型目录</b>:Meta provider + Muse 订阅 OAuth(/login meta,设备授权铸造 Model API key);内置目录重生成至 v0.86.1 pin(41 目录 / 1502 模型,含期内 2026-09-23 快照重_vendor;Radius 公共目录内置、Anthropic 分层 prompt-cache 寿命);SSE 空闲超时默认改不限(#54,D-103——设 httpIdleTimeoutMs: 300000 可恢复旧默认)。</span>
+          <span class="l-en"><b>Providers &amp; model catalog</b>: the Meta provider with Muse subscription OAuth (/login meta; device authorization mints a Model API key); the built-in catalog regenerated at the v0.86.1 pin (41 catalogs / 1502 models after the in-cycle 2026-09-23 snapshot re-vendor; the Radius public catalog ships built-in, per-tier Anthropic prompt-cache lifetimes); the SSE idle timeout now defaults to unlimited (#54, D-103 &mdash; set httpIdleTimeoutMs: 300000 to restore the old default).</span>
+        </li>
+        <li>
+          <span class="l-zh"><b>工具 / CLI / 扩展</b>:内建工具默认 strict-prefer JSON-schema 采样;bash 时长可读渲染(1h 3m 4s)+ 信号退出码(128+N);<b>Breaking</b>——user_bash 失败即中止 ! 命令(不再回落本地 shell),RPC bash 同拦截契约;pi.on() 返回退订句柄;ctx.modelRegistry.stream()/streamSimple()(扩展经配置 provider 调模型);RPC steer/follow_up 走扩展 input handler;扩展渲染钩子 theme-mutex 死锁修复(rpi#52 e2e 发现)。</span>
+          <span class="l-en"><b>Tools / CLI / extensions</b>: built-in tools default to strict-prefer JSON-schema sampling; bash durations render readably (1h 3m 4s) with signal exit codes (128+N); <b>breaking</b> &mdash; a failing user_bash handler aborts the ! command (no local-shell fallback), and RPC-mode bash runs the same interception; pi.on() returns an unsubscribe handle; ctx.modelRegistry.stream()/streamSimple() (extensions call models through the configured providers); RPC steer/follow_up run extension input handlers; the extension render-hook theme-mutex deadlock fixed (found by the rpi#52 e2e).</span>
+        </li>
+        <li>
+          <span class="l-zh"><b>TUI</b>:验证式剪贴板写入(平台命令 → WSL interop → OSC 52,100KB 上限;WSL PowerShell 链修复为真正到达 powershell.exe);流式渲染 O(lines²) → 线性(#53:sourcepos 查找表 + 组件复用,200KB 折叠 delta ~227ms → ~8ms,字节不变);ask_user_question 摘要行 + Ctrl+O 展开(#52,替代原始 args JSON 倾倒)。</span>
+          <span class="l-en"><b>TUI</b>: verified clipboard writes (platform commands &rarr; WSL interop &rarr; OSC 52, 100KB cap; the WSL PowerShell chain fixed to actually reach powershell.exe); streaming renders O(lines²) &rarr; linear (#53: sourcepos lookup table + per-block component reuse; 200KB folded delta ~227ms &rarr; ~8ms, byte-identical); the ask_user_question summary line + Ctrl+O expand (#52, replacing the raw-args JSON dump).</span>
+        </li>
+        <li>
+          <span class="l-zh"><b>插件线(六插件锁步)</b>:新第一方插件 <b>rpi-todo</b>(todo 工具/overlay//todos 命令/会话分支重放——compaction 与 /reload 后存活;registry 键 rpi-todo 随本版首发);subagents 重定基 v0.70.0(<b>Breaking</b>:fallbackModels 移除——重试不换模型;worktree 准入/预算/allowlist 治理族);mcp-adapter 重定基 v2.34.0+(加密文件 OAuth 凭据库、CIMD、/mcp edit、directTools search、顶层 addedToolNames);ask-user-question 渲染摘要;rpiv-mono pin 0fdf4f8。</span>
+          <span class="l-en"><b>Plugin line (six-plugin lockstep)</b>: the new first-party plugin <b>rpi-todo</b> (the todo tool / overlay / /todos command / session-branch replay &mdash; survives compaction and /reload; registry key rpi-todo, debuting with this release); subagents rebased to v0.70.0 (<b>breaking</b>: fallbackModels removed &mdash; retries never switch models; the worktree-admission / budget / allowlist governance family); mcp-adapter rebased to v2.34.0+ (the encrypted-file OAuth credential store, CIMD, /mcp edit, directTools search, top-level addedToolNames); the ask-user-question render summary; the rpiv-mono pin 0fdf4f8.</span>
+        </li>
+      </ul>
+      <ul>
+        <li>
+          <span class="l-zh"><b>rc 窗口验证修复</b>(rc.2/rc.4–rc.6,实机验证反馈):todo overlay 交互会话不显示(UI bridge 先于 bind_extensions 挂载,session_start 时插件前台声明不再静默丢失);流式中按 Esc 崩溃驱动线程(abort 改走 spawn_async 回退,无 reactor 的驱动线程不再 panic);空 widget 行渲染为 spacer 行(todo 面板与编辑器边框不再贴合);supervisor asks 重回父会话(#55——fleet 循环按新阻塞 ask 投递 triggerTurn 消息,前台等待遇 ask 分离为后台续跑)。</span>
+          <span class="l-en"><b>RC-window verification fixes</b> (rc.2/rc.4&ndash;rc.6, field feedback): the todo overlay never appeared in a real interactive session (the UI bridge now mounts before bind_extensions, so session_start no longer silently drops the plugin's foreground claim); Escape during streaming crashed the driver thread (aborts route through the spawn_async fallback &mdash; no more reactor panic on the runtime-less driver thread); blank widget lines render as spacer rows (the todo panel no longer glues onto the editor border); supervisor asks reach the parent again (#55 &mdash; the fleet loop delivers a triggerTurn message per new blocking ask, and the foreground wait detaches into a background continuation on an ask).</span>
+        </li>
+        <li>
+          <span class="l-zh"><b>发布前审查修复</b>(rc.3):WSL 剪贴板写入链真正到达 powershell.exe(写路径 runner 丢弃 stdout 的缺陷;查询调用返回真实字节、写入调用不给输出管道);零 TTL MCP 服务器连接期间保留 direct tools(live-overlay 条目剥离声明 TTL);RPC bash 跑 user_bash 拦截(与交互 ! 路径同 fail-closed 契约);mcp connect/search 顶层上报 addedToolNames(上游形状);其余修复——OAuth 密钥解码器多字节 UTF-8 fail-closed、macOS 本地网络诊断错误文案、broker-before-grant 顺序钉死、目录默认模型对齐等。</span>
+          <span class="l-en"><b>Pre-stable review fixes</b> (rc.3): the WSL clipboard write chain actually reaches powershell.exe (the write-path runner dropped stdout; query calls return real bytes, writer calls get no output pipe); zero-TTL MCP servers keep their direct tools while connected (live-overlay entries strip the declared TTL); RPC bash runs the user_bash interception with the same fail-closed contract as the interactive ! path; mcp connect/search report addedToolNames at the top level (upstream shape); further repairs &mdash; the OAuth key decoder fails closed on multi-byte UTF-8, macOS local-network diagnostics match real io error texts, the broker-before-grant order pinned, catalog default models aligned, and more.</span>
+        </li>
+        <li>
+          <span class="l-zh"><b>发布前审查第二轮</b>(rc.4):overlay 组合对齐 applyModelsJson(config.models 改 upsert 进基础目录、apiKey 不再丢失、基础 OAuth 方法保留、动态目录每次重算;流式跟随 streamWith);abort 后不再触发计费 compaction(退避睡眠被取消时 prepare_retry 返回 false);MCP OAuth token 交换/刷新携带同源 service headers;client_credentials 注册 URL 作用域读取、死注册先清;SDK toolExecute 先释放状态锁再跑工具句柄(subscribe/unsubscribe 不再自死锁);其余核心/TUI 修复——complete_summarization biased select、cache-warming 定时器 clear_run 退出、WSL 临时文件 0600 原子创建等。</span>
+          <span class="l-en"><b>Pre-stable review round 2</b> (rc.4): overlay composition matches applyModelsJson (config.models upsert into the base catalog with defaults inheritance, a configured apiKey no longer dropped, the base OAuth method preserved, dynamic catalogs recomputed per call; streaming follows streamWith); no post-abort billable compaction (prepare_retry returns false when an abort cancels the backoff sleep); MCP OAuth token exchange/refresh carry the same-origin service headers; the client_credentials registration is read URL-scoped with dead ones cleared first; the SDK toolExecute route releases the state lock before running a tool handler (subscribe/unsubscribe no longer self-deadlock); further core/TUI repairs &mdash; complete_summarization uses the biased select, cache-warming timers exit on clear_run, WSL temp files created 0600 atomically, and more.</span>
+        </li>
+      </ul>
+      <h2><span class="l-zh">完整说明</span><span class="l-en">Complete notes</span> <span class="muted">— <code>changes/v0.1.5.md</code></span></h2>
+      <p class="src-note"><span class="l-zh">以下为源码仓库 <code>changes/v0.1.5.md</code>(tag <code>v0.1.5</code>)的全文,英文,是该版本 GitHub Release 正文的来源;在 <a href="https://github.com/revpidev/rpi/blob/v0.1.5/changes/v0.1.5.md">GitHub 上查看原文</a>。</span><span class="l-en">The full text of <code>changes/v0.1.5.md</code> at tag <code>v0.1.5</code> — the source of that version's GitHub Release notes; <a href="https://github.com/revpidev/rpi/blob/v0.1.5/changes/v0.1.5.md">read it on GitHub</a>.</span></p>
+      <div class="md">
+<p>The main line of this release: <strong>upstream parity</strong> (behavioral gold standard <code>9841914</code> → <code>19451accd</code> / v0.86.1+1, ADR-0029 + ADR-0031), <strong>plugin expansion</strong> (rpi-todo as the sixth first-party plugin), and <strong>rpi-native fixes</strong> (issues #52/#53/#54, plus #55 found and fixed during RC verification).</p>
+<h3>Sessions and UI</h3>
+<ul>
+<li>
+<strong>Verified clipboard writes and headless/WSL fallbacks</strong> (#9618/#9688, V15-11): both clipboard doors (<code>/copy</code> / <code>app.message.copy</code> and the fullscreen selection copy) now run the full write chain — platform commands first (<code>pbcopy</code> on macOS, <code>clip</code> on Windows, <code>termux-clipboard-set</code>/<code>wl-copy</code>/<code>xclip</code>/<code>xsel</code> on Linux, each bounded by a 5s timeout), then WSL interop (OSC 52 preferred inside Windows Terminal; otherwise the Windows clipboard via a UTF-8 temp file + <code>wslpath -w</code> + <code>powershell.exe Set-Clipboard</code>, which has no OSC 52 size cap), then OSC 52 with #9618/#9688 gating: remote sessions (SSH/mosh) and display-less Linux (containers, WSL without WSLg) emit OSC 52 because the terminal is the only clipboard route, while desktop sessions with a display report the failure with platform-specific guidance (&quot;install <code>xclip</code> or <code>xsel</code> …&quot;) instead of an unverified success — oversized payloads report the 100 KB encoded limit. The fullscreen flash shows the chain&#x27;s error message for 5s (success still flashes &quot;Copied!&quot;). Upstream&#x27;s bundled native clipboard helper binaries (#9163) are not ported (deviation D-104): rpi keeps the platform-commands + OSC 52 chain, which the #9618 port completes (rpi previously wrote OSC 52 unconditionally).
+</li>
+</ul>
+<ul>
+<li>
+<strong>TUI fix family</strong> (V15-11): LaTeX legacy font switches (<code>{\rm …}</code> etc.) no longer fall back to raw source, <code>cases</code> layouts center around the surrounding equation (values padded so conditions align, middle-brace layout for even row counts), and unsupported/nested display scripts stack vertically (#8827/#9564/#7929); WezTerm fullscreen Kitty images survive later line clears (#9169 — rows are cleared before drawing when a WezTerm frame places images), and replaced tool-output images no longer render stale Kitty conversions (#8743 — cached PNG conversions carry their source bytes and are only honored while they match); file/attachment completion treats CJK punctuation (，。：等 plus full-width forms) as token boundaries without breaking CJK paths, quotes completions containing CJK punctuation, and sorts <code>skill:</code> slash commands by bare name (#9746/#9120); Alt-modified wheel scrolling is accelerated 5× (#9166); a custom footer rendering zero lines no longer reserves a blank row in fullscreen mode (#8919).
+</li>
+</ul>
+<ul>
+<li>
+<strong>Per-model compaction budgets, tail-tool-result compaction, and border spinners</strong> (#8133/#9740/<code>c1d4c8011</code>, V15-07): <code>compaction.modelOverrides</code> keys exact <code>&quot;provider/modelId&quot;</code> strings to per-model <code>reserveTokens</code>/<code>keepRecentTokens</code> budgets, each field resolving independently through model override → ordinary <code>compaction.*</code> setting → built-in default (16384/20000); <code>enabled</code> stays global, and global/project files deep-merge per field before lookup. Switching models re-resolves on every trigger check (constructor + each manual/auto compaction sync), and extension-visible <code>preparation.settings</code> carries the resolved values. Mid-threshold compaction no longer silently gives up when trailing tool results alone exceed <code>keepRecentTokens</code> (#9740): the cut falls back to the latest valid boundary — the assistant tool call preceding the oversized result — so the tool-call/result pair stays together and older history still summarizes. The compaction, branch-summarization, and retry spinners now embed in the editor&#x27;s top border (same opt-in as the v0.1.4 working indicator): all kinds route through the editor embed first and only fall back to the standalone status row when the editor has not opted in; a thinking-level border change re-renders any active spinner.
+</li>
+</ul>
+<ul>
+<li>
+<strong>Prompt cache warming</strong> (#9668, V15-05): long tool executions and idle periods no longer silently lose expensive prompt-cache prefixes. The last session request is replayed with a one-token output cap shortly before the cache entry would expire (90% of the model&#x27;s cache lifetime, ≥10s margin) whenever the expected avoided cache-miss cost exceeds the refresh cost by at least $0.05. The new <code>cacheWarming</code> setting picks <code>&quot;off&quot;</code> / <code>&quot;streaming&quot;</code> (default: warm while the agent run is active) / <code>&quot;idle&quot;</code> (also between runs, using a 15% continuation estimate, capped 30 min after the last real request; active runs cap at 60 min) — global-only, because each refresh costs money; <code>/settings</code> exposes it next to the HTTP idle timeout. Warming needs a known cache lifetime: built-in direct-Anthropic models carry one (<code>promptCache</code> in the catalog, V15-03), and custom models / provider overrides can declare theirs in <code>models.json</code>. Claude models with budget-based (non-adaptive) thinking are skipped while thinking is on, because the replay cannot reproduce their keyed budget. <code>/session</code> gains a Cache Warming section (mode, next decision, continuation probability, expected savings vs. the $0.05 threshold, miss penalty and refresh cost); each successful refresh shows in the transcript behind <code>showCacheMissNotices</code> with its cost. Refresh usage is persisted as a new <code>usage</code> session entry (<code>kind: &quot;cache_warm&quot;</code>) that counts toward session totals but never enters model context, and never appears in the conversation tree; older binaries keep reading such sessions via the unknown-entry passthrough. Extensions can veto or force each refresh through the new additive <code>cache_warming_decision</code> event (last override wins; handler failures fall back to pi&#x27;s own decision).
+</li>
+</ul>
+<ul>
+<li>
+<strong>Streaming renders are linear, not quadratic</strong> (rpi#53, V15-13): long thinking/output streams no longer make the TUI progressively laggy (spinner stalls, input stutter as the message grows). Three independent fixes, all byte-identical in rendering output (snapshot suites untouched): markdown sourcepos lookups read a precomputed line-offset table instead of rescanning the document (O(lines²) → O(lines) per frame); <code>updateContent</code> diffs per-block fingerprints and keeps unchanged blocks&#x27; Markdown components (with their render caches) instead of rebuilding the whole tree per delta; and the accumulated streaming partial is shared by <code>Arc</code> end-to-end — provider stream event → agent loop → events → UI queue → message component — so per-delta processing no longer clones the whole message several times (the context tail is materialized once when the stream completes). Measured per folded delta at 100 columns (CJK thinking): 200 KB drops from ~227 ms to ~8 ms (10 KB: 3.8 → 0.45 ms; 3500-line fresh render: ~127 → ~12 ms). A <code>#[ignore]</code>d benchmark harness (<code>folded_delta_update_render_bench</code> in rpi, <code>render_bench</code> in rpi-tui) pins the three measurement scenarios.
+</li>
+</ul>
+<ul>
+<li>
+<strong>Progressive session discovery</strong> (V15-04, upstream <code>dfbf793b7</code>/<code>dd01f5b24</code>/<code>9b791a4cc</code>/<code>e687434a6</code> @ v0.86.1): the <code>--resume</code> session picker now loads progressively — the most recent sessions render as soon as their headers/messages are read (first session immediately, then batches of 10 for the current folder / 100 across all folders) instead of after a full directory scan, and selecting or cancelling a session aborts the remaining transcript reads. <code>--continue</code> stats all candidates first and reads session headers newest-first, stopping at the first cwd match (no more header-scanning the whole directory); exact <code>--session &lt;id&gt;</code> lookups resolve from session headers alone without loading transcript bodies. Tree navigation (<code>/tree</code>) is now rejected while a response is streaming or a compaction/branch-summary is in flight (&quot;Wait for the current compaction or tree navigation to finish…&quot;), so it can no longer swap the leaf out from under the compaction progress UI. Selected sessions are byte-identical to the previous implementation — only load order and timing changed.
+</li>
+</ul>
+<h3>Tools and extensions</h3>
+<ul>
+<li>
+<strong>New first-party plugin: <code>rpi-todo</code></strong> (sixth lockstep extension, TE34/TE35/TE36; port of <code>@juicesharp/rpiv-todo</code> v2.10.1+ @ <code>0fdf4f8</code>): the model gets a visible task list — one <code>todo</code> tool call keeps it current (six actions <code>create</code>/<code>update</code>/<code>list</code>/<code>get</code>/<code>delete</code>/<code>clear</code>, a four-state machine <code>pending → in_progress → completed → deleted</code>, incremental <code>blockedBy</code> dependency edits with cycle/foreign-key/self-blocking validation before any mutation, and a full-snapshot <code>details</code> envelope per call). The list is <strong>rebuilt from the session branch</strong> (last <code>todo</code> tool result wins, read through the V15-14 <code>ctx.sessionToolResults</code> ABI), so it <strong>survives <code>/reload</code> and conversation compaction</strong> — replayed on <code>session_start</code>/<code>session_compact</code>/<code>session_tree</code>, with per-session store slots and a first-UI foreground gate (a child session never touches the parent&#x27;s panel). The panel itself is a non-focusing <code>aboveEditor</code> overlay (<code>● Todos (1/2)</code> heading, <code>○ ◐ ✓</code> glyphs, <code>activeForm</code> annotations, <code>⛓ #1,#2</code> dependencies, an overflow budget with newest-completed dropped first and a <code>+N more</code> summary, <code>Ctrl+O</code> tool-output expansion lifts the budget) plus a two-line <strong>collapsed form</strong> behind the <code>ctrl+shift+t</code> shortcut (<code>collapseKey: &quot;off&quot;</code> disables), completed-task fade-out at the next <code>agent_start</code>, and a <code>/todos</code> command with grouped status sections. Transcript rendering ships <code>renderCall</code>/<code>renderResult</code> (action glyphs <code>+ → × › ☰ ∅</code>, status echoes <code>○ ◐ ● ⊘</code>). Configuration is read-only at <code>~/.config/rpi-todo/config.json</code> (<code>maxWidgetLines</code> default 12, <code>collapseKey</code>, <code>guidance</code> overriding the eight built-in prompt guidelines — <code>[VARIANT]</code> TE-D43, nine locale tables compiled in). Distribution is lockstep first-party: the crate joins the Release <code>.rpix</code> set (build.yml <code>EXT_CRATES</code>, sixth crate), registry key <strong><code>rpi-todo</code></strong> at revpi.dev with <code>minHostVersion</code> = the lockstep host version (the first release rides the <code>v0.1.5-rc.1</code> RC channel — <code>rpi install rpi-todo --rc</code>; native carrier only). The <code>.rpix</code> ship manifest is pinned by a crate-level consistency test (the port of upstream <code>ship-manifest.test.ts</code>: every production module reachable from the lib root compiles into the shipped cdylib; native-only carrier; <code>rpiAbi: 1</code>).
+</li>
+<li>
+<strong>[BREAKING] Subagents: automatic model fallback removed</strong> (pi-subagents v0.70 <code>#2270</code>/<code>f58dfcb5</code>, TE39): agent frontmatter <code>fallbackModels</code> and <code>subagents.agentOverrides.&lt;name&gt;.fallbackModels</code> are <strong>no longer recognized</strong> (ignored like any unknown field), and a subagent run never switches models mid-launch — a retryable provider failure (rate limit, 429, transient 5xx, …) now fails the child with its error, matching upstream v0.70&#x27;s removal (<code>Retry another model only with a later explicit launch</code>). Migration: remove <code>fallbackModels</code> from agent definitions and overrides; wrap flaky models with an explicit retry at the call site, or list alternative models in the task so the parent can relaunch on failure. Also removed with the same machinery: the persistent model-exclusion cache (<code>modelExclusions.defaultTtlMs</code> config key now ignored) and the <code>attemptedModels</code>/<code>[fallback] …</code> retry notes in run status and artifacts.
+</li>
+</ul>
+<ul>
+<li>
+<strong>Built-in tools prefer strict JSON-schema sampling</strong> (<code>fcff255b0</code>, V15-08): <code>read</code>, <code>bash</code>, <code>edit</code>, and <code>write</code> now declare <code>constrainedSampling: { type: &quot;json_schema&quot;, strict: &quot;prefer&quot; }</code> unconditionally — providers that support strict tool schemas convert the parameter schemas on their side (unsupported constructs still fall back to the unstrict form, since the preference is <code>prefer</code> not <code>require</code>), and the execution schemas themselves are unchanged. Upstream&#x27;s list also includes <code>powershell</code>, which rpi does not ship. Extensions re-registering a same-named tool with <code>constrainedSampling: false</code> (or their own config) override the built-in default — the definition value now reaches the executable tool instead of being dropped at the host boundary.
+</li>
+</ul>
+<ul>
+<li>
+<strong>Bash tool durations above one minute render readably</strong> (#9628, <code>fe219d7f8</code>, V15-08): the Elapsed/Took line keeps <code>X.Ys</code> under a minute and switches to <code>Xm Ys</code> (and <code>Xh Ym Zs</code> past an hour), e.g. <code>1h 3m 4s</code> for a 2-hour-3-minute build. Sub-minute precision is unchanged, including the <code>59.9s → &quot;60.0s&quot;</code> rounding quirk at 59_999 ms.
+</li>
+</ul>
+<ul>
+<li>
+<strong>Signal-terminated shell commands fail with their partial output</strong> (#9577, <code>a8b3dd199</code>, V15-08): a bash child killed by a signal (OOM-killer, external <code>kill</code>, …) maps to the conventional <code>128 + signal</code> exit code and reports <code>Command exited with code 137</code>-style errors with the output collected so far, instead of silently succeeding with no exit code. Custom <code>BashOperations</code> backends resolving to no exit code at all now fail the command with <code>Command terminated without an exit code</code> (also with partial output preserved).
+</li>
+</ul>
+<ul>
+<li>
+<strong>Extension tools without a parameter schema are rejected at registration</strong> (#9300, <code>acaa253cc</code>, V15-08): <code>registerTool</code> with missing, non-object, array, or scalar <code>parameters</code> fails the registration with <code>Tool &quot;&lt;name&gt;&quot; registered by extension &quot;&lt;path&gt;&quot; must define an object parameter schema.</code> instead of breaking provider request serialization later. The wasm channel no longer silently defaults a missing schema to <code>{&quot;type&quot;:&quot;object&quot;}</code>; affected guests fail to load with the same message.
+</li>
+</ul>
+<ul>
+<li>
+<strong><code>pi.on()</code> returns an unsubscribe handle</strong> (#8967, landed as <code>46c9de402</code>, V15-09): native extensions get a callable <code>OnUnsubscribe</code> from <code>ExtensionApi::on</code> — removing exactly that registration, idempotent on repeat calls, with the last removal of an event dropping its handler entry. Handlers added or removed during a dispatch apply to later dispatches only (each dispatch snapshots the handler list; a nested dispatch takes a fresh one). Over the JSON guest ABI the same surface reads: <code>on</code> now answers <code>{subscriptionId}</code> (previously <code>null</code>; old guests ignore it) and the new additive <code>off</code> host-call (free capability, same as <code>on</code>) removes one registration — the wasm SDK wraps it as <code>SubscriptionId</code> + <code>subscribe</code>/<code>unsubscribe</code>, tearing the host forwarder down when the last guest handler of an event goes away.
+</li>
+</ul>
+<ul>
+<li>
+<strong><code>ctx.modelRegistry.stream()</code> / <code>streamSimple()</code> for extension model calls</strong> (#8964, <code>1f78cea7a</code>, V15-09): extensions call models through the configured providers with resolved authentication (including providers registered via <code>pi.registerProvider()</code>) instead of reimplementing transport — native callers receive the live <code>AssistantMessageEventStream</code>; over the JSON guest ABI the synchronous boundary collects it into <code>{events, result}</code> (every stream event plus the final message; setup failures surface as an error event + error result, an unbound session answers the standard <code>unbound</code> envelope). Options carry the portable subset (<code>temperature</code> / <code>maxTokens</code> / <code>reasoning</code>, plus <code>toolChoice</code> on <code>streamSimple</code> where <code>reasoning</code> excludes <code>&quot;off&quot;</code>); the callback-bearing fields of the upstream options cannot cross JSON — the same contract <code>ctx.modelRegistry.complete</code> established.
+</li>
+</ul>
+<ul>
+<li>
+<strong>Hook event/result types exported at the package entries</strong> (#9642, <code>4c2d91339</code>, V15-09): the 60 hook event/result types and their string enums are re-exported from the <code>rpi_ext_host</code> crate root (native package entry; everything was already reachable via <code>types::</code> — surface alignment only), and the wasm SDK gains <code>rpi_ext_sdk::events</code> — typed guest-side views of the same surface for deserializing event payloads, with heavy payloads carried as <code>Value</code> per the JSON-boundary rule.
+</li>
+</ul>
+<ul>
+<li>
+<strong>RPC <code>steer</code> / <code>follow_up</code> run extension <code>input</code> handlers</strong> (#8718, <code>faa9863cb</code>, V15-09): direct RPC steering and follow-up messages now pass through the extension <code>input</code> handlers like interactive prompts, preserving their <code>rpc</code> input source and streaming behavior — a <code>handled</code> result drops the message, a <code>transform</code> result queues the transformed text (previously both commands bypassed the handlers entirely).
+</li>
+</ul>
+<ul>
+<li>
+<strong>[BREAKING] <code>user_bash</code> fails closed</strong> (#9068, <code>509ee2bd0</code>, V15-08): an extension <code>user_bash</code> handler that throws, or returns a defined-but-invalid result (anything other than exactly one valid <code>{ operations }</code> / <code>{ result }</code> object), now <strong>aborts the <code>!</code>/<code>!!</code> command</strong> — later handlers are not invoked and the command never falls back to the local shell. Return <code>undefined</code>/<code>null</code> to keep propagating; a full-replacement result must carry string <code>output</code>, <code>exitCode</code> (number or null), boolean <code>cancelled</code>/<code>truncated</code>, optional <code>fullOutputPath</code>. Because custom execution backends (<code>operations.exec</code> closures) cannot cross rpi&#x27;s JSON extension boundary (ADR-0007 gap 1), an <code>operations</code>-shaped result is always invalid over that boundary and now aborts the command — the previous drop-with-warning fallback to local execution is gone (breaking for extensions that relied on it). The error is reported through the standard extension error surface.
+</li>
+</ul>
+<ul>
+<li>
+<strong>Subagents rebase batch A: worktree admission, project memory, and background-run hygiene</strong> (pi-subagents v0.66 → v0.70 batch-A subset, TE38): managed worktree isolation now <strong>admission-preflights the source tree</strong> (#2081/#2325 semantics) — a parallel batch with <code>worktree: true</code> is rejected up front with <code>worktree isolation requires a clean git working tree. Commit or stash changes first.</code> when the source repo is dirty (bookkeeping under <code>.rpi/subagents</code> is exempt), and the check repeats at allocation time; project-scoped <strong>agent memory resolves at the project root</strong> (nearest <code>.rpi</code>/<code>.agents</code> ancestor, git root as fallback) and a <strong>verified linked worktree maps onto the main checkout</strong> (#2336), so <code>MEMORY.md</code> scopes are shared across worktrees instead of fragmenting per-checkout (previously the memory root was the raw delegation cwd); worktree <strong><code>node_modules</code> dependency links fail closed</strong> (#2288) — a present-but-non-directory source, a failed symlink, or a created link that does not resolve back to the source now fails the worktree setup (preserved for manual recovery) instead of being silently skipped; <code>resume</code> <strong>rejects a stopped last child</strong> (#2242: … child N was stopped and cannot be resumed. Start a new run instead.<code>) — a stopped child has no continuation to revive; status transcripts gain the **32 KiB rendered-body budget** (#2017: whole recent lines preferred, </code>… [earlier lines omitted]<code> marker) and the </code>lines` parameter caps at 500 (upstream value; rpi previously clamped at 1000); and the <strong>headless agent_end drain yields</strong> when this session owns an unanswered supervisor ask (#2202) — instead of burning up to the 30-minute drain budget on children a headless parent can never unblock, the drain returns promptly and the ask surfaces.
+</li>
+</ul>
+<ul>
+<li>
+<strong>Subagents rebase batch B: allowlists, budgets, and governance</strong> (pi-subagents v0.70 batch-B subset, TE39): agent frontmatter <code>allowedAgents</code> and <code>subagents.agentOverrides.&lt;name&gt;.allowedAgents</code> (#2338) restrict which canonical agent names a nesting-authorized agent may launch — inherited allowlists are intersected through the child env (<code>RPI_SUBAGENT_ALLOWED_AGENTS</code>) and can never be widened, an empty list denies every descendant launch, malformed env values fail closed to deny-all, non-allowlisted launches fail with <code>Capability ceiling from &lt;sources&gt; does not allow agent &#x27;&lt;name&gt;&#x27;. Allowed agents: …</code>, and the <code>list</code> action partitions restricted agents into their own section. The bundled reviewer gains <code>watchdog_diff</code> (#2333): a bounded read-only view of the staged/unstaged working-tree delta against its launch <code>HEAD</code> plus the untracked inventory (24_000-char budget, 50-file cap, path validation, HEAD-drift refusal — committed ranges are never shown). <code>toolBudget</code> becomes real (#2302): the config validates at admission with upstream error texts, the child extension counts every tool call (soft nudge rides a steer at the soft cap) and blocks past the hard cap for tools in the block list (default <code>[read, grep, find, ls]</code>) with the exact runtime message, and the terminal result carries the <code>ToolBudgetState</code> + <code>toolBudgetBlocked</code> when the exact blocked message is detected (pre-execution blocks read past-hard). Support surface: budgets are honored at the <strong>call level</strong> — the top-level <code>subagent</code> call parameter and per-task/chain-step <code>toolBudget</code> fields (per-task wins over the top level); agent-frontmatter <code>toolBudget</code> and <code>subagents.agentOverrides.&lt;name&gt;.toolBudget</code> are NOT wired yet (the latter warns as unsupported) — set the budget on the call site instead. New settings: <code>subagents.defaultSubagentOnlyExtensions</code> (#2322 — shared child-only extension paths for agents without their own field, ambient discovery preserved) and <code>subagents.agentExcludeDirs</code> (#2146 — discovery subtree exclusion with symlink-alias canonicalization); env <code>RPI_SUBAGENT_CACHE_RETENTION</code> (#2190) sets a child-only prompt-cache tier (ADR-0001 rename). Nested coordinators (#2087/#2272): fanout children can answer their own children&#x27;s supervisor asks (<code>subagent_supervisor</code> registered in child mode, session-scoped to the coordinator&#x27;s own session) and wait on their own runs (<code>subagent_wait</code>). <code>subagent_wait</code> also yields for ANY blocking ask owned by the orchestrator session (#2345 — upstream <code>hasPendingSupervisorRequest</code>), with the <code>supervisor_request</code> yield shape. Governance family: canonical agent names win over local short names with a dedicated ambiguity error (#2214); supervisor progress updates never reach the parent (filtered from the pending listing; the request file is never written — net-equal to upstream&#x27;s read-then-delete, #2229/#2230); capability rows report the acceptance policy (#2213); read-only classification wins over risky topic keywords (#2191); forked children keep their requested thinking level when signed thinking blocks are stripped (#2031). Subagents pin switched <code>0fc0eebb</code> → <code>b72714de</code> (v0.70.0, ADR-0029 five-pin table; both parity tracks MATCH, argv/env golden untouched).
+</li>
+</ul>
+<ul>
+<li>
+<strong>MCP adapter rebase: OAuth credential security, config editor, and the v2.34 tool surface</strong> (pi-mcp-adapter v2.32.1 → <strong>v2.34.0+9</strong> <code>97435aab</code>, TE40; pin switched atomically, ADR-0029 five-pin table): a new <strong>encrypted-file OAuth credential backend</strong> is available for hosts without an OS credential store (Windows network logons, OpenSSH sessions) — set <code>settings.oauthCredentialStore: &quot;encrypted-file&quot;</code> and provide <code>RPI_MCP_ADAPTER_OAUTH_FILE_KEY</code> (canonical base64 for exactly 32 random bytes); entries live as AES-256-GCM envelopes under <code>&lt;agent dir&gt;/mcp-oauth-encrypted/</code> with 0700/0600 permissions, symlinked or group/other-readable files refused, and atomic tmp+fsync+rename writes (the ciphertext format follows the design ruling: NOT byte-interoperable with the upstream Node envelope). Keyring <strong>chunking now applies only on Windows</strong> (plus the size-limited test backend), chunk reads verify a SHA-256 digest, and an existing chunked record compacts on its next read (#565); the <strong>logout ordering</strong> changed — the transport closes first and a failed close keeps the credentials (#546/#563 surviving semantics). OAuth gains <strong>Client ID Metadata Documents</strong> (<code>oauth.clientMetadataUrl</code>, used as the client id when the server advertises CIMD support; an explicit <code>clientId</code> wins; combining the URL with <code>clientSecret</code> without a <code>clientId</code> is rejected, #571), <strong><code>{port}</code> loopback redirect URIs</strong> and explicit-port exact binding with the default callback port now 19876 / <code>MCP_OAUTH_CALLBACK_PORT</code> (#483 — v0.1.4&#x27;s always-OS-assigned port diverged for pre-registered clients), a stored <strong>DCR registration is reused</strong> across interactive flows and only dropped when its redirect URIs went stale on a non-refreshable credential (#503), <strong>origin-scoped service headers</strong> ride OAuth requests to the configured origin only with redirects refused (#535), and the per-request timeout is overridable via <code>RPI_MCP_OAUTH_REQUEST_TIMEOUT_MS</code> (#486; default stays rpi&#x27;s stricter 10 s). The config surface adds <strong><code>/mcp edit [project|global]</code></strong> — the host external editor over <code>~/.config/mcp/mcp.json</code> or <code>&lt;cwd&gt;/.mcp.json</code> with symlink-safe atomic writes that preserve the target&#x27;s mode (#601), <strong>opt-in ancestor project config roots</strong> (<code>settings.ancestorConfigRoots</code>, <code>~/</code>-expandable, HOME-contained, nearest-root selection, realpath alias dedup; only user-global configs may opt in, #556), a <strong>comments-only optional config counts as absent</strong> (#568), and <code>bearerTokenStore</code>/<code>caFile</code> are dropped by transport-switch overrides (#552/#539). The tool surface: <code>mcp({ describe, server })</code> resolves <strong>server-scoped raw names</strong> with union precedence and fail-closed ambiguity (#600, incl. the new &quot;matches multiple tools on server&quot; error and scoped suggestions), <strong><code>directTools: &quot;search&quot;</code></strong> registers schema-backed tools held out of the active set that a <code>mcp({ search })</code> activates additively (reported as <code>addedToolNames</code>; they never count toward the 75-tool advisory, #525), <code>mcp({ connect })</code> reports <strong><code>addedToolNames</code></strong> for the direct tools it discovered (consumed once per server, #502), status shows <strong>per-server <code>directToolCount</code></strong> (#484), live connections <strong>overlay the metadata cache for tool-surface syncs</strong> so zero-TTL servers keep their tools while connected and disconnected servers retire their live catalogs (#566), <strong><code>structuredContent</code> coexisting with ordinary content is appended</strong> as a <code>structuredContent:</code> block instead of being dropped (#605), oversized <code>details.mcpResult.structuredContent</code> summaries <strong>self-identify with <code>omitted: true</code> + <code>preservedCount</code>/<code>droppedCount</code></strong> (#603), proxy arguments are <strong>validated against the advertised schema before dispatch</strong> and server-side errors no longer carry misleading schema guidance (#602), an all-disabled server table still shows its footer line (#604), <strong>per-server HTTPS CA bundles</strong> (<code>caFile</code>, HTTPS-only, same-origin, redirects refused, also used by the OAuth fetch, #539), and macOS <strong>Local Network Privacy diagnostics</strong> on unreachable literal local addresses (#544). The approval broker is now consulted <strong>before</strong> session grants (#536). Config-merge goldens re-recorded @ <code>97435aab</code> with new fixture cases; protocol (7/7), renderCall (24/24) and OAuth parity legs all MATCH on both the target snapshot and the post-switch default driver.
+</li>
+</ul>
+<ul>
+<li>
+<strong>ask_user_question: a summary line instead of the raw-args dump</strong> (rpi#52, TE41): the plugin now registers the existing L0 render hooks, so a questionnaire call renders one line — bold tool name + <code>N questions (Header, …)</code> — instead of pretty-printing the whole arguments JSON into the transcript; <code>Ctrl+O</code> (the existing tool-output expansion toggle) expands a per-question detail view — <code>  i. Header — question [multi]</code> plus numbered <code>label — description</code> option lines (the issue&#x27;s example, minimized: no preview blocks) — and collapses back; results render state lines (<code>✓ N answered</code> / <code>declined (N partial)</code> / the error text) with per-answer detail when expanded. Streaming calls parse defensively: <code>argsComplete=false</code> counts what has arrived with a trailing <code>…</code>, and missing/malformed args degrade to the bare title line. A broken render arm can never regress to the JSON dump — panics and null answers route through the host&#x27;s per-hook fallback (the pi-identical bold title); every rendered string strips control characters first so a mid-stream <code>\r</code> cannot fragment a line. Connective copy is embedded for all 9 plugin locales. Upstream registers no hooks (in pi the args never reach the transcript), so this is an rpi-native enhancement; the host&#x27;s render-slot semantics are untouched, and the rpiv-mono pin moves to <code>0fdf4f8</code> (v2.10.1+1 — comment-level for this package; parity harness, locale tables and golden frames all byte-identical at the new pin).
+</li>
+</ul>
+<ul>
+<li>
+<strong>Extension render hooks can no longer deadlock the TUI on the theme mutex</strong> (found by the rpi#52 e2e, TE41): constructing a transcript tool/entry/message component passed <code>Arc::clone(&amp;lock(&amp;theme))</code> inline as a constructor argument — the temporary mutex guard lived for the whole constructor call, and the constructors synchronously invoke the extension render closures; a renderer reading <code>ctx.ui.theme()</code> (the only channel for multi-color single lines — ComponentTree v1 has no row) then re-entered the same mutex on the TUI thread and hung the first render forever. The clones are hoisted to their own statements so the guard drops before the constructor runs. Any <code>todo</code> tool call in a real TUI would have hit this (its render arm uses the same theme channel) — fixed ahead of the rpi-todo lockstep e2e.
+</li>
+</ul>
+<h3>RC verification fixes</h3>
+<ul>
+<li>
+<strong>rc.2</strong> — <strong>the rpi-todo overlay never appeared in a real interactive session</strong> (the tool itself worked): upstream binds extensions and the UI context atomically (<code>bindExtensions({ uiContext, mode: &quot;tui&quot; })</code>), but the rpi T15 port split the two and ran <code>bind_extensions</code> (which fires <code>session_start</code>) <strong>before</strong> attaching the interactive UI bridge — <code>session_start</code> dispatched with no UI, so the plugin&#x27;s foreground claim (and with it every widget push) silently never ran. Both call sites — <code>InteractiveMode::init</code> and <code>rebind_session_ui</code> (every <code>/new</code> / <code>/resume</code> / <code>/clone</code> / <code>/fork</code> / <code>/import</code>) — now attach the bridge first. A real-mode boot e2e pins the ordering (it fails against the inverted order).
+</li>
+<li>
+<strong>rc.4</strong> — <strong>Escape during streaming crashed the TUI driver thread</strong> (found in real use after rc.3): <code>handle_escape</code> → <code>restore_queued_messages_to_editor(abort=true)</code> spawned <code>session.abort()</code> with a bare <code>tokio::spawn</code>, but the <code>rpi-tui-driver</code> thread is a plain <code>std::thread</code> with no Tokio runtime — the panic (<code>there is no reactor running…</code>) took down the driver thread mid-session. Both abort branches now route through <code>commands_selectors::spawn_async</code> (ambient runtime when present, dedicated current-thread runtime otherwise — the same fallback every other key-dispatch callback already uses), and the same latent panic in the <code>/llama</code> Hugging Face search debounce is fixed with it. Pinned by two regression tests that drive the handlers from a runtime-less thread (red on the old code).
+</li>
+<li>
+<strong>rc.5</strong> — <strong>blank widget lines render as spacer rows</strong> (found in real use after rc.4): the widget dock mounted every <code>setWidget</code> line as a <code>Text</code>, but <code>Text</code> renders whitespace-only input as zero lines, so <code>rpi-todo</code>&#x27;s deliberate trailing spacer row (<code>withTrailingSpacer</code>) never rendered and the panel sat flush against the editor&#x27;s top border. Blank lines in a widget line set now mount as <code>Spacer(1)</code> — every array entry renders exactly one row (upstream pi drops the row the same way; rpi honors the extension-facing intent). Pinned by <code>w4_blank_widget_lines_render_as_rows</code>.
+</li>
+<li>
+<strong>rc.6</strong> — <strong>supervisor asks reach the parent again</strong> (issue #55, found in real use after rc.5): a child&#x27;s <code>contact_supervisor({reason: &quot;need_decision&quot;})</code> ask never surfaced to the parent — the port had dropped upstream&#x27;s channel-poller delivery face, so an async run&#x27;s blocked child burned its full 10-minute reply timeout while the idle parent never learned of the question, and a foreground single run deadlocked the dispatch outright. Restored on both faces: the fleet refresh loop now sends one <code>sendMessage</code> with <code>triggerTurn: true</code> per new session-owned blocking ask (deduped, retried on host error, upstream <code>requestVisibleText</code> content with the <code>Reply with:</code> hint), and the foreground wait loop detaches on an ask — a <code>Detached for intercom coordination</code> receipt, the run registered in the async registry (status/wait/fleet/stop), and a background continuation delivering the completion session message through the shared finish path (upstream <code>INTERCOM_DETACH_REQUEST_EVENT</code> → <code>detachForeground</code>). Pinned by the ask-projection, fleet-delivery, and e2e detach tests; composite sync paths still do not detach and detached runs answer <code>stop</code> but not <code>steer</code> (documented limits).
+</li>
+</ul>
+<h3>Pre-stable review fixes</h3>
+<p>(All shipped in <code>v0.1.5-rc.3</code> — the release preview of this batch; see <code>changes/v0.1.5-rc.3.md</code>.)</p>
+<ul>
+<li>
+<strong>WSL clipboard interop actually reaches PowerShell now</strong> (V15-11 review, P0): the write-path command runner dropped the collected stdout on the floor and always answered empty bytes, so <code>wslpath -w</code> resolved to an empty Windows path and the <code>powershell.exe Set-Clipboard</code> leg never executed — real WSL (no Windows Terminal/WSLg) silently fell back to an unverified OSC 52 success, exactly what #9618 set out to eliminate. The runner now follows the upstream stdio policy: query calls (no stdin input) pipe stdout and return the real bytes; writer calls (stdin input) give the command NO output pipe at all, so a daemonizing writer (<code>wl-copy</code>) can no longer hang the drain on an inherited handle either. Pinned by real-runner regressions, including a fake-<code>wslpath</code> + recording-<code>powershell.exe</code> end-to-end chain.
+</li>
+<li>
+<strong>Zero-TTL MCP servers keep their direct tools while connected</strong> (#566 review, P0): the live-overlay cache entry carried the server&#x27;s declared <code>ttlMs</code>, and <code>ttlMs == 0</code> entries are invalid by design — so a connected zero-TTL server was skipped by the direct-tool surface, contradicting the &quot;keep their tools while connected&quot; contract. Overlay entries now strip the declared TTL (freshness rides <code>cached_at</code> under the global max age, matching the upstream overlay); pinned by a regression test that fails when the declared TTL leaks back in.
+</li>
+<li>
+<strong>RPC <code>bash</code> runs the <code>user_bash</code> extension interception</strong> (review): the RPC-mode bash command bypassed the extension <code>user_bash</code> handler entirely (pre-existing divergence from the interactive <code>!</code>/<code>!!</code> path). The RPC leg now applies the same contract as V15-08: a full-replacement result skips local execution, a handler error or invalid result aborts the command (fail-closed — never a silent local fallback), and only an abstention continues locally. Pinned by an RPC-harness test that loads an inline <code>user_bash</code> extension and drives all three arms (red against a bare-<code>execute_bash</code> revert).
+</li>
+<li>
+<strong><code>mcp({ connect })</code> / <code>mcp({ search })</code> report <code>addedToolNames</code> at the tool-result top level</strong> (#502/#525 review): the load-point signal previously nested under <code>details.addedToolNames</code>; it now rides the top level exactly like the upstream adapter (the <code>details.activated</code> search field stays), so cross-implementation consumers read it where they expect it. Pinned by a direct-tools e2e asserting the top-level list (and the old position gone) through the host <code>on_connect_report</code> hook.
+</li>
+<li>
+<strong>Assorted review repairs</strong> (each with a regression test unless noted): the encrypted-file OAuth key decoder no longer panics on multi-byte UTF-8 input (<code>éAAA</code>-style keys fail closed with <code>InvalidConfigValue</code>); the macOS Local Network Privacy diagnostics match the real Rust io error texts (<code>&quot;No route to host&quot;</code> / <code>&quot;Network is unreachable&quot;</code> — previously only EACCES ever matched); the approval broker-before-session-grant order (#536) is pinned by a broker-deny-over-cached-grant test; a dead DCR registration is cleared from the credential store (not just filtered in memory — the #503 gate and the <code>getAuthForUrl</code> URL scoping are each pinned by unit tests); <code>oauth.clientMetadataUrl</code> interpolates env vars and trims like <code>authServerMetadataUrl</code> (parse/validate pinned); <code>ask_user_question</code> multi-select answers strip control characters (the module&#x27;s own invariant); the post-login default models for zai/zai-coding-cn/cerebras/xai match the regenerated catalog (a new test pins every default against it); the todo reducer&#x27;s change detection compares JSON numbers numerically (<code>1</code> vs <code>1.0</code> is a no-op again, as upstream); <code>agent_capabilities</code> reports real <code>executable</code>/<code>restrictedCount</code>/<code>restrictionSources</code> under a capability ceiling and the <code>Acceptance role:</code> row wording matches upstream; the Anthropic beta set rides the <code>anthropic-beta</code> header only (no stray top-level <code>betas</code> body field); the wasm SDK&#x27;s <code>unsubscribe</code> releases the state lock before the <code>off</code> host call (scope-verified by review; a re-entrant-host test harness remains future work); the subagents skill docs no longer teach the removed <code>fallbackModels</code> (pinned by an asset scan).
+</li>
+</ul>
+<h3>Pre-stable review fixes (round 2)</h3>
+<p>(Shipped in <code>v0.1.5-rc.4</code>. P1 and P2 fixes land with a regression test where a deterministic repro exists; the remaining core repairs are verified against their upstream anchors and the independent review report.)</p>
+<ul>
+<li>
+<strong>Overlay composition now matches <code>applyModelsJson</code></strong> (review, <code>f9669ff</code>): a <code>models.json</code> provider entry composes exactly like upstream <code>composeModelProvider.getModels()</code> on every call — base-model <code>baseUrl</code>/<code>compat</code> mapping (<code>oauth: &quot;radius&quot;</code> keeps the model gateway URLs), a <code>config.models</code> <strong>upsert</strong> into the base catalog with <code>findModelDefaults</code> inheritance for omitted <code>api</code>/<code>baseUrl</code> (the previous T10 subset <strong>replaced</strong> the base list with the config models), <code>modelOverrides</code> applied last, and extension model lists with the same defaults. Both overlay wrappers recompute the list per call, so dynamic catalogs (<code>RemoteCatalogProvider</code>, the Radius gateway merge) stay live; a configured <code>apiKey</code> is no longer dropped by the no-op shortcut <strong>and no longer erases the base OAuth method</strong> (stored OAuth credentials keep resolving — <code>composeApiKeyAuth</code>/<code>composeOAuthAuth</code> compose independently upstream), and the upstream structural validations (<code>oauth</code> requires <code>baseUrl</code>; an all-unset overlay is rejected) now apply. Streaming follows <code>streamWith</code>: the base serves every model whose api it declares, and every other model streams through that model&#x27;s own api provider (an api rpi does not serve terminates with the upstream <code>No API provider registered</code> error).
+</li>
+<li>
+<strong>Post-abort compaction gate</strong> (review, <code>112cbbe</code>): <code>prepare_retry</code> returns false when an abort cancels its backoff sleep; control used to fall through into the post-run compaction check and could run a billable summarization after the user aborted. The upstream second abort gate (<code>agent-session.ts:1239-1241</code>) and the in-loop abort break (<code>:1216</code>) are ported, pinned by an abort-during-backoff regression.
+</li>
+<li>
+<strong>MCP OAuth token legs carry the service headers</strong> (review, <code>f0a3c99</code>): <code>createOAuthFetch</code> attaches same-origin <code>headers</code> to every OAuth request; rpi only did so for discovery/DCR/client_credentials, so token exchange and refresh failed against servers requiring the header. All five requests now share one header builder (request headers win, upstream <code>Headers.set</code> order; a malformed configured header fails the request with the upstream message instead of being silently dropped) and the token legs route send errors through the protected-request mapping. A dead token-less <code>client_credentials</code> registration is cleared with the failure propagated, so a failed clear cannot resurrect it.
+</li>
+<li>
+<strong>MCP <code>client_credentials</code> and proxy-call order</strong> (review, <code>f4c0163</code>): the stored-registration read is <code>getAuthForUrl</code>-scoped (a registration stored under another server URL is never reused), a token-less stored registration is cleared as dead first (<code>mcp-auth-flow.ts:469-474</code>), and a live registration&#x27;s DCR-issued <code>client_secret</code> now rides the token request. Proxy argument validation runs <strong>before</strong> the approval gate (<code>proxy-modes.ts:1411</code>), so invalid calls no longer prompt, deny, or cache a session grant. <code>oauth.clientMetadataUrl</code> + <code>clientSecret</code> uses the exact upstream error literal, and the shipped subagents/mcp manifests no longer advertise stale surfaces (<code>model fallback chains</code>, a v2.32.1 port line).
+</li>
+<li>
+<strong>Extension/RPC repairs</strong> (review, <code>ca9d65d</code>): the wasm SDK&#x27;s <code>toolExecute</code> route runs the tool handler after releasing the state lock (a handler calling <code>subscribe</code>/<code>unsubscribe</code> used to self-deadlock the guest thread); the RPC fail-closed response carries the handler&#x27;s original message (upstream rpc-mode shape); the interactive <code>!</code>/<code>!!</code> interception gains the missing replacement/fail-closed regression harness; <code>SessionCompactFailedEvent</code> joins the exported hook-type surface (#9642&#x27;s 61st type).
+</li>
+<li>
+<strong>Assorted core/TUI repairs</strong> (review, <code>1ba8f0e</code> + <code>54ac83c</code>): <code>complete_summarization</code> uses the documented <code>biased</code> select; the auto-compaction outer catch classifies an error racing a cancellation as aborted; cache-warming timer tasks exit on <code>clear_run</code> instead of parking until their TTL; <code>sync_compaction_model</code> locks instead of silently no-oping under contention and the mid-run threshold check syncs first; deferred post-login re-selection checks the session identity; the WSL clipboard temp file is created 0600 atomically; the writer grandchild-hang pin and the AssistantMessage byte-parity assertion now genuinely exercise their regressions; the editor separator class is composed from the shared CJK table (no second literal copy) with a full-range equivalence test; and the clipboard/WezTerm/subagents tests are hermetic against hostile host environments.
+</li>
+</ul>
+<h3>Protocol and providers</h3>
+<ul>
+<li>
+<strong>[BREAKING] Mid-conversation system messages: prompt and tool declarations ride the transcript</strong> (#9548, <code>9e05370b2</code> @ <code>19451accd</code>, V15-06 — the largest host-side surface of this release): the system prompt and the tool loadout are no longer request-time inputs — they are declared by transcript-carried <code>systemMessage</code> entries (sections patch by name, <code>null</code> removes; <code>toolsAdded</code>/<code>toolsRemoved</code> deltas), so switching sessions/branches replays the exact prompt and tool state, compaction snapshots the declaration, and providers receive incremental tool changes instead of re-sent full lists: Anthropic native <code>tool_addition</code>/<code>tool_removal</code> blocks with a deferred placeholder that keeps the cached prefix stable (gated on both capabilities + no redefinitions), OpenAI <code>additional_tools</code>/tool-search anchoring, Kimi tool-bearing system messages, and collapse-at-entry everywhere else. The agent loop declares tool-loadout changes before each request; old sessions are untouched (nothing is synthesized while idle — the first request backfills the leading declaration as a LATER system message, pinned by a red-line test). Extension surface: <code>before_agent_start</code> carries structured <code>systemPromptOptions</code> chained across handlers, and <code>systemPrompt</code> results chain as <code>forceSystemPrompt</code> (the JSON ABI bridges upstream&#x27;s in-place mutation as a key-level merge; <code>null</code> deletes). Migration for native plugin authors: the context brand is now [<code>TranscriptContext</code>] — the <code>Provider</code>/<code>ProviderStreams</code>/<code>StreamFn</code>/<code>stream_proxy</code> signatures narrowed to it (normalization boundary at <code>Models::stream</code>/<code>stream_simple</code>; context-free registrations carry no context across the host ABI), and the removed deferred-tools mechanism takes <code>ToolResultMessage.added_tool_names</code> with it — declare tool-loadout changes through the transcript or the <code>systemPromptOptions</code> chain instead.
+</li>
+<li>
+<strong>Agent retry delay cap, compaction cancellation races, and the EventStream regression suite</strong> (#8826/#9340/#9777/#9055, <code>c37b0e03b</code>/<code>de2de549b</code>/<code>b2602be77</code> @ <code>19451accd</code>, V15-10): agent-level retry backoff is now capped — the new <code>retry.maxAgentDelayMs</code> settings key (default <code>60000</code>) bounds every agent retry chain (assistant calls, prepare, and the summarization leg) via <code>min(baseDelayMs × 2^(attempt-1), maxAgentDelayMs)</code>; compaction cancellation closes two races — auto compaction stores its abort token BEFORE the <code>compaction_start</code> emit, and tree navigation away from a compacting leaf aborts by token instead of racing the completion path; and rpi&#x27;s channel-backed event streams pin the upstream <code>event-stream.test.ts</code> regression suite (drain order, post-terminal push, interleaved arrival, waiter registration order, end wakes all waiters) plus 10k/100k-linearity assertions — rpi&#x27;s mpsc dequeue is already O(1), so the upstream <code>Array.shift()</code> quadratic drain cannot occur here.
+</li>
+</ul>
+<ul>
+<li>
+<strong>Meta provider with Muse subscription OAuth</strong> (#9096, V15-15): the Meta Model API joins the built-in provider family (<code>/login meta</code> → <em>Sign in with Meta</em>, or <code>META_API_KEY</code>) — device authorization against <code>auth.meta.com</code> mints a Model API key via the Muse Code key-mint endpoint (models default to <code>muse-spark-1.3</code>, OpenAI-Responses wire, catalog shipped with V15-03). The identity token is stored as the refresh credential and the minted key as the access credential, so the standard OAuth scheduler re-mints the key about once a day; the identity itself is not renewable, so a mint 401/403 clears the path to <code>/login meta</code> (sign in again) instead of silently retrying.
+</li>
+</ul>
+<ul>
+<li>
+<strong>Built-in model catalog regenerated at the v0.86.1 pin</strong> (<code>19451accd</code>, V15-03): 39 → 41 provider catalogs / 1397 → 1443 models (models.dev + OpenRouter/NVIDIA/Vercel snapshot 2026-09-20; <strong>re-vendored in-cycle to the 2026-09-23 snapshot — 1502 models</strong>, same pinned generator rules), retiring the v0.1.4-rc.13 catalog-only refresh (D-101 closed — catalog and behavior pin re-aligned). New faces: the <strong>Radius public catalog</strong> ships built-in (27→30 models incl. the <code>balanced</code>/<code>cheap</code>/<code>precise</code> routers — Radius models are now selectable immediately after login, with the account&#x27;s gateway catalog overlaying the static baseline once fetched; custom gateways declared in <code>models.json</code> keep their own catalog and do not inherit the public one), the <strong>Meta provider catalog</strong> (5 Muse entries, provider + subscription OAuth land separately), per-tier <strong>prompt-cache lifetimes</strong> on Anthropic models (<code>promptCache</code>, consumed by the upcoming cache warming), and Cerebras models marked <code>supportsStrictMode: false</code> (mixed strict/unstrict tool usage 400s there). The 2026-09-23 re-vendor adds <code>claude-opus-5-5</code>, <code>gpt-6-luna</code>/<code>gpt-6-sol</code>, <code>grok-4.7</code>, the <code>mimo-v2.6</code> family, <code>tencent/Hy4-preview</code>, and openrouter +20/−12; nvidia drops <code>deepseek-v4-flash-0731</code>. Retired: GPT-5.4 Codex models, the standalone <code>deferredToolsMode</code>/<code>supportsToolReferences</code> catalog keys (replaced by the mid-conversation compat faces), and stale zai-coding-cn/moonshotai entries per the current models.dev snapshot.
+</li>
+<li>
+<strong>SSE idle timeout now defaults to unlimited</strong> (rpi#54, V15-12, deviation D-103 from pi/undici&#x27;s 5-minute default): <code>DEFAULT_HTTP_IDLE_TIMEOUT_MS</code> flips from <code>300_000</code> to <code>0</code> (disabled), so rpi itself never kills a streaming request over a silent gap by default — reasoning-model thinking pauses, first-token latency after a large prefill, and buffering gateways frequently sit silent for more than five minutes, and the old default aborted those perfectly healthy streams mid-thought (<code>stream idle timeout: no data for Xms</code>). The three idle budgets (connect / headers wait / inter-chunk body gap, V13-08 semantics) and explicit configuration are unchanged; the <code>/settings</code> selector renders the default as <code>unlimited</code>. <strong>Restoring the old behavior</strong>: set <code>httpIdleTimeoutMs: 300000</code> in <code>~/.rpi/agent/settings.json</code> (any finite value re-enables the idle kill at that budget); genuinely dead peers are still surfaced by OS/TCP-level errors, and Esc-abort remains immediate regardless of the timeout.
+</li>
+</ul>
+      </div>
+
+    </article>
+
+  </div>
+</div>
+
+
+<footer>
+  <div class="container">
+    <div>
+      <strong style="color: var(--text)">Rpi</strong> ·
+      <span class="l-zh">用 Rust 编写的终端 AI 编程助手</span>
+      <span class="l-en">a terminal AI coding assistant written in Rust</span>
+    </div>
+    <div>
+      <a href="https://github.com/revpidev/rpi">GitHub</a> ·
+      <a href="/"><span class="l-zh">首页</span><span class="l-en">Home</span></a> ·
+      <span>MIT License</span> ·
+      <span class="l-zh">致谢上游 </span><span class="l-en">Thanks to upstream </span><a href="https://github.com/earendil-works/pi">earendil-works/pi</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // 语言切换
+  (function () {
+    function updateTitle() {
+      var en = document.documentElement.dataset.lang === "en";
+      document.title = en ? "v0.1.5 — Changelog — Rpi Docs" : "v0.1.5 — 更新记录 — Rpi 文档";
+    }
+    function setLang(l) {
+      document.documentElement.dataset.lang = l;
+      document.documentElement.lang = (l === "zh") ? "zh-CN" : "en";
+      try { localStorage.setItem("rpi-lang", l); } catch (e) {}
+      updateTitle();
+    }
+    window.__setLang = setLang;
+    document.getElementById("lang-toggle").addEventListener("click", function () {
+      setLang(document.documentElement.dataset.lang === "zh" ? "en" : "zh");
+    });
+    updateTitle();
+  })();
+
+  // 移动端汉堡菜单
+  (function () {
+    var btn = document.getElementById("menu-toggle");
+    var menu = document.getElementById("mobile-menu");
+    if (!btn || !menu) { return; }
+    btn.addEventListener("click", function () { menu.classList.toggle("open"); });
+    menu.addEventListener("click", function (e) {
+      if (e.target.closest && e.target.closest("a")) { menu.classList.remove("open"); }
+    });
+  })();
+</script>
+</body>
+</html>

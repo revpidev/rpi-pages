@@ -1,0 +1,552 @@
+<!doctype html>
+<html lang="zh-CN" data-lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <title>v0.1.10-rc.5 — 更新记录 — Rpi 文档</title>
+  <meta name="description" content="Rpi v0.1.10-rc.5 的变更记录(2026-12-07)。">
+  <script>
+    (function () {
+      var l;
+      try { l = localStorage.getItem("rpi-lang"); } catch (e) {}
+      if (!l) { l = ((navigator.language || "").toLowerCase().indexOf("zh") === 0) ? "zh" : "en"; }
+      document.documentElement.dataset.lang = l;
+      document.documentElement.lang = (l === "zh") ? "zh-CN" : "en";
+    })();
+  </script>
+  <style>
+    :root {
+      --bg: #0b0e14;
+      --bg-soft: #11151d;
+      --bg-code: #080b10;
+      --border: #212833;
+      --border-soft: #1a212c;
+      --text: #e8eef6;
+      --muted: #8a94a3;
+      --green: #4ade80;
+      --green-deep: #22c55e;
+      --blue: #60a5fa;
+      --yellow: #fbbf24;
+      --purple: #c084fc;
+      --mono: ui-monospace, "SF Mono", "Cascadia Code", "JetBrains Mono", Menlo, Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+    }
+    ::selection { background: rgba(74, 222, 128, 0.25); }
+    a { color: var(--blue); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    code {
+      font-family: var(--mono);
+      font-size: 0.88em;
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 0.12em 0.4em;
+    }
+    .container { max-width: 1060px; margin: 0 auto; padding: 0 1.5rem; }
+
+    /* ---------- i18n ---------- */
+    html[data-lang="zh"] .l-en { display: none !important; }
+    html[data-lang="en"] .l-zh { display: none !important; }
+
+    /* ---------- nav ---------- */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(11, 14, 20, 0.88);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-soft);
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 58px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-weight: 700;
+      font-size: 1.08rem;
+      color: var(--text);
+      letter-spacing: -0.01em;
+    }
+    .brand:hover { text-decoration: none; }
+    .brand .logo {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: var(--green);
+      color: #0b0e14;
+      font-family: Georgia, "Times New Roman", serif;
+      font-style: italic;
+      font-weight: 700;
+      font-size: 1.15rem;
+      line-height: 1;
+      padding-bottom: 2px;
+    }
+    .nav-links { display: flex; align-items: center; gap: 1.5rem; font-size: 0.92rem; }
+    .nav-links a { color: var(--muted); }
+    .nav-links a:hover, .nav-links a.active { color: var(--text); text-decoration: none; }
+    .lang-toggle {
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      color: var(--muted);
+      background: none;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 0.3rem 0.7rem;
+      cursor: pointer;
+      transition: border-color 0.15s ease, color 0.15s ease;
+    }
+    .lang-toggle:hover { border-color: var(--muted); color: var(--text); }
+    .nav-gh {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      color: var(--text) !important;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 0.3rem 0.8rem;
+      transition: border-color 0.15s ease;
+    }
+    .nav-gh:hover { border-color: var(--muted); }
+    .nav-gh svg { width: 15px; height: 15px; fill: currentColor; }
+    .menu-toggle { display: none; }
+    .mobile-menu { display: none; }
+
+    /* ---------- docs layout ---------- */
+    .docs-layout {
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 3rem;
+      padding-top: 3rem;
+      padding-bottom: 4.5rem;
+    }
+    .docs-nav {
+      position: sticky;
+      top: 90px;
+      align-self: start;
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+    }
+    .docs-nav .nav-caption {
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 0.7rem;
+      padding-left: 0.8rem;
+    }
+    .docs-nav a {
+      display: block;
+      color: var(--muted);
+      font-size: 0.93rem;
+      padding: 0.42rem 0.8rem;
+      border-radius: 8px;
+      border-left: 2px solid transparent;
+      transition: color 0.15s ease, background 0.15s ease;
+    }
+    .docs-nav a:hover { color: var(--text); text-decoration: none; background: var(--bg-soft); }
+    .docs-nav a.active {
+      color: var(--green);
+      background: rgba(74, 222, 128, 0.08);
+      border-left-color: var(--green);
+    }
+
+    /* ---------- article ---------- */
+    article { max-width: 720px; }
+    article h1 {
+      font-size: 1.9rem;
+      font-weight: 750;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.6rem;
+    }
+    article h1 + .sub { color: var(--muted); margin-bottom: 2rem; }
+    article h2 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin: 2.2rem 0 0.7rem;
+      padding-top: 1.4rem;
+      border-top: 1px solid var(--border-soft);
+    }
+    article h2:first-of-type { border-top: none; padding-top: 0; }
+    article h3 { font-size: 1.02rem; font-weight: 700; margin: 1.4rem 0 0.5rem; }
+    article p { margin-bottom: 0.9rem; color: #c4cdd9; }
+    article ul, article ol { margin: 0 0 1rem 1.3rem; color: #c4cdd9; }
+    article li { margin: 0.35rem 0; }
+    article .muted { color: var(--muted); }
+    .version-tag {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      color: var(--green);
+      background: rgba(74, 222, 128, 0.1);
+      border: 1px solid rgba(74, 222, 128, 0.3);
+      border-radius: 6px;
+      padding: 0.05rem 0.5rem;
+      margin-right: 0.5rem;
+      vertical-align: 2px;
+    }
+
+    /* ---------- footer ---------- */
+    footer {
+      border-top: 1px solid var(--border-soft);
+      padding: 2.8rem 0;
+      color: var(--muted);
+      font-size: 0.89rem;
+    }
+    footer .container { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.8rem 2rem; }
+    footer a { color: var(--muted); }
+    footer a:hover { color: var(--text); text-decoration: none; }
+
+    @media (max-width: 860px) {
+      .container { padding: 0 1.1rem; }
+      .docs-layout { grid-template-columns: 1fr; gap: 1.6rem; padding-top: 2rem; }
+      .docs-content { min-width: 0; }
+      .docs-nav {
+        position: static;
+        flex-direction: row;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        gap: 0.4rem;
+        padding-bottom: 0.3rem;
+      }
+      .docs-nav .nav-caption { display: none; }
+      .docs-nav a { border-left: none; border: 1px solid var(--border); white-space: nowrap; flex-shrink: 0; }
+      .docs-nav a.active { border-color: rgba(74, 222, 128, 0.45); }
+      .nav-links { gap: 0.8rem; font-size: 0.86rem; }
+      .nav-links a:not(.nav-gh) { display: none; }
+      .nav-gh-label { display: none; }
+      .menu-toggle {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 34px;
+        height: 32px;
+        flex-direction: column;
+        gap: 4px;
+        color: var(--muted);
+        background: none;
+        border: 1px solid var(--border);
+        border-radius: 7px;
+        cursor: pointer;
+      }
+      .menu-toggle span { display: block; width: 14px; height: 1.6px; background: currentColor; border-radius: 1px; }
+      .menu-toggle:hover { border-color: var(--muted); color: var(--text); }
+      .mobile-menu {
+        position: absolute;
+        top: 58px;
+        left: 0;
+        right: 0;
+        background: var(--bg);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid var(--border-soft);
+        padding: 0.4rem 1.1rem 0.7rem;
+        flex-direction: column;
+      }
+      .mobile-menu.open { display: flex; }
+      .mobile-menu a {
+        display: block;
+        color: var(--muted);
+        font-size: 0.95rem;
+        padding: 0.6rem 0.2rem;
+        border-bottom: 1px solid var(--border-soft);
+      }
+      .mobile-menu a:last-child { border-bottom: none; }
+      .mobile-menu a:hover { color: var(--text); text-decoration: none; }
+      article h1 { font-size: 1.55rem; }
+      article h2 { font-size: 1.12rem; }
+      article code { word-break: break-all; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+    }
+
+    /* ---- changelog pages: folded older versions, version history, rendered notes ---- */
+    details.changelog-older > summary { cursor: pointer; list-style: none; }
+    details.changelog-older > summary::-webkit-details-marker { display: none; }
+    details.changelog-older > summary h2 { display: flex; align-items: baseline; flex-wrap: wrap; }
+    details.changelog-older > summary h2::before {
+      content: "▸"; color: var(--muted); font-size: 0.85rem; width: 1.1rem; flex: none;
+    }
+    details.changelog-older[open] > summary h2::before { content: "▾"; }
+    details.changelog-older > summary h2:hover .l-zh,
+    details.changelog-older > summary h2:hover .l-en { color: var(--text); }
+    .section-links { margin: -0.3rem 0 1rem; font-size: 0.84rem; color: var(--muted); }
+    .section-links a { color: var(--muted); }
+    .section-links a:hover { color: var(--blue); }
+    .fold-note { font-size: 0.86rem; color: var(--muted); margin: 1.5rem 0 0; }
+    .version-tag.rc { color: var(--yellow); background: rgba(251, 191, 36, 0.1); border-color: rgba(251, 191, 36, 0.35); }
+    .version-tag.nofrag { color: var(--muted); background: rgba(138, 148, 163, 0.08); border-color: rgba(138, 148, 163, 0.3); }
+    .crumbs { font-size: 0.86rem; color: var(--muted); margin-bottom: 1.2rem; }
+    table.versions { width: 100%; border-collapse: collapse; font-size: 0.92rem; margin: 1rem 0 2rem; }
+    table.versions th, table.versions td { text-align: left; vertical-align: top; padding: 0.5rem 0.6rem; border-bottom: 1px solid var(--border-soft); }
+    table.versions th { color: var(--muted); font-weight: 600; font-size: 0.84rem; }
+    table.versions td.date, table.versions th.date { white-space: nowrap; font-family: var(--mono); font-size: 0.84rem; color: var(--muted); }
+    table.versions tr.rc td { color: var(--muted); }
+    table.versions td.summary { color: #c4cdd9; }
+    table.versions tr.rc td.summary { color: var(--muted); }
+    .md h3 { font-size: 1.05rem; font-weight: 700; margin: 1.8rem 0 0.6rem; padding-top: 1rem; border-top: 1px solid var(--border-soft); }
+    .md h4 { font-size: 0.98rem; font-weight: 700; margin: 1.3rem 0 0.4rem; }
+    .md h5 { font-size: 0.94rem; font-weight: 700; margin: 1rem 0 0.3rem; }
+    .md p, .md li { color: #c4cdd9; }
+    .md ul, .md ol { margin: 0 0 1rem 1.3rem; }
+    .md li { margin: 0.35rem 0; }
+    .md table { width: 100%; border-collapse: collapse; font-size: 0.84rem; margin: 0.8rem 0 1.4rem; display: block; overflow-x: auto; }
+    .md th, .md td { text-align: left; padding: 0.3rem 0.5rem; border: 1px solid var(--border-soft); white-space: nowrap; }
+    .md th { color: var(--muted); font-weight: 600; }
+    .md blockquote { margin: 0.8rem 0 1rem; padding: 0.4rem 1rem; border-left: 3px solid var(--border); color: var(--muted); }
+    .src-note { font-size: 0.86rem; color: var(--muted); margin: -0.4rem 0 1.4rem; }
+
+  </style>
+
+</head>
+<body>
+
+<header>
+  <div class="container nav">
+    <a class="brand" href="/">
+      <span class="logo">π</span> Rpi
+    </a>
+    <nav class="nav-links">
+      <a href="/"><span class="l-zh">首页</span><span class="l-en">Home</span></a>
+      <a href="/#features"><span class="l-zh">特性</span><span class="l-en">Features</span></a>
+      <a href="/#quickstart"><span class="l-zh">快速开始</span><span class="l-en">Quickstart</span></a>
+      <a href="/extensions"><span class="l-zh">插件</span><span class="l-en">Extensions</span></a>
+      <a href="/docs"><span class="l-zh">文档</span><span class="l-en">Docs</span></a>
+      <a href="/changelog" class="active"><span class="l-zh">更新日志</span><span class="l-en">Changelog</span></a>
+      <button class="lang-toggle" id="lang-toggle" type="button" aria-label="Switch language">
+        <span class="l-zh">EN</span><span class="l-en">中文</span>
+      </button>
+      <a class="nav-gh" href="https://github.com/revpidev/rpi">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+        <span class="nav-gh-label">GitHub</span>
+      </a>
+      <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Menu"><span></span><span></span><span></span></button>
+    </nav>
+  </div>
+  <div class="mobile-menu" id="mobile-menu">
+    <a href="/"><span class="l-zh">首页</span><span class="l-en">Home</span></a>
+    <a href="/#features"><span class="l-zh">特性</span><span class="l-en">Features</span></a>
+    <a href="/#quickstart"><span class="l-zh">快速开始</span><span class="l-en">Quickstart</span></a>
+    <a href="/extensions"><span class="l-zh">插件</span><span class="l-en">Extensions</span></a>
+    <a href="/docs"><span class="l-zh">文档</span><span class="l-en">Docs</span></a>
+    <a href="/changelog"><span class="l-zh">更新日志</span><span class="l-en">Changelog</span></a>
+  </div>
+</header>
+<div class="container docs-layout">
+
+  <aside class="docs-nav" id="docs-nav">
+    <p class="nav-caption"><span class="l-zh">文档</span><span class="l-en">Docs</span></p>
+    <a href="/docs#/intro"><span class="l-zh">项目介绍</span><span class="l-en">Introduction</span></a>
+    <a href="/docs#/quickstart"><span class="l-zh">快速开始</span><span class="l-en">Quickstart</span></a>
+    <a href="/docs#/settings"><span class="l-zh">配置参考</span><span class="l-en">Configuration</span></a>
+    <a href="/changelog"><span class="l-zh">更新记录（正式版）</span><span class="l-en">Changelog (stable)</span></a>
+    <a href="/versions/" class="active"><span class="l-zh">完整版本历史（含 RC）</span><span class="l-en">Full version history (incl. RC)</span></a>
+    <a href="/docs#/extensions"><span class="l-zh">插件开发指南</span><span class="l-en">Plugin guide</span></a>
+  </aside>
+
+  <div class="docs-content">
+
+    <article>
+      <p class="crumbs"><a href="/versions/"><span class="l-zh">← 完整版本历史</span><span class="l-en">← Full version history</span></a> · <a href="/changelog"><span class="l-zh">更新记录</span><span class="l-en">Changelog</span></a></p>
+      <h1><span class="version-tag">0.1.10-rc.5</span><span class="l-zh">rc.4 + 全面审查六项观察的处置(KI-27/KI-28/KI-29;候选版 2026-12-07)</span><span class="l-en">rc.4 + the six review observations closed (KI-27/KI-28/KI-29; release candidate 2026-12-07)</span></h1>
+      <p>
+        <span class="l-zh">第五个 v0.1.10 候选版(预发布通道),取代 2026-12-06 自 <code>340a6758</code> 发布的 rc.4;rc.1 的候选内容(流式 CPU 主线 ADR-0052、上游追平 Pi v1.7.0 ADR-0051、子代理停止与中断修复、含 ADR-0053 的已知问题批量处置)不变,完整说明见下方 0.1.10-rc.1 节与源码仓库 <code>changes/v0.1.10.md</code>,Breaking changes 与 rc.1–rc.4 逐字相同;stable 发布时本节折入 0.1.10。rc.5 在本发布线内处置 rc.4 全面审查留下的六条观察(维护者裁决),三条是产品修复,一条是依赖更新,两条是结构/文档项。安装:已有用户执行 <code>rpi update --rc</code>(<code>rpi update --all --rc</code> 同时把七个锁步扩展更新到 <code>0.1.10-rc.5</code>);install.sh 不分发 RC(<code>releases/latest</code> 仍为稳定版 0.1.9)。本节与源码仓库 <code>changes/v0.1.10-rc.5.md</code> 同源。</span>
+        <span class="l-en">The fifth v0.1.10 release candidate (pre-release channel), superseding rc.4 published on 2026-12-06 from <code>340a6758</code>; the rc.1 candidate content (the streaming CPU main line ADR-0052, upstream parity to Pi v1.7.0 ADR-0051, the subagent stop/interrupt fix, the known-issue batch including ADR-0053) is unchanged — see the 0.1.10-rc.1 section below and <code>changes/v0.1.10.md</code> in the source repository for the full text; the breaking changes are identical to rc.1–rc.4; this section folds into 0.1.10 at stable-release time. rc.5 closes, in this release line (the maintainer's decision), the six observations the rc.4 overall review left: three product fixes, one dependency update and two structural/documentation items. Install: existing users run <code>rpi update --rc</code> (<code>rpi update --all --rc</code> also updates the seven lockstep extensions to <code>0.1.10-rc.5</code>); install.sh does not serve RCs (<code>releases/latest</code> stays at the stable 0.1.9). This section mirrors <code>changes/v0.1.10-rc.5.md</code> in the source repository.</span>
+      </p>
+      <ul>
+        <li>
+          <span class="l-zh"><b>修复:渲染 panic 结束会话而不是冻结界面(KI-28,rpi <code>5c74b6c0</code>)</b>:渲染循环是独立线程(<code>rpi-tui-driver</code>),组件渲染内的 panic 只解开该线程——panic hook 恢复终端并打印消息,但进程带着死掉的界面继续活着:主循环永远等待不会再来的输入,在飞轮次在后台继续,只有 Ctrl+C(exit 130,无清理)或信号能结束它(KI-25 就是这样一次)。现在驱动线程捕获 panic、记录并经 shutdown watch 通知主循环(与 SIGTERM 同一通道,在飞提示同样中止);会话按任何退出一样收尾(扩展 dispose、被跟踪的 shell 子进程),崩溃报告(消息、位置与 panic 线程上捕获的 backtrace)写入 <code>&lt;agent dir&gt;/logs/rpi-crash.log</code>(上一份保留为 <code>rpi-crash.log.1</code>),stderr 一行指引,恢复提示照常打印,进程以 101 退出;该路径不重渲染全屏 transcript(会再次渲染 panic 的组件)。其他 worker 线程的 panic 仍只解开该线程。</span>
+          <span class="l-en"><b>Fixed: a render panic ends the session instead of freezing the UI (KI-28, rpi <code>5c74b6c0</code>)</b>: the render loop is a thread of its own (<code>rpi-tui-driver</code>), so a panic inside a component render unwound that thread only — the panic hook restored the terminal and printed the message, but the process stayed alive with a dead UI: the run loop waited forever for input nothing delivered, an in-flight turn kept running unseen, and only Ctrl+C (exit 130, no cleanup) or a signal ended it (KI-25 was one such death). The driver now catches the panic, records it and signals the run loop's shutdown watch (the SIGTERM channel, so an in-flight prompt aborts the same way); the session is finalized as on any exit (extension dispose, tracked shell children), the crash report (message, location and a backtrace captured on the panicking thread) goes to <code>&lt;agent dir&gt;/logs/rpi-crash.log</code> (the previous one is kept as <code>rpi-crash.log.1</code>), one stderr line points at it, the resume hint still prints, and the process exits with code 101; the fullscreen transcript exit is skipped on that path (it would render the component that panicked again). A panic in any other worker thread still only unwinds that thread.</span>
+        </li>
+        <li>
+          <span class="l-zh"><b>修复:三个设置写入者共用一份锁协议与一个主机名解析(KI-27,rpi <code>49ae5d54</code>、<code>33001526</code>;Windows 丢失更新 <code>e491c550</code>)</b>:ADR-0040 的 A+B 协议在宿主、subagents、statusline 三处各有一份拷贝,已经漂移——共有的 14 个函数只有 5 个逐字相同,且 statusline 的拷贝只从 <code>/etc/hostname</code>(或 <code>$HOSTNAME</code>)解析 lease 所有者主机名,另两方用内核主机名。两者不一致时(运行时改过主机名、部分容器、macOS 自 GUI/服务启动),各方都把对方的 lease 视为外主机、从不回收死 lease,一次崩溃留下的 <code>.write-lock</code> 让后续每次设置写入超时,直到手工删除——与 KI-24 同类。协议现在只有一份实现(新叶子 crate <code>rpi-settings-lock</code>),三个入口只保留各自的编排与错误面;lease 目录统一 0o700、<code>owner.json</code> 0o600(上游形态),无 <code>lease.lock</code> 的 legacy lease 在所有 Unix 上可被驱逐;三方并发写入测试 4,800 次并行压力零丢失。本候选的 Windows 工作流首次在真实 Windows 工具链上运行这些测试,发现一处只在 Windows 出现的新写入者之间的丢失更新(原子替换在该平台需要先关闭锁 A,持 A 等待 B 的写入者可能在拿到 B 后读到已退役的文件):两把锁现在经同一编排获取——Windows 上等待 B 时不持 A,两锁到手后复核句柄;崩溃写入者留下的 legacy lease 在 Windows 上也会被回收。wire 格式、<code>rpiAbi</code>、<code>minHostVersion</code> 不变。</span>
+          <span class="l-en"><b>Fixed: the three settings writers share one lock protocol and one hostname resolver (KI-27, rpi <code>49ae5d54</code>, <code>33001526</code>; the Windows lost update <code>e491c550</code>)</b>: the A+B protocol of ADR-0040 existed as three copies — the host coordinator, the subagents settings lease, the statusline editor — that had drifted: only 5 of their 14 common functions were byte-identical, and the statusline copy resolved the lease owner's hostname from <code>/etc/hostname</code> (or <code>$HOSTNAME</code>) only while the other two used the kernel hostname. Wherever those disagree (a runtime hostname change, some containers, macOS launched from a GUI or a service), each writer classified the others' leases as foreign and never reclaimed a dead one, so after a crash every later settings write timed out until the <code>.write-lock</code> directory was deleted by hand — the same shape as KI-24. The protocol now lives once (the new leaf crate <code>rpi-settings-lock</code>); the three entry points keep their orchestration and error surfaces; the lease directory is created 0o700 and <code>owner.json</code> 0o600 everywhere (upstream's modes), a legacy lease without <code>lease.lock</code> is evicted on every Unix, and a 4,800-run parallel stress of the three concurrent-writer tests shows no lost update. This candidate's Windows workflow ran these tests on a real Windows toolchain for the first time and found a lost update between two new writers that occurs on Windows only (the atomic replace needs lock A closed there, so a writer holding A while waiting for B could be granted B after the previous holder's replace and read the retired file): the two locks are now taken through one orchestration that never holds A while waiting on Windows and re-checks the handle once both are held, and a legacy lease of a crashed writer is reclaimed on Windows too. The wire format, <code>rpiAbi</code> and <code>minHostVersion</code> are unchanged.</span>
+        </li>
+        <li>
+          <span class="l-zh"><b>变更:依赖越过 53 条已公布公告并加 advisory 门禁(KI-29,rpi <code>e6d77b9b</code>)</b>:对 <code>Cargo.lock</code> 的首次公告查询匹配 59 条,53 条有修复——wasmtime 48.0.6 → 48.0.11(27 条,含 guest 可 abort/segfault 宿主;wasmtime 承载第三方 wasm 扩展与 codemode 沙箱)、zstd 0.13.3 → 0.13.6 / zstd-safe 7.2.4 → 7.4.2(14 条内存安全;smart-fetch 解压 <code>Content-Encoding: zstd</code> 响应)、rustls-webpki 0.103.15 → 0.103.17 与 webpki-roots 1.0.9 → 1.0.12(CVE-2026-111943)、tokio 1.53.1 → 1.54.1、url 2.5.8 → 2.5.9、rustix 1.1.4 → 1.1.6、libsqlite3-sys 0.35.0 → 0.39.1(CVE-2026-119375;<code>rpi-durable</code> 升到 rusqlite 0.41,prepared-statement 缓存不变)。<code>cargo deny check advisories</code> 成为门禁(非阻塞工作流、<code>run-gates.sh</code> 步骤、RELEASING 清单),<code>deny.toml</code> 按依赖路径登记余下 6 条 unmaintained。<code>changes/v0.1.10.md</code> 的发布 A/B 数字测自 rc.1–rc.4 候选;rc.5 不改任何渲染或流式代码路径。</span>
+          <span class="l-en"><b>Changed: dependencies move past 53 published advisories, with an advisory gate (KI-29, rpi <code>e6d77b9b</code>)</b>: the first advisory query of <code>Cargo.lock</code> matched 59 notices, 53 with a fix — wasmtime 48.0.6 → 48.0.11 (27; several let a guest abort or segfault the host; wasmtime runs the third-party wasm extensions and the codemode sandbox), zstd 0.13.3 → 0.13.6 / zstd-safe 7.2.4 → 7.4.2 (14 memory-safety notices; smart-fetch decompresses <code>Content-Encoding: zstd</code> responses), rustls-webpki 0.103.15 → 0.103.17 and webpki-roots 1.0.9 → 1.0.12 (CVE-2026-111943), tokio 1.53.1 → 1.54.1, url 2.5.8 → 2.5.9, rustix 1.1.4 → 1.1.6 and libsqlite3-sys 0.35.0 → 0.39.1 (CVE-2026-119375; <code>rpi-durable</code> moves to rusqlite 0.41 with its prepared-statement cache unchanged). <code>cargo deny check advisories</code> is now a gate (a non-blocking workflow, a <code>run-gates.sh</code> step, a line in RELEASING.md); <code>deny.toml</code> lists the six remaining unmaintained notices with their dependency paths. The release A/B figures in <code>changes/v0.1.10.md</code> were measured on the rc.1–rc.4 candidate; rc.5 changes no rendering or streaming code path.</span>
+        </li>
+        <li>
+          <span class="l-zh"><b>结构</b>:四个最大源文件的内联测试模块移到同目录子文件(测试不改写、计数不变);34 个被 v1.7.0 重定基修改而文件头仍写 v1.5.2 pin 的文件改为当前 pin;README 标题改为“自包含二进制”(musl 产物自 V18-13 起为动态链接)。</span>
+          <span class="l-en"><b>Structural</b>: the inline test modules of the four largest source files moved to sibling files (no test reworded, the count unchanged); the 34 files the v1.7.0 rebase changed while their header still named the v1.5.2 pin now name the current pin; the README headline says "self-contained binary" (the musl artifacts have been dynamically linked since V18-13).</span>
+        </li>
+        <li>
+          <span class="l-zh"><b>验证请求</b>:①崩溃边界——渲染组件 panic 的会话不得带着死界面继续存活:终端恢复、panic 消息与一行"the TUI render thread panicked … Diagnostics: …/logs/rpi-crash.log"出现、恢复提示打印、进程以 101 退出(<code>echo $?</code>);crash log 含 panic 与 backtrace,上一份保留为 <code>rpi-crash.log.1</code>;Ctrl+C 与 <code>/exit</code> 仍分别为 130 与 0。②崩溃后的设置写入——两个 rpi 进程同时改设置(<code>/settings</code>)与状态行(<code>/statusline</code>),两边都落地且互不丢键;在 <code>/statusline</code> 保存途中杀死进程(或留下含 <code>owner.json</code> 与未加锁 <code>lease.lock</code> 的 <code>settings.json.write-lock</code> 目录),另一进程的下一次设置写入应立刻通过而不是超时;内核主机名与 <code>/etc/hostname</code> 不一致的机器(或从 Finder 启动的 macOS)亦然。③依赖升级——wasm(L1)扩展仍加载运行(wasmtime 48.0.11)、codemode 沙箱仍执行、smart-fetch 仍能下载 <code>zstd</code> 编码响应、各 provider 的 HTTPS 仍通过校验、<code>cargo test -p rpi-durable</code> 在 SQLite 3.54.1 下仍通过。其余验证请求与 rc.4 相同。</span>
+          <span class="l-en"><b>Verification requests</b>: (1) the crash boundary — a session that renders a component which panics must not stay alive with a dead UI: the terminal is restored, the panic message and one line "the TUI render thread panicked … Diagnostics: …/logs/rpi-crash.log" appear, the resume hint prints and the process exits with code 101 (<code>echo $?</code>); the crash log holds the panic with a backtrace and the previous report as <code>rpi-crash.log.1</code>; Ctrl+C and <code>/exit</code> still exit with 130 and 0. (2) settings writers after a crash — with two rpi processes, change a setting (<code>/settings</code>) and the status line (<code>/statusline</code>) at the same time: both saves land and keep each other's keys; kill a process while the <code>/statusline</code> editor is saving (or leave a <code>settings.json.write-lock</code> directory with <code>owner.json</code> and an unlocked <code>lease.lock</code> behind) and the next settings write from either process goes through within a moment instead of timing out; the same on a machine whose kernel hostname differs from <code>/etc/hostname</code> (or a macOS machine launched from Finder). (3) the dependency move — a wasm (L1) extension still loads and runs (wasmtime 48.0.11), a codemode sandbox still executes, smart-fetch still downloads a <code>zstd</code>-encoded response, HTTPS to every provider still verifies, and <code>cargo test -p rpi-durable</code> passes with SQLite 3.54.1. The other requests are those of rc.4.</span>
+        </li>
+        <li>
+          <span class="l-zh"><b>已知边界</b>:驱动崩溃路径以 101 退出且跳过 transcript 退出输出,最后一张屏是 panic hook 恢复的主屏而非重渲染的 transcript;会话文件在中止的轮次之前完整。该路径的两条限制如实登记而不在本版关闭:若崩溃发生在主循环正等待某个内建扩展对话框时(<code>/branch</code> 摘要、自定义总结提示、缺失 cwd 提示、<code>/import</code> 确认),要到对话框关闭才会被察觉——这些对话框不监视 shutdown 通道,今天的 SIGTERM 亦然;Ctrl+C 仍以 130 退出。Windows 上,已应用更新的首次启动确认在驱动线程启动后无条件给出,所以新版本若首帧渲染即 panic,属于确认之后的崩溃、不回滚(ADR-0050)。RC 端点(<code>https://revpi.dev/api/latest-rc-version.json</code>)只在 Release 资产就位后才切换;stable 端点、schema/模型目录与扩展 registry 保持稳定值。rc.5 再次触及 Windows 相关代码(共享锁 crate 的句柄身份检查与 <code>COMPUTERNAME</code>、驱动崩溃边界、rusqlite 0.41),Windows 测试工作流在本候选上运行;Windows 自更新的既有限制(ADR-0050)与 rc.3 清理探测的两条限制不变。性能数字与 rc.1 相同。</span>
+          <span class="l-en"><b>Known boundaries</b>: the driver crash path exits with code 101 and skips the transcript exit output, so the last screen is the main-screen one the panic hook restored rather than the re-rendered transcript; the session file is complete up to the aborted turn. Two limits of that path are stated rather than closed in this release: a crash that lands while the run loop is awaiting one of the built-in extension dialogs (the <code>/branch</code> summary, the custom summarization prompt, the missing-cwd prompt, the <code>/import</code> confirmation) is noticed only when that dialog closes — those dialogs do not watch the shutdown channel, which is equally true of SIGTERM today; Ctrl+C still exits with 130. On Windows the first-boot confirmation of an applied update is given unconditionally right after the driver thread starts, so a new version whose first render panics is a crash after the confirmation and is not rolled back (ADR-0050). The RC endpoint (<code>https://revpi.dev/api/latest-rc-version.json</code>) moves only after the Release assets are in place; the stable endpoint, the schema/model-catalog files and the extension registry stay at their stable values. rc.5 touches Windows-relevant code again (the shared lock crate's handle identity check and <code>COMPUTERNAME</code>, the driver crash boundary, rusqlite 0.41); the Windows test workflow runs on this candidate; the known limits of the Windows self-update (ADR-0050) and the two cleanup-probe limits of rc.3 are unchanged. The performance figures are those of rc.1.</span>
+        </li>
+      </ul>
+      <h2><span class="l-zh">完整说明</span><span class="l-en">Complete notes</span> <span class="muted">— <code>changes/v0.1.10-rc.5.md</code></span></h2>
+      <p class="src-note"><span class="l-zh">以下为源码仓库 <code>changes/v0.1.10-rc.5.md</code>(tag <code>v0.1.10-rc.5</code>)的全文,英文,是该版本 GitHub Release 正文的来源;在 <a href="https://github.com/revpidev/rpi/blob/v0.1.10-rc.5/changes/v0.1.10-rc.5.md">GitHub 上查看原文</a>。</span><span class="l-en">The full text of <code>changes/v0.1.10-rc.5.md</code> at tag <code>v0.1.10-rc.5</code> — the source of that version's GitHub Release notes; <a href="https://github.com/revpidev/rpi/blob/v0.1.10-rc.5/changes/v0.1.10-rc.5.md">read it on GitHub</a>.</span></p>
+      <div class="md">
+<p><strong>Pre-release (pre-release channel)</strong>: candidate for the <code>0.1.10</code> stable release, superseding <code>0.1.10-rc.4</code> (published 2026-12-06 from <code>340a6758</code>). The candidate content is that of rc.1 — <code>changes/v0.1.10.md</code> (the streaming-CPU main line under ADR-0052, upstream parity to Pi v1.7.0 with pi-subagents v0.90.0 and rpiv-mono v2.16.0 under ADR-0051, the subagent stop/interrupt fix, and the known-issue batch including ADR-0053) plus the fixes listed below; at stable-release time this file&#x27;s entries fold into <code>v0.1.10.md</code>. Install: existing rpi users run <code>rpi update --rc</code> (or <code>rpi update --all --rc</code> to also update the seven lockstep extensions to <code>0.1.10-rc.5</code>); install.sh does not serve RCs (<code>releases/latest</code> stays stable at <code>0.1.9</code>). This RC does not change any registry, schema, model-catalog or stable version endpoint: those move only in the human-initiated release steps, assets before endpoints (ADR-0042).</p>
+<h3>What changed since rc.4</h3>
+<p>rc.5 closes the six observations of the rc.4 overall review; three are product fixes, one is a dependency update, two are structural.</p>
+<ul>
+<li>
+<strong>A render panic ends the session instead of freezing the UI (KI-28)</strong>. rc.4 fixed the one render panic that was known (KI-25), but the <code>rpi-tui-driver</code> thread still had no boundary: any other panic inside a component render unwound that thread only. The panic hook restored the terminal and printed the message, yet the process stayed alive with a dead UI — the run loop waited forever for input nothing delivered, an in-flight turn kept running unseen, and only Ctrl+C (exit 130, no cleanup) or a signal ended it. The driver now catches a panic, records it and signals the run loop&#x27;s shutdown watch, so the in-flight prompt aborts as on SIGTERM; the session is finalized as on any exit (extension dispose, tracked shell children), the crash report — message, location and a backtrace captured on the panicking thread — is written to <code>&lt;agent dir&gt;/logs/rpi-crash.log</code> (the previous one is kept as <code>rpi-crash.log.1</code>), one stderr line points at it, the resume hint still prints, and the process exits with code 101. The fullscreen transcript exit is skipped on that path, so the component that panicked is not rendered again. A panic in any other worker thread still only unwinds that thread.
+</li>
+<li>
+<strong>The three settings writers share one lock protocol and one hostname resolver (KI-27)</strong>. The A+B protocol of ADR-0040 (the host coordinator, the subagents settings lease, the statusline editor) existed as three copies that had drifted: only 5 of their 14 common functions were byte-identical, and the statusline copy resolved the lease owner&#x27;s hostname from <code>/etc/hostname</code> (or <code>$HOSTNAME</code>) only while the other two used the kernel hostname. Wherever those disagree (a runtime hostname change, some containers, macOS launched from a GUI or a service), each writer classified the others&#x27; leases as foreign and never reclaimed a dead one, so after a crash every later settings write timed out until the <code>.write-lock</code> directory was deleted by hand. The protocol now lives once, in the new leaf crate <code>rpi-settings-lock</code>; the three entry points keep their orchestration and error surfaces. The lease directory is created <code>0o700</code> and <code>owner.json</code> <code>0o600</code> everywhere (upstream&#x27;s modes), a legacy lease without <code>lease.lock</code> is evicted on every Unix, and a 4,800-run parallel stress of the three concurrent-writer tests shows no lost update. The Windows workflow of this candidate runs these tests for the first time and found a Windows-only lost update between two new writers (the replace needs lock A closed there, so a writer holding A while waiting for B could read the retired file after B was granted); the two locks are now taken through one orchestration that never holds A while waiting on Windows and re-checks the handle once both are held, and a legacy lease of a crashed writer is reclaimed on Windows too. No change to the wire format, to <code>rpiAbi</code> or to <code>minHostVersion</code>.
+</li>
+<li>
+<strong>Dependencies move past 53 published advisories (KI-29)</strong>. The rc.4 review found no advisory gate; the first query of <code>Cargo.lock</code> matched 59 notices, 53 with a fix: wasmtime 48.0.6 → 48.0.11 (27; several let a guest abort or segfault the host — wasmtime runs the third-party wasm extensions and the codemode sandbox), zstd 0.13.3 → 0.13.6 / zstd-safe 7.2.4 → 7.4.2 (14 memory-safety notices; smart-fetch decompresses <code>Content-Encoding: zstd</code> responses), rustls-webpki 0.103.15 → 0.103.17 and webpki-roots 1.0.9 → 1.0.12 (CVE-2026-111943), tokio 1.53.1 → 1.54.1, url 2.5.8 → 2.5.9, rustix 1.1.4 → 1.1.6, and libsqlite3-sys 0.35.0 → 0.39.1 (CVE-2026-119375; <code>rpi-durable</code> moves to rusqlite 0.41, its prepared-statement cache unchanged). <code>cargo deny check advisories</code> is now a gate (a non-blocking workflow, a <code>run-gates.sh</code> step and a line in <code>RELEASING.md</code>); <code>deny.toml</code> lists the six remaining unmaintained notices with their dependency paths. The release A/B figures of <code>changes/v0.1.10.md</code> were measured on the rc.1–rc.4 candidate; rc.5 changes no rendering or streaming code path.
+</li>
+<li>
+<strong>Structural</strong>: the inline test modules of the four largest source files moved to sibling files (no test is reworded, the count is unchanged); the 34 files the v1.7.0 rebase changed while their header still named the v1.5.2 pin now name the current pin; the README headline says &quot;self-contained binary&quot; instead of &quot;static binary&quot; (the musl artifacts have been dynamically linked since V18-13).
+</li>
+</ul>
+<h3>New in the v0.1.10 candidate (as in rc.1 to rc.4)</h3>
+<ul>
+<li>
+<strong>Streaming CPU</strong> (ADR-0052): while a fenced code block streams, each frame highlights only the lines that completed plus the open line (resumable syntect state), reuses the final output of every complete line from a content-validated line cache, and assembles frames from shared segments without copying a rendered line; the fullscreen transcript&#x27;s height index re-examines only the components whose revision was announced (a scroll frame touches none, upstream #9549 anchors ported); streaming <code>write</code>/<code>bash</code> previews wrap only the appended tail; the shared SSE decoder and the line readers examine each byte once (upstream #12224). The per-frame cost of a streaming code block no longer grows with its length (slope under 2 µs per active-block line, about 42 µs in v0.1.9 on the 100 tps scenario), and every replay frame is byte-identical to the whole-block path.
+</li>
+<li>
+<strong>Upstream parity to Pi v1.7.0</strong> (ADR-0051; behavioral gold standard <code>fb0fe823</code>, the v1.6.0–v1.7.0 window folded in): the regenerated catalog (43 providers, 1840 entries, GPT-6.2 Astra/Sol, the Qwen Token Plan split), the provider request shapes and retry classification, Copilot/Google/images-and-decisions/<code>onResponse</code>, the shared SSE decoder, the MCP id-match and codemode <code>generateImages</code> increments; Program Resume (OSC 7577), <code>--agent-dir</code>, the bash/<code>!</code>, <code>pi.exec</code>, <code>read</code>, <code>find</code>, <code>/login</code>, <code>/llama</code>, key-hint, autocomplete, search, terminal, Markdown and Mermaid fixes, the additive <code>blockedKind</code> and <code>task:subagent:lifecycle</code> surfaces, and the experimental durable v1.6–v1.7 port. pi-subagents moves to v0.90.0 and rpiv-mono to v2.16.0; agent-smart-fetch stays at v0.3.23 (zero-diff regression).
+</li>
+<li>
+<strong>Subagent stop and interrupt</strong> (ADR-0052 decision 8): the <code>subagent</code> tool schema declares <code>id</code>/<code>runId</code> like upstream and describes the stop call shape; completed management actions and single-mode errors no longer render as running; a successful <code>stop</code> answers with the real terminal snapshot; <code>interrupt</code> aborts the running child&#x27;s current turn at once (SIGTERM to its process group, SIGKILL after 3 s) and settles the run as <code>paused</code>, which <code>resume</code> continues.
+</li>
+<li>
+<strong>Known issues closed</strong>: the SGR mouse-report tail no longer lands in the editor after a window restore over SSH (KI-01, ADR-0053 — a timed-out CSI prefix is kept for a bounded 500 ms join window); the SSE decoder matches upstream&#x27;s two <code>sse.test.ts</code> edge cases (KI-12); the llama.cpp model-event watch uses the shared decoder (D-113); the subagent timeout recovery summary and the Fleet expanded view match upstream (TE-D57, TE-D56); twelve load-sensitive tests are deterministic (KI-04–KI-06, KI-09–KI-11, KI-13–KI-16, KI-19, KI-20), the Kitty image cache is per TUI instance (KI-17), a wasm (L1) extension loads again — on Windows every extension with data segments failed at instantiation, on every platform a guest with a <code>start</code> function did (KI-18) — the Windows startup cleanup classifies a directory that holds a mapped library before anything moves (KI-23), the Windows test gate runs end to end (KI-21, KI-22), two processes writing settings at once keep each other&#x27;s keys (KI-24), a streaming preview whose tail is rewritten while the text grows no longer panics the <code>rpi-tui-driver</code> thread (KI-25), and — with rc.5 — the statusline settings writer resolves the lease owner&#x27;s hostname like the other writers and the three writers share one protocol implementation (KI-27), a panic in the <code>rpi-tui-driver</code> thread ends the session with a crash report instead of a frozen UI (KI-28), and the lockfile moves past 53 published advisories behind an advisory gate (KI-29).
+</li>
+<li>
+<strong>Tooling</strong>: <code>bash scripts/run-gates.sh</code> is the single local gate entry (<code>--full</code> is the release run); integration test files drop from 216 to 21 with zero <code>mod.rs</code>; third-party dev debuginfo is stripped; the <code>windows-tests</code> workflow runs the end-to-end carrier probe and its whole test selection on Windows. No product behaviour changes.
+</li>
+</ul>
+<h3>Breaking changes in this RC (unchanged from rc.1 to rc.4)</h3>
+<ul>
+<li>
+<strong>Providers, catalog and MCP</strong>: <code>openai-completions</code> sends reasoning models&#x27; system messages with the <code>developer</code> role only to <code>api.openai.com</code> (<code>compat.supportsDeveloperRole</code> overrides); Copilot GPT‑5.3 Codex and MAI‑Code receive a later system message in place (#12316); Mistral gets strict tools only with <code>compat.supportsStrictMode</code>; <code>strict: &quot;prefer&quot;</code> falls back to a non-strict tool for an untyped schema node and <code>strict: &quot;require&quot;</code> fails locally (#12049); non-strict Anthropic requests keep the root <code>additionalProperties</code> (#12067) and the <code>$schema</code> of Draft 7 tuples (#12212); Copilot Responses sends <code>strict: false</code> and <code>true</code> only when constrained (#12286); both Google APIs take <code>compat.supportsStrictMode</code>, with prefixed Gemini 3+ ids strict (#12321); Cloudflare Workers AI sends an empty string instead of <code>null</code> after a text-less tool call (#12194); Anthropic message threads are on by default for <code>api.anthropic.com</code> (<code>compat.supportsMessageThreads: false</code> or <code>StreamOptions.disable_continuation</code> restores a full request); Codex sends <code>max_output_tokens</code>, a leading developer item and <code>configuration_update</code> items; Sol is the OpenAI/Azure/Codex default and several retired models are gone; codemode <code>models.generateImages</code> takes an optional third argument and throws on unknown keys.
+</li>
+<li>
+<strong>Settings, tools and sessions</strong>: install telemetry is removed (<code>enableInstallTelemetry</code>, <code>RPI_TELEMETRY</code>/<code>RPI_TELEMETRY_URL</code>, <code>telemetryUrl</code> gone; old files load and drop the keys on the next save); <code>notices.{cacheMisses,cacheWarming,compactionCosts,reasoningDrops}</code> replace <code>showCacheMissNotices</code> (migrated on load); <code>find</code> path patterns are relative to the search directory (<code>**/src/*.ts</code> for any depth); first-time setup asks only about analytics; a <code>stop</code>/<code>interrupt</code> without <code>id</code> is rejected with the active runs listed; <code>options.script</code> is refused and <code>args.concurrency</code> on <code>parallel</code> points at <code>globalConcurrencyLimit</code>.
+</li>
+<li>
+<strong>Durable Rust API</strong> (experimental, not source-compatible): signals, tools that park, hooks that start tasks, tagged unions and <code>admit(tx, draft)</code>, <code>durationMs</code>/optional <code>until</code> with <strong><code>pi.tool</code> v4 / <code>pi.generation</code> v3</strong> (old readers refuse new records; the next write upgrades), extension-declared codemode namespaces (<code>CodemodeNamespace</code>/<code>namespace_of</code>/<code>CodemodeToolOptions.namespaces</code> removed, no fallback), <code>onAbort: &quot;keep&quot;</code>, and <code>CommitResult</code> as a tagged union (breaking for custom <code>Storage</code> implementations). The complete table is in <code>changes/v0.1.10.md</code>.
+</li>
+<li>
+<strong>Rust additive is not upstream additive</strong>: every host-call is additive and <code>rpiAbi</code> stays 1, but public structs gained fields (<code>Usage.imageOutput</code>, <code>cost.imageOutput</code>, <code>ClassifierResult.responseId</code>, <code>ImagesOptions</code>/<code>ClassifierOptions</code> fields, <code>MarkdownTheme.streaming_highlighter</code>, the durable fields listed in <code>changes/v0.1.10.md</code>), so direct literal construction must add the field or <code>..Default::default()</code>; <code>Markdown::render_shared</code> returns <code>SharedLines</code>.
+</li>
+<li>
+<strong>Kept as rpi variants</strong>: <code>Component::render()</code> keeps its frozen <code>Vec&lt;String&gt;</code> signature (upstream&#x27;s <code>readonly string[]</code>, #9549, is delivered inside rpi-tui — extensions need no change); <code>interrupt</code> aborts with SIGTERM; a timed-out CSI prefix is joined for 500 ms (ADR-0053). pi-subagents v0.88.1→v0.90.0 and rpiv-mono v2.15.0→v2.16.0 carry no upstream BREAKING entries.
+</li>
+</ul>
+<h3>Verification requests (the point of the RC)</h3>
+<ul>
+<li>
+<strong>The crash boundary (KI-28)</strong>: a session that renders a component which panics must not stay alive with a dead UI — the terminal is restored, the panic message and one line &quot;the TUI render thread panicked … Diagnostics: …/logs/rpi-crash.log&quot; appear, the resume hint prints, and the process exits with code 101 (<code>echo $?</code>); the crash log holds the panic with a backtrace and the previous report is kept as <code>rpi-crash.log.1</code>. Ctrl+C during a session and <code>/exit</code> still exit with 0 and 130 as before. There is no supported way to provoke a render panic on demand — the request is to report any occurrence with the crash log attached.
+</li>
+<li>
+<strong>Settings writers after a crash (KI-27)</strong>: with two rpi processes, change a setting in one (<code>/settings</code>) and the status line in the other (<code>/statusline</code>) at the same time — both saves land and keep each other&#x27;s keys; kill a process while the <code>/statusline</code> editor is saving (or leave a <code>settings.json.write-lock</code> directory behind with <code>owner.json</code> and an unlocked <code>lease.lock</code>) and the next settings write from either process must go through within a moment instead of timing out. On a machine whose kernel hostname differs from <code>/etc/hostname</code> (or a macOS machine launched from a Finder/Spotlight, not from a shell), the same must hold.
+</li>
+<li>
+<strong>The dependency move (KI-29)</strong>: a wasm (L1) extension still loads and runs (wasmtime 48.0.11), a codemode sandbox still executes, smart-fetch still downloads a <code>zstd</code>-encoded response, HTTPS to every provider still verifies (the root bundle moved), and <code>rpi-durable</code> users (<code>cargo test -p rpi-durable</code>) still pass with SQLite 3.54.1.
+</li>
+<li>
+The streaming main line on real hardware: long streaming code answers in fullscreen over a long history (lower CPU, scroll frames that do not re-render, input staying responsive), a theme or grammar switch mid-stream (whole-block fallback, counted), Mermaid blocks during streaming, and the <code>write</code>/<code>bash</code> preview of a large one-line argument (the resumed path: 159 of 160 frames in the renderer replay).
+</li>
+<li>
+The BREAKING surfaces on real providers: an <code>api.openai.com</code> reasoning model receiving <code>developer</code> system messages and an OpenAI-compatible proxy that needs <code>compat.supportsDeveloperRole</code>; an Anthropic continuation that reuses the thread and one that falls back; a Copilot GPT‑5.3 Codex or MAI‑Code conversation with a later system message; Codex <code>max_output_tokens</code> and <code>configuration_update</code> on a live Codex subscription; a Mistral model with and without <code>compat.supportsStrictMode</code>; a tool declared <code>strict: &quot;prefer&quot;</code> whose schema has an untyped node (it must run non-strict) and one declared <code>strict: &quot;require&quot;</code> (it must fail locally); an Anthropic model sent a non-strict tool with root <code>additionalProperties</code>; a Gemini 3+ model through <code>compat.supportsStrictMode</code>.
+</li>
+<li>
+The subagent fix: <code>stop</code>/<code>interrupt</code> by id on a real child (SIGTERM ladder, <code>paused</code> then <code>resume</code>, <code>stopped</code> when both are requested), an id-less stop listing the active runs, the terminal run cards, a detached intercom child listed by <code>status</code>.
+</li>
+<li>
+The plugin line: <code>label</code>, <code>globalConcurrencyLimit: 1</code>, <code>disabledFeatures</code>, <code>task:subagent:lifecycle</code> in a subscriber extension, nested background runs in <code>status</code>/Fleet, a timed-out child&#x27;s recovery summary with artifact lines, the Fleet expanded view wrapping long <code>bash</code> lines, ask-user-question&#x27;s OSC 7501 <code>blocked</code> status, and the todo heading click.
+</li>
+<li>
+Settings and tools: an old <code>settings.json</code> carrying <code>enableInstallTelemetry</code>/<code>telemetryUrl</code>/<code>showCacheMissNotices</code> loading and saving cleanly; the <code>/settings</code> Notices submenu; <code>find</code> with <code>src/*.ts</code> against <code>**/src/*.ts</code>; <code>--agent-dir</code> on a resumed session with a custom profile; Program Resume in a terminal that sets <code>OSC7577_TOKEN</code>; two rpi processes changing settings at the same time keep both changes.
+</li>
+<li>
+The SSH mouse-report fix (KI-01): switch away from and back to a minimized terminal window over SSH in fullscreen mode and click the terminal area — no <code>4;38;16M</code>-like text may appear in the editor; a key pressed right after such a restore must not be swallowed.
+</li>
+<li>
+Windows: a normal startup and <code>rpi update</code> on Windows; Git Bash discovery through <code>git var GIT_SHELL_PATH</code> (Git 2.47+); closing the console window during a <code>!</code> command; a workflow&#x27;s locked <code>status.json</code> at its end; the <code>rpi-durable</code> crate (<code>cargo test -p rpi-durable</code>) on a Windows toolchain; the first-party wasm extension carrier — a wasm (L1) extension with data segments loads on Windows since rc.2; the startup cleanup of rc.3 — with another rpi instance running a native extension, <code>rpi update</code> (or <code>rpi update --cleanup</code>) must leave that instance&#x27;s extension directory whole and under its own name; <code>scripts/test-windows-wasm-carrier.ps1 -Rpi &lt;rpi.exe&gt;</code> from the source repository checks an installed binary (the wasm and native carriers, and the <code>--verify-extension</code> preflight child of <code>rpi update</code>). rc.5 touches Windows-relevant code again — the shared settings-lock crate&#x27;s handle identity check, its Windows orchestration (<code>lock_a_then_b</code>: no lock A while waiting for lock B, handle re-checked once both are held), the <code>OpenProcess</code> owner liveness and the <code>COMPUTERNAME</code> hostname, the driver crash boundary and rusqlite 0.41 — so the Windows test workflow runs on this candidate and, since this RC, executes the settings-lock tests (record in the task&#x27;s release log) and the requests above apply to a Windows install as well.
+</li>
+</ul>
+<p>Known limits (Windows startup self-update, ADR-0050; unchanged since v0.1.9): shutting Windows down before the new version confirmed its first start counts as that crash (rollback and block list); a crash after the confirmation is not rolled back — the previous image stays as <code>rpi.exe.old-&lt;version&gt;</code> until the next normal exit, and <code>install.ps1</code> or a manual rename restores it; targets older than <code>0.1.9-rc.4</code> switch without the first-start check; subagent children spawned by an instance that predates the update run the new version; if rpi dies exactly between its two renames, <code>rpi.exe</code> is missing until <code>install.ps1</code> or a manual rename restores it; a cleanup that leaves files in use is retried with <code>rpi update --cleanup</code>, and a rolled-back version is re-staged with <code>rpi update --self --version &lt;version&gt; --force</code>. The startup-cleanup probe of rc.3 has a known limit of its own: a library mapped between the probe and the deletion is still reported only by the deletion failing (as <code>stuck</code>, at the aside path), and a subtree the probe cannot read is not probed.</p>
+<p>Known boundary of the crash path (KI-28): a driver panic ends the session with exit code 101 and the transcript exit is skipped, so the last screen is the main-screen one the panic hook restored rather than the re-rendered transcript; the session file is complete up to the aborted turn. A crash that lands while the run loop is awaiting one of the built-in extension dialogs (<code>/branch</code> summary, the custom summarization prompt, the missing-cwd prompt, the <code>/import</code> confirmation) is noticed only when that dialog closes — those dialogs do not watch the shutdown channel, which is equally true of SIGTERM today; Ctrl+C still exits with 130. On Windows the first-boot confirmation of an applied update is given unconditionally right after the driver thread starts, so a new version whose first render panics is a crash after the confirmation and is not rolled back (ADR-0050). Known boundary of the wrap fix (KI-25): the resumable wrap still resumes only while the text extends the previous frame or its tail is codes only, so a preview that rewrites visible content (a counter line whose digits change, a re-highlighted open line, a <code>path</code> arriving after the content) re-wraps its whole text on that frame. That is the pre-v0.1.10 cost for those frames and is bounded by the preview window (the collapsed <code>write</code> preview is at most 10 lines plus the counter; the expanded view re-wraps once when it is opened). An unterminated escape sequence — or a malformed one that swallows a later ESC, or an ST-terminated one — falls back to the whole-text wrap as well. One pre-existing divergence of the resumed path is registered and not fixed by this RC: with control characters or long runs of trailing spaces at tiny widths (1–4 columns), a resume can differ from the whole-text wrap by one line — an output difference only, never a panic; the corpus of the differential tests keeps the shapes a preview produces.</p>
+<p>Known boundary: the RC endpoint (<code>https://revpi.dev/api/latest-rc-version.json</code>) goes live only after the Release assets are in place; the stable endpoint (<code>latest-version</code>), the schema/model-catalog files and the extension registry stay at their current stable values for this RC. The performance figures in <code>changes/v0.1.10.md</code> are the final same-session A/B of this release against v0.1.9 (nine runs per side): the main scenario runs at 35.6% of the v0.1.9 process CPU with pure-compute p95 at 5.7%, <code>code-fullscreen-new-100tps</code> at 49.5% / 23.7% and <code>code-fullscreen-1mib-100tps</code> at 77.6% / 22.2%; the CPU-median targets (≤ 30%) of these three, <code>mermaid-streaming</code> (p95 1.01 against 0.90) and the sub-millisecond text scenarios&#x27; CPU (1.06–1.16 against the 1.10 bound) are not met and are recorded as measured (ADR-0052 maintainer note); the fixed-cadence input-to-visible ratio exceeds 1.10 on 15 of the 26 scenarios (up to 2.36 on <code>lang-typescript-240</code>; candidate absolutes 0.97–1.36 ms on the fullscreen scenarios); the new read-only code pages read 667–761 KiB on average (0 of 100 pairs over the 2 MiB budget at every label) and the empty session reads RES +3.6% in the single run and +2.6% on 5-run medians (inside the ±3% band). Providers, private subscription endpoints, image/decision APIs and the Windows/pwsh paths were exercised only with offline fixtures/loopback and the CI build environment, not with real accounts or a local Windows machine, except for the maintainer&#x27;s <code>rpi-durable</code> compile-and-run verification on Windows on 2026-12-03.</p>
+      </div>
+
+    </article>
+
+  </div>
+</div>
+
+
+<footer>
+  <div class="container">
+    <div>
+      <strong style="color: var(--text)">Rpi</strong> ·
+      <span class="l-zh">用 Rust 编写的终端 AI 编程助手</span>
+      <span class="l-en">a terminal AI coding assistant written in Rust</span>
+    </div>
+    <div>
+      <a href="https://github.com/revpidev/rpi">GitHub</a> ·
+      <a href="/"><span class="l-zh">首页</span><span class="l-en">Home</span></a> ·
+      <span>MIT License</span> ·
+      <span class="l-zh">致谢上游 </span><span class="l-en">Thanks to upstream </span><a href="https://github.com/earendil-works/pi">earendil-works/pi</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // 语言切换
+  (function () {
+    function updateTitle() {
+      var en = document.documentElement.dataset.lang === "en";
+      document.title = en ? "v0.1.10-rc.5 — Changelog — Rpi Docs" : "v0.1.10-rc.5 — 更新记录 — Rpi 文档";
+    }
+    function setLang(l) {
+      document.documentElement.dataset.lang = l;
+      document.documentElement.lang = (l === "zh") ? "zh-CN" : "en";
+      try { localStorage.setItem("rpi-lang", l); } catch (e) {}
+      updateTitle();
+    }
+    window.__setLang = setLang;
+    document.getElementById("lang-toggle").addEventListener("click", function () {
+      setLang(document.documentElement.dataset.lang === "zh" ? "en" : "zh");
+    });
+    updateTitle();
+  })();
+
+  // 移动端汉堡菜单
+  (function () {
+    var btn = document.getElementById("menu-toggle");
+    var menu = document.getElementById("mobile-menu");
+    if (!btn || !menu) { return; }
+    btn.addEventListener("click", function () { menu.classList.toggle("open"); });
+    menu.addEventListener("click", function (e) {
+      if (e.target.closest && e.target.closest("a")) { menu.classList.remove("open"); }
+    });
+  })();
+</script>
+</body>
+</html>

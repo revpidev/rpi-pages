@@ -1,0 +1,539 @@
+<!doctype html>
+<html lang="zh-CN" data-lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <title>v0.1.3 — 更新记录 — Rpi 文档</title>
+  <meta name="description" content="Rpi v0.1.3 的变更记录(2026-09-03)。">
+  <script>
+    (function () {
+      var l;
+      try { l = localStorage.getItem("rpi-lang"); } catch (e) {}
+      if (!l) { l = ((navigator.language || "").toLowerCase().indexOf("zh") === 0) ? "zh" : "en"; }
+      document.documentElement.dataset.lang = l;
+      document.documentElement.lang = (l === "zh") ? "zh-CN" : "en";
+    })();
+  </script>
+  <style>
+    :root {
+      --bg: #0b0e14;
+      --bg-soft: #11151d;
+      --bg-code: #080b10;
+      --border: #212833;
+      --border-soft: #1a212c;
+      --text: #e8eef6;
+      --muted: #8a94a3;
+      --green: #4ade80;
+      --green-deep: #22c55e;
+      --blue: #60a5fa;
+      --yellow: #fbbf24;
+      --purple: #c084fc;
+      --mono: ui-monospace, "SF Mono", "Cascadia Code", "JetBrains Mono", Menlo, Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+    }
+    ::selection { background: rgba(74, 222, 128, 0.25); }
+    a { color: var(--blue); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    code {
+      font-family: var(--mono);
+      font-size: 0.88em;
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 0.12em 0.4em;
+    }
+    .container { max-width: 1060px; margin: 0 auto; padding: 0 1.5rem; }
+
+    /* ---------- i18n ---------- */
+    html[data-lang="zh"] .l-en { display: none !important; }
+    html[data-lang="en"] .l-zh { display: none !important; }
+
+    /* ---------- nav ---------- */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(11, 14, 20, 0.88);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-soft);
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 58px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-weight: 700;
+      font-size: 1.08rem;
+      color: var(--text);
+      letter-spacing: -0.01em;
+    }
+    .brand:hover { text-decoration: none; }
+    .brand .logo {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: var(--green);
+      color: #0b0e14;
+      font-family: Georgia, "Times New Roman", serif;
+      font-style: italic;
+      font-weight: 700;
+      font-size: 1.15rem;
+      line-height: 1;
+      padding-bottom: 2px;
+    }
+    .nav-links { display: flex; align-items: center; gap: 1.5rem; font-size: 0.92rem; }
+    .nav-links a { color: var(--muted); }
+    .nav-links a:hover, .nav-links a.active { color: var(--text); text-decoration: none; }
+    .lang-toggle {
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      color: var(--muted);
+      background: none;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 0.3rem 0.7rem;
+      cursor: pointer;
+      transition: border-color 0.15s ease, color 0.15s ease;
+    }
+    .lang-toggle:hover { border-color: var(--muted); color: var(--text); }
+    .nav-gh {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      color: var(--text) !important;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 0.3rem 0.8rem;
+      transition: border-color 0.15s ease;
+    }
+    .nav-gh:hover { border-color: var(--muted); }
+    .nav-gh svg { width: 15px; height: 15px; fill: currentColor; }
+    .menu-toggle { display: none; }
+    .mobile-menu { display: none; }
+
+    /* ---------- docs layout ---------- */
+    .docs-layout {
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 3rem;
+      padding-top: 3rem;
+      padding-bottom: 4.5rem;
+    }
+    .docs-nav {
+      position: sticky;
+      top: 90px;
+      align-self: start;
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+    }
+    .docs-nav .nav-caption {
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 0.7rem;
+      padding-left: 0.8rem;
+    }
+    .docs-nav a {
+      display: block;
+      color: var(--muted);
+      font-size: 0.93rem;
+      padding: 0.42rem 0.8rem;
+      border-radius: 8px;
+      border-left: 2px solid transparent;
+      transition: color 0.15s ease, background 0.15s ease;
+    }
+    .docs-nav a:hover { color: var(--text); text-decoration: none; background: var(--bg-soft); }
+    .docs-nav a.active {
+      color: var(--green);
+      background: rgba(74, 222, 128, 0.08);
+      border-left-color: var(--green);
+    }
+
+    /* ---------- article ---------- */
+    article { max-width: 720px; }
+    article h1 {
+      font-size: 1.9rem;
+      font-weight: 750;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.6rem;
+    }
+    article h1 + .sub { color: var(--muted); margin-bottom: 2rem; }
+    article h2 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin: 2.2rem 0 0.7rem;
+      padding-top: 1.4rem;
+      border-top: 1px solid var(--border-soft);
+    }
+    article h2:first-of-type { border-top: none; padding-top: 0; }
+    article h3 { font-size: 1.02rem; font-weight: 700; margin: 1.4rem 0 0.5rem; }
+    article p { margin-bottom: 0.9rem; color: #c4cdd9; }
+    article ul, article ol { margin: 0 0 1rem 1.3rem; color: #c4cdd9; }
+    article li { margin: 0.35rem 0; }
+    article .muted { color: var(--muted); }
+    .version-tag {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      color: var(--green);
+      background: rgba(74, 222, 128, 0.1);
+      border: 1px solid rgba(74, 222, 128, 0.3);
+      border-radius: 6px;
+      padding: 0.05rem 0.5rem;
+      margin-right: 0.5rem;
+      vertical-align: 2px;
+    }
+
+    /* ---------- footer ---------- */
+    footer {
+      border-top: 1px solid var(--border-soft);
+      padding: 2.8rem 0;
+      color: var(--muted);
+      font-size: 0.89rem;
+    }
+    footer .container { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.8rem 2rem; }
+    footer a { color: var(--muted); }
+    footer a:hover { color: var(--text); text-decoration: none; }
+
+    @media (max-width: 860px) {
+      .container { padding: 0 1.1rem; }
+      .docs-layout { grid-template-columns: 1fr; gap: 1.6rem; padding-top: 2rem; }
+      .docs-content { min-width: 0; }
+      .docs-nav {
+        position: static;
+        flex-direction: row;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        gap: 0.4rem;
+        padding-bottom: 0.3rem;
+      }
+      .docs-nav .nav-caption { display: none; }
+      .docs-nav a { border-left: none; border: 1px solid var(--border); white-space: nowrap; flex-shrink: 0; }
+      .docs-nav a.active { border-color: rgba(74, 222, 128, 0.45); }
+      .nav-links { gap: 0.8rem; font-size: 0.86rem; }
+      .nav-links a:not(.nav-gh) { display: none; }
+      .nav-gh-label { display: none; }
+      .menu-toggle {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 34px;
+        height: 32px;
+        flex-direction: column;
+        gap: 4px;
+        color: var(--muted);
+        background: none;
+        border: 1px solid var(--border);
+        border-radius: 7px;
+        cursor: pointer;
+      }
+      .menu-toggle span { display: block; width: 14px; height: 1.6px; background: currentColor; border-radius: 1px; }
+      .menu-toggle:hover { border-color: var(--muted); color: var(--text); }
+      .mobile-menu {
+        position: absolute;
+        top: 58px;
+        left: 0;
+        right: 0;
+        background: var(--bg);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid var(--border-soft);
+        padding: 0.4rem 1.1rem 0.7rem;
+        flex-direction: column;
+      }
+      .mobile-menu.open { display: flex; }
+      .mobile-menu a {
+        display: block;
+        color: var(--muted);
+        font-size: 0.95rem;
+        padding: 0.6rem 0.2rem;
+        border-bottom: 1px solid var(--border-soft);
+      }
+      .mobile-menu a:last-child { border-bottom: none; }
+      .mobile-menu a:hover { color: var(--text); text-decoration: none; }
+      article h1 { font-size: 1.55rem; }
+      article h2 { font-size: 1.12rem; }
+      article code { word-break: break-all; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+    }
+
+    /* ---- changelog pages: folded older versions, version history, rendered notes ---- */
+    details.changelog-older > summary { cursor: pointer; list-style: none; }
+    details.changelog-older > summary::-webkit-details-marker { display: none; }
+    details.changelog-older > summary h2 { display: flex; align-items: baseline; flex-wrap: wrap; }
+    details.changelog-older > summary h2::before {
+      content: "▸"; color: var(--muted); font-size: 0.85rem; width: 1.1rem; flex: none;
+    }
+    details.changelog-older[open] > summary h2::before { content: "▾"; }
+    details.changelog-older > summary h2:hover .l-zh,
+    details.changelog-older > summary h2:hover .l-en { color: var(--text); }
+    .section-links { margin: -0.3rem 0 1rem; font-size: 0.84rem; color: var(--muted); }
+    .section-links a { color: var(--muted); }
+    .section-links a:hover { color: var(--blue); }
+    .fold-note { font-size: 0.86rem; color: var(--muted); margin: 1.5rem 0 0; }
+    .version-tag.rc { color: var(--yellow); background: rgba(251, 191, 36, 0.1); border-color: rgba(251, 191, 36, 0.35); }
+    .version-tag.nofrag { color: var(--muted); background: rgba(138, 148, 163, 0.08); border-color: rgba(138, 148, 163, 0.3); }
+    .crumbs { font-size: 0.86rem; color: var(--muted); margin-bottom: 1.2rem; }
+    table.versions { width: 100%; border-collapse: collapse; font-size: 0.92rem; margin: 1rem 0 2rem; }
+    table.versions th, table.versions td { text-align: left; vertical-align: top; padding: 0.5rem 0.6rem; border-bottom: 1px solid var(--border-soft); }
+    table.versions th { color: var(--muted); font-weight: 600; font-size: 0.84rem; }
+    table.versions td.date, table.versions th.date { white-space: nowrap; font-family: var(--mono); font-size: 0.84rem; color: var(--muted); }
+    table.versions tr.rc td { color: var(--muted); }
+    table.versions td.summary { color: #c4cdd9; }
+    table.versions tr.rc td.summary { color: var(--muted); }
+    .md h3 { font-size: 1.05rem; font-weight: 700; margin: 1.8rem 0 0.6rem; padding-top: 1rem; border-top: 1px solid var(--border-soft); }
+    .md h4 { font-size: 0.98rem; font-weight: 700; margin: 1.3rem 0 0.4rem; }
+    .md h5 { font-size: 0.94rem; font-weight: 700; margin: 1rem 0 0.3rem; }
+    .md p, .md li { color: #c4cdd9; }
+    .md ul, .md ol { margin: 0 0 1rem 1.3rem; }
+    .md li { margin: 0.35rem 0; }
+    .md table { width: 100%; border-collapse: collapse; font-size: 0.84rem; margin: 0.8rem 0 1.4rem; display: block; overflow-x: auto; }
+    .md th, .md td { text-align: left; padding: 0.3rem 0.5rem; border: 1px solid var(--border-soft); white-space: nowrap; }
+    .md th { color: var(--muted); font-weight: 600; }
+    .md blockquote { margin: 0.8rem 0 1rem; padding: 0.4rem 1rem; border-left: 3px solid var(--border); color: var(--muted); }
+    .src-note { font-size: 0.86rem; color: var(--muted); margin: -0.4rem 0 1.4rem; }
+
+  </style>
+
+</head>
+<body>
+
+<header>
+  <div class="container nav">
+    <a class="brand" href="/">
+      <span class="logo">π</span> Rpi
+    </a>
+    <nav class="nav-links">
+      <a href="/"><span class="l-zh">首页</span><span class="l-en">Home</span></a>
+      <a href="/#features"><span class="l-zh">特性</span><span class="l-en">Features</span></a>
+      <a href="/#quickstart"><span class="l-zh">快速开始</span><span class="l-en">Quickstart</span></a>
+      <a href="/extensions"><span class="l-zh">插件</span><span class="l-en">Extensions</span></a>
+      <a href="/docs"><span class="l-zh">文档</span><span class="l-en">Docs</span></a>
+      <a href="/changelog" class="active"><span class="l-zh">更新日志</span><span class="l-en">Changelog</span></a>
+      <button class="lang-toggle" id="lang-toggle" type="button" aria-label="Switch language">
+        <span class="l-zh">EN</span><span class="l-en">中文</span>
+      </button>
+      <a class="nav-gh" href="https://github.com/revpidev/rpi">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+        <span class="nav-gh-label">GitHub</span>
+      </a>
+      <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Menu"><span></span><span></span><span></span></button>
+    </nav>
+  </div>
+  <div class="mobile-menu" id="mobile-menu">
+    <a href="/"><span class="l-zh">首页</span><span class="l-en">Home</span></a>
+    <a href="/#features"><span class="l-zh">特性</span><span class="l-en">Features</span></a>
+    <a href="/#quickstart"><span class="l-zh">快速开始</span><span class="l-en">Quickstart</span></a>
+    <a href="/extensions"><span class="l-zh">插件</span><span class="l-en">Extensions</span></a>
+    <a href="/docs"><span class="l-zh">文档</span><span class="l-en">Docs</span></a>
+    <a href="/changelog"><span class="l-zh">更新日志</span><span class="l-en">Changelog</span></a>
+  </div>
+</header>
+<div class="container docs-layout">
+
+  <aside class="docs-nav" id="docs-nav">
+    <p class="nav-caption"><span class="l-zh">文档</span><span class="l-en">Docs</span></p>
+    <a href="/docs#/intro"><span class="l-zh">项目介绍</span><span class="l-en">Introduction</span></a>
+    <a href="/docs#/quickstart"><span class="l-zh">快速开始</span><span class="l-en">Quickstart</span></a>
+    <a href="/docs#/settings"><span class="l-zh">配置参考</span><span class="l-en">Configuration</span></a>
+    <a href="/changelog"><span class="l-zh">更新记录（正式版）</span><span class="l-en">Changelog (stable)</span></a>
+    <a href="/versions/" class="active"><span class="l-zh">完整版本历史（含 RC）</span><span class="l-en">Full version history (incl. RC)</span></a>
+    <a href="/docs#/extensions"><span class="l-zh">插件开发指南</span><span class="l-en">Plugin guide</span></a>
+  </aside>
+
+  <div class="docs-content">
+
+    <article>
+      <p class="crumbs"><a href="/versions/"><span class="l-zh">← 完整版本历史</span><span class="l-en">← Full version history</span></a> · <a href="/changelog"><span class="l-zh">更新记录</span><span class="l-en">Changelog</span></a></p>
+      <h1><span class="version-tag">0.1.3</span><span class="l-zh">性能与并发治理(2026-09-03)</span><span class="l-en">Performance &amp; concurrency governance (2026-09-03)</span></h1>
+      <p>
+        <span class="l-zh">主线:全仓审计驱动的 7 项性能/并发治理任务(V13-01…07)+ 两支先行 PR 收口(流式请求超时空闲语义 / write 流式渲染 O(n²))。断裂修复:长推理总超时误杀、write 大文件卡顿、扩展 UI 换装撕帧、statusline 双开串数据。零新 ABI、零新 ADR。</span>
+        <span class="l-en">Highlights: seven audit-driven performance and concurrency tasks (V13-01…07) plus two lead-in PRs (idle-timeout streaming semantics / O(n²) write rendering fix). Notable fixes: long-inference total-timeout kills, write rendering stalls, extension UI swap tearing, and the dual-instance statusline data-mixup. Zero new ABI or ADR.</span>
+      </p>
+      <ul>
+        <li>
+          <span class="l-zh"><b>父会话权威定位</b>:subagents 用 <code>ctx.sessionFile</code> 权威值替代目录启发式(双开同 cwd / fork 自污染不再误锁),兜底加 mtime 下界与 stem 形状过滤(关闭 TE-D16)。</span>
+          <span class="l-en"><b>Authoritative parent session</b>: subagents now prefer <code>ctx.sessionFile</code> over the directory heuristic (fixes dual-instance same-cwd / fork self-pollution); the fallback gains an mtime floor and a stem-shape filter (closes TE-D16).</span>
+        </li>
+        <li>
+          <span class="l-zh"><b>子进程事件落盘与帧节流</b>:events/transcript 改每 child 单持久句柄 + 50MiB 上限;status.json 100ms 写入门控;update 帧签名门控 + subagent_wait 轮询脏检查——50 个相同事件 toolUpdate 从 50 帧压到 3 帧。</span>
+          <span class="l-en"><b>Child event persistence &amp; frame throttling</b>: per-child persistent JSONL handles with a 50MiB ceiling; 100ms status-write coalescing; signature-gated streaming frames and a wait-poll dirty check — 50 identical events now push 3 toolUpdate frames instead of 50.</span>
+        </li>
+        <li>
+          <span class="l-zh"><b>smart-fetch 进度节流</b>:下载进度 100ms/64KiB 双阈值门控 + batch 快照 1% 签名短路;终态帧与帧形状零变化(TE08 对拍口径缩减中间帧)。</span>
+          <span class="l-en"><b>smart-fetch progress throttling</b>: 100ms/64KiB dual-threshold gating for body progress plus a 1%-granularity batch-snapshot dirty check; terminal frames and shapes stay byte-exact.</span>
+        </li>
+        <li>
+          <span class="l-zh"><b>TUI 换装原子化与热路径</b>:widget/selector 换装单临界区化(不再闪缺失帧/裸 editor);流式 MessageUpdate 队列同帧折叠保尾 + 借用化消除深拷贝。</span>
+          <span class="l-en"><b>Atomic UI swaps &amp; streaming hot path</b>: single-critical-section widget/selector swaps (no more missing/bare frames); same-frame MessageUpdate folding plus borrow-based <code>update_content</code>.</span>
+        </li>
+        <li>
+          <span class="l-zh"><b>扩展升级漏掉未跟踪插件</b>:<code>rpi update --extensions</code> 只认 settings 的 packages 条目,而加载器加载安装目录下全部插件——早期版本安装/手工复制的未跟踪插件被静默跳过,多插件场景即“只升级一个”;update 现与加载器发现对齐(identity 去重并入、不回写 settings),<code>rpi update &lt;name&gt;</code> 可命中,<code>rpi list</code> 标注 (untracked);registry 批量单个失败不再阻断其余,未收录(404)的未跟踪安装降级为跳过提示。</span>
+          <span class="l-en"><b>update --extensions missed untracked installs</b>: update/list only iterated the settings <code>packages</code> entries while the loader loads every manifest directory under the install roots — untracked installs (legacy versions / hand-copied) were silently skipped, so a multi-extension setup updated just one. update now matches the loader's discovery (identity-deduped, never writes settings), <code>rpi update &lt;name&gt;</code> can target them, and <code>rpi list</code> marks them <code>(untracked)</code>; a failing registry source no longer blocks the rest of the batch, and an untracked install absent from the registry (404) downgrades to a skip note.</span>
+        </li>
+        <li>
+          <span class="l-zh"><b>edit 误报 Could not find edits[N] 但编辑实际成功</b>:预览竞态(UI 排空滞后于 agent 写盘时,预览对已编辑文件找 oldText 必失败)叠加移植回归——上游 renderResult 回填后就地重建 call 组件,rpi 的 update_display 先建 call 后回填,同帧太迟且此后无重建,红色错误永久残留;修复为 result 组件先构建(回填先落地)、call 后构建,add 顺序不变,竞态伤害降为与上游一致的“一闪而过”(竞态本身上游固有不修)。</span>
+          <span class="l-en"><b>edit falsely reported "Could not edits[N]" while the edit landed</b>: a preview race (the UI drains slower than the agent writes, so the preview looks for oldText in the already-edited file) stacked with a port regression — upstream rebuilds the call component in place after backfilling the result diff, while rpi's update_display built the call component before the backfill could land, freezing the error on screen forever. The fix builds the result component first (backfill lands) then the call component, adding order unchanged; the race now self-corrects within one frame, matching upstream (the race itself is inherent upstream and stays).</span>
+        </li>
+        <li>
+          <span class="l-zh"><b>/resume 后「🔌 MCP」状态行消失(且 MCP 扩展整体缺失)</b>:会话替换(/resume /new /fork /clone /import)重建扩展宿主并按同一路径重载插件 cdylib——dlopen 按路径记忆化,插件进程级静态跨宿主存活,mcp-adapter 第二次 install 撞上 OnceLock 报 "plugin already initialized":新会话里 mcp 工具、flag、事件与状态行全部静默缺失(状态行在旧宿主 session_shutdown 已清空且无人重推)。修复:宿主通道(fn 指针+cookie)改 RwLock 可重绑——rebind 保留进程级 runtime/dispatcher,在新宿主重注册 flag/事件、重置 direct 工具面、按新会话 cwd 重发现配置、重推状态行并重臂 bridge-retry(新宿主 UI 桥后接,直推会被 null bridge 丢弃);所有调用点调用时读当前通道,旧宿主 rebind 后零推送。</span>
+          <span class="l-en"><b>"🔌 MCP" footer vanished after /resume (and the whole MCP extension went missing)</b>: session replacement rebuilds the extension host and re-loads the same plugin cdylib — dlopen memoizes per path, so plugin statics survive across hosts, and mcp-adapter's second install hit the OnceLock with "plugin already initialized": the mcp tool, flag, event handlers and the footer entry all silently vanished from the new session (the footer was already cleared by the outgoing host's session_shutdown with nothing left to re-push it). The host channel (fn pointer + cookie) is now rebindable: the rebind keeps the process-lifetime runtime and dispatcher, re-registers flags/events on the new host, resets the direct-tool surface, re-discovers config from the new session cwd, re-pushes the footer and re-arms the bridge retry (the new host's UI bridge attaches only after switch_session returns); every call site reads the current channel, so the retired host receives nothing afterwards.</span>
+        </li>
+        <li>
+          <span class="l-zh"><b>statusline / smart-fetch 同族修复</b>:statusline 二次 install 早退——新宿主零事件订阅(footer 冻结)、刷新循环持旧通道且 poll 定时器烧悬垂 cookie、旧循环已在 session_shutdown 退出且无人重启;smart-fetch 工具虽重注册但宿主通道冻结在首个宿主——每次 web_fetch 的 ctx.cwd/settings 解析与流式 toolUpdate 推送走旧 cookie。两者随 mcp-adapter 一并改用可重绑通道(事件订阅无条件化 + 重启刷新循环 / STATE.set 失败即 rebind),各补双宿主回归测试(已验证还原修复后变红)。</span>
+          <span class="l-en"><b>statusline / smart-fetch same-family fixes</b>: statusline's second install returned early — zero event subscriptions on the new host (the footer froze), the refresh loop kept the retired channel with its unconditional poll timer burning a dangling cookie, and the loop had already exited on session_shutdown with nothing to restart it; smart-fetch re-registered its tools but froze the host channel on the first host, so every web_fetch ctx.cwd/settings lookup and streaming toolUpdate push went through the old cookie. Both now follow the same rebindable-channel discipline (unconditional event subscriptions plus a loop restart / rebind on the second install), each with a two-host regression test verified red against the pre-fix code.</span>
+        </li>
+        <li>
+          <span class="l-zh"><b>低档杂项</b>:mcp-adapter 秘钥解析改阻塞池、无 UI 期免推 status bar、<code>getAllTools</code> 惰性查询;statusline 变化 tick 复用 ctx 取数;TUI 每帧尺寸读取 4→1 次 ioctl。</span>
+          <span class="l-en"><b>Misc cleanup</b>: blocking-pool secret resolution, no wasted status-bar pushes without a UI, lazy <code>getAllTools</code>, ctx-fetch reuse on statusline change ticks, and 4→1 terminal size reads per TUI frame.</span>
+        </li>
+      </ul>
+      <h2><span class="l-zh">完整说明</span><span class="l-en">Complete notes</span> <span class="muted">— <code>changes/v0.1.3.md</code></span></h2>
+      <p class="src-note"><span class="l-zh">以下为源码仓库 <code>changes/v0.1.3.md</code>(tag <code>v0.1.3</code>)的全文,英文,是该版本 GitHub Release 正文的来源;在 <a href="https://github.com/revpidev/rpi/blob/v0.1.3/changes/v0.1.3.md">GitHub 上查看原文</a>。</span><span class="l-en">The full text of <code>changes/v0.1.3.md</code> at tag <code>v0.1.3</code> — the source of that version's GitHub Release notes; <a href="https://github.com/revpidev/rpi/blob/v0.1.3/changes/v0.1.3.md">read it on GitHub</a>.</span></p>
+      <div class="md">
+<p>Main line of this release: <strong>performance and concurrency governance</strong> — seven audit-driven tasks (V13-01…07) plus two lead-in PR closings (<code>fix/stream-idle-timeout-write-perf</code> / <code>feat/statusline-live-token-count</code>). Guiding principles: ported regressions realign with upstream shapes; port-introduced concurrency defects pay down the Rust concurrency debt; homegrown throttling layers are added only at FFI-boundary cost points with terminal-state/last-frame semantics unchanged. Zero new ABI (the only host dependency, <code>ctx.sessionFile</code>, had already landed with ADR-0022); zero new ADRs.</p>
+<h3>First-party plugins (new / enhanced)</h3>
+<ul>
+<li>
+<strong>statusline live token counting</strong> (V13-10, lead-in PR): the <code>statusLine.liveTokens</code> key enables ~1Hz script re-runs during streaming; stdin gains a pure-measurement <code>rpi.live_output</code> block (character accumulation/increment window/elapsed/exact output tokens), leaving conversion to user scripts. Two host-side riders: eight-event payload forwarding parity completed, and the <code>ctx.sessionFile</code> additive host-call (ADR-0022) — fixing dual-instance same-cwd data mix-ups at the root.
+</li>
+<li>
+<strong>rpi-ext-subagents authoritative parent-session location</strong> (V13-02): <code>parent_session</code> prefers the authoritative <code>ctx.sessionFile</code> (the authoritative value is always the new session), with the directory heuristic demoted to a hardened fallback (mtime floor + <code>&lt;ISO ts&gt;_&lt;uuidv7&gt;</code> stem-shape filtering, excluding <code>fork*</code> self-pollution); four consumers switched to the authoritative session id (closing TE-D16).
+</li>
+</ul>
+<h3>Fixes</h3>
+<ul>
+<li>
+<strong>statusline / smart-fetch same family: events dead or host channel dangling after <code>/resume</code></strong> (v0.1.3 follow-up, same root cause): the audit found two more OnceLock-style plugins breaking on the second host reload — statusline&#x27;s install early-returned <code>{&quot;ok&quot;: true}</code>: on the new host there were <strong>zero event subscriptions</strong> (the early return precedes <code>on</code> registration) → all statusline events stopped triggering refresh after /resume, the footer froze, and the refresh_loop&#x27;s poll timer burned the old cookie every tick on a dangling channel (UAF after the old host dropped it), with the old loop already exited by session_shutdown and nothing restarting it; smart-fetch re-registered its tools (before the gate) but <code>STATE.host</code> froze forever on host 1 — every web_fetch&#x27;s <code>ctx.cwd</code>/settings resolution and streaming toolUpdate pushes went through the old cookie (dangling or stale, cwd falling back to the process directory). Fixed with the same discipline as mcp-adapter: statusline event subscriptions became unconditional (registered on first install + rebind) + <code>CHANNEL: OnceLock&lt;Arc&lt;RwLock&lt;AsyncHostCalls&gt;&gt;&gt;</code> rebindable + refresh_loop restarted on rebind (TRIGGERS wrapped in a Mutex swapped along with it, engine state shared, session_start on the new session resets); smart-fetch&#x27;s <code>host</code> became <code>RwLock&lt;Option&lt;HostChannel&gt;&gt;</code> with a rebind to the new channel when <code>STATE.set</code> fails, and the three consumers (resolve_runtime/two UpdateSinks) read the current channel at call time. Regression tests: <code>rpi-ext-statusline/tests/rebind_second_host.rs</code> (host B gets the full subscription back, event-driven footer recovers on B, zero pushes to A) and <code>rpi-ext-smart-fetch/tests/rebind_second_host.rs</code> (B re-registers both tools, toolExecute&#x27;s ctx.cwd goes through B, zero host calls to A); both verified to turn red with the fix reverted.
+</li>
+<li>
+<strong>The &quot;🔌 MCP&quot; status line vanishing after <code>/resume</code> (and the MCP extension going missing entirely)</strong> (v0.1.3 follow-up): session replacement (<code>/resume</code>/<code>/new</code>/<code>/fork</code>/<code>/clone</code>/<code>/import</code>) rebuilds the <code>NativeExtensionHost</code> and reloads the cdylib via the same path — dlopen memoizes per path, the plugin&#x27;s process-wide <code>STATE: OnceLock</code> survives across hosts, and the second <code>install</code> hit <code>STATE.set</code> returning <code>init: plugin already initialized</code>, so the extension failed to load on the new host: the old host&#x27;s session_shutdown had already cleared the &quot;mcp&quot; status line with nothing left to re-push it (the user-visible symptom), and mcp proxy/direct tools, the <code>mcp-config</code> flag, and event handlers silently went missing in the new session. Fix: <code>PluginState</code>&#x27;s host channel (trampoline fn pointer + cookie) became a rebindable <code>RwLock&lt;HostChannel&gt;</code> — the rebind keeps the process-wide tokio runtime + dispatcher, re-registers flags/events on the new host, resets the direct-tool surface (a fresh host&#x27;s registry is empty; the old &quot;already registered&quot; marker would suppress re-registration), rediscovers config from the new session cwd, re-pushes the tool surface and status line, and re-arms the bridge-retry loop (the new host&#x27;s UI bridge attaches only after <code>switch_session</code> returns; direct pushes land on a null bridge and get dropped); all host call sites read the current channel at call time, and the old host receives zero pushes after the rebind. Regression tests at both ends: <code>rpi-ext-mcp-adapter/tests/rebind_second_host.rs</code> (the full /resume lifecycle: status line cleared → second-host install succeeds → re-registration → session_start re-initialization → status line pushed back after the UI attaches, zero pushes to the old host) and <code>rpi-ext-host/tests/native_same_path_reload.rs</code> (same-path second-host reload must succeed and re-register flags/events/tools on the new host).
+</li>
+<li>
+<strong>edit tool falsely reporting <code>Could not find edits[N]</code> while the edit actually succeeded</strong> (V13-11, v0.1.3 follow-up, rpi#18): a preview race (when the UI drains slower than the agent writes, the preview must fail to find <code>oldText</code> in the already-edited file) stacked with a port regression — upstream&#x27;s <code>renderResult</code> backfills <code>details.diff</code> and rebuilds the call component in place (edit.ts:416-424), while rpi&#x27;s <code>update_display</code> built the call component before the result backfill, too late within the same frame with no rebuild after, so the red error froze onto the scrollback permanently. Fix: <code>ToolExecutionComponent::update_display</code>&#x27;s two shell paths now build the result component first (backfilled state lands) and the call component second (reads the backfilled preview), <code>add_child</code> order unchanged; the race damage drops to upstream&#x27;s &quot;flash and gone&quot; (the race itself is inherent upstream and stays).
+</li>
+<li>
+<strong><code>rpi update --extensions</code> upgrading only one plugin</strong> (untracked-install discovery, v0.1.3 follow-up): update/list only iterated the settings <code>packages</code> entries, while the extension loader loads <strong>every</strong> manifest directory under the extensions install roots — untracked installs from early versions or manual copies were silently skipped, which in multi-plugin setups surfaced as &quot;only one gets upgraded&quot;. update now aligns with loader discovery (loader parity): full updates fold untracked installs into the batch after identity dedup (re-resolved via the <code>.rpi-install-source</code> marker or the manifest name, never written back to settings; <code>.tmp-*</code>/<code>.old-*</code> residue directories skipped), <code>rpi update &lt;name&gt;</code> can also hit untracked installs by identity, and <code>rpi list</code> marks them <code>(untracked)</code>. Two robustness riders: a registry batch no longer short-circuits the rest when one source fails (the first error returns at the end of the batch in source order, per-item errors streamed to stderr via the progress callback), and an untracked install absent from the registry (404) downgrades to a skip note — local dev directories don&#x27;t drag down update; tracked sources still hard-fail on 404.
+</li>
+<li>
+<strong>Streaming request total timeout killing active streams</strong> (V13-08, lead-in): <code>httpIdleTimeoutMs</code> had been wrongly mapped onto a reqwest total deadline, cutting off long inferences at 4m59s — replaced with a three-stage timeout (connect / headers / inter-chunk body idle, reset per chunk); all 9 SSE adapters covered, with codex&#x27;s absolute deadline and openrouter_images&#x27; one-shot request as two intentional exceptions.
+</li>
+<li>
+<strong>write large-file streaming rendering O(n²)</strong> (V13-09, lead-in): whole-block syntect re-highlighting and full rebuilds degraded quadratically with line count — stable-prefix window skip of recomputation + visible-content fingerprint skip of rebuilds + lazy repair_json + agent_loop deep copies 3→2 (erratum: the first release wrongly said 3→1 — the state copy is gone, but the context-tail update is required by upstream parity and event payloads need exclusive ownership, one each remains); measured 400-line streaming 2250ms → 245ms (9.2×), post-completion re-render 46.8ms → 6µs.
+</li>
+<li>
+<strong>Extension UI swap tearing</strong> (V13-05, concurrency correctness): widget swaps split into two critical sections, flashing missing frames during the render window; selector swaps hid then showed, flashing a bare editor + focus misplacement — mount_widget atomized under a single lock (cross-container add-then-remove) + selector <code>swap_editor_region</code> single-lock clear+add+set_focus.
+</li>
+<li>
+<strong>Streaming render hot path copies/rebuilds</strong> (V13-06): <code>MessageUpdate</code> queue consecutive-segment folding keeping the tail (a single drain of K deltas → exactly 1 <code>update_content</code>) + <code>update_content</code> taking a reference to eliminate caller-side deep copies; final frames line-identical, rebuild counts capped by render frame rate.
+</li>
+</ul>
+<h3>Performance (audit-driven)</h3>
+<ul>
+<li>
+<strong>subagents subprocess event persistence governance</strong> (V13-01): events.jsonl / transcript get one persistent handle per child (per-line open/close → 1 open per run), a 50MiB silent-drop ceiling, empty-line skipping, best-effort write failures; status.json writes gated by 100ms coalescing (upstream FileCoalescer semantics), with terminal/<code>state</code> changes/final sync flushes.
+</li>
+<li>
+<strong>Subprocess update frame throttling</strong> (V13-03): event-path frame-signature gating (skip push on identical activity + 1s heartbeat fallback + first-frame/terminal always pushed) — 50 identical events measured 3 toolUpdate frames (50 with the old code); <code>subagent_wait</code> polling with dirty checks (steady state ≤4 pushes per 1100ms, 5 per round with the old code).
+</li>
+<li>
+<strong>smart-fetch progress throttling</strong> (V13-04): body_progress 100ms/64KiB dual-threshold gating (single requests and batches share the download path automatically) + batch snapshot 1%-rounded signature short-circuit; terminal frames and frame shapes unchanged (TE08 parity scope reduced to intermediate frames per the plan&#x27;s risk table).
+</li>
+<li>
+<strong>Streaming hot path</strong> (V13-06, see above) + <strong>low-tier miscellany</strong> (V13-07): mcp-adapter <code>!command</code> secret parsing moved to spawn_blocking off the tokio workers; status-bar pushes skipped during UI-bridge retries when no UI; <code>getAllTools</code> lazy queries (zero host calls on normal mcp dispatch); statusline change-tick reuses fetch_ctx (12 → 6 host calls); TUI per-frame terminal size reads 4 ioctls → 1.
+</li>
+</ul>
+<h3>Internal</h3>
+<ul>
+<li>
+Deviation registry summary: TE-D16 closed (V13-02), TE-D35/36/37 (V13-01/03/04 throttling and write shapes), D-088/089 (lead-in PRs), D-090/091 (V13-05/06).
+</li>
+<li>
+workspace version bump 0.1.3 + Cargo.lock sync (the v0.1.2 lesson: never forget the lock).
+</li>
+<li>
+Full gates: <code>cargo build/clippy -D warnings/fmt --check</code> + workspace tests (5367 cases) zero failures.
+</li>
+</ul>
+      </div>
+
+    </article>
+
+  </div>
+</div>
+
+
+<footer>
+  <div class="container">
+    <div>
+      <strong style="color: var(--text)">Rpi</strong> ·
+      <span class="l-zh">用 Rust 编写的终端 AI 编程助手</span>
+      <span class="l-en">a terminal AI coding assistant written in Rust</span>
+    </div>
+    <div>
+      <a href="https://github.com/revpidev/rpi">GitHub</a> ·
+      <a href="/"><span class="l-zh">首页</span><span class="l-en">Home</span></a> ·
+      <span>MIT License</span> ·
+      <span class="l-zh">致谢上游 </span><span class="l-en">Thanks to upstream </span><a href="https://github.com/earendil-works/pi">earendil-works/pi</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // 语言切换
+  (function () {
+    function updateTitle() {
+      var en = document.documentElement.dataset.lang === "en";
+      document.title = en ? "v0.1.3 — Changelog — Rpi Docs" : "v0.1.3 — 更新记录 — Rpi 文档";
+    }
+    function setLang(l) {
+      document.documentElement.dataset.lang = l;
+      document.documentElement.lang = (l === "zh") ? "zh-CN" : "en";
+      try { localStorage.setItem("rpi-lang", l); } catch (e) {}
+      updateTitle();
+    }
+    window.__setLang = setLang;
+    document.getElementById("lang-toggle").addEventListener("click", function () {
+      setLang(document.documentElement.dataset.lang === "zh" ? "en" : "zh");
+    });
+    updateTitle();
+  })();
+
+  // 移动端汉堡菜单
+  (function () {
+    var btn = document.getElementById("menu-toggle");
+    var menu = document.getElementById("mobile-menu");
+    if (!btn || !menu) { return; }
+    btn.addEventListener("click", function () { menu.classList.toggle("open"); });
+    menu.addEventListener("click", function (e) {
+      if (e.target.closest && e.target.closest("a")) { menu.classList.remove("open"); }
+    });
+  })();
+</script>
+</body>
+</html>

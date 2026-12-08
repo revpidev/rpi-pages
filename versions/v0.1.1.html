@@ -1,0 +1,602 @@
+<!doctype html>
+<html lang="zh-CN" data-lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <title>v0.1.1 — 更新记录 — Rpi 文档</title>
+  <meta name="description" content="Rpi v0.1.1 的变更记录(2026-08-16)。">
+  <script>
+    (function () {
+      var l;
+      try { l = localStorage.getItem("rpi-lang"); } catch (e) {}
+      if (!l) { l = ((navigator.language || "").toLowerCase().indexOf("zh") === 0) ? "zh" : "en"; }
+      document.documentElement.dataset.lang = l;
+      document.documentElement.lang = (l === "zh") ? "zh-CN" : "en";
+    })();
+  </script>
+  <style>
+    :root {
+      --bg: #0b0e14;
+      --bg-soft: #11151d;
+      --bg-code: #080b10;
+      --border: #212833;
+      --border-soft: #1a212c;
+      --text: #e8eef6;
+      --muted: #8a94a3;
+      --green: #4ade80;
+      --green-deep: #22c55e;
+      --blue: #60a5fa;
+      --yellow: #fbbf24;
+      --purple: #c084fc;
+      --mono: ui-monospace, "SF Mono", "Cascadia Code", "JetBrains Mono", Menlo, Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+    }
+    ::selection { background: rgba(74, 222, 128, 0.25); }
+    a { color: var(--blue); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    code {
+      font-family: var(--mono);
+      font-size: 0.88em;
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 0.12em 0.4em;
+    }
+    .container { max-width: 1060px; margin: 0 auto; padding: 0 1.5rem; }
+
+    /* ---------- i18n ---------- */
+    html[data-lang="zh"] .l-en { display: none !important; }
+    html[data-lang="en"] .l-zh { display: none !important; }
+
+    /* ---------- nav ---------- */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(11, 14, 20, 0.88);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-soft);
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 58px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-weight: 700;
+      font-size: 1.08rem;
+      color: var(--text);
+      letter-spacing: -0.01em;
+    }
+    .brand:hover { text-decoration: none; }
+    .brand .logo {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: var(--green);
+      color: #0b0e14;
+      font-family: Georgia, "Times New Roman", serif;
+      font-style: italic;
+      font-weight: 700;
+      font-size: 1.15rem;
+      line-height: 1;
+      padding-bottom: 2px;
+    }
+    .nav-links { display: flex; align-items: center; gap: 1.5rem; font-size: 0.92rem; }
+    .nav-links a { color: var(--muted); }
+    .nav-links a:hover, .nav-links a.active { color: var(--text); text-decoration: none; }
+    .lang-toggle {
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      color: var(--muted);
+      background: none;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 0.3rem 0.7rem;
+      cursor: pointer;
+      transition: border-color 0.15s ease, color 0.15s ease;
+    }
+    .lang-toggle:hover { border-color: var(--muted); color: var(--text); }
+    .nav-gh {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      color: var(--text) !important;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 0.3rem 0.8rem;
+      transition: border-color 0.15s ease;
+    }
+    .nav-gh:hover { border-color: var(--muted); }
+    .nav-gh svg { width: 15px; height: 15px; fill: currentColor; }
+    .menu-toggle { display: none; }
+    .mobile-menu { display: none; }
+
+    /* ---------- docs layout ---------- */
+    .docs-layout {
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 3rem;
+      padding-top: 3rem;
+      padding-bottom: 4.5rem;
+    }
+    .docs-nav {
+      position: sticky;
+      top: 90px;
+      align-self: start;
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+    }
+    .docs-nav .nav-caption {
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 0.7rem;
+      padding-left: 0.8rem;
+    }
+    .docs-nav a {
+      display: block;
+      color: var(--muted);
+      font-size: 0.93rem;
+      padding: 0.42rem 0.8rem;
+      border-radius: 8px;
+      border-left: 2px solid transparent;
+      transition: color 0.15s ease, background 0.15s ease;
+    }
+    .docs-nav a:hover { color: var(--text); text-decoration: none; background: var(--bg-soft); }
+    .docs-nav a.active {
+      color: var(--green);
+      background: rgba(74, 222, 128, 0.08);
+      border-left-color: var(--green);
+    }
+
+    /* ---------- article ---------- */
+    article { max-width: 720px; }
+    article h1 {
+      font-size: 1.9rem;
+      font-weight: 750;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.6rem;
+    }
+    article h1 + .sub { color: var(--muted); margin-bottom: 2rem; }
+    article h2 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin: 2.2rem 0 0.7rem;
+      padding-top: 1.4rem;
+      border-top: 1px solid var(--border-soft);
+    }
+    article h2:first-of-type { border-top: none; padding-top: 0; }
+    article h3 { font-size: 1.02rem; font-weight: 700; margin: 1.4rem 0 0.5rem; }
+    article p { margin-bottom: 0.9rem; color: #c4cdd9; }
+    article ul, article ol { margin: 0 0 1rem 1.3rem; color: #c4cdd9; }
+    article li { margin: 0.35rem 0; }
+    article .muted { color: var(--muted); }
+    .version-tag {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      color: var(--green);
+      background: rgba(74, 222, 128, 0.1);
+      border: 1px solid rgba(74, 222, 128, 0.3);
+      border-radius: 6px;
+      padding: 0.05rem 0.5rem;
+      margin-right: 0.5rem;
+      vertical-align: 2px;
+    }
+
+    /* ---------- footer ---------- */
+    footer {
+      border-top: 1px solid var(--border-soft);
+      padding: 2.8rem 0;
+      color: var(--muted);
+      font-size: 0.89rem;
+    }
+    footer .container { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.8rem 2rem; }
+    footer a { color: var(--muted); }
+    footer a:hover { color: var(--text); text-decoration: none; }
+
+    @media (max-width: 860px) {
+      .container { padding: 0 1.1rem; }
+      .docs-layout { grid-template-columns: 1fr; gap: 1.6rem; padding-top: 2rem; }
+      .docs-content { min-width: 0; }
+      .docs-nav {
+        position: static;
+        flex-direction: row;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        gap: 0.4rem;
+        padding-bottom: 0.3rem;
+      }
+      .docs-nav .nav-caption { display: none; }
+      .docs-nav a { border-left: none; border: 1px solid var(--border); white-space: nowrap; flex-shrink: 0; }
+      .docs-nav a.active { border-color: rgba(74, 222, 128, 0.45); }
+      .nav-links { gap: 0.8rem; font-size: 0.86rem; }
+      .nav-links a:not(.nav-gh) { display: none; }
+      .nav-gh-label { display: none; }
+      .menu-toggle {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 34px;
+        height: 32px;
+        flex-direction: column;
+        gap: 4px;
+        color: var(--muted);
+        background: none;
+        border: 1px solid var(--border);
+        border-radius: 7px;
+        cursor: pointer;
+      }
+      .menu-toggle span { display: block; width: 14px; height: 1.6px; background: currentColor; border-radius: 1px; }
+      .menu-toggle:hover { border-color: var(--muted); color: var(--text); }
+      .mobile-menu {
+        position: absolute;
+        top: 58px;
+        left: 0;
+        right: 0;
+        background: var(--bg);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid var(--border-soft);
+        padding: 0.4rem 1.1rem 0.7rem;
+        flex-direction: column;
+      }
+      .mobile-menu.open { display: flex; }
+      .mobile-menu a {
+        display: block;
+        color: var(--muted);
+        font-size: 0.95rem;
+        padding: 0.6rem 0.2rem;
+        border-bottom: 1px solid var(--border-soft);
+      }
+      .mobile-menu a:last-child { border-bottom: none; }
+      .mobile-menu a:hover { color: var(--text); text-decoration: none; }
+      article h1 { font-size: 1.55rem; }
+      article h2 { font-size: 1.12rem; }
+      article code { word-break: break-all; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+    }
+
+    /* ---- changelog pages: folded older versions, version history, rendered notes ---- */
+    details.changelog-older > summary { cursor: pointer; list-style: none; }
+    details.changelog-older > summary::-webkit-details-marker { display: none; }
+    details.changelog-older > summary h2 { display: flex; align-items: baseline; flex-wrap: wrap; }
+    details.changelog-older > summary h2::before {
+      content: "▸"; color: var(--muted); font-size: 0.85rem; width: 1.1rem; flex: none;
+    }
+    details.changelog-older[open] > summary h2::before { content: "▾"; }
+    details.changelog-older > summary h2:hover .l-zh,
+    details.changelog-older > summary h2:hover .l-en { color: var(--text); }
+    .section-links { margin: -0.3rem 0 1rem; font-size: 0.84rem; color: var(--muted); }
+    .section-links a { color: var(--muted); }
+    .section-links a:hover { color: var(--blue); }
+    .fold-note { font-size: 0.86rem; color: var(--muted); margin: 1.5rem 0 0; }
+    .version-tag.rc { color: var(--yellow); background: rgba(251, 191, 36, 0.1); border-color: rgba(251, 191, 36, 0.35); }
+    .version-tag.nofrag { color: var(--muted); background: rgba(138, 148, 163, 0.08); border-color: rgba(138, 148, 163, 0.3); }
+    .crumbs { font-size: 0.86rem; color: var(--muted); margin-bottom: 1.2rem; }
+    table.versions { width: 100%; border-collapse: collapse; font-size: 0.92rem; margin: 1rem 0 2rem; }
+    table.versions th, table.versions td { text-align: left; vertical-align: top; padding: 0.5rem 0.6rem; border-bottom: 1px solid var(--border-soft); }
+    table.versions th { color: var(--muted); font-weight: 600; font-size: 0.84rem; }
+    table.versions td.date, table.versions th.date { white-space: nowrap; font-family: var(--mono); font-size: 0.84rem; color: var(--muted); }
+    table.versions tr.rc td { color: var(--muted); }
+    table.versions td.summary { color: #c4cdd9; }
+    table.versions tr.rc td.summary { color: var(--muted); }
+    .md h3 { font-size: 1.05rem; font-weight: 700; margin: 1.8rem 0 0.6rem; padding-top: 1rem; border-top: 1px solid var(--border-soft); }
+    .md h4 { font-size: 0.98rem; font-weight: 700; margin: 1.3rem 0 0.4rem; }
+    .md h5 { font-size: 0.94rem; font-weight: 700; margin: 1rem 0 0.3rem; }
+    .md p, .md li { color: #c4cdd9; }
+    .md ul, .md ol { margin: 0 0 1rem 1.3rem; }
+    .md li { margin: 0.35rem 0; }
+    .md table { width: 100%; border-collapse: collapse; font-size: 0.84rem; margin: 0.8rem 0 1.4rem; display: block; overflow-x: auto; }
+    .md th, .md td { text-align: left; padding: 0.3rem 0.5rem; border: 1px solid var(--border-soft); white-space: nowrap; }
+    .md th { color: var(--muted); font-weight: 600; }
+    .md blockquote { margin: 0.8rem 0 1rem; padding: 0.4rem 1rem; border-left: 3px solid var(--border); color: var(--muted); }
+    .src-note { font-size: 0.86rem; color: var(--muted); margin: -0.4rem 0 1.4rem; }
+
+  </style>
+
+</head>
+<body>
+
+<header>
+  <div class="container nav">
+    <a class="brand" href="/">
+      <span class="logo">π</span> Rpi
+    </a>
+    <nav class="nav-links">
+      <a href="/"><span class="l-zh">首页</span><span class="l-en">Home</span></a>
+      <a href="/#features"><span class="l-zh">特性</span><span class="l-en">Features</span></a>
+      <a href="/#quickstart"><span class="l-zh">快速开始</span><span class="l-en">Quickstart</span></a>
+      <a href="/extensions"><span class="l-zh">插件</span><span class="l-en">Extensions</span></a>
+      <a href="/docs"><span class="l-zh">文档</span><span class="l-en">Docs</span></a>
+      <a href="/changelog" class="active"><span class="l-zh">更新日志</span><span class="l-en">Changelog</span></a>
+      <button class="lang-toggle" id="lang-toggle" type="button" aria-label="Switch language">
+        <span class="l-zh">EN</span><span class="l-en">中文</span>
+      </button>
+      <a class="nav-gh" href="https://github.com/revpidev/rpi">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+        <span class="nav-gh-label">GitHub</span>
+      </a>
+      <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Menu"><span></span><span></span><span></span></button>
+    </nav>
+  </div>
+  <div class="mobile-menu" id="mobile-menu">
+    <a href="/"><span class="l-zh">首页</span><span class="l-en">Home</span></a>
+    <a href="/#features"><span class="l-zh">特性</span><span class="l-en">Features</span></a>
+    <a href="/#quickstart"><span class="l-zh">快速开始</span><span class="l-en">Quickstart</span></a>
+    <a href="/extensions"><span class="l-zh">插件</span><span class="l-en">Extensions</span></a>
+    <a href="/docs"><span class="l-zh">文档</span><span class="l-en">Docs</span></a>
+    <a href="/changelog"><span class="l-zh">更新日志</span><span class="l-en">Changelog</span></a>
+  </div>
+</header>
+<div class="container docs-layout">
+
+  <aside class="docs-nav" id="docs-nav">
+    <p class="nav-caption"><span class="l-zh">文档</span><span class="l-en">Docs</span></p>
+    <a href="/docs#/intro"><span class="l-zh">项目介绍</span><span class="l-en">Introduction</span></a>
+    <a href="/docs#/quickstart"><span class="l-zh">快速开始</span><span class="l-en">Quickstart</span></a>
+    <a href="/docs#/settings"><span class="l-zh">配置参考</span><span class="l-en">Configuration</span></a>
+    <a href="/changelog"><span class="l-zh">更新记录（正式版）</span><span class="l-en">Changelog (stable)</span></a>
+    <a href="/versions/" class="active"><span class="l-zh">完整版本历史（含 RC）</span><span class="l-en">Full version history (incl. RC)</span></a>
+    <a href="/docs#/extensions"><span class="l-zh">插件开发指南</span><span class="l-en">Plugin guide</span></a>
+  </aside>
+
+  <div class="docs-content">
+
+    <article>
+      <p class="crumbs"><a href="/versions/"><span class="l-zh">← 完整版本历史</span><span class="l-en">← Full version history</span></a> · <a href="/changelog"><span class="l-zh">更新记录</span><span class="l-en">Changelog</span></a></p>
+      <h1><span class="version-tag">0.1.1</span><span class="l-zh">插件生态与上游对齐(2026-08-16)</span><span class="l-en">Plugin ecosystem &amp; upstream alignment (2026-08-16)</span></h1>
+      <p>
+        <span class="l-zh">三大主线:对齐上游 Pi v0.84.1(T17–T32,parity freeze)、三个常用 Pi 插件的 Rust 移植落地(TE01–TE11)、扩展分发与安装链路打通。</span>
+        <span class="l-en">Three main lines: alignment with upstream Pi v0.84.1 (T17–T32, parity freeze), the Rust ports of three popular Pi plugins (TE01–TE11), and the extension distribution &amp; install pipeline.</span>
+      </p>
+
+      <h3><span class="l-zh">扩展分发与安装(新)</span><span class="l-en">Extension distribution &amp; install (new)</span></h3>
+      <ul>
+        <li><span class="l-zh"><code>rpi install &lt;name&gt;[@&lt;range&gt;]</code>:registry 渠道——裸名解析 revpi.dev 索引,semver 选版(精确 / <code>^</code> / <code>~</code>,缺省最新),安装前预检 <code>rpiAbi</code> 与 <code>minHostVersion</code>;下载 GitHub 直连优先、官网边缘代理回退,sha256 以官网索引记录校验,不匹配立即中止不换源。</span><span class="l-en"><code>rpi install &lt;name&gt;[@&lt;range&gt;]</code>: the registry channel — a bare name resolves against the revpi.dev index, semver selection (exact / <code>^</code> / <code>~</code>, default latest), with <code>rpiAbi</code> and <code>minHostVersion</code> preflight; downloads prefer GitHub direct with the site edge proxy as fallback, sha256 verified against the site index and any mismatch aborts without switching sources.</span></li>
+        <li><span class="l-zh"><code>rpi install github:&lt;owner&gt;/&lt;repo&gt;[@&lt;tag&gt;]</code>:直指 GitHub Release artifact(未收录/私有插件),校验退化为 Release 自带 sidecar 并明示完整性级别差异。</span><span class="l-en"><code>rpi install github:&lt;owner&gt;/&lt;repo&gt;[@&lt;tag&gt;]</code>: points straight at a GitHub Release artifact (uncatalogued/private plugins); verification degrades to the release's own sidecar, with the integrity-level difference stated up front.</span></li>
+        <li><span class="l-zh"><code>.rpix</code> 打包格式:gzip tar,含 <code>rpi-extension.json</code> + 载体 + <code>SHA256SUMS</code>;逐文件校验、原子替换到 <code>~/.rpi/agent/extensions/&lt;name&gt;/</code>(或 <code>-l</code> 项目级)。</span><span class="l-en">The <code>.rpix</code> format: a gzip tar containing <code>rpi-extension.json</code>, the carrier, and <code>SHA256SUMS</code>; per-file verification and an atomic replace into <code>~/.rpi/agent/extensions/&lt;name&gt;/</code> (or project-level with <code>-l</code>).</span></li>
+        <li><span class="l-zh">信任提示:install/update 展示 author 与 capabilities 全表;L0 原生插件(无沙箱、全 OS 权限)显著警告,需确认或 <code>--yes</code>。</span><span class="l-en">Trust prompts: install/update show the author and the full capabilities table; native L0 plugins (no sandbox, full OS access) carry a prominent warning and need confirmation or <code>--yes</code>.</span></li>
+        <li><span class="l-zh"><code>remove</code> / <code>list</code> / <code>update</code> 全链路支持;<code>RPI_REGISTRY_URL</code> 可注入镜像/测试地址,<code>off</code> 整体禁用。</span><span class="l-en"><code>remove</code> / <code>list</code> / <code>update</code> across the whole chain; <code>RPI_REGISTRY_URL</code> can inject a mirror/test endpoint and <code>off</code> disables everything.</span></li>
+        <li><span class="l-zh">第一方插件随主版本发布:CI 将官方插件各自打成 <code>.rpix</code>(Windows x64 / macOS arm64 / Linux x64 与 arm64 glibc;musl 主机无法加载原生扩展,不出插件包),与本体同一 Release 发布、版本锁步,官网索引自动收录并标「官方插件」。</span><span class="l-en">Official plugins ship with each release: CI packs every official plugin as a <code>.rpix</code> (Windows x64 / macOS arm64 / Linux x64 &amp; arm64 glibc; musl hosts cannot load native extensions, so no plugin packages there), published in the same GitHub Release as the binary, version-locked, and auto-listed in the site index as official.</span></li>
+        <li><span class="l-zh">revpi.dev 新增 <code>/api/extensions/</code> 索引 API、<code>/extensions/download/</code> 下载代理(白名单 + 边缘回源)与插件目录页。</span><span class="l-en">revpi.dev gained the <code>/api/extensions/</code> index API, the <code>/extensions/download/</code> proxy (allowlist + edge fetch), and the plugin catalog page.</span></li>
+      </ul>
+
+      <h3><span class="l-zh">第一方插件移植(TE01–TE11)</span><span class="l-en">Official plugin ports (TE01–TE11)</span></h3>
+      <ul>
+        <li><span class="l-zh"><strong>rpi-ext-mcp-adapter</strong>(pi-mcp-adapter v2.24.0):MCP 客户端——配置三源合并、stdio/SSE/HTTP 三传输、OAuth 全流程、代理与 direct 工具、懒连接与会话恢复、状态行与结果折叠渲染;parity 对拍证据链。</span><span class="l-en"><strong>rpi-ext-mcp-adapter</strong> (pi-mcp-adapter v2.24.0): the MCP client — three-source config merge, stdio/SSE/HTTP transports, the full OAuth flow, proxy and direct tools, lazy connect with session resume, status line and collapsible result rendering; parity evidence chain included.</span></li>
+        <li><span class="l-zh"><strong>rpi-ext-subagents</strong>(pi-subagents v0.48.0):<code>subagent</code> 工具——六内置 agents 与四级发现、fresh/fork、组合编排与后台异步、worktree 隔离、acceptance gates、supervisor 通道、流式进度与 TUI 可视化、<code>/run</code> <code>/subagents</code> <code>/subagents-doctor</code>;对拍全 MATCH。</span><span class="l-en"><strong>rpi-ext-subagents</strong> (pi-subagents v0.48.0): the <code>subagent</code> tool — six builtin agents with four-level discovery, fresh/fork contexts, composition and background async, worktree isolation, acceptance gates, the supervisor channel, streaming progress with TUI visibility, and <code>/run</code> <code>/subagents</code> <code>/subagents-doctor</code>; full MATCH on parity runs.</span></li>
+        <li><span class="l-zh"><strong>rpi-ext-smart-fetch</strong>(agent-smart-fetch v0.3.17):<code>web_fetch</code> 全管线——batch 并发、meta refresh / alternate 回退、流式下载、进度事件流与组件树渲染。</span><span class="l-en"><strong>rpi-ext-smart-fetch</strong> (agent-smart-fetch v0.3.17): the full <code>web_fetch</code> pipeline — batch concurrency, meta-refresh / alternate fallbacks, streaming downloads, progress event streams, and component-tree rendering.</span></li>
+        <li><span class="l-zh">扩展 ABI 补齐(ADR-0015):<code>unregisterTool</code> / <code>toolUpdate</code> 双载体,完全 additive,<code>RPI_ABI_VERSION</code> 保持 1。</span><span class="l-en">Extension ABI completion (ADR-0015): <code>unregisterTool</code> / <code>toolUpdate</code> on both carriers, fully additive, <code>RPI_ABI_VERSION</code> stays 1.</span></li>
+      </ul>
+
+      <h3><span class="l-zh">上游对齐 Pi v0.84.1(T17–T32)</span><span class="l-en">Upstream alignment with Pi v0.84.1 (T17–T32)</span></h3>
+      <ul>
+        <li><span class="l-zh">rpi-ai:v0.84 消息类型与请求选项、流终止语义、provider 修复与 compat 扩展、models refresh 事务化与 OAuth、auth 命令族、新 provider 与模型目录。</span><span class="l-en">rpi-ai: v0.84 message types and request options, stream-termination semantics, provider fixes and compat extensions, transactional models refresh with OAuth, the auth command family, and new providers with model catalogs.</span></li>
+        <li><span class="l-zh">主路径:JSON/RPC delta 线格式与 stdout 背压、会话行为簇、资源加载与包管理。</span><span class="l-en">Main paths: JSON/RPC delta wire format with stdout backpressure, session behavior fixes, resource loading, and package management.</span></li>
+        <li><span class="l-zh">rpi-agent:agent 循环微行为与 compaction 契约。</span><span class="l-en">rpi-agent: agent-loop micro-behaviors and the compaction contract.</span></li>
+        <li><span class="l-zh">rpi-tui:渲染器 trait 化重构、行为修正簇(即时渲染 / grapheme / OSC8 / 键位 / Windows)、LaTeX 与 Mermaid、布局引擎、全屏渲染(alt screen / mouse / kitty)、UI 模式接线与 parity freeze。</span><span class="l-en">rpi-tui: the renderer trait refactor, a behavior-fix cluster (instant rendering / graphemes / OSC8 / keybindings / Windows), LaTeX and Mermaid, the layout engine, fullscreen rendering (alt screen / mouse / kitty), UI-mode wiring, and the parity freeze.</span></li>
+        <li><span class="l-zh">扩展 API 面同步上游 12 项(ADR-0013)。</span><span class="l-en">12 extension-API items synced with upstream (ADR-0013).</span></li>
+      </ul>
+
+      <h3><span class="l-zh">行为变更</span><span class="l-en">Behavior changes</span></h3>
+      <ul>
+        <li><span class="l-zh">移除 npm/pnpm/yarn/bun 自更新分支(ADR-0011 修订):二进制为唯一发行渠道,<code>update --self</code> 恒走真自更新;<code>npm:</code> 扩展包安装不受影响。</span><span class="l-en">The npm/pnpm/yarn/bun self-update branches are gone (ADR-0011 revision): the binary is the only distribution channel and <code>update --self</code> always performs a true self-update; <code>npm:</code> extension-package installs are unaffected.</span></li>
+        <li><span class="l-zh">CI 构建改为仅 tag 触发,分支推送不再自动构建。</span><span class="l-en">CI builds now trigger on tags only; branch pushes no longer build.</span></li>
+      </ul>
+
+      <h3><span class="l-zh">修复</span><span class="l-en">Fixes</span></h3>
+      <ul>
+        <li><span class="l-zh">主屏渲染器超宽行 panic 杀死运行中会话、满宽行宽度分歧换行漂移花屏——超宽行改截断继续渲染(诊断快照照写 <code>rpi-crash.log</code> 并注明渲染已继续);emoji 字体回退按 2 列渲染的风险字符(✓ 类)计入悲观宽度,满宽风险行保守截断消除行漂移(ADR-0020 / D-086)。</span><span class="l-en">The main-screen renderer panicked on overwide lines, killing live sessions, and full-width lines drifted into garbled wraps — overwide lines are now truncated with rendering continuing (diagnostic snapshots still go to <code>rpi-crash.log</code> with a note); fallback-glyph risk characters (✓ and friends) rendered two cells wide are counted pessimistically, and risky full-width lines are conservatively truncated to kill the drift (ADR-0020 / D-086).</span></li>
+        <li><span class="l-zh">$$ / \[ 公式块内孤行 =/- 被解析成 setext 标题,公式在进入数学渲染前被切断损毁——修复为 parse 前 shadow source 等长改写(块内孤行运算符替换为等长 <code>.</code> 字节喂解析器,渲染与 LaTeX 输入仍用原始源),修复后与上游逐字节对拍一致;关闭 renderLatex 开关时保持原行为(D-078 补记)。</span><span class="l-en">Lone <code>=</code>/<code>-</code> lines inside <code>$$</code> / <code>\[</code> blocks parsed as setext headings, corrupting formulas before math rendering — fixed by an equal-length shadow-source rewrite before parsing (the lone operator is replaced with <code>.</code> bytes for the parser while rendering and LaTeX input keep the original source); byte-for-byte parity with upstream after the fix, and the original behavior is kept when renderLatex is off (D-078 follow-up).</span></li>
+        <li><span class="l-zh">LaTeX 遇符号表不认识的命令时整块公式回退原文(单符号一票否决),<code>\blacksquare</code>(QED 证明结束符,LLM 数学输出高频)即触发——按 KaTeX 清单盘点 270 个常用宏实测 78 项缺口后全量补全:62 条符号映射 + 带参宏与 <code>subarray</code> 环境的终端降级渲染;映射一律跟随 KaTeX,与上游 ground truth 对拍不破(T29 后续,D-087)。</span><span class="l-en">A single unknown LaTeX command made the whole formula fall back to raw text; <code>\blacksquare</code> (the QED marker, frequent in LLM math output) was enough to trigger it — audited 270 common macros against the KaTeX list, found 78 gaps, and filled them all: 62 symbol mappings plus terminal-degraded rendering for parameterized macros and the <code>subarray</code> environment; mappings follow KaTeX and parity against upstream ground truth holds (T29 follow-up, D-087).</span></li>
+        <li><span class="l-zh">词级 diff 的 trim 边界以字节索引 +1 推进,token 末字符为多字节 UTF-8(中文/全角)时切片落在字符中间,edit 渲染含此类内容的 diff 即 panic 杀死渲染线程——改按末字符长度推进,补多字节回归用例,与 jsdiff 8.0.4 参考向量对拍保持一致。</span><span class="l-en">Word-diff trim advanced its boundary by one byte, so a multi-byte UTF-8 final character (CJK/full-width) put the slice mid-character and rendering an edited diff with such content panicked the render thread — now advances by the final character's length, with multibyte regression cases added and parity against jsdiff 8.0.4 reference vectors preserved.</span></li>
+        <li><span class="l-zh">多 native 插件共载失败(abi_stable 按类型 memoize 根因,改 per-path 加载)。</span><span class="l-en">Multiple native plugins failed to co-load (abi_stable memoizing by type at the root; now loaded per-path).</span></li>
+        <li><span class="l-zh">SSE 行上限对齐 10MiB(8KiB 上限误吞大行响应)。</span><span class="l-en">The SSE line cap aligned to 10 MiB (the 8 KiB cap was dropping large-line responses).</span></li>
+        <li><span class="l-zh">全屏热切换输入失效、/settings 两处卡死。</span><span class="l-en">Input loss after fullscreen hot-switching and two /settings freezes.</span></li>
+        <li><span class="l-zh">file_processor 测试命名竞态;bash 结果截断警告行按终端宽度换行。</span><span class="l-en">A file_processor test-name race; the bash result-truncation warning now wraps to terminal width.</span></li>
+      </ul>
+
+      <h3><span class="l-zh">官网(revpi.dev)</span><span class="l-en">Website (revpi.dev)</span></h3>
+      <ul>
+        <li><span class="l-zh">Release 镜像改 Function 边缘代理回源(零存储),404/502 <code>no-store</code>;安装脚本托管站点根。</span><span class="l-en">Release mirrors moved to a Function edge proxy with origin fetch (zero storage), 404/502 served <code>no-store</code>; installer scripts hosted at the site root.</span></li>
+        <li><span class="l-zh">首页三平台安装面板;docs 快速开始重构;移动端导航与布局修复;favicon。</span><span class="l-en">Three-platform install panel on the landing page; quickstart restructured; mobile nav and layout fixes; favicon.</span></li>
+        <li><span class="l-zh">docs 新增配置参考页:全部设置键、默认值与作用域,含请求超时与重试、隐私开关、环境变量。</span><span class="l-en">New configuration reference in docs: every settings key with defaults and scope, including request timeouts and retries, privacy switches, and environment variables.</span></li>
+      </ul>
+      <h2><span class="l-zh">完整说明</span><span class="l-en">Complete notes</span> <span class="muted">— <code>changes/v0.1.1.md</code></span></h2>
+      <p class="src-note"><span class="l-zh">以下为源码仓库 <code>changes/v0.1.1.md</code>(tag <code>v0.1.1</code>)的全文,英文,是该版本 GitHub Release 正文的来源;在 <a href="https://github.com/revpidev/rpi/blob/v0.1.1/changes/v0.1.1.md">GitHub 上查看原文</a>。</span><span class="l-en">The full text of <code>changes/v0.1.1.md</code> at tag <code>v0.1.1</code> — the source of that version's GitHub Release notes; <a href="https://github.com/revpidev/rpi/blob/v0.1.1/changes/v0.1.1.md">read it on GitHub</a>.</span></p>
+      <div class="md">
+<p>Three main lines in this release: alignment with upstream Pi v0.84.1 (T17–T32, parity freeze), the Rust port of three popular Pi plugins landing (TE01–TE11), and the extension distribution/install pipeline going live (registry / official-site index / CI packaging).</p>
+<h3>Extension distribution and installation (new)</h3>
+<ul>
+<li>
+<strong><code>rpi install &lt;name&gt;[@&lt;range&gt;]</code></strong>: the registry channel. A bare name resolves against the revpi.dev index (<code>/api/extensions/&lt;name&gt;.json</code>) with semver selection (exact / <code>^</code> / <code>~</code> supported, latest by default), pre-flight <code>rpiAbi</code> and <code>minHostVersion</code> compatibility checks before install; downloads prefer a direct GitHub connection with fallback to the official-site edge proxy; sha256 is verified against the official-site index record — on mismatch the install aborts immediately with no source switch.
+</li>
+<li>
+<strong><code>rpi install github:&lt;owner&gt;/&lt;repo&gt;[@&lt;tag&gt;]</code></strong>: a channel pointing straight at GitHub Release artifacts (for unlisted/private plugins); integrity verification degrades to the Release&#x27;s own <code>.sha256</code> sidecar, and the install output states the integrity-level difference explicitly.
+</li>
+<li>
+<strong><code>.rpix</code> package format</strong>: a gzip tar with <code>rpi-extension.json</code> + carrier + <code>SHA256SUMS</code> at the root; installation verifies every file and the name/version consistency, then atomically swaps a temporary directory into <code>~/.rpi/agent/extensions/&lt;name&gt;/</code> (or project-level <code>.rpi/extensions/</code> with <code>-l</code>).
+</li>
+<li>
+<strong>Trust prompts</strong>: install/update shows the author and the full capabilities table; L0 native plugins (no sandbox, full OS permissions) get a prominent warning and require confirmation in interactive mode or <code>--yes</code>.
+</li>
+<li>
+<code>remove</code> / <code>list</code> / <code>update</code> support the new channels end-to-end; <code>RPI_REGISTRY_URL</code> can inject a registry mirror/test URL, <code>off</code> disables the registry entirely.
+</li>
+<li>
+<strong>First-party plugins ship with host releases</strong>: CI packages <code>rpi-ext-subagents</code> / <code>rpi-ext-mcp-adapter</code> / <code>rpi-ext-smart-fetch</code> / <code>rpi-ext-statusline</code> each as <code>&lt;name&gt;-&lt;version&gt;-&lt;target&gt;.rpix</code> (four targets: Windows x64 / macOS arm64 / Linux x64 and arm64 glibc; musl hosts cannot load native extensions, so no plugin packages for them), published in the same GitHub Release as the host binary with lockstep versions; the official-site index picks them up automatically and marks them &quot;official&quot;.
+</li>
+<li>
+New on revpi.dev: the <code>/api/extensions/</code> index API (statically generated), the <code>/extensions/download/</code> proxy (allowlist + edge origin-pull), and the plugin catalog page (extensions.html, showing capabilities and the L0 trust copy).
+</li>
+</ul>
+<h3>First-party plugin ports (TE01–TE12)</h3>
+<ul>
+<li>
+<strong>rpi-ext-mcp-adapter</strong> (porting pi-mcp-adapter v2.24.0): the MCP client adapter — three-source config merge, stdio/SSE/HTTP transports, the full OAuth flow (PKCE fail-closed), proxy and direct tool registration, lazy-connect lifecycle with session restore, status-bar wiring and collapsed tool-result rendering; parity evidence chain in scripts/mcp-parity.
+</li>
+<li>
+<strong>rpi-ext-subagents</strong> (porting pi-subagents v0.48.0): structured delegation via the <code>subagent</code> tool — six built-in agents with four-level discovery/aliases/agentOverrides, fresh/fork, composition orchestration and background async runners, worktree isolation, acceptance gates and run budgets, the supervisor coordination channel, streaming progress/message rendering with TUI visualization (TE11), three artifact modes with throttled cleanup, and <code>/run</code> <code>/subagents</code> <code>/subagents-doctor</code>; parity harness fully MATCH + dual-track E2E.
+</li>
+<li>
+<strong>rpi-ext-smart-fetch</strong> (porting agent-smart-fetch v0.3.17): the full <code>web_fetch</code> pipeline — batch concurrency, meta refresh / alternate fallbacks, streamed downloads, progress event streams with spinner, component-tree rendering, settings wiring.
+</li>
+<li>
+<strong>rpi-ext-statusline</strong> (rpi-native, TE12): a Claude Code-compatible scriptable custom statusline — a top-level <code>statusLine</code> key in the global settings.json configures a shell command; the plugin feeds the session data to it on stdin following the CC JSON contract (model/cost/context_window/effort/session, …) and renders its stdout (multi-line + ANSI) as the footer. Two placements: <code>replace</code> (default — replaces the built-in footer entirely) / <code>status</code> (appends a status line); event-driven refresh + 300ms debounce + cancellation of in-flight scripts, optional <code>refreshInterval</code> timer, <code>timeoutMs</code> hard-kill with reaping, last-render retention on failure, and built-in footer restoration when the key is removed. CC community scripts work unmodified (a local <code>~/.claude/statusline.py</code> rendered fully with two colored lines in testing); the rpi extension stdin block is <code>rpi.session_totals</code>. Zero ABI / zero host changes.
+</li>
+<li>
+<strong>Extension ABI gaps closed</strong> (TE01, ADR-0015): <code>unregisterTool</code> / <code>toolUpdate</code> on both carriers, registerTool capability rejection, own-registry isolation, one wasm Store per extension; fully additive, <code>RPI_ABI_VERSION</code> stays 1.
+</li>
+</ul>
+<h3>Upstream alignment with Pi v0.84.1 (T17–T32, pinned 4181f66)</h3>
+<ul>
+<li>
+<strong>rpi-ai</strong>: v0.84 message types and request-option extensions; stream-termination semantics and general streaming fixes; provider adapter fixes and compat extensions; transactional models refresh and OAuth behavior; the auth command family; new providers and model-catalog updates.
+</li>
+<li>
+<strong>rpi main paths</strong>: JSON/RPC delta wire format with stdout backpressure; session behavior clusters; resource loading and package-management parity.
+</li>
+<li>
+<strong>rpi-agent</strong>: agent-loop micro-behaviors and the compaction contract.
+</li>
+<li>
+<strong>rpi-tui</strong>: the renderer trait refactor; a TUI behavior-fix cluster (immediate rendering / grapheme exception table / OSC8 / keybindings / Windows); LaTeX and Mermaid rendering; the layout engine (LayoutNode / Stack solver / ScrollView); the fullscreen renderer (alt screen / mouse / kitty); UI-mode wiring (<code>--tui-mode</code> / the <code>tuiMode</code> settings key / TuiHandle hot-switch); v0.11 parity freeze.
+</li>
+<li>
+<strong>Extension API surface</strong> synced 12 upstream items (ADR-0013 ABI version governance).
+</li>
+</ul>
+<h3>Behavior changes</h3>
+<ul>
+<li>
+<strong>Removed the npm/pnpm/yarn/bun self-update branches</strong> (ADR-0011 revised decision 7, deviation D-055): GitHub Releases binaries are the only distribution channel; the four package-manager branches were unreachable dead code and were removed; <code>update --self</code> always performs a true binary self-update. The <code>npm:</code> extension-package install channel is unaffected.
+</li>
+<li>
+<strong>CI builds now trigger on tags only</strong>: pushes to <code>main</code> / <code>0.*</code> branches no longer build automatically; <code>workflow_dispatch</code> remains for manual runs.
+</li>
+</ul>
+<h3>Fixes</h3>
+<ul>
+<li>
+The main-screen renderer&#x27;s <code>panic!</code> on over-wide rows killed running sessions, and full-width rows drifted into garbled wraps when terminal width disagreed (two incidents: the 2026-08-11 <code>rpi-crash.log</code> and the 2026-08-17 &quot;Working...&quot; residue) — over-wide rows now truncate via <code>slice_by_column</code> and rendering continues, with the diagnostic snapshot still written to <code>rpi-crash.log</code> noting &quot;rendering continued&quot; (a deliberate deviation from upstream&#x27;s throw, ADR-0020 / D-086); additionally a pessimistic-width conservative truncation — <code>width_divergence_extra</code> accounts for risk characters (the ✓ family) that emoji-font fallback renders 2 columns wide, eliminating row drift from &quot;measured full-width but actually wider in the terminal&quot; (T33, no upstream counterpart; eaw=A is a known residue).
+</li>
+<li>
+Lone <code>=</code> / <code>-</code> rows inside <code>$$</code> / <code>\[</code> formula blocks were parsed as setext headings, cutting formulas apart before they reached math rendering (comrak parses before the renderer&#x27;s LaTeX recognition; upstream&#x27;s marked extension runs before the setext rule and never hit this — a difference missed by D-078) — fixed with an equal-length shadow-source rewrite before parsing: lone operator rows inside blocks are replaced with same-length <code>.</code> bytes fed to the parser, while render slicing and LaTeX input still use the original source so the lone <code>=</code> typesets as part of the formula; after the fix all 5 cases match the upstream tsx run byte-for-byte (follow-up to T29; behavior when <code>renderLatex</code> is off is unchanged, registered in D-078).
+</li>
+<li>
+LaTeX rendering fell back to raw text for the whole block whenever the upstream symbol table met an unknown command (a single symbol vetoed everything) — <code>\blacksquare</code> (the QED proof-end marker, frequent in LLM math output) triggered exactly that. After auditing 270 common macros against the KaTeX list and measuring 78 gaps, they were all filled: 62 symbol mappings (blacksquare/Box/black families/long-arrow tails including mirrors/amssymb negations and strict relations as single macros/miscellaneous ordinaries — mappings follow KaTeX) plus terminal-degraded rendering for parameterized macros and the <code>subarray</code> environment (<code>\xrightarrow[f]{g}</code> → footnote-style long arrow <code>⟶_fᵍ</code>, <code>\cfrac</code> as <code>\dfrac</code>, <code>\genfrac</code> with explicit delimiters, phantom-family monospace-protected space placeholders, <code>raisebox</code> drops distance keeps content, rlap/llap drop overlap, <code>subarray</code> comma-joins to one line). Upstream does not support these commands either (not a port regression); the 143 upstream ground-truth cases contain none of these forms so parity holds, with new rpi-only assertions (T29 follow-up, D-087).
+</li>
+<li>
+Word-level diff&#x27;s <code>js_trim</code> advanced the right trim boundary by byte index <code>+1</code>; when a token&#x27;s final character was multi-byte UTF-8 (Chinese/full-width/accented letters) the slice landed mid-character and rendering any diff containing such content panicked with <code>not a char boundary</code>, killing the <code>rpi-tui-driver</code> render thread (upstream jsdiff uses JS&#x27;s native <code>String.prototype.trim()</code> and cannot hit this — a port-introduced defect) — now advances by the last character&#x27;s <code>len_utf8()</code>, with multi-byte regression cases, staying byte-identical against the vendored jsdiff 8.0.4 reference vectors.
+</li>
+<li>
+Multiple native plugins failed to co-load — root cause was abi_stable memoizing module loads by type; switched to per-path loading.
+</li>
+<li>
+SSE line limit aligned to the SDK&#x27;s ReadBuffer 10MiB — the 8KiB limit introduced during the review wave wrongly swallowed large-line responses (plus a 512KiB cross-chunk regression test).
+</li>
+<li>
+Input dead after fullscreen hot-switch, <code>/settings</code> hang, <code>/settings</code> tui-mode switch hang.
+</li>
+<li>
+file_processor test TempDir naming race; bash result-truncation warning line now wraps to terminal width.
+</li>
+</ul>
+<h3>Official site (revpi.dev)</h3>
+<ul>
+<li>
+Release asset mirroring switched to a Function edge proxy pulling from GitHub (zero storage); 404/502 responses carry <code>no-store</code> to prevent cache pollution during release windows; install.sh / install.ps1 are hosted at the site root.
+</li>
+<li>
+Homepage gained a three-platform install panel (one-click copy); docs quick start restructured into six sections (install/update/uninstall).
+</li>
+<li>
+Mobile navigation and layout fixes across the board; favicon shipped.
+</li>
+<li>
+New plugin catalog page and the extension registry API (see &quot;Extension distribution and installation&quot;).
+</li>
+</ul>
+      </div>
+
+    </article>
+
+  </div>
+</div>
+
+
+<footer>
+  <div class="container">
+    <div>
+      <strong style="color: var(--text)">Rpi</strong> ·
+      <span class="l-zh">用 Rust 编写的终端 AI 编程助手</span>
+      <span class="l-en">a terminal AI coding assistant written in Rust</span>
+    </div>
+    <div>
+      <a href="https://github.com/revpidev/rpi">GitHub</a> ·
+      <a href="/"><span class="l-zh">首页</span><span class="l-en">Home</span></a> ·
+      <span>MIT License</span> ·
+      <span class="l-zh">致谢上游 </span><span class="l-en">Thanks to upstream </span><a href="https://github.com/earendil-works/pi">earendil-works/pi</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // 语言切换
+  (function () {
+    function updateTitle() {
+      var en = document.documentElement.dataset.lang === "en";
+      document.title = en ? "v0.1.1 — Changelog — Rpi Docs" : "v0.1.1 — 更新记录 — Rpi 文档";
+    }
+    function setLang(l) {
+      document.documentElement.dataset.lang = l;
+      document.documentElement.lang = (l === "zh") ? "zh-CN" : "en";
+      try { localStorage.setItem("rpi-lang", l); } catch (e) {}
+      updateTitle();
+    }
+    window.__setLang = setLang;
+    document.getElementById("lang-toggle").addEventListener("click", function () {
+      setLang(document.documentElement.dataset.lang === "zh" ? "en" : "zh");
+    });
+    updateTitle();
+  })();
+
+  // 移动端汉堡菜单
+  (function () {
+    var btn = document.getElementById("menu-toggle");
+    var menu = document.getElementById("mobile-menu");
+    if (!btn || !menu) { return; }
+    btn.addEventListener("click", function () { menu.classList.toggle("open"); });
+    menu.addEventListener("click", function (e) {
+      if (e.target.closest && e.target.closest("a")) { menu.classList.remove("open"); }
+    });
+  })();
+</script>
+</body>
+</html>

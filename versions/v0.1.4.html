@@ -1,0 +1,910 @@
+<!doctype html>
+<html lang="zh-CN" data-lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <title>v0.1.4 — 更新记录 — Rpi 文档</title>
+  <meta name="description" content="Rpi v0.1.4 的变更记录(2026-09-18)。">
+  <script>
+    (function () {
+      var l;
+      try { l = localStorage.getItem("rpi-lang"); } catch (e) {}
+      if (!l) { l = ((navigator.language || "").toLowerCase().indexOf("zh") === 0) ? "zh" : "en"; }
+      document.documentElement.dataset.lang = l;
+      document.documentElement.lang = (l === "zh") ? "zh-CN" : "en";
+    })();
+  </script>
+  <style>
+    :root {
+      --bg: #0b0e14;
+      --bg-soft: #11151d;
+      --bg-code: #080b10;
+      --border: #212833;
+      --border-soft: #1a212c;
+      --text: #e8eef6;
+      --muted: #8a94a3;
+      --green: #4ade80;
+      --green-deep: #22c55e;
+      --blue: #60a5fa;
+      --yellow: #fbbf24;
+      --purple: #c084fc;
+      --mono: ui-monospace, "SF Mono", "Cascadia Code", "JetBrains Mono", Menlo, Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+    }
+    ::selection { background: rgba(74, 222, 128, 0.25); }
+    a { color: var(--blue); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    code {
+      font-family: var(--mono);
+      font-size: 0.88em;
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 0.12em 0.4em;
+    }
+    .container { max-width: 1060px; margin: 0 auto; padding: 0 1.5rem; }
+
+    /* ---------- i18n ---------- */
+    html[data-lang="zh"] .l-en { display: none !important; }
+    html[data-lang="en"] .l-zh { display: none !important; }
+
+    /* ---------- nav ---------- */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(11, 14, 20, 0.88);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-soft);
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 58px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-weight: 700;
+      font-size: 1.08rem;
+      color: var(--text);
+      letter-spacing: -0.01em;
+    }
+    .brand:hover { text-decoration: none; }
+    .brand .logo {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: var(--green);
+      color: #0b0e14;
+      font-family: Georgia, "Times New Roman", serif;
+      font-style: italic;
+      font-weight: 700;
+      font-size: 1.15rem;
+      line-height: 1;
+      padding-bottom: 2px;
+    }
+    .nav-links { display: flex; align-items: center; gap: 1.5rem; font-size: 0.92rem; }
+    .nav-links a { color: var(--muted); }
+    .nav-links a:hover, .nav-links a.active { color: var(--text); text-decoration: none; }
+    .lang-toggle {
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      color: var(--muted);
+      background: none;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 0.3rem 0.7rem;
+      cursor: pointer;
+      transition: border-color 0.15s ease, color 0.15s ease;
+    }
+    .lang-toggle:hover { border-color: var(--muted); color: var(--text); }
+    .nav-gh {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      color: var(--text) !important;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 0.3rem 0.8rem;
+      transition: border-color 0.15s ease;
+    }
+    .nav-gh:hover { border-color: var(--muted); }
+    .nav-gh svg { width: 15px; height: 15px; fill: currentColor; }
+    .menu-toggle { display: none; }
+    .mobile-menu { display: none; }
+
+    /* ---------- docs layout ---------- */
+    .docs-layout {
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 3rem;
+      padding-top: 3rem;
+      padding-bottom: 4.5rem;
+    }
+    .docs-nav {
+      position: sticky;
+      top: 90px;
+      align-self: start;
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+    }
+    .docs-nav .nav-caption {
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 0.7rem;
+      padding-left: 0.8rem;
+    }
+    .docs-nav a {
+      display: block;
+      color: var(--muted);
+      font-size: 0.93rem;
+      padding: 0.42rem 0.8rem;
+      border-radius: 8px;
+      border-left: 2px solid transparent;
+      transition: color 0.15s ease, background 0.15s ease;
+    }
+    .docs-nav a:hover { color: var(--text); text-decoration: none; background: var(--bg-soft); }
+    .docs-nav a.active {
+      color: var(--green);
+      background: rgba(74, 222, 128, 0.08);
+      border-left-color: var(--green);
+    }
+
+    /* ---------- article ---------- */
+    article { max-width: 720px; }
+    article h1 {
+      font-size: 1.9rem;
+      font-weight: 750;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.6rem;
+    }
+    article h1 + .sub { color: var(--muted); margin-bottom: 2rem; }
+    article h2 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin: 2.2rem 0 0.7rem;
+      padding-top: 1.4rem;
+      border-top: 1px solid var(--border-soft);
+    }
+    article h2:first-of-type { border-top: none; padding-top: 0; }
+    article h3 { font-size: 1.02rem; font-weight: 700; margin: 1.4rem 0 0.5rem; }
+    article p { margin-bottom: 0.9rem; color: #c4cdd9; }
+    article ul, article ol { margin: 0 0 1rem 1.3rem; color: #c4cdd9; }
+    article li { margin: 0.35rem 0; }
+    article .muted { color: var(--muted); }
+    .version-tag {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      color: var(--green);
+      background: rgba(74, 222, 128, 0.1);
+      border: 1px solid rgba(74, 222, 128, 0.3);
+      border-radius: 6px;
+      padding: 0.05rem 0.5rem;
+      margin-right: 0.5rem;
+      vertical-align: 2px;
+    }
+
+    /* ---------- footer ---------- */
+    footer {
+      border-top: 1px solid var(--border-soft);
+      padding: 2.8rem 0;
+      color: var(--muted);
+      font-size: 0.89rem;
+    }
+    footer .container { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.8rem 2rem; }
+    footer a { color: var(--muted); }
+    footer a:hover { color: var(--text); text-decoration: none; }
+
+    @media (max-width: 860px) {
+      .container { padding: 0 1.1rem; }
+      .docs-layout { grid-template-columns: 1fr; gap: 1.6rem; padding-top: 2rem; }
+      .docs-content { min-width: 0; }
+      .docs-nav {
+        position: static;
+        flex-direction: row;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        gap: 0.4rem;
+        padding-bottom: 0.3rem;
+      }
+      .docs-nav .nav-caption { display: none; }
+      .docs-nav a { border-left: none; border: 1px solid var(--border); white-space: nowrap; flex-shrink: 0; }
+      .docs-nav a.active { border-color: rgba(74, 222, 128, 0.45); }
+      .nav-links { gap: 0.8rem; font-size: 0.86rem; }
+      .nav-links a:not(.nav-gh) { display: none; }
+      .nav-gh-label { display: none; }
+      .menu-toggle {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 34px;
+        height: 32px;
+        flex-direction: column;
+        gap: 4px;
+        color: var(--muted);
+        background: none;
+        border: 1px solid var(--border);
+        border-radius: 7px;
+        cursor: pointer;
+      }
+      .menu-toggle span { display: block; width: 14px; height: 1.6px; background: currentColor; border-radius: 1px; }
+      .menu-toggle:hover { border-color: var(--muted); color: var(--text); }
+      .mobile-menu {
+        position: absolute;
+        top: 58px;
+        left: 0;
+        right: 0;
+        background: var(--bg);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid var(--border-soft);
+        padding: 0.4rem 1.1rem 0.7rem;
+        flex-direction: column;
+      }
+      .mobile-menu.open { display: flex; }
+      .mobile-menu a {
+        display: block;
+        color: var(--muted);
+        font-size: 0.95rem;
+        padding: 0.6rem 0.2rem;
+        border-bottom: 1px solid var(--border-soft);
+      }
+      .mobile-menu a:last-child { border-bottom: none; }
+      .mobile-menu a:hover { color: var(--text); text-decoration: none; }
+      article h1 { font-size: 1.55rem; }
+      article h2 { font-size: 1.12rem; }
+      article code { word-break: break-all; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+    }
+
+    /* ---- changelog pages: folded older versions, version history, rendered notes ---- */
+    details.changelog-older > summary { cursor: pointer; list-style: none; }
+    details.changelog-older > summary::-webkit-details-marker { display: none; }
+    details.changelog-older > summary h2 { display: flex; align-items: baseline; flex-wrap: wrap; }
+    details.changelog-older > summary h2::before {
+      content: "▸"; color: var(--muted); font-size: 0.85rem; width: 1.1rem; flex: none;
+    }
+    details.changelog-older[open] > summary h2::before { content: "▾"; }
+    details.changelog-older > summary h2:hover .l-zh,
+    details.changelog-older > summary h2:hover .l-en { color: var(--text); }
+    .section-links { margin: -0.3rem 0 1rem; font-size: 0.84rem; color: var(--muted); }
+    .section-links a { color: var(--muted); }
+    .section-links a:hover { color: var(--blue); }
+    .fold-note { font-size: 0.86rem; color: var(--muted); margin: 1.5rem 0 0; }
+    .version-tag.rc { color: var(--yellow); background: rgba(251, 191, 36, 0.1); border-color: rgba(251, 191, 36, 0.35); }
+    .version-tag.nofrag { color: var(--muted); background: rgba(138, 148, 163, 0.08); border-color: rgba(138, 148, 163, 0.3); }
+    .crumbs { font-size: 0.86rem; color: var(--muted); margin-bottom: 1.2rem; }
+    table.versions { width: 100%; border-collapse: collapse; font-size: 0.92rem; margin: 1rem 0 2rem; }
+    table.versions th, table.versions td { text-align: left; vertical-align: top; padding: 0.5rem 0.6rem; border-bottom: 1px solid var(--border-soft); }
+    table.versions th { color: var(--muted); font-weight: 600; font-size: 0.84rem; }
+    table.versions td.date, table.versions th.date { white-space: nowrap; font-family: var(--mono); font-size: 0.84rem; color: var(--muted); }
+    table.versions tr.rc td { color: var(--muted); }
+    table.versions td.summary { color: #c4cdd9; }
+    table.versions tr.rc td.summary { color: var(--muted); }
+    .md h3 { font-size: 1.05rem; font-weight: 700; margin: 1.8rem 0 0.6rem; padding-top: 1rem; border-top: 1px solid var(--border-soft); }
+    .md h4 { font-size: 0.98rem; font-weight: 700; margin: 1.3rem 0 0.4rem; }
+    .md h5 { font-size: 0.94rem; font-weight: 700; margin: 1rem 0 0.3rem; }
+    .md p, .md li { color: #c4cdd9; }
+    .md ul, .md ol { margin: 0 0 1rem 1.3rem; }
+    .md li { margin: 0.35rem 0; }
+    .md table { width: 100%; border-collapse: collapse; font-size: 0.84rem; margin: 0.8rem 0 1.4rem; display: block; overflow-x: auto; }
+    .md th, .md td { text-align: left; padding: 0.3rem 0.5rem; border: 1px solid var(--border-soft); white-space: nowrap; }
+    .md th { color: var(--muted); font-weight: 600; }
+    .md blockquote { margin: 0.8rem 0 1rem; padding: 0.4rem 1rem; border-left: 3px solid var(--border); color: var(--muted); }
+    .src-note { font-size: 0.86rem; color: var(--muted); margin: -0.4rem 0 1.4rem; }
+
+  </style>
+
+</head>
+<body>
+
+<header>
+  <div class="container nav">
+    <a class="brand" href="/">
+      <span class="logo">π</span> Rpi
+    </a>
+    <nav class="nav-links">
+      <a href="/"><span class="l-zh">首页</span><span class="l-en">Home</span></a>
+      <a href="/#features"><span class="l-zh">特性</span><span class="l-en">Features</span></a>
+      <a href="/#quickstart"><span class="l-zh">快速开始</span><span class="l-en">Quickstart</span></a>
+      <a href="/extensions"><span class="l-zh">插件</span><span class="l-en">Extensions</span></a>
+      <a href="/docs"><span class="l-zh">文档</span><span class="l-en">Docs</span></a>
+      <a href="/changelog" class="active"><span class="l-zh">更新日志</span><span class="l-en">Changelog</span></a>
+      <button class="lang-toggle" id="lang-toggle" type="button" aria-label="Switch language">
+        <span class="l-zh">EN</span><span class="l-en">中文</span>
+      </button>
+      <a class="nav-gh" href="https://github.com/revpidev/rpi">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+        <span class="nav-gh-label">GitHub</span>
+      </a>
+      <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Menu"><span></span><span></span><span></span></button>
+    </nav>
+  </div>
+  <div class="mobile-menu" id="mobile-menu">
+    <a href="/"><span class="l-zh">首页</span><span class="l-en">Home</span></a>
+    <a href="/#features"><span class="l-zh">特性</span><span class="l-en">Features</span></a>
+    <a href="/#quickstart"><span class="l-zh">快速开始</span><span class="l-en">Quickstart</span></a>
+    <a href="/extensions"><span class="l-zh">插件</span><span class="l-en">Extensions</span></a>
+    <a href="/docs"><span class="l-zh">文档</span><span class="l-en">Docs</span></a>
+    <a href="/changelog"><span class="l-zh">更新日志</span><span class="l-en">Changelog</span></a>
+  </div>
+</header>
+<div class="container docs-layout">
+
+  <aside class="docs-nav" id="docs-nav">
+    <p class="nav-caption"><span class="l-zh">文档</span><span class="l-en">Docs</span></p>
+    <a href="/docs#/intro"><span class="l-zh">项目介绍</span><span class="l-en">Introduction</span></a>
+    <a href="/docs#/quickstart"><span class="l-zh">快速开始</span><span class="l-en">Quickstart</span></a>
+    <a href="/docs#/settings"><span class="l-zh">配置参考</span><span class="l-en">Configuration</span></a>
+    <a href="/changelog"><span class="l-zh">更新记录（正式版）</span><span class="l-en">Changelog (stable)</span></a>
+    <a href="/versions/" class="active"><span class="l-zh">完整版本历史（含 RC）</span><span class="l-en">Full version history (incl. RC)</span></a>
+    <a href="/docs#/extensions"><span class="l-zh">插件开发指南</span><span class="l-en">Plugin guide</span></a>
+  </aside>
+
+  <div class="docs-content">
+
+    <article>
+      <p class="crumbs"><a href="/versions/"><span class="l-zh">← 完整版本历史</span><span class="l-en">← Full version history</span></a> · <a href="/changelog"><span class="l-zh">更新记录</span><span class="l-en">Changelog</span></a></p>
+      <h1><span class="version-tag">0.1.4</span><span class="l-zh">上游追平 v0.85.0 + 16 轮 RC 验证(2026-09-18)</span><span class="l-en">Upstream parity to v0.85.0 + 16 RC rounds (2026-09-18)</span></h1>
+      <p>
+        <span class="l-zh">主线:行为金标准从 v0.84.1+ 升级到 v0.85.0+(698 commits / 866 文件,ADR-0023),18 个对拍任务(V14-01…18)按「上游锚点→rpi 落点→断言证据」三元组逐条恢复行为对拍绿;M5 收口完成主题校验拆分移植与 fixtures 全量重录。偏离 D-092…D-100 全数闭环。正式版经 16 轮 RC 预发布验证(rc.1…rc.16):实机验证修复、三轮全面审查闭环(rc.5/rc.11/rc.12)、去品牌化(rc.9)、模型目录刷新(rc.13)、高亮引擎根治(rc.14)与 statusline 两轮增强(rc.15/rc.16),见下方 RC 窗口各条。</span>
+        <span class="l-en">Highlights: the behavioral gold standard moves from v0.84.1+ to v0.85.0+ (698 commits / 866 files, ADR-0023); eighteen parity tasks (V14-01…18) restore behavioral parity with an "upstream anchor &rarr; rpi landing &rarr; assertion evidence" triple each; the M5 closeout ports the theme-validation split and re-records every fixture. Deviations D-092&hellip;D-100 all closed. The stable release then went through sixteen RC rounds (rc.1&hellip;rc.16): field-verification fixes, three full review closures (rc.5/rc.11/rc.12), the de-pi branding pass (rc.9), a model-catalog refresh (rc.13), the highlight-engine eradication (rc.14) and two statusline enhancements (rc.15/rc.16) &mdash; see the RC-window entries below.</span>
+      </p>
+      <ul>
+        <li>
+          <span class="l-zh"><b>协议与会话</b>:agent loop 的 compaction 触发时机对齐(#6879 Breaking,终轮不再触发);会话管理修复九项(fork compaction 重映射 #8989 / import 同名后缀 #8985 / share 独立临时目录 / RPC abort 取消手动 compaction #8920 等);JSON/RPC 增量(message_update 恢复累计 usage #7982、toolcall_start 附 id/toolName #7953、新命令 clear_queue #8432);流事件契约补全(custom_tool_call 事件族、immediate_retry 计数 #8016)。</span>
+          <span class="l-en"><b>Protocol &amp; sessions</b>: compaction trigger timing aligned with #6879 (breaking — terminal turns no longer fire it); nine session-manager repairs (fork compaction remap #8989, import same-name suffix #8985, concurrent-share isolation, RPC abort cancels manual compaction #8920, …); JSON/RPC deltas (message_update restores cumulative usage #7982, toolcall_start carries id/toolName #7953, new clear_queue command #8432); stream-event contract completion (custom_tool_call family, immediate_retry counts #8016).</span>
+        </li>
+        <li>
+          <span class="l-zh"><b>Providers 与模型目录</b>:Anthropic 每轮 effort 持久化与 refusal fallback(managed Claude 请求体组合 + providerThinkingLevel 落盘,上游测试逐条移植);OpenAI 系与其余 provider 修复簇(Bedrock 全头转发、openrouter 双 API map);基础设施——严格 schema 自动转换、NO_PROXY 语义重写(#8737 根域/子域/IPv6/host:port)、七 adapter 默认 User-Agent、uuidv7 外部时间戳;模型目录整体重生成至 v0.85.0 数据(GPT-6 Astra、compat 字段等)。</span>
+          <span class="l-en"><b>Providers &amp; model catalog</b>: Anthropic mid-conversation effort persistence plus refusal fallback (managed-Claude request composition and providerThinkingLevel persistence, upstream tests ported one by one); OpenAI-family and remaining-provider fix clusters (Bedrock raw headers, the openrouter dual-API map); infrastructure — strict JSON-schema coercion, rewritten NO_PROXY semantics (#8737: root/subdomain, IPv6, host:port), a default User-Agent across seven adapters, uuidv7 external timestamps; the vendored model catalog regenerated against v0.85.0 data (GPT-6 Astra, compat fields, …).</span>
+        </li>
+        <li>
+          <span class="l-zh"><b>工具 / CLI / 扩展</b>:七内建工具 cwd 基准改「执行时会话 cwd」(#8627);skills 三修复(Bash 不消失 #8552、根目录 md 不误报 #7805、嵌套发现 #8255);扩展 API 行为对齐(triggerTurn:false 不 steer #8022、ui_prompt_start/end #8355 等);CLI/设置面——<code>--</code> 分隔符、<code>--use-theme</code>、选择器会话级作用域(#8356 Ctrl+S 才写全局)、Windows/WSL 键位表、配置健壮性(BOM/权限/带路径错误)。</span>
+          <span class="l-en"><b>Tools / CLI / extensions</b>: the seven built-in tools resolve cwd at execution time (#8627); three skills fixes (Bash no longer vanishes #8552, root-level plain markdown no longer reports broken #7805, nested discovery #8255); extension-API behavior parity (triggerTurn:false never steers #8022, ui_prompt_start/end #8355, …); CLI &amp; settings — the <code>--</code> separator, <code>--use-theme</code>, session-scoped selector changes (#8356: Ctrl+S persists globally), Windows/WSL default bindings, config robustness (BOM, permissions, errors with paths).</span>
+        </li>
+        <li>
+          <span class="l-zh"><b>TUI</b>:鼠标分发基础设施全套(归一化事件/click 合成/冒泡命中/指针捕获/overlay 分发)+ 选择修复族(双击选词 joiner、hover 不改列表选择、右键粘贴去重等);全屏 transcript 搜索与跳转指示器(#8800);滚动条重设计(全轨 │/┃/█ + hover/active 态)+ 验证式复制体系(OSC 52 + 回读 + toast);渲染修复族(LaTeX join 符号、表格换行样式重置序列、working indicator 内嵌 editor 边框、thinking 切换就地更新);终端能力与环境变量(库与配置 env 离婚 c505f4c19、能力覆盖三 env + set_capability_overrides、Zed 检测、SSH 下 Alt+Enter 双超时 #7899)。</span>
+          <span class="l-en"><b>TUI</b>: the full mouse-dispatch infrastructure (normalized events, synthesized clicks, bubbling hit-testing, pointer capture, overlay dispatch) plus the selection-fix family (double-click word joiners, hover keeps list selection, right-click paste dedup, …); full-screen transcript search with jump indicators (#8800); the scrollbar redesign (full-track │/┃/█ with hover/active states) and verified copying (OSC 52 + readback + toasts); the render-fix family (LaTeX join symbols, table-wrap style resets, the working indicator embedded in the editor border, in-place thinking toggles); terminal capabilities &amp; environment (library/app env divorce c505f4c19, three capability-override envs plus set_capability_overrides, Zed detection, dual escape/sequence timeouts so Alt+Enter survives SSH #7899).</span>
+        </li>
+        <li>
+          <span class="l-zh"><b>收口</b>:主题校验拆分移植(eb3e9feed——库路径改 lenient cast、结构化诊断移入应用层安装式校验器,themes golden 转正全量对拍);fixtures 全量重录钉死 v0.85.0+(session 场景 ×7 + resources golden ×6,runbook 可重复性抽查通过);workspace 版本 0.1.4。</span>
+          <span class="l-en"><b>Closeout</b>: the theme-validation split ported (eb3e9feed — the library path becomes a lenient cast while structured diagnostics move into an app-installed validator; the themes golden now compares every case); all fixtures re-recorded and pinned to v0.85.0+ (seven session scenarios + six resource goldens, runbook repeatability spot-check green); workspace version 0.1.4.</span>
+        </li>
+        <li>
+          <span class="l-zh"><b>RC 更新通道</b>(V14-19):<code>rpi update --rc</code> / <code>rpi update --extensions --rc</code> / <code>rpi install &lt;name&gt; --rc</code> 预发布通道旗标(不带 <code>--rc</code> 恒 stable,全部更新判断由 semver 全序自然导出);新端点 <code>api/latest-rc-version.json</code>;registry 解析补通道过滤(stable 排除预发布);build.yml 对 <code>-rc</code> tag 自动标 prerelease,<code>releases/latest</code> 与 install.sh 回退路径保持 stable。</span>
+          <span class="l-en"><b>RC update channel</b> (V14-19): <code>rpi update --rc</code> / <code>rpi update --extensions --rc</code> / <code>rpi install &lt;name&gt; --rc</code> opt into the pre-release channel (no flag always means stable; every update decision falls out of the semver total order); a new <code>api/latest-rc-version.json</code> endpoint; registry resolution gains channel filtering (stable excludes prereleases); build.yml auto-marks <code>-rc</code> tags as prereleases while <code>releases/latest</code> and the install.sh fallback stay stable.</span>
+        </li>
+      </ul>
+      <ul>
+        <li>
+          <span class="l-zh"><b>插件重定基</b>(TE13–TE27,ADR-0025):双插件 pin 原子切换(subagents v0.48.0→v0.66.0 / mcp-adapter v2.24.0→v2.32.1);<b>Breaking</b>:mcp direct 工具命名(#342/#346/#463/#455——server 前缀保留 provider-valid <code>-</code>/<code>_</code>,含 <code>-</code>/<code>_</code> 的 server 名工具名改变,不做新旧双注册,兼容指引见 <code>toolPrefix: "none"</code>);subagents 语义变更族(worktree preserved、generations/文件门户、锁域边界等)与 mcp 适配器 v2.32 系行为逐条对齐。</span>
+          <span class="l-en"><b>Plugin rebases</b> (TE13&ndash;TE27, ADR-0025): atomic pin switches (subagents v0.48.0&rarr;v0.66.0, mcp-adapter v2.24.0&rarr;v2.32.1); <b>breaking</b>: mcp direct-tool naming (#342/#346/#463/#455 — server prefixes keep provider-valid <code>-</code>/<code>_</code>, tool names change for servers containing them, no dual registration; see <code>toolPrefix: "none"</code> for the migration); the subagents semantic-change family and the mcp-adapter v2.32 line aligned item by item.</span>
+        </li>
+        <li>
+          <span class="l-zh"><b>交互式自定义 UI ABI</b>(V14-20–V14-25,ADR-0024/ADR-0027):扩展可挂载交互组件的宿主 ABI(native + wasm 双载体)——7 个 additive <code>ui.*</code> host-call、行帧合成与输入分发、帧限额与 wasm fuel 预算(trap 结构化错误 + 强制卸载,宿主不崩溃)、七结束路径清理矩阵、<code>ui.editExternal</code> 外部编辑器链;新 additive host-call <code>ctx.sessionEntries</code>(活动分支 entries 只读,fail-closed;mcp 审批恢复已迁移消费)。</span>
+          <span class="l-en"><b>Interactive custom-UI ABI</b> (V14-20&ndash;V14-25, ADR-0024/ADR-0027): a host ABI for extension-mounted interactive components (native + wasm) — seven additive <code>ui.*</code> host calls, line-frame composition with input dispatch, frame caps and wasm fuel budgets (traps surface as structured errors with forced unload; the host never crashes), a seven-exit-path cleanup matrix, and <code>ui.editExternal</code>; plus the additive <code>ctx.sessionEntries</code> host call (read-only active-branch entries, fail-closed; the mcp approval restore now consumes it).</span>
+        </li>
+        <li>
+          <span class="l-zh"><b>新插件 rpi-ask-user-question</b>(TE28–TE32):结构化 ask_user_question 工具(上游 rpiv-mono @ v2.9.0+)——模型在需求不清时发起 1–4 题问卷(选项/预览/多选/备注),交互终端渲染底部 tabbed overlay,RPC/ACP 宿主降级为宿主原生逐题 walker;契约面与上游逐字节对拍;对话框高度稳定两轮修复;随宿主 Release 锁步发布并入 registry 索引(<code>rpi install rpi-ask-user-question --rc</code> 解锁 rc 窗口)。</span>
+          <span class="l-en"><b>New plugin rpi-ask-user-question</b> (TE28&ndash;TE32): the structured ask_user_question tool (upstream rpiv-mono @ v2.9.0+) — the model can ask 1&ndash;4 questions (options, previews, multi-select, notes) when requirements are unclear; interactive terminals render a bottom tabbed overlay while RPC/ACP hosts fall back to a native per-question walker; contract surfaces match upstream byte-for-byte; two rounds of dialog-height stabilization; shipped lockstep with host releases and indexed in the registry (<code>rpi install rpi-ask-user-question --rc</code> during the rc window).</span>
+        </li>
+        <li>
+          <span class="l-zh"><b>rc 窗口验证修复</b>(rc.1–rc.4,实机验证反馈):editor 上方恒留 1 行间隔(上游恒驻 Spacer(1) 缺口,⠋ Working 不再贴输出);移除全屏鼠标分发两处 DBG 调试打印(+rpi-tui deny(print_*) 结构性防护);settings 列表值列对齐(标签列宽上游 min(36) 误写 min(30));/settings 热切换 TUI 模式后事件驱动刷新失效(「按一次键刷一帧」)——render_handle 改调用时解析当前渲染器;全屏点击 dock 编辑器/选择器后键盘输入死亡——SharedEntry 焦点回到内层共享组件。排查闭环:「横线变两行」为终端 Ambiguous width 渲染(上游同样复现,ADR-0020)。</span>
+          <span class="l-en"><b>RC-window verification fixes</b> (rc.1&ndash;rc.4, field feedback): a permanent one-row gap above the editor (the upstream ever-present Spacer(1); ⠋ Working no longer touches output); two DBG debug prints removed from the fullscreen mouse path (+ a structural deny(print_*) guard in rpi-tui); settings-list value-column alignment (label width min(36) mistyped as min(30)); event-driven refresh dying after hot-switching TUI modes in /settings ("one keystroke, one frame") — render_handle now resolves the current renderer at call time; keyboard input dying after clicking the dock editor/selector in fullscreen — focus returns to the inner shared component. Investigation closure: "borders wrap to two rows" is the terminal's Ambiguous-width rendering (upstream reproduces it too, ADR-0020).</span>
+        </li>
+        <li>
+          <span class="l-zh"><b>rc 窗口全面审查闭环</b>(rc.5,8 路深审 1 Blocker + 6 Major):RPC abort 在手动 compaction/branch summary 在飞期间永久挂起(补齐上游 idle 唤醒全部 4 个调用点);update --extensions --rc 不再降级已装 stable 扩展(双向不降级);pi.getFlag factory 期间可见 pending 默认值;/llama 显式刷新强制联网(RPI_OFFLINE 下不再被 stored 快照覆盖);/model 搜索默认项钉顶语义对齐上游;Box::handle_mouse x 边界守卫;站点 stable 端点预发布护栏;积压修复——并行批次步骤状态实时转换、globalConcurrencyLimit 接线为 run 级并发信号量、belowEditor widget 同 key 原位替换。</span>
+          <span class="l-en"><b>RC-window review closure</b> (rc.5; eight-lane deep audit, 1 blocker + 6 majors): RPC abort hanging forever while a manual compaction/branch summary was in flight (all four upstream idle-wakeup call sites restored); update --extensions --rc no longer downgrades installed stable extensions (both directions); pi.getFlag sees pending defaults during factory; /llama explicit refresh forces network (RPI_OFFLINE no longer overwritten by the stored snapshot); /model search default-pinning semantics aligned upstream; Box::handle_mouse x-boundary guards; a prerelease guard on the site's stable endpoint; backlog fixes — real-time step status for parallel batches, globalConcurrencyLimit wired as a per-run concurrency semaphore, and in-place replacement of same-key belowEditor widgets.</span>
+        </li>
+        <li>
+          <span class="l-zh"><b>残余 pi 标识去品牌化</b>(rc.9,ADR-0028):默认系统提示词 operating inside pi→rpi(模型不再以 pi 自我介绍)、"Pi documentation" 段改写、CLI 帮助通篇 Update pi→Update rpi、Provider UA 与 Codex originator、临时文件前缀 pi-*→rpi-*、编排 skill 更名 pi-subagents→rpi-subagents(旧目录升级时自动迁移,用户副本保留)、manifest 键 #pi→#rpi 与 mcp-adapter 事件名、pi-messages api kind 等生态数据面(旧值读兼容自动归一);真缺陷修复——skill 文档 PI_SUBAGENT_WAIT_TOOL_ENABLED 与代码 RPI_ 拼写统一。行为变化:rpi update pi 不再被接受(用 rpi update rpi/self);分享页本地偏好键更换一次。有意保留:radius.pi.dev 网关/OAuth client_id(外部依赖)与「源自 Pi」致谢。</span>
+          <span class="l-en"><b>De-pi branding pass</b> (rc.9, ADR-0028): the default system prompt now says operating inside rpi (models stop introducing themselves as pi), the "Pi documentation" section rewritten, CLI help updated from Update pi to Update rpi, provider UA and Codex originator renamed, temp-file prefixes pi-*→rpi-*, the orchestration skill renamed pi-subagents→rpi-subagents (old installs migrate on upgrade, user copies preserved), and ecosystem data surfaces like the #pi manifest key, mcp-adapter event names and the pi-messages api kind (old values stay readable and auto-normalize); one real defect fixed — the skill doc's PI_SUBAGENT_WAIT_TOOL_ENABLED spelling unified with the code's RPI_. Behavior notes: rpi update pi is rejected (use rpi update rpi/self); share-page local-preference keys change once. Deliberately kept: the radius.pi.dev gateway/OAuth client_id (external dependencies) and the "derived from Pi" acknowledgment.</span>
+        </li>
+        <li>
+          <span class="l-zh"><b>发布前审查修复</b>(rc.11):P0——交互模式 panic hook 接线(主屏/alt-screen 双变体,任一 panic 后终端必恢复);P1——read 负 limit 不再 panic、Windows bash kill/超时收敛、subagents syntheticPaths 越界校验、并行工具批 panic 事件配对、mcp adapter Ready/on_ready 竞态消除、8 个 SSE adapter 取消立即中断;P2 加固——wasm 内存上限、SSE/Bedrock 帧上限、auth.json 原子写、会话环防护等(全项见 changes/v0.1.4.md)。</span>
+          <span class="l-en"><b>Pre-release review fixes</b> (rc.11): P0 — the interactive mode now installs the panic hook (both renderer variants; any panic restores the terminal); P1 — negative read limits no longer panic, Windows bash kill/timeout converges, subagents syntheticPaths validated against escapes, parallel tool batches keep start/end pairing through panics, the mcp-adapter Ready/on_ready race window eliminated, all eight SSE adapters abort body reads immediately; P2 hardening — wasm memory caps, SSE/Bedrock frame caps, atomic auth.json writes, session-cycle guards and more (full list in changes/v0.1.4.md).</span>
+        </li>
+        <li>
+          <span class="l-zh"><b>发布终态复审修复</b>(rc.12,五域并行全面审查):P1——三处 SSE finish().unwrap() 改错误传播(1 MiB 未换行尾巴 + 不完整 UTF-8 + EOF 的畸形流此前 panic 挂起 turn 无终态事件);codex SSE 体读与取消信号 race(Esc/abort 不再等 httpTimeoutMs)。P2——顺序工具批 panic 防护、SSE 行上限只界未终结尾巴、pi-messages reader 上限、streamSimple toolChoice 八 adapter 补齐、会话换行修复失败传播、--rc range 失配不静默降级、mcp session_tree 门窗口审批恢复、subagents syntheticPaths 采集期 fail-closed 等;rc.11 点名的测试零覆盖面全部钉死。</span>
+          <span class="l-en"><b>Final pre-release re-review fixes</b> (rc.12; five-domain parallel review): P1 — three SSE finish().unwrap() sites now propagate errors (a malformed stream — 1 MiB unwritten tail + incomplete UTF-8 + EOF — used to panic inside the adapter task and hang the turn with no terminal event); the codex SSE body read now races the cancel signal (Esc/abort no longer waits out httpTimeoutMs). P2 — panic guards for sequential tool batches, SSE line caps bounded to the unterminated tail only, a pi-messages reader cap, streamSimple toolChoice forwarded by eight adapters, newline-repair failure propagation, no silent --rc downgrade on range mismatch, the mcp session_tree approval restore across the gate window, fail-closed syntheticPaths collection and more; every zero-coverage area rc.11 named now has pinned tests.</span>
+        </li>
+        <li>
+          <span class="l-zh"><b>模型目录刷新</b>(rc.13,catalog-only):内置目录刷新至 2026-09-14 快照——聊天 1354→1397 模型(Bedrock 区域族 +34、GPT-5.4 Codex 退役、DeepSeek Flash 合并、moonshotai 旧 kimi-k2 族退役、Copilot gpt-6-astra 改道 Responses、OpenRouter 批量/别名族扩充等);图片 50→54;行为 pin 保持 v0.85.0+(偏离 D-101,v0.1.5 上游追平后收敛);远程目录同步再生成。</span>
+          <span class="l-en"><b>Model catalog refresh</b> (rc.13, catalog-only): built-in catalogs refreshed to the 2026-09-14 snapshot — chat 1354&rarr;1397 models (Bedrock regional families +34, GPT-5.4 Codex retired, DeepSeek Flash merged, legacy moonshotai kimi-k2 families retired, Copilot gpt-6-astra rerouted to Responses, OpenRouter bulk/alias families expanded, &hellip;); images 50&rarr;54; the behavioral pin stays at v0.85.0+ (deviation D-101, converging after the v0.1.5 upstream chase); remote catalogs regenerated in sync.</span>
+        </li>
+        <li>
+          <span class="l-zh"><b>高亮引擎跨语法 panic 根治</b>(rc.14,v0.1.3 起存在非 rc 回归):syntect(fancy-regex)遇 Oniguruma 子程序调用语法 panic——39 个语法(HTML / Markdown→HTML / PHP / Vue / Svelte / QML / JSP / Elixir 等)解析到 &lt;script&gt;、~r 等内容首次命中即 panic(catch_unwind 兜住但 stderr 污染 TUI、整块退纯文本)。build 期剔除 + 21,692 个 Direct 引用全量改写 + 重链接(198→192),引入 vendored fork vendor/syntect(5.3.0 + 两处可见性补丁)。HTML 内嵌 JS 着色恢复;Elixir ~r 行纯文本降级;全仓 mod.rs 清零。</span>
+          <span class="l-en"><b>Cross-syntax highlight panic eradicated</b> (rc.14; present since v0.1.3, not an rc regression): syntect (fancy-regex) panicked on Oniguruma subroutine-call syntaxes — 39 grammars (HTML / Markdown&rarr;HTML / PHP / Vue / Svelte / QML / JSP / Elixir, &hellip;) panicked on first hit when parsing &lt;script&gt; blocks or ~r literals (catch_unwind contained it, but stderr polluted the TUI and whole blocks fell back to plain text). Build-time excision + a full rewrite of 21,692 Direct references + relinking (198&rarr;192), with a vendored fork vendor/syntect (5.3.0 + two visibility patches). Embedded JS in HTML regains coloring; Elixir ~r lines degrade to plain text; mod.rs files eliminated repo-wide.</span>
+        </li>
+        <li>
+          <span class="l-zh"><b>statusline live_output 原始材料透传</b>(rc.15):<code>rpi.live_output</code> 新增 6 个 additive 字段——output_tokens(流中 provider 累积)、text/thinking/toolcall(当前消息累积原文)、decode_started_at_ms(TTFT 排除)、message_id(逐消息变化)——脚本可自做语言感知 token 估算,替代单一 chars/token 因子(中文/英文双向偏差)。宿主/ABI/订阅集零改动,原 8 字段逐字节不变。</span>
+          <span class="l-en"><b>statusline live_output raw-material passthrough</b> (rc.15): <code>rpi.live_output</code> gains six additive fields — output_tokens (provider-cumulative during the stream), text/thinking/toolcall (the current message's accumulated originals), decode_started_at_ms (excluded from TTFT) and message_id (changes per message) — so scripts can do language-aware token estimation instead of a single chars/token factor (biased both ways for CJK vs English). Zero host/ABI/subscription changes; the original eight fields stay byte-identical.</span>
+        </li>
+        <li>
+          <span class="l-zh"><b>statusline live_output 冻结 decode_ms</b>(rc.16):新增 <code>decode_ms</code>(首 delta→now 流式活更新 / message_end 后冻结为首 delta→end,始终存在、首 delta 前 0)——空闲 tick 重算同一速率,TTFT = elapsed_ms − decode_ms 同钟差;精准 tok/s 脚本从此单快照纯函数渲染,不再需要 per-session state file(resume 孤儿/陈旧两失败模式构造性消除)。原 15 字段逐字节不变。</span>
+          <span class="l-en"><b>statusline live_output frozen decode_ms</b> (rc.16): <code>decode_ms</code> joins the payload (first delta&rarr;now while streaming; frozen at first delta&rarr;end after message_end; always present, 0 before the first delta) — idle ticks recompute the same rate and TTFT becomes the same-clock difference elapsed_ms &minus; decode_ms; precise tok/s scripts now render from a single snapshot as pure functions, with no per-session state file (both the resume-orphan and stale-rate failure modes are structurally eliminated). The previous fifteen fields stay byte-identical.</span>
+        </li>
+      </ul>
+      <h2><span class="l-zh">完整说明</span><span class="l-en">Complete notes</span> <span class="muted">— <code>changes/v0.1.4.md</code></span></h2>
+      <p class="src-note"><span class="l-zh">以下为源码仓库 <code>changes/v0.1.4.md</code>(tag <code>v0.1.4</code>)的全文,英文,是该版本 GitHub Release 正文的来源;在 <a href="https://github.com/revpidev/rpi/blob/v0.1.4/changes/v0.1.4.md">GitHub 上查看原文</a>。</span><span class="l-en">The full text of <code>changes/v0.1.4.md</code> at tag <code>v0.1.4</code> — the source of that version's GitHub Release notes; <a href="https://github.com/revpidev/rpi/blob/v0.1.4/changes/v0.1.4.md">read it on GitHub</a>.</span></p>
+      <div class="md">
+<p>The main line of this release: <strong>upstream parity</strong> — the behavioral gold standard moves from <code>4181f66</code> (v0.84.1+) to <strong><code>9841914</code> (v0.85.0+)</strong> (ADR-0023, 698 commits / 866 files +109554/−28676). Eighteen parity tasks (V14-01…18, five domains: agent / ai / coding-agent / tui / ecosystem reconnaissance) restored behavioral parity green item by item with an &quot;upstream anchor → rpi landing → assertion evidence&quot; triple each, and the M5 closeout completed the theme-validation split port (eb3e9feed, retiring the V14-15 carry-over gap) and a full re-record of the fixtures. Zero new ADRs; deviations D-092…D-100 all closed (3 registered, 5 retired, 2 retired-untriggered — see the summary at the end).</p>
+<p>The same release folds in three parallel lines (decided 2026-09-08 to include in full): the <strong>plugin rebases</strong> (TE13–TE27, an atomic dual-plugin pin switch: subagents v0.48.0→v0.66.0 / mcp-adapter v2.24.0→v2.32.1, ADR-0025), the <strong>interactive custom-UI ABI</strong> (V14-20–V14-25, native + wasm dual carriers, ADR-0024/0027), and the <strong>new plugin rpi-ask-user-question</strong> (TE28–TE32, ported from v2.9.0); each has its own section below.</p>
+<p>The stable release then went through <strong>sixteen rounds of RC pre-release verification</strong> (<code>v0.1.4-rc.1</code>…<code>v0.1.4-rc.16</code>, closing the loop on field feedback round by round from 2026-09-08): field-verification fixes are folded into their home sections (the rc.1/rc.3/rc.4 entries under M4, the rc.8/rc.10 dialog-height stabilization under the new-plugin section, and the rc.7 <code>install --rc</code> addendum under V14-19); three comprehensive review closures (rc.5&#x27;s eight-lane deep audit with 1 Blocker + 6 Majors / rc.11&#x27;s pre-release review / rc.12&#x27;s five-domain final re-review, the latter two with their own sections); the remaining rounds have their own sections — rc.9&#x27;s residual pi-identifier de-branding (ADR-0028), rc.13&#x27;s catalog-only model refresh, rc.14&#x27;s highlight-engine cross-syntax panic eradication, and rc.15/rc.16&#x27;s statusline live_output passthrough and frozen decode_ms. The RC channel mechanism itself is V14-19 (M3 section).</p>
+<h3>Protocol and sessions (M1)</h3>
+<ul>
+<li>
+<strong>Agent loop and the compaction trigger chain</strong> (V14-01, including BREAKING #6879): <code>prepareNextTurn</code> fires only when the loop actually continues to the next assistant turn (terminal/aborted turns no longer have compaction side effects); preflight abort of parallel tool batches (#8936 — aborted synthesized <code>&quot;Operation aborted&quot;</code> error results flow through the full event); threshold compaction hanging off prepareNextTurn (#8782), estimate-only triggering (#8328), length-summary refusal persisted (#7048), usage notification and the <code>session_compact_failed</code> event channel (#8241), and both branches of the overflow-recovery failure copy (#8130).
+</li>
+<li>
+<strong>Session-management repair group, nine items</strong> (V14-02): fork losing the compaction-boundary remap (#8989), import same-name suffix + exclusive creation (#8985), concurrent shares getting isolated temp directories, in-memory forks waiting for active turns (#8724), RPC abort cancelling manual compaction + the isIdle definition (#8920), missing trailing newline padded with <code>\n</code> (#8345), branch summary <code>fromId</code> changed to the pre-navigation leaf, output cap min(4096, maxTokens) (#8845), inMemory third-parameter restoration (#8980).
+</li>
+<li>
+<strong>JSON/RPC protocol increments</strong> (V14-03): <code>message_update</code> restores cumulative <code>usage</code> (#7982), <code>toolcall_start</code> carries <code>id</code>/<code>toolName</code> (#7953), the new command <code>clear_queue</code> (#8432), abort&#x27;s &quot;wait for idle before responding&quot; timing, and <code>providerThinkingLevel</code> serialization shape checks; <code>rpi/docs/json-rpc.md</code> synced with the upstream schema.
+</li>
+<li>
+<strong>Stream-event contract and proxy fixes</strong> (V14-04): the <code>custom_tool_call/delta/result</code> event family (new in upstream 0.84), <code>auto_retry_start/end</code> carrying <code>attempt</code>/<code>maxAttempts</code> (#8016), thinking block id stabilization; custom_fetch request-header passthrough (default <code>user-agent</code> injection and the custom-headers override chain fixed).
+</li>
+</ul>
+<h3>Providers and the model catalog (M2)</h3>
+<ul>
+<li>
+<strong>Anthropic per-turn effort persistence and refusal fallback</strong> (V14-05, the largest single task of this release): mid-conversation effort request-body composition for managed Claude (beta header + history markers + block_binding), <code>providerThinkingLevel</code> persisted into <code>AssistantMessage</code>, streaming/replay semantics of refusal content blocks, and the overflow-notification rendering surface (#4b69b0c28) — upstream test assertions ported one by one, with OpenRouter Claude-path fixtures covering the rest.
+</li>
+<li>
+<strong>OpenAI-family adapter fix cluster</strong> (V14-06): the responses <code>toolChoice</code> unconditional-send regression (terminal-state behavior verified + tests added), <code>response.incomplete</code> clearing errorMessage (#9047 EOF-flush equivalent check), and the codex parser EOF corner regression.
+</li>
+<li>
+<strong>Other provider fix clusters</strong> (V14-07): openrouter dual API map (the vendored catalog regenerated per api group, sha256 matching upstream&#x27;s generated output file by file), Bedrock <code>onResponse</code> full-header forwarding (<code>10acee604</code>), googlevertex/groq fix alignment (upstream has no standalone mlx adapter; the catalog data surface is covered by vendored byte-identity).
+</li>
+<li>
+<strong>rpi-ai infrastructure</strong> (V14-08): <code>makeStrictJsonSchema</code> strict-schema auto-conversion + <code>normalizeOptionalNulls</code> (#7915cdac6 series), the NO_PROXY semantics rewrite (#8737: root-domain/subdomain exact matching, <code>.domain</code>/<code>*.domain</code>, IPv6, <code>host:port</code>, <code>*</code>, with rpi explicitly taking over reqwest proxy decisions), the default <code>pi</code> User-Agent across seven adapters (overridable via headers), retry abort shapes, and uuidv7 external timestamps + a 41-bit sequence.
+</li>
+<li>
+<strong>Model catalog regeneration</strong> (V14-09): the vendored catalog fully regenerated against <code>9841914</code> data (GPT-6 Astra, openrouter dual api, ZAI dual sources, xAI excluded, Cloudflare derivations, the <code>supportsMidConvoEffort</code>/<code>allowedFallbackModels</code> compat fields); generated output has zero hand-edits, verified against upstream&#x27;s models.generated.ts with a structured diff.
+</li>
+</ul>
+<h3>Tools / CLI / extensions (M3)</h3>
+<ul>
+<li>
+<strong>Built-in tools and the system prompt</strong> (V14-10): the seven tools&#x27; cwd basis changed to &quot;the session cwd at execution time, falling back to creation time when absent&quot; (#8627), edit&#x27;s single-object input two branches (#7835), write&#x27;s success text losing the byte count (#8979), three skills fixes (Bash no longer vanishing #8552 / root-level plain md no longer reported broken #7805 / <code>.agents/skills/</code> nested discovery #8255), custom prompt cwd line trailing newline (#7887), EXIF non-APP1 skipping (#8616, D-100 retired).
+</li>
+<li>
+<strong>Extension API behavior</strong> (V14-11): <code>triggerTurn:false</code> never steers + queues behind tool results while a run is in flight (#8022/#8537), <code>ui_prompt_start/end</code> events (#8355), <code>sendUserMessage.expandPromptTemplates</code> (#7857), registerFlag type validation (#8064), factory-failure cleanup (#8424), fallback folding to a 10-line preview (#7979).
+</li>
+<li>
+<strong>CLI and settings surface</strong> (V14-12): the <code>--</code> option separator (#7269), <code>--use-theme</code> (#7722), the <code>defaultTools</code> setting and four-flag precedence, the selectors&#x27; <strong>session-scoped behavior</strong> (#8356: session-only by default, Ctrl+S persists the global default, per-model thinking overrides) + the persistence family + the marker family + <code>/tree</code> ordering, the Windows/WSL default key tables (#8372), and config robustness (BOM normalization #8337, auth/models permission preservation #7779, settings errors carrying paths #7829, models.json compat keys #8487).
+</li>
+<li>
+<strong>CLI periphery miscellany</strong> (V14-13): the proxy HTTP CONNECT tunnel difference registered (#8134, D-094), catalog-refresh concurrency sharing and hung retries (#8198), the llama.cpp catalog fix group (#8558) with the offline exception, semver/glob/SDK create check items, and the <code>AI_AGENT=pi</code> check retired.
+</li>
+<li>
+<strong>The RC update channel</strong> (V14-19, an rpi-native requirement with no upstream counterpart): <code>rpi update --rc</code> updates the binary to the latest RC, <code>rpi update --extensions --rc</code> updates extensions to the latest RC versions; without <code>--rc</code> the channel is always stable; the channel is a one-shot command flag that never persists, and every update decision falls out of the semver total order (<code>0.1.5-rc.2 &lt; 0.1.5</code> — an rc build switches to the same-baseline stable by running plain <code>rpi update</code>); the new endpoint <code>api/latest-rc-version.json</code> (derived from the stable endpoint&#x27;s directory, zero new config keys); registry resolution gains channel filtering (stable excludes pre-releases — fixing the gap where an rc entering the index would be silently pulled by stable users; RC takes pre-releases only, mirroring the binary RC endpoint&#x27;s semantics); pre-release builds automatically probe the RC endpoint for the startup check (banner marked pre-release, pointing to <code>--rc</code>); RC version-number rules <code>&lt;stable&gt;-rc.&lt;N&gt;</code> (lowercase, dotted numeric fields, baseline pointing at the candidate target); build.yml auto-marks <code>-rc</code> tags prerelease (<code>releases/latest</code> stays stable); the release procedure and the &quot;assets before endpoints&quot; ordering constraint are in the RELEASING.md RC section. <strong>Addendum (R6.7, 2026-09-12)</strong>: <code>rpi install &lt;name&gt; --rc</code> — registry-source installs resolve on the RC channel (pre-releases only, sharing the source with <code>update --extensions --rc</code>; flagless is always stable); this unlocks installing first-party lockstep plugins that have no stable version yet during an rc window (e.g. rpi-ask-user-question: <code>rpi install rpi-ask-user-question --rc</code>); <code>remove</code>/<code>list</code> reject the flag, and npm/git/local sources are unaffected.
+</li>
+</ul>
+<h3>TUI (M4)</h3>
+<ul>
+<li>
+<strong>Mouse-dispatch infrastructure and the selection fix family</strong> (V14-14): the full component mouse-event dispatch set (normalized events, click synthesis, Container/Box bubbling hit-testing, pointer capture, focus transfer, overlay dispatch, <code>MouseRegion</code>; <code>71026970a</code>); the Editor responding only to synthesized clicks, release button==3 (#7963), double-click word selection <code>/</code>/<code>-</code> joiners (#7746, D-093 word segmenter calibration + tightened hiragana-run merging), hover not changing list selection (<code>9841914c7</code>), VS Code right-click paste deduplication (#8186), overlays with focus yielding scroll wheel (#7894), and unfocused selections not losing redraw (#7892).
+</li>
+<li>
+<strong>Fullscreen search and the jump indicator</strong> (V14-15): fullscreen transcript search (#8800: grapheme corpus + ASCII index + incremental matching + binary-search positioning + selection preservation, adding <code>alt_screen_search.rs</code>); the scrollToEndIndicator jump marker; the theme&#x27;s two <code>searchMatch</code> keys.
+</li>
+<li>
+<strong>Scrollbar redesign and the copy system</strong> (V14-16): the full-track scrollbar <code>│/┃/█</code> + hover/active states + hide delay (#8801, 457ae8c79); copyOnSelect gating + the programmatic select/copy API + the <code>fullscreenCopyOnSelect</code> setting and its <code>/settings</code> entry (4e4949299); the copy-feedback chain (OSC 52 writes + over-limit failure toast, 4caa3c440; <strong>known gap</strong>: upstream&#x27;s clipboard verification readback is unimplemented — no native clipboard library, so when the terminal/tmux doesn&#x27;t forward OSC 52 it still shows Copied!; the library-side seam and failure branches are ready, registered as a v0.1.5 candidate); byte-level sampled parity identical frame by frame; the theme&#x27;s scrollbarTrack/Thumb optional-fg promotion, with the themes golden promoted to full comparison.
+</li>
+<li>
+<strong>Rendering fix family</strong> (V14-17): LaTeX cross-line parameters/control space/join symbols, 6 mappings (#8611 series); the table wrap style-reset sequence <code>ESC[22;23;24;25;27;28;29;39m</code> + wrap-style prefix passthrough (#8363); Text narrow-width padding shrink (#8252); the working indicator embedded in the default editor&#x27;s top border (#8799, including CustomEditor opt-in sharing the color slot as a fourth participant); thinking-visibility toggles updating in place without rebuilding (#8611 regression port); @-completion shallow-first + three-level ordering (#8669).
+</li>
+<li>
+<strong>Terminal capabilities and environment variables</strong> (V14-18): the rpi-tui and coding-agent env divorce (<code>c505f4c19</code>, the 0.85.0 breaking change — the library dropped three config-env reads and directory fallbacks, hardcoded false defaults, renamed <code>RPI_TUI_DEBUG_REDRAW</code> and <code>rpi-tui-{debug,crash}.log</code>, and disabled redraw / sent crash logs to temp_dir when no directory exists; the rpi binary&#x27;s behavior is unchanged thanks to the settings-injection chain); three terminal-capability override envs (<code>RPI_HYPERLINKS</code>/<code>RPI_IMAGE_PROTOCOL</code>/<code>RPI_TRUE_COLOR</code>) + the <code>set_capability_overrides</code> programmatic surface + the <code>terminal.{images,trueColor,hyperlinks}</code> JSON settings with two injection points (#8665); Zed detection (#8828); SIGWINCH self-signal tolerance verified (#8898 has no send site, a preventive clause noted); <code>RPI_TUI_ESC_TIMEOUT</code> and the Alt+Enter split (#7899: SSH 100ms / default 10ms escape + 50ms sequence dual timeouts).
+</li>
+<li>
+<strong>rc.1 verification fix: a permanent one-row gap above the editor</strong> (upstream <code>abb1775ff</code> / PR #850, a long-standing gap exposed by rc.1 field testing): <code>widgetContainerAbove</code> had never ported upstream&#x27;s ever-present leading <code>Spacer(1)</code> (kept even for empty containers), and after V14-17 embedded <code>⠋ Working</code> into the editor&#x27;s top border, output content touched the border line directly; fixed by seeding a permanent Spacer when widgets_above are constructed (widget additions/removals and theme replays never touch it; <code>widgets_below</code> gets none — upstream&#x27;s spacerWhenEmpty=false); extension widgets render as &quot;blank row + widget&quot;, aligned with upstream&#x27;s renderWidgetContainer semantics.
+</li>
+<li>
+<strong>rc.1 verification fix: removing the debug prints on the fullscreen mouse-dispatch path</strong> (an rpi-native gap, a V14-14 porting leftover): two <code>eprintln!(&quot;[DBG …]&quot;)</code> calls in <code>tui_alt_screen</code>&#x27;s layout dispatch and selection press landed at the cursor position per mouse event under raw mode + alt screen — an existing session switched to fullscreen got multiple garbage lines bottom-right, the progress bar wiped, and the input area overwritten (the user-reported &quot;DBG layout error&quot; was exactly this output); fixed by deleting both debug lines + the rpi-tui library crate&#x27;s structural guard <code>deny(clippy::print_stdout/print_stderr/dbg_macro)</code> (tests exempt, a regression test pinning the trigger sequence).
+</li>
+<li>
+<strong>rc.3 verification fix: settings list value-column alignment</strong> (rpi#24): the &quot;Default thinking level per model&quot; row&#x27;s value sat 2 columns right of every other row — upstream&#x27;s <code>SettingsList</code> label-column width is <code>Math.min(36, widest label)</code> (settings-list.ts:120), but the port had mistyped <code>min(30)</code>, and the longest real label is exactly 32 columns, past the 30 cap after which no padding is added; fixed to <code>min(36)</code>, verbatim with upstream, with a regression test across the 30–36 column range. <strong>Investigation closure (not a defect, recorded in rpi#24)</strong>: &quot;horizontal rule becomes two rows&quot; after switching fullscreen↔normal was confirmed by exhaustive A/B testing against the pin <code>9841914</code> (same key sequences against both binaries in a VT emulator) to be the terminal rendering ambiguous-width characters (<code>─</code> U+2500, East-Asian Ambiguous) as 2 columns — normal mode with autowrap on wraps the full border row, fullscreen (<code>?7l</code>) doesn&#x27;t, and <strong>upstream reproduces identically</strong> (a residual risk already recorded in ADR-0020; remedy: set the terminal&#x27;s Ambiguous width to Narrow); fullscreen being full-bleed with no margins is line-identical with upstream, and per the parity principle no padding was added.
+</li>
+<li>
+<strong>rc.4 verification fix: live refresh freezing after hot-switching the display mode (&quot;one keystroke, one frame&quot;, confirmed by PTY end-to-end reproduction)</strong>: after switching TUI mode in <code>/settings</code> (either direction), all event-driven re-rendering stopped working — streaming replies, the working indicator, and the status bar no longer reached the screen, and only keystrokes forced a frame. Root cause: the <code>RenderHandle</code> returned by <code>TuiHandle::render_handle</code> froze the <strong>creating renderer&#x27;s</strong> scheduler into a <code>Weak</code>; after <code>switch_tui_mode</code> swapped in a new renderer and the old one was dropped, <code>upgrade()</code> failed → every event-driven <code>request_render</code> silently no-oped and the driver thread stopped refreshing. Fixed by aligning with upstream&#x27;s <code>createInteractiveTuiReference</code> Proxy semantics (tui-renderer.ts:66-96) — the <code>render_handle</code> closure now resolves the current renderer through a slot inside TuiHandle <strong>at call time</strong> and marks its scheduler; the <code>Weak</code> no-life-extension contract holds (a handle outliving the TUI still safely no-ops). Interactive mode captures the handle once at init and distributes it to all holders (the editor&#x27;s autocomplete debounce thread / spinner / footer / subscription callbacks) — a single-point fix covers everything; regressions cover both-direction swaps + driver deadline assertions (red with the fix reverted) + PTY end-to-end (a real <code>/settings</code> hot-switch followed by streaming replies landing continuously without keystrokes, verified both directions).
+</li>
+<li>
+<strong>rc.4 verification fix: keyboard input dying after clicking the editor/selector area in fullscreen</strong> (a companion suspicion from the investigation, settled at unit-test level): after any click on a fullscreen dock editor row, keyboard focus moved to the editor container&#x27;s <strong>wrapper layer</strong> — <code>Container::handle_input</code> is a no-op, so all subsequent keys were swallowed (transcript-area clicks were unaffected). Root cause: upstream&#x27;s <code>Container.prototype.handleMouse</code> (tui.ts:355-358) forwards via <code>dispatchMouseEvent(child)</code> and leaves <code>focusTarget</code> to the <strong>child component</strong>, while the ported <code>Container::handle_mouse</code> returned only the bare result, so the outermost dispatcher pinned focus to the container entry. Fix: <code>SharedEntry::handle_mouse</code> now resolves via <code>dispatch_mouse_event(self.0)</code> (<code>Forwarded</code> passthrough, same shape as mouse-region.ts:26) — the gesture and focus targets return to the inner shared component; regression covers a 4-column × full-row click matrix over a 24-row terminal&#x27;s dock area + per-cell keypress assertions (rows 20-24 went red across all columns before the fix) + PTY end-to-end (fullscreen start → transcript/editor-row/per-row clicks → all input probes echoing).
+</li>
+</ul>
+<h3>Closeout (M5)</h3>
+<ul>
+<li>
+<strong>Theme-validation split port</strong> (eb3e9feed, retiring the gap handed over from V14-15): the <code>loadThemeFromPath</code> library path became a lenient cast (only checks object + colors map; the JS TypeError wording matches the golden byte-for-byte — undefined/null fallback keys and non-number/non-string values), full validation split into an installed <code>validate_theme_json</code> (diagnostic text unchanged, installed at binary startup, mirroring main.ts:1004), and built-in themes no longer validated; the themes golden dropped <code>pendingSplitCases</code> and now compares every case.
+</li>
+<li>
+<strong>Fixtures fully re-recorded against 9841914</strong>: session scenarios ×7, resources goldens ×6 (the e2e theme diagnostics now pin the lenient wording, the other four groups byte-identical), compaction goldens re-verified; <code>fixtures/README.md</code> pinned references updated; runbook repeatability spot-checks passed. Diff-side <code>errorMessage</code>×<code>timestamp</code> key-order canonicalization (upstream key order varies with the construction path and is not part of the session-format contract).
+</li>
+<li>
+<strong>Release surface</strong>: workspace version bumped to 0.1.4; rpi-pages changelog/latest-version synced (see the section below); the parity-checklist gained the v0.1.4 increment mapping.
+</li>
+</ul>
+<h3>Plugin rebases (TE13–TE27, the pin switch took effect atomically with TE27)</h3>
+<blockquote>Dual-plugin pins: pi-subagents v0.48.0 (<code>56f97234</code>) → <strong>v0.66.0</strong> (<code>0fc0eebb</code>), pi-mcp-adapter v2.24.0 (<code>3d953f90</code>) → <strong>v2.32.1</strong> (<code>10a45367</code>; ADR-0025 adopted, the M1–M3 batches TE14–TE25 all accepted, switched atomically at release time by TE27). BREAKING items are called out in the first entry; semantic changes in their own &quot;Semantic change:&quot; entries; additive fields are marked inline.</blockquote>
+<ul>
+<li>
+<strong>BREAKING: mcp direct tool naming</strong> (TE23, R7.2.4.1–.4 / #342/#346/#463/#455): server prefixes keep provider-valid <code>-</code>/<code>_</code> — for <code>my-server</code>, direct/proxy tool names change from <code>my_2d_server_&lt;tool&gt;</code> to <code>my-server_&lt;tool&gt;</code>, and for <code>my_server</code> from <code>my_5f_server_&lt;tool&gt;</code> to <code>my_server_&lt;tool&gt;</code> (other non-alphanumerics still encode as <code>_x{hex}_</code>); the tool-name candidate set becomes &quot;original name first + normalized/legacy fallback&quot; (include/exclude/approveTools globs and by-name resolution share the source, with legacy forms falling back only when there is no cross-server collision); server-level <code>mcp({server, tool})</code> calls resolve the original upstream tool name (<code>originalName</code>) first, then the normalized name, with same-server multi-candidates fail-closed as <code>ambiguous_tool</code>. <strong>Migration guide</strong>: users/scripts with the old tool names baked in can set the global <code>settings.toolPrefix: &quot;none&quot;</code> (or per-server <code>toolPrefix: &quot;none&quot;</code>) to switch to bare tool names, or update references to the new prefixed names; <strong>no dual old/new registration</strong> (it would inflate the tool count and break prompt caching). Goldens re-recorded against v2.32.1 (<code>name_format_cases.json</code> with 141 expectation changes + <code>glob_cases.json</code> candidate-set extension); protocol surface 7/7 MATCH, renderCall 24/24 byte-identical.
+</li>
+<li>
+<strong>subagents worktree preservation semantics</strong> (TE16, R7.1.5.1/.2): patch capture switched to <code>git diff --cached --binary</code> with a <code>git apply --check --cached --reverse</code> verification before reclamation; on setup failure or patch-verification failure the worktree/branch is <strong>no longer auto-deleted</strong> — it is preserved for manual recovery, with <code>preserved: true</code> + the reason (including the path) written to <code>handoffs/&lt;runId&gt;*.json</code>. New <code>baseRef</code> (default HEAD): specifies the tree&#x27;s starting point; invalid refs are fail-closed rejected before launch.
+</li>
+<li>
+<strong>subagents sub-step terminal states and thinking</strong> (TE16, R7.1.6.1/.2): <code>status.json</code> step states gain <code>stopped</code>/<code>paused</code>/<code>timed_out</code> and a <code>terminal</code> field, plus a <code>thinking</code> field (all additive; old consumers read them as optional fields); stopped tasks&#x27; sub-steps no longer show <code>failed</code>; explicit outputs (and inherited absolute-path outputs) with conflicting keys are rejected before launch, listing every conflicting key.
+</li>
+<li>
+<strong>mcp command wiring</strong> (TE20, R7.2.1 [RPI-OWN]): <code>/mcp</code> (<code>status</code>/<code>tools</code>/<code>enable</code>/<code>disable</code>/<code>reconnect</code>/<code>logout</code>) and <code>/mcp-auth &lt;server&gt;</code> restored from &quot;pure-function dead code&quot; to ABI reachability (previously <code>install</code> never called <code>registerCommand</code> and dispatch had no <code>command</code> branch); text results without a UI, TUI <code>status</code> going through <code>ui.select</code>, and <code>/mcp-auth</code> without a UI returning guidance text immediately instead of hanging; the <code>rpi-extension.json</code> <code>commands</code> capability matches the registration surface.
+</li>
+<li>
+<strong>mcp approval scoping + persistence</strong> (TE21, R7.2.2 / FR-P1-07): the approval cache key became <code>server\0originalTool\0definitionHash\0argsHash</code> (#367 argument scoping + #505 definition-hash definition) — the same tool with different arguments must be re-confirmed; approval globs use &quot;current name first + legacy collision exclusion&quot; (#367) so one glob can&#x27;t incidentally approve other tools; <code>allow_for_session</code> persists as an <code>mcp-approval-v1</code> non-LLM entry on the session branch (only server/tool names + the two hashes, no plaintext arguments), restored after <code>/resume</code> and branch navigation (in-memory sessions with <code>--no-session</code> have no file to replay; it clears and re-prompts after navigation, registered as TE-D41); <code>describe</code>/<code>search</code> append the <code> (requires approval)</code> marker to matching tools; <strong>fixed the TE03 leftover gap</strong>: the <code>approveTools</code> approval gate had never been wired into the call chain (the config was silently ignored and <code>approval.rs</code> was dead code) — now wired at the upstream proxy/direct call points, with a TUI three-way confirmation and headless fail-closed without touching the transport.
+</li>
+<li>
+<strong>mcp failure-backoff visibility</strong> (TE22, R7.2.3.1–.3 / #434/#474): servers inside a failure window are no longer advertised — <code>isServerInActiveFailureBackoff</code> (excepting connected/needs-auth) runs through the <code>mcp({})</code> status text and snapshot (<code>failed</code> + <code>failedAgoSeconds</code>, tool count zeroed), <code>mcp({server})</code> listings, <code>mcp({search})</code> (including regex), <code>mcp({describe})</code>, <code>mcp({instructions})</code>, and the direct tool surface (cached direct tools removed, <code>directToolCount</code> consistent with the exposed count); <code>/mcp status</code>/<code>/mcp tools</code> likewise stop advertising; failure start/expiry/recovery recompute the tool surface via <code>notifyToolMetadataUpdated</code>; list statuses distinguish <code>needs auth</code> (guiding to auth-start) from <code>lazy: tools from cache</code> (#474).
+</li>
+<li>
+<strong>mcp proxy description made a pure function</strong> (TE22, R7.2.5.1–.2 / #432): <code>buildProxyDescription(config)</code> reads only config (server list + disabled list + usage); tool count/instructions summary/direct count moved out of the description (queried at runtime via <code>mcp({})</code>), so metadata refreshes no longer rewrite the prompt prefix; byte-for-byte golden against upstream v2.32.1 output.
+</li>
+<li>
+<strong>mcp metadata cache ttlMs/cacheScope</strong> (TE22, R7.2.6.1/.3 / #446): the protocol layer captures the <code>tools/list</code> first-page hints and writes them to <code>mcp-cache.json</code>; validity = <code>min(maxAge, ttlMs)</code>, <code>ttlMs==0</code> always invalid, <code>maxAge==0</code> still unlimited; old caches missing the fields stay forward-compatible.
+</li>
+<li>
+<strong>mcp OAuth 401 and stale clients</strong> (TE22, R7.2.9.1–.2 / #422/#423/#503): the 401 → needs-auth path invalidates exactly <strong>the credentials that failed this time</strong> via compare-and-delete (tokens freshly written by another process are kept); after a refresh <code>invalid_grant</code>, the stale dynamic client registration is dropped and the interactive flow re-registers against the current callback; credential values never reach the logs.
+</li>
+<li>
+<strong>subagents launch contract and tool surface</strong> (TE18, R7.1.4.1–.3 / #1047/#1049/#1776/#2034): agent frontmatter and <code>agentOverrides</code> support <code>tools: &quot;inherit&quot;</code> (back to the host default, no <code>--tools</code> passed) and <code>tools: false</code> (empty allowlist → <code>--no-tools</code>, strictly distinguished from &quot;undeclared&quot;; also fixing the defect where an override <code>tools: false</code> was wrongly cleared to inherit); <code>excludeTools</code> added at three entry points (frontmatter / <code>agentOverrides</code>; upstream has no call-parameter entry) → <code>--exclude-tools</code> (deny applied after allow, the host CLI&#x27;s existing semantics); before spawning, the parent intersects the declared tool surface with <code>getAllTools</code> — any missing tool is a <strong>fail-closed launch rejection</strong> (ADR-0017 wording + the missing list; upstream silently prunes; <code>getAllTools</code> errors also reject).
+</li>
+<li>
+<strong>subagents model resolution fail-closed</strong> (TE18, R7.1.4.4–.5 / #1093): an explicitly specified model that fails to resolve in a non-empty registry (including the thinking-suffix retry) is rejected before spawn (upstream wording <code>Unknown subagent model &#x27;…&#x27; in the active Pi model registry.</code>); an empty registry (no <code>--models</code> configured) passes through as-is with the launch diagnostics noting &quot;registry unavailable → skipping fuzzy resolution&quot; (no longer misjudged as &quot;no models available&quot;); the candidate chain is origin-aware (explicit rejects immediately / configured rejects late / inherited passes through).
+</li>
+<li>
+<strong>Semantic change: subagent context</strong> (TE18, ADR-0026): ① <code>context: &quot;fork&quot;</code> (including an agent&#x27;s <code>defaultContext: fork</code>) no longer fails fast when the parent session can&#x27;t fork — it <strong>degrades to <code>fresh</code> + a structured warning</strong> (with the reason), and the result&#x27;s <code>context</code> field reports the actually effective value (aligned with upstream #1137&#x27;s implicit behavior, extended by decision to every fork-unavailable path in rpi); ② subagents <strong>do not inherit the global context file by default</strong> (<code>~/.rpi/agent/AGENTS.md</code>, aligned with upstream #1560) — the plugin injects <code>RPI_NO_GLOBAL_CONTEXT=1</code> for the child, and the host skips only the global section (the project/repository context chain is preserved), leaving ordinary rpi sessions byte-identical; <strong>migration guidance</strong>: global rules that subagents should inherit belong in the project <code>AGENTS.md</code> or the agent definition&#x27;s <code>systemPrompt</code> (no opt-in config key in this release; <code>inheritGlobalContext</code> is left for a later increment).
+</li>
+<li>
+<strong>subagents event stream and replay guard</strong> (TE14, R7.1.1/R7.1.2 / #1919/#1921): the <code>--mode json</code> event parsing mode table gained the 5 new v0.66 entries; <code>isContextOverflow</code> terminal classification; <strong>replay guard</strong>: runs that already produced tool calls (<code>tool_count&gt;0</code>) are never replayed, with a single foreground/background entry point <code>run_foreground_with_fallback</code>, eliminating double-write/side-effect risks.
+</li>
+<li>
+<strong>subagents discovery robustness</strong> (TE15, R7.1.3 / #1200/#1596/#1505/#1510): a single-file failure during agent-directory scanning no longer makes all agents invisible — an additive diagnostic exit (<code>DiscoverDiagnostic</code>), with <code>subagent({list})</code> and <code>doctor</code> appending a diagnostics block; pruning gains <code>.rpi</code>/<code>sync-backups</code> (at any depth); symlinked directories are followed with cycle prevention; broken links/permission failures are recorded as diagnostics and scanning continues.
+</li>
+<li>
+<strong>subagents write-failure retries + notification v2 (additive)</strong> (TE17, R7.1.7 / #1227/#1272/#1629/#1938/#1981): <code>status.json</code>/result write failures retry with bounded, errno-classified backoff (exponential 20/40/80/160ms, up to 5 attempts); terminal-event write failures degrade without losing the terminal state; new <code>run.status_write_failed</code>/<code>run.result_write_failed</code> events (payload {runId,path,kind,attempts,error}). Completion notifications gain <strong>additive fields</strong>: the <code>Child runs: agent=runId (status)</code> line (same shape as upstream) and the <code>Saved output:</code> line (an rpi-native line shape) — old renderers/scripts simply ignore unknown keys/lines; <code>customType</code> unchanged.
+</li>
+<li>
+<strong>mcp keep-alive convergence and bounded refresh</strong> (TE24, R7.2.7 / #369/#374/#400/#411/#424): keep-alive servers converge <strong>before user input</strong> (the <code>input</code> event) and before health checks — reconnect if not connected (needs-auth goes through the auth-required callback); connected url servers get a bounded <code>tools/list</code> refresh (≤5s); <strong>slow-but-healthy servers are no longer marked failed</strong> (#400 — refresh timeouts just push the next attempt back on a 30s→5min exponential backoff); expired Streamable sessions (404/<code>-32000</code> not-initialized/connection closed) reconnect automatically; retries are skipped until <code>nextAttemptAt</code> during exponential backoff; HTTP 503 keeps its &quot;availability&quot; classification — a startup 503 emits only one quiet warning, runs no probe, and doesn&#x27;t amplify retries (#411/#424), and probes report &quot;endpoint shape unknown&quot; for 202/401/503 (#415).
+</li>
+<li>
+<strong>mcp protocol diagnostics</strong> (TE24, R7.2.8.1–.3 / #442/#417): a stdio server&#x27;s missing/non-directory <code>cwd</code> produces a diagnostic carrying the original path before spawn (no longer blaming the executable); gateway arguments embedded in proxy <code>args</code> are rejected at the top level with guidance (no longer silently falling into the <code>status</code> branch).
+</li>
+<li>
+<strong>mcp catalog listen (protocol 2026-07-28)</strong> (TE24, R7.2.8.4 / #468): modern-protocol connections open <code>subscriptions/listen</code> (catalog filters) per server capabilities; <code>notifications/tools|prompts|resources/list_changed</code> transparently drive metadata refresh and tool-surface recomputation across both protocol generations (2025 unsolicited / 2026 listen streams); MRTR/elicitation/UI capabilities stay [DEFER].
+</li>
+<li>
+<strong>Semantic change: compact single-line mcp results by default</strong> (TE24, R7.2.10.1 / #349): MCP tool results render by default as a <strong>single compact line</strong> (call title + bounded input preview + <code>→</code> + first line of output, with the folded row count configurable 1–3); <strong>rollback guidance</strong>: <code>settings.toolResultRendering: &quot;boxed&quot;</code> restores the old boxed rows (<code>settings.collapsedResultLines</code> 1–3). Output truncation switches to the <strong>host&#x27;s truncation semantics</strong> (#500: never mid-line, first-line-overflow classification, <code>details.outputGuard</code> gaining truncatedBy/outputLines and other fields); on oversized <code>details.mcpResult</code>, <code>structuredContent</code> is retained with bounds (4 KiB/field 512 B, #430).
+</li>
+<li>
+<strong>New mcp configuration keys</strong> (TE24, R7.2.11 / #514/#353/#366/#458/#430/#358/#515, defaults = current behavior): <code>inheritEnv: false</code> (stdio subprocesses no longer inherit the process environment); <code>requestHeadersCommand</code> (derives request headers per HTTP request from the request body, fail-closed); <code>bearerTokenStore: true</code> (URL-bound OS-keyring bearer; the token CLI awaits a host subcommand channel, registered as a candidate ABI); <code>oauth.authServerMetadataUrl</code> (an explicit AS metadata URL, absolute https); the settings keys <code>strictDirectToolArguments</code> (strict schema validation for direct tools + one level of JSON recovery), <code>directToolResultDetails: &quot;bounded&quot;</code>, and <code>warnOnLargeDirectTools: false</code> (turning off the 75+ direct-tools warning); <code>--mcp-config=&lt;path&gt;</code> in both equals and space forms takes effect at plugin load (read directly from argv, #515); config-merge transport-switch clearing lists aligned with upstream&#x27;s three branches (command/url/socket each clearing the other side&#x27;s fields; on URL changes <code>bearerTokenStore</code>/<code>requestHeadersCommand</code> are stripped as well, #514).
+</li>
+<li>
+<strong>mcp performance and internal tidiness</strong> (TE25, R7.2.12 / #357/#393/#392, zero behavior change): tool-name collision indexing and candidate-set deduplication linearized (repeated include/exclude filtering no longer rescans 2N); search catalog preparation/scoring split (memoized across calls); initialization failures converge into retryable generational fencing ([RPI-OWN]); the <code>mcp-cache.json</code> write side switched to compact JSON (= upstream&#x27;s <code>JSON.stringify</code>; old pretty files still read back).
+</li>
+<li>
+<strong>subagents steer gate and delivery states</strong> (TE19, R7.1.8.1–.3 / #1980/#1976/#1983/#1965): when a single background child is blocked on an unanswered supervisor question, <code>steer</code> no longer &quot;pretends to deliver&quot; — it returns <code>need_decision</code> with guidance and the request id (answered via <code>subagent_supervisor reply</code>), writing nothing to the inbox and emitting no <code>control.steer</code> event; steering terminal runs is explicitly rejected as &quot;not steerable&quot;; out-of-range/terminal child target indexes are rejected (the wording includes the valid range); <code>stop</code> on a terminal run returns <code>invalid_state</code> (instead of silently reporting success); <code>stop</code> accepts <code>childId</code> (<code>step:&lt;index&gt;</code> or a child run id) to stop a single child, and rejections don&#x27;t escalate to stopping the whole run.
+</li>
+<li>
+<strong>subagents Fleet ordering and run views</strong> (TE19, R7.1.9.1–.3 / #1923/#1924/#2015/#1963): Fleet active rows sort stably by start time (<code>(startedAt, runId)</code>), no longer reshuffling with activity; <code>status view:&quot;transcript&quot;</code> (<code>id</code> + <code>index?</code> + <code>lines?</code> default 80, cap 1000) reads the tail of a child&#x27;s live transcript artifacts/saved output/session file on demand (2000-character single-line cap); the new <code>action:&quot;debug.run&quot;</code> (#1037) reports only run lifecycle/event counts, without prompts/credentials/transcript bodies; total rendered-card caps (100 rows/16 KiB) protect against transcript tails exploding into tool results.
+</li>
+<li>
+<strong>subagents model surface and v0.66 config keys</strong> (TE19, R7.1.10/R7.1.11 / #1397/#1393/#1318/#1439/#1328/#1305/#1587/#1801/#1717/#1720/#1615/#1591/#1303/#1972): new settings keys (defaults = current behavior) — <code>subagents.maxThinking</code> (thinking-level cap; exceeding it fails the spawn closed), <code>subagents.defaultProvider</code> (preferred provider for bare model ids, with per-agent <code>agentOverrides.defaultProvider</code>), <code>subagents.agentScanDirs</code> (extra agent discovery directories, single-segment <code>*</code> wildcards, user/project scope isolation), <code>waitTool.defaultTimeoutMs</code>, <code>modelExclusions.defaultTtlMs</code>; <code>modelScope</code> supports per-agent <code>agents.&lt;name&gt;</code> allowlists and the <code>inherit</code> alias; model-failure TTL exclusion (#1318, default 24h) automatically skips recently failed models; agent frontmatter/overrides gain <code>outputMode</code> (inline|file-only; file-only requires an output path), <code>allowNestedSubagents</code>, and <code>advertise</code> (<code>true</code> puts the agent in the plugin&#x27;s own tool description and re-registers on change); call/step parameters gain <code>outputMode</code> and <code>context:&quot;profile&quot;</code> (using the agent&#x27;s declared defaultContext instead of the call-level default); child sessions get readable display names (<code>setSessionName</code> + status/result payloads); <code>subagent({action:&quot;list&quot;, capabilities:true})</code> returns compact capability rows + structured <code>details.agentCapabilities</code>; the <code>subagent_wait</code> window is configurable and pending supervisor questions return early.
+</li>
+</ul>
+<h3>Interactive custom-UI ABI (V14-20–V14-25, ADR-0024/ADR-0027)</h3>
+<ul>
+<li>
+<strong>A host ABI for extension-mounted interactive components (native + wasm dual carriers)</strong> (V14-20–V14-23, [RPI-OWN] — upstream&#x27;s <code>ctx.ui.custom()</code>/<code>Component</code> is an in-process object contract; rpi rebuilds the equivalent as a line-frame + polling JSON ABI): 7 additive <code>ui.*</code> host-calls (<code>mountComponent</code>/<code>pollComponent</code>/<code>renderComponent</code>/<code>setComponentHidden</code>/<code>wakeComponent</code>/<code>disposeComponent</code>/<code>editExternal</code>, capability <code>ui</code>, no <code>rpiAbi</code> bump); component registry with overlay/editor-area mounting, line-frame composition (<code>CURSOR_MARKER</code>/explicit cursor/wide characters), input dispatch and focus, hidden state (<code>keysWhenHidden</code>) and dialog blur/focus, frame caps and event-queue coalescing; <code>tick</code> (<code>tickMs</code> floor 250ms, paused while hidden) and <code>wakeComponent</code> (native pushes frames from another thread; wasm substitutes <code>tickMs</code>, <code>unknownMethod</code>); wasm limits (frames clamped to 512 KiB, &gt;2000 rows <code>frameTooLarge</code> fail-visible) and a per-host-call fuel budget for wasm (exhaustion/trap surface as structured <code>fuelExhausted</code>/<code>handlerError</code> + forced unload; the host never crashes); the cleanup matrix (tool abort/session close/session reload/extension unload/lifetime caps/guest trap → <code>dispose{reason}</code>, repeated disposes idempotent); the <code>ui.editExternal</code> external-editor chain (reusing the <code>Ctrl+G</code> flow, 0600 temp files cleaned up after use, non-zero exit = cancel); SDK type mirrors (native/wasm same-shape, byte-compared). The dual-carrier consistency harness (5 corpora + 24 fuzz scenarios) shows zero differences; the leak matrix&#x27;s 7 exit paths leave no overlay/focus/timer/thread residue.
+</li>
+<li>
+<strong>The <code>ctx.sessionEntries</code> additive host-call</strong> (V14-25, ADR-0027): read-only view of active-branch custom entries (<code>customType</code> filter + <code>limit</code> taking the tail, cap 10,000), capability <code>session</code>, unbound returns <code>[]</code> (fail-closed); old hosts are detected via <code>supports_session_entries()</code>. The mcp approval restore has migrated to consume it (TE33, ABI-first + JSONL fallback for old hosts, closing TE-D41).
+</li>
+<li>
+<strong>Pilot integration and e2e</strong> (V14-24): 9 cases of a real <code>InteractiveMode</code>/real cdylib full chain (single-question/multi-question/Type something./collapse-reopen/Esc cancel/Ctrl+G external editor/RPC walker frame round-trip/old-host fallback/no-UI coordinator) + the plugin&#x27;s <code>events.emit</code> wire defect fixed; 11 ask-user-question e2e cases in total (adding partial submits/empty multi-select/multi-line notes).
+</li>
+</ul>
+<h3>New plugin: rpi-ask-user-question (TE28–TE32)</h3>
+<ul>
+<li>
+<strong>The structured ask_user_question tool</strong> (a new first-party plugin; upstream <a href="https://github.com/juicesharp/rpiv-mono"><code>juicesharp/rpiv-mono</code></a> <code>packages/rpiv-ask-user-question/</code> @ v2.9.0+ <code>338b264c</code>): when requirements are unclear, the model issues a 1–4 question questionnaire (each with 2–4 described options, optional markdown previews, multi-select, notes); interactive terminals render a bottom tabbed overlay via the interactive custom-UI ABI (ADR-0024); RPC/ACP hosts degrade to a host-native select/input per-question walker; non-interactive runs remove the tool from the tool list. The contract surface (schema/normalization/validation/envelope/events/degraded walker/state machine/key routing/preview layout) is byte-compared with upstream (9 fixture groups, 198 cases + 24 golden frames + 9 locales — all 231 assertions MATCH); keybindings/interactions facing the model match upstream.
+</li>
+<li>
+<strong>Known [VARIANT]s</strong> (registered in <code>rpi-docs/plan/v0.1.4/deviations/</code>): ① the dialog&#x27;s visuals/layout are rpi&#x27;s own design (TE-D40: pointer/checkbox glyphs, no overall border, own theme mapping; behavior/keybindings/envelope still byte-compared); ② the hidden (collapsed) state is reachable only via <code>collapseKey</code>, Esc does not cancel (TE-D38: upstream&#x27;s cancel branch is unreachable under rpi&#x27;s ABI model; user-visible behavior matches upstream&#x27;s real terminal path); ③ the config path follows upstream&#x27;s <code>~/.config/rpi-ask-user-question/config.json</code>, not mapped to <code>~/.rpi</code> (TE-D39).
+</li>
+<li>
+<strong>Dialog height stability</strong> (rc.8, a field-verification fix): switching options (with differently sized previews) no longer makes the dialog&#x27;s total height jump — porting upstream&#x27;s worst-case body height + residual-spacer mechanism (rpiv-mono dialog-builder.ts:123/207-212: the maximum body height across all tabs/options, with shorter current bodies padded with blank rows to a consistent footprint; the overflow-scroll branch doesn&#x27;t pad).
+</li>
+<li>
+<strong>Dialog height stability, round two</strong> (rc.10, from the rc.9 field report): ① focusing the &quot;Type something.&quot; row enters input mode and hides the preview pane, but worst-case probing had used the current frame&#x27;s input-mode, collapsing the padding baseline with it — total height flip-flopped as focus moved between the input row and option rows (measured 21→13 rows on a preview-bearing question); probing now always computes in non-input mode (input-mode body is provably ≤ preview-mode body), the padding absorbs the difference, and total height stays constant; ② the padding was appended after the footer hint (upstream hides it beneath its own bottom border, visually invisible; rpi has no border and the overlay is bottom-anchored, so the hint got pushed N blank rows from the terminal bottom — the Submit page measured 13 rows of float) — the padding is now inserted before the footer block, making the hint always the frame&#x27;s last row, hugging the bottom edge, with total height unchanged; the Submit branch&#x27;s picker-focus/notes-cursor anchors below the padding shift along with the insertion. The 12 golden frames were re-recorded (padding relocated, total height unchanged); invariant tests pin it (input-row-focused height constant across both layouts, hint at the bottom, Submit cursor translation).
+</li>
+<li>
+<strong>Distribution</strong> (lockstep): ships with host Releases as <code>.rpix</code> (version = host version, injected by CI); build.yml&#x27;s asset matrix gains <code>rpi-ext-ask-user-question</code> (four targets × artifact/sidecar, musl excluded); the registry index on <code>revpi.dev</code> carries it (<code>registry/rpi-ask-user-question.json</code>, an official first-party entry, <code>minHostVersion</code> = the first host version containing the interactive-ui-abi, 0.1.4, injected lockstep); <strong>native artifacts only</strong> (the wasm carrier is a sandbox alternative; build limitations documented: config unreadable with defaults fallback, external editing via <code>ui.editExternal</code>).
+</li>
+</ul>
+<h3>RC-window comprehensive review closure (rc.5, 1 Blocker + 6 Majors + backlogged fixes)</h3>
+<blockquote>Review method: eight parallel deep reviews (the full v0.1.3..rc.4 diff diffed against upstream <code>9841914</code>) + lead-review re-checks + independent post-fix re-reviews; every fix carries a targeted &quot;revert only the source, keep the test&quot; red/green verification. Gate re-run: after merging all fixes + the rc.5 bump, the workspace ran <strong>5716 cases with zero failures</strong> (two consecutive identical rounds), fmt/clippy clean.</blockquote>
+<ul>
+<li>
+<strong>Blocker·rpi#33: RPC abort hanging forever while manual compaction/branch summary is in flight</strong> (a V14-02 regression): after <code>isIdle</code> was tightened to include <code>!isCompacting()</code>, the only idle wakeup point remained attached to agent-run completion — once the compaction was cancelled and the runner lock released, <code>wait_for_idle</code> slept on a <code>Notify</code> with nobody to wake it (reproduced: abort hung &gt;5s and never returned). Fix: aligned with upstream&#x27;s <code>_resolveIdleWaitIfIdle</code> at all 4 call sites (agent completion already had it; added manual-compaction completion / auto-compaction finally / navigateTree finally); the regression test triggers abort concurrently inside the <code>CompactionStart</code> callback, replaying the exact RPC &quot;compact→abort&quot; interleaving.
+</li>
+<li>
+<strong>Major·rpi#34: <code>rpi update --extensions --rc</code> downgrading installed stable extensions to older pre-releases</strong> (violating R6.1.3 &quot;no channel ever downgrades&quot;): the update path&#x27;s skip condition was exact equality with no semver comparison, so under a graduated index (0.1.4 coexisting with 0.1.4-rc.4) an installed 0.1.4 got overwritten by rc.4. Fix: registry/github paths unified under <code>is_newer_package_version</code> — &quot;not newer than installed = no-op&quot; (the same predicate as the binary&#x27;s self-update); bidirectional no-downgrade regression (the rc→stable direction fixed as well).
+</li>
+<li>
+<strong>Major·rpi#35: <code>pi.getFlag</code> unable to read just-registered pending defaults during the extension factory</strong> (behavior pinned by upstream #8423): <code>get_flag</code> only read runtime values with no pending fallback. Fix: during loading, falls back to the pending buffer (CLI-set values still win); getFlag right after registerFlag inside the factory is visible (mirroring the 8423 regression scenario).
+</li>
+<li>
+<strong>Major·rpi#36: <code>/llama</code> explicit refresh not forcing <code>allowNetwork:true</code>, letting stored snapshots overwrite the live catalog under RPI_OFFLINE</strong>: <code>refresh(None)</code> defaulted to the offline switch, and the llama provider&#x27;s stored-restore section unconditionally overwrote <code>models</code> before returning early. Fix: aligned with upstream index.ts:51-56 — <code>allow_network:true</code> + <code>providers:[llama]</code> + a 15s signal + timeout wording; <strong>review patch</strong>: <code>ModelRuntime::refresh</code> gained <code>providers</code> passthrough (previously silently dropped by <code>..Default::default()</code>, so llama-only never actually applied), with runtime-boundary regression tests pinning both stages (false→true) and the wholesale filtering-out of unselected providers.
+</li>
+<li>
+<strong>Major·rpi#37: <code>/model</code> search default-entry pinning semantics differing from upstream</strong>: the rpi port had upstream&#x27;s <code>1d3503fb9</code>-era shape (<code>&quot; default startup&quot;</code> + whole-word matching), missing the <code>768184923</code> semantic fix (<code>&quot; default&quot;</code> + prefix matching). Fix: the search suffix and pinning predicate aligned with <code>9841914</code> (typing <code>d</code>/<code>de</code> pins the default; <code>startup</code> no longer matches it).
+</li>
+<li>
+<strong>Major·rpi#38: <code>Box::handle_mouse</code> missing x-boundary guards</strong>: clicks on a Box&#x27;s left/right padding columns still dispatched to children (<code>with_local</code> doesn&#x27;t clamp), so clicking a fullscreen tool block&#x27;s padding accidentally toggled expand/collapse. Fix: upstream&#x27;s box.ts:79 three-condition guard added; padding clicks return to screen-level handling.
+</li>
+<li>
+<strong>Major·rpi-pages#4: the site&#x27;s stable endpoint had no pre-release guard</strong> (with one prior production incident, 4160d1e): running <code>generate-site.py</code> bare during an RC window would write the workspace pre-release into <code>api/latest-version.json</code>. Fix: a pre-release shape gate + an <code>--allow-prerelease</code> escape hatch + RC-only refreshes (<code>--rc-version</code>) automatically skipping the stable endpoint (compatible with the RELEASING RC flow).
+</li>
+<li>
+<strong>Backlogged fixes merged with rc.5</strong>: rpi#29 — tasks[] parallel-batch step statuses stuck at &quot;queued&quot; during runs; <code>run_parallel_async</code> gained Started/Finished event streams with live per-child running/complete transitions + the <code>ctx.step_status</code> activity mirror wired up (the parent agent&#x27;s subagent_wait live list no longer misleads); rpi#30 — <code>globalConcurrencyLimit</code> wired from dead code into a run-scoped global subagent concurrency semaphore (upstream default 20, shared per run, stacking with each batch&#x27;s own concurrency; Started events fire after the permit is acquired); rpi#27 — same-key belowEditor widget remounts sinking to the bottom, replaced in place to eliminate multi-widget order flashing (statusline + subagents fleet rows).
+</li>
+</ul>
+<h3>Residual pi-identifier de-branding (rc.9, ADR-0028)</h3>
+<ul>
+<li>
+<strong>de-pi pass</strong> (a one-shot cleanup, after a repo-wide scan, of <code>pi</code> identifiers still appearing in rpi&#x27;s own name): <strong>real-defect fix</strong> — the orchestration skill doc shipped with the subagents plugin said <code>PI_SUBAGENT_WAIT_TOOL_ENABLED</code> while the code has read <code>RPI_SUBAGENT_WAIT_TOOL_ENABLED</code> since ADR-0001; following the doc did nothing; unified to the <code>RPI_</code> spelling; <strong>model-visible copy</strong> — the default system prompt&#x27;s <code>operating inside pi</code> → <code>operating inside rpi</code> (until now every session&#x27;s model introduced itself as pi), the conditionally inserted &quot;Pi documentation&quot; section rewritten as &quot;Rpi documentation&quot;, and pi/Pi in the built-in scout agent, smart-fetch/mcp-adapter tool descriptions, subagents model resolution and diagnostic copy, and the extension host&#x27;s stale-ctx prompts all became rpi; <strong>orchestration skill rename</strong> <code>pi-subagents</code> → <code>rpi-subagents</code> (asset directory/constant/install directory, skill layout bumped to v3; on upgrade, old <code>skills/pi-subagents</code> directories verifiably ours (carrying the <code>.rpi-layout-version</code> marker or byte-identical to the upstream v1 body) migrate and are removed automatically, user-customized copies kept untouched; the refinement overlay marker <code>&lt;pi-subagents-refinement&gt;</code> → <code>&lt;rpi-subagents-refinement&gt;</code>, readers accepting the old spelling); <strong>CLI/TUI</strong> — <code>rpi update</code> help changed from &quot;Update pi&quot; to &quot;Update rpi&quot; throughout, the positional alias <code>update pi</code> → <code>update rpi</code> (<code>pi</code> no longer accepted), &quot;Authentication is configured outside pi.&quot; reworded; <strong>outbound HTTP identity</strong> — Provider User-Agent <code>pi (&lt;os&gt; &lt;release&gt;; &lt;arch&gt;)</code> → <code>rpi (…)</code>, the Codex Responses header <code>originator: pi</code> → <code>originator: rpi</code>; <strong>filesystem traces</strong> — temp prefixes <code>pi-editor-</code>/<code>pi-output</code>/<code>pi-bash-</code>/<code>pi-clipboard-</code> → <code>rpi-*</code>; <strong>extension-ecosystem data plane (read-compatible)</strong> — the <code>package.json</code> resource manifest key <code>#pi</code> → <code>#rpi</code> (old key still accepted; <code>#rpi</code> wins when both exist), the npm-compatibility placeholder package name <code>pi-extensions</code> → <code>rpi-extensions</code>, mcp-adapter event names <code>pi-mcp-adapter/…</code> → <code>rpi-mcp-adapter/…</code>, the model catalog api kind <code>&quot;pi-messages&quot;</code> → <code>&quot;rpi-messages&quot;</code> (old models.json/catalog entries auto-normalize via <code>normalize_api_kind</code>; the value never goes on the wire), and the share page&#x27;s <code>pi-url-params</code>/<code>pi-share-base-url</code> meta names and <code>pi-share:v1:</code> localStorage prefix → <code>rpi-*</code>. <strong>Deliberately kept</strong> (ADR-0028 §5, non-branding surfaces): the <code>radius.pi.dev</code> gateway and the OAuth <code>client_id: pi-gateway</code> (external-service dependencies — renaming breaks auth), the third-party extension name <code>pi-intercom</code>, upstream-provenance comments, the <code>external/pi</code> pinned baseline, and the &quot;derived from Pi&quot; acknowledgment in UPSTREAM.md and the README.
+</li>
+<li>
+<strong>Behavior changes (upgrade notes)</strong>: <code>rpi update pi</code> is no longer accepted — use <code>rpi update rpi</code> or <code>rpi update self</code>; Provider-side UA/originator values change (server-side statistics only); the share page&#x27;s localStorage sidebar-width key changes (local preferences reset once); old <code>pi-subagents</code> skill installs migrate to <code>rpi-subagents</code> on upgrade (user-customized copies untouched).
+</li>
+</ul>
+<h3>Pre-release review fixes (rc.11, the comprehensive second-review report closed in full)</h3>
+<ul>
+<li>
+<strong>P0 interactive-mode panic-hook wiring</strong>: <code>run_interactive_mode</code> installs a handle-oriented panic hook after constructing the <code>TuiHandle</code> (<code>recovery::install_panic_hook_for_handle</code>, covering both the main screen and the fullscreen alt-screen variants; <code>TuiHandle</code>/<code>TuiAltScreen</code> gained non-blocking <code>try_stop</code>/<code>queue_stop</code>), with the first-run setup window wired in sync; the terminal always recovers after any panic (raw mode/cursor/alt screen), with regressions for both main-screen + alt-screen variants. Also fixed the first-run setup flow&#x27;s post-<code>ui.start()</code> error paths (spawn failure/theme-load failure) leaking raw mode by not stopping the UI, and the <code>was_raw</code> pollution chain.
+</li>
+<li>
+<strong>P1 tool surface</strong>: <code>read</code> negative/extreme <code>limit</code> restored to JS slice semantics (empty selection instead of a panic, with negative/extreme-value tests); the bash tool&#x27;s Windows <code>kill_process_tree</code> landed System32 <code>taskkill /F /T /PID</code> (same source as upstream) + a 5s post-kill grace window (under Windows&#x27;s asynchronous taskkill, <code>child.wait()</code> no longer hangs forever; the select loop always converges after a kill).
+</li>
+<li>
+<strong>P1 plugin/host surface</strong>: subagents <code>syntheticPaths</code> gained upstream&#x27;s <code>normalizeSyntheticPath</code> four validation classes (empty/absolute/root/<code>..</code> escapes skipped with a warning — directories outside the worktree can no longer be deleted, with sentinel negative tests); parallel tool batches&#x27; JoinError slots emit the missing <code>tool_execution_end</code> (start/end pairing no longer breaks, <code>pending_tool_calls</code>/extension spinners/RPC state leave no residue, with panic-path regression tests); the mcp adapter&#x27;s <code>finish_init</code> &quot;Ready published but on_ready not finished&quot; window eliminated (<code>hooks_complete</code> gate + hook-thread bypass + bounded parking on the two gate fast paths — the gate-flakiness root cause closed, with two gate-semantics tests).
+</li>
+<li>
+<strong>P1 provider surface</strong>: eight SSE adapters&#x27; body-read phases now race the cancel signal (the shared <code>stream_cancel::next_chunk_or_cancelled</code>, aligned with mistral&#x27;s existing correct implementation) — cancellation no longer waits for the next chunk/idle timeout (5 minutes by default, unbounded when disabled).
+</li>
+<li>
+<strong>P2 hardening</strong>: wasm guest linear memory capped at 128 MiB (<code>ResourceLimiter</code>; fuel limits only CPU, not memory); SSE single-line 1 MiB / Bedrock event-stream frame 16 MiB caps (signatures promoted to <code>Result</code>, malformed streams fail fast); SSE empty-<code>data</code> payload events skipped instead of hard-failing (6 parse sites); <code>auth.json</code> atomic tmp+fsync+rename writes (preserving existing permission bits); session <code>parent_id</code> walks stop on first revisited node (two path walks); smart-fetch response bodies stream with a 32 MiB fail-fast cap (deviation registered); compaction <code>session_id</code> restores upstream&#x27;s <code>options.sessionId ?? uuidv7()</code> semantics; <code>--rc</code> updates degrade to &quot;already up to date&quot; when no pre-release index exists (the rc graduation-window semantics); extension-name component validation (registry/github metadata path assembly rejects separators/<code>..</code>/leading dots before the fact, defense in depth); harness <code>shell_output</code> eliminates poll-after-ready; three crates&#x27; identically named <code>parity_runner</code> examples uniquely renamed (eliminating cargo output collisions and script mis-run surfaces); smart-fetch batch-parity temp directories pre-cleared + guard-cleaned; a stale comment corrected (branch-summary 2048→4096). The markdown-transform render-lock rerun inside the render lock is registered as the P2-1 deferred deviation (it needs a stateful transform invalidation protocol; not worth a render-regression risk now).
+</li>
+<li>
+<strong>Documentation/release surface</strong>: README 38→40 providers; CHANGELOG.md synced with this file (including the three additive lines and the review-fix section); the mcp-adapter manifest description v2.24.0→v2.32.1 (with the official-site catalog synced); RELEASING.md&#x27;s release checklist gained the CHANGELOG.md/official-site changelog sync steps (both in the same commit as <code>changes/</code>).
+</li>
+<li>
+<strong>CI quality gate (rc.12 end state: local gates)</strong>: rc.11 had added <code>.github/workflows/ci.yml</code> (main pushes / PRs triggering fmt + clippy + workspace tests), but a harness interop count mismatch reproduced in CI&#x27;s 2-core environment could not be reproduced locally across multiple rounds (root cause unknown, suspected parallel-environment pollution akin to the fixed model_runtime env race); the workflow was removed — <strong>quality gating returned to local manual execution</strong> (the fmt/clippy/test triple gate runs in full with every change, double-run before releases); future direction: reintroduce CI after isolating the environment-sensitive tests.
+</li>
+</ul>
+<h3>Final pre-release re-review fixes (rc.12, the five-domain parallel comprehensive review closed in full)</h3>
+<blockquote>Review method: full local gate re-runs + parallel deep code review across five domains (agent / ai / tui / the main crate / extension plugins, line-checked against the upstream submodules) + release-surface consistency checks; every P1 finding verified twice in code.</blockquote>
+<ul>
+<li>
+<strong>P1-A malformed-SSE fail-fast completion</strong>: the three <code>SseDecoder::finish().unwrap()</code> sites in anthropic / openai-completions / mistral now propagate errors — an unwritten tail of exactly ≤1 MiB + an incomplete UTF-8 sequence + EOF can make finish return Err, and the old code panicked inside the spawned adapter task while the event stream&#x27;s shared sender doesn&#x27;t drop with the task, hanging that turn forever with no terminal event (violating rc.11 P2-4&#x27;s &quot;malformed streams fail fast&quot; claim); decoder-boundary tests added + an anthropic full-chain regression (custom fetch injection) pinning &quot;terminates as an Error event instead of hanging&quot;.
+</li>
+<li>
+<strong>P1-B codex SSE body-read cancellation</strong> (an rc.11 P1-5 residue): the codex SSE loop switched to <code>next_chunk_or_cancelled</code> (keeping the header-deadline race) — previously only a pre-read cancellation check existed, so during a silent body Esc/abort could hang up to <code>httpTimeoutMs</code> (5 minutes by default; disabled ≈ unbounded); the WS path was already correct, and SSE is the main path for ChatGPT logins; the mock backend gained a &quot;cancel mid-silent-body&quot; regression (status-0 sentinel: a 200 header promising 1 MiB of bytes that never arrive).
+</li>
+<li>
+<strong>P2 fix family</strong>: ① sequential tool-batch panic guards (matching rc.11 P1-4&#x27;s parallel path: spawn wrapping + JoinError error-result fill, so SDK Sequential mode no longer permanently shows &quot;Agent is already processing&quot;); ② the SSE line-cap check moved after <code>drain_lines</code> (bounding only the unterminated tail — multiple complete lines in one chunk over 1 MiB no longer false-kill a legal stream); ③ the pi-messages in-house reader gained the same 1 MiB tail cap (a stream without `
+ <code> no longer buffers unboundedly); ④ </code>streamSimple toolChoice<code> forwarded by eight adapters (anthropic/openai-responses/codex/pi-messages/google×2/mistral/bedrock, #8607 — upstream&#x27;s </code>base<code> carrying toolChoice applies to every branch; three wire-level contract tests added for anthropic/completions/responses); ⑤ session newline-repair failures now fail the load per upstream&#x27;s </code>appendFileSync<code> semantics (previously warn-and-continue; a half-repaired file is exactly the concatenated-lines shape #8345 guards against); ⑥ the </code>--rc<code> downgrade predicate tightened to &quot;No installable version&quot; (an explicit range mismatch is no longer silently downgraded to &quot;already up to date&quot;); ⑦ the Editor stale-render click branch returns </code>consumed+focus` (mirroring editor.ts:651-652, a sub-frame focus difference); ⑧ openrouter-images body reads race the cancel signal.
+</li>
+<li>
+<strong>Plugin-domain P2</strong>: ⑨ the mcp <code>session_tree</code> approval restore goes through the <code>try_runtime_after_hooks</code> gate (navigations inside the millisecond-wide Ready-but-hooks-incomplete window are no longer silently dropped — an old branch&#x27;s <code>allow_for_session</code> grants no longer linger across branches, with gate-window parking/Initializing-discrimination regression tests); ⑩ subagents syntheticPaths collection aligned with upstream fail-closed (invalid paths fail setup and take the preserved route instead of a warn-and-skip; a <code>git ls-files</code> pre-check rejects tracked paths — <code>git add -A</code> can no longer record mass deletions; three classes of regression tests).
+</li>
+<li>
+<strong>Test-gap elimination</strong>: parent_id cycle-guard double-guard tests (<code>build_session_context</code>/<code>path_to_root_or_compaction</code> one each; rc.11 P2-6 zero coverage); the compaction <code>session_id</code> retention positive assertion (P2-11 left branch); the sequential-batch panic regression; the <code>--rc</code> downgrade branch and range-mismatch double tests.
+</li>
+<li>
+<strong>Nits</strong>: the read tool&#x27;s ±Infinity error copy aligned with JS; the external editor&#x27;s &quot;Pi will resume&quot; → &quot;rpi will resume&quot; (brand strings, two sites); fullscreen-search corpus/query whitespace detection switched to the ECMA <code>\s</code> set (U+FEFF aligned, <code>is_js_whitespace_char</code> publicly reused); Container mouse-cache length mismatches treated as misses (child additions/removals no longer mis-dispatch, in tui.rs and the alt-screen implicit document).
+</li>
+<li>
+<strong>Documentation/release surface</strong>: V14-04&#x27;s <code>immediate_retry</code> corrected to <code>auto_retry_start/end</code>, the <code>x-api-source</code> header name corrected to generic header-passthrough wording, V14-07&#x27;s <code>imageGenerationModels</code>/mlx wording corrected (covered by vendored byte-identity), V14-16&#x27;s verified-copy wording downgraded with the readback gap registered, and the CI entry rewritten to the local-gate end state (previous section).
+</li>
+</ul>
+<h3>Model catalog refresh (rc.13, catalog-only)</h3>
+<ul>
+<li>
+<strong>Built-in model catalog refreshed to the 2026-09-14 snapshot</strong> (deviation D-101: the behavioral pin stays <code>9841914</code>, generated data goes first): the chat catalog 1354 → <strong>1397</strong> models (+79/−36 — Bedrock regional families +34 / GPT-5.4 Codex retired / DeepSeek Flash merged / the old moonshotai kimi-k2 families retired / Fireworks compat updated / Copilot gpt-6-astra rerouted to Responses / OpenRouter bulk and alias families expanded); the image catalog 50 → <strong>54</strong> (mai-image-2.6 ×2, gpt-image-2.5-flare/sunburst + field-level updates, with D-037&#x27;s transcription surface fully rewritten and a new vendored reference TS comparison). The generator ran in a one-off upstream worktree (<code>71dca871b</code>), with every vendored file sha256-verified; zero behavioral change; test assertions updated to the catalog ground truth (6280 cases green); the rpi-pages remote catalog regenerated in sync. The deviation converges naturally after v0.1.5&#x27;s upstream parity raise.
+</li>
+</ul>
+<h3>Highlight-engine cross-syntax panic eradication (rc.14)</h3>
+<ul>
+<li>
+<strong>syntect (fancy-regex backend) cross-syntax panics eradicated</strong> (#47; present since v0.1.3 T17, not an rc regression): lazily compiled grammar regexes hit Oniguruma subroutine calls <code>\g&lt;-1&gt;</code> with an outright panic; the old build.rs pre-check only verified &quot;every regex compiles&quot; and excluded six incompatible grammars at runtime by name, but their contexts remained in the embedded dump, and since <code>JavaScript (Babel)</code> and <code>JavaScript</code> both claim <code>source.js</code>, the linker linked every <code>include: scope:source.js</code> into Babel — the result: 39 grammars (HTML / Markdown→HTML / PHP / Vue / Svelte / QML / JSP / Elixir, …) panicked on first hit when parsing <code>&lt;script&gt;</code> blocks, <code>~r</code> literals, and the like (<code>catch_unwind</code> contained it, but stderr polluted the TUI and whole blocks fell back to plain text). Fix (<code>crates/rpi/build.rs</code>): all 21,692 <code>Direct</code> references rewritten back into resolvable ones (in-grammar <code>Named</code> 19,858 / cross-grammar <code>File</code> by name 1,799 / pointing at deleted grammars rebound to the same scope 34 / with no replacement left unresolved, 1 case — the Elixir <code>~r</code> line degrades to plain text at runtime instead of panicking), the six grammars excised and relinked (198→192); gates tightened (zero compile failures after excision, the <code>FANCY_INCOMPATIBLE</code> list matching the asset set exactly, grammar-name uniqueness assertions, a dump read-back assertion). The rewrite needs upstream-crate-private APIs, hence the vendored fork <code>vendor/syntect</code> (crates.io 5.3.0 + two additive visibility patches, trimmed to ~470KB, wired via <code>[patch.crates-io]</code>, behaviorally identical to the registry version; upgrade procedure in <code>vendor/syntect/PATCHES.md</code>); <code>highlight.rs</code>&#x27;s <code>FANCY_INCOMPATIBLE</code> remains as a runtime defensive mirror + 3 regression tests. Only two user-observable changes: embedded JS in HTML and the like regain highlighting; Elixir <code>~r</code> lines degrade to plain text. <code>cargo tree -i onig</code> has no matches (G4 holds). Also eliminated mod.rs files repo-wide (standard §3.1): 6 sites converted to the Rust 2018 same-name file layout (4 pre-existing in main + 2 in vendor, purely mechanical moves), the dump regenerated byte-identically. Gates: <code>cargo test -p rpi</code> 2287/0, <code>-p rpi-tui</code> 1339/0, clippy/fmt clean.
+</li>
+</ul>
+<h3>statusline live_output raw-material passthrough (rc.15)</h3>
+<ul>
+<li>
+<strong>Raw-material passthrough for script-side language-aware token counting</strong> (#45; <code>rpi-statusline</code>, PR #49): <code>rpi.live_output</code> previously exposed only aggregated character counts, forcing scripts to convert with a single chars/token factor (Chinese ~1.0–1.3 vs English/code ~3.5–8 chars/token, biased both ways, with the calibration factor drifting with the most recent message&#x27;s language). Investigation confirmed the host had long been delivering the raw material into extension events (the <code>message_update</code> payload carries the accumulated partial verbatim — full text blocks + <code>usage</code>; both OpenAI-compatible chunk usage and Anthropic <code>message_delta</code> running totals land at <code>/message/usage/output</code>), and the plugin had merely counted characters and dropped it. The fix retains and passes it through: <code>live_output</code> gains 6 additive fields — <code>output_tokens</code> (provider-accumulated during the stream, present only when &gt;0, never rewritten on silence), <code>text</code>/<code>thinking</code>/<code>toolcall</code> (the current message&#x27;s accumulated raw text, identity-to-<code>*_chars</code> pinned by invariant tests), <code>decode_started_at_ms</code> (the first delta&#x27;s wall-clock anchor, TTFT excluded), and <code>message_id</code> (plugin-local monotonic, changing per message). Chosen accumulated raw text over per-tick deltas (scripts are stateless processes re-run per invocation, V13-10 §1.2); the native-measures-but-never-converts red line holds (language-aware estimation lives entirely on the script side); <code>peek_fingerprint</code> now includes streaming usage and the message sequence number. Zero changes to the host/ABI/subscription set/wire protocol; the original 8 fields stay byte-identical; behavior without <code>liveTokens</code> configured is exactly as in TE12. Gates: <code>cargo test -p rpi-ext-statusline</code> 52 unit tests + 3 integration binaries green, clippy/fmt clean.
+</li>
+</ul>
+<h3>statusline live_output frozen decode_ms (rc.16)</h3>
+<ul>
+<li>
+<strong>Decode-duration passthrough for stateless tok/s</strong> (#50; <code>rpi-statusline</code>, PR #51): after rc.15&#x27;s raw material, the payload still lacked the decode duration — <code>message_end</code> froze <code>elapsed_ms</code> without clearing the anchor, so idle ticks kept drifting on <code>now − decode_started_at_ms</code>, and precise tok/s scripts had to persist three classes of per-session state (TTFT <code>max()</code> back-derivation, frozen-denominator caching + just-ended detection, and <code>message_id</code> boundary detection); the resume-changes-id orphan and reused-id stale-rate failure modes both really happen. The fix passes through one number absorbing all three: <code>decode_ms</code> = first delta→now (streaming, live) / first delta→end (frozen after <code>message_end</code>; idle ticks recompute the same value from an unchanged payload), <strong>always present, 0 before the first delta</strong> (aligned with the <code>delta_ms</code>/<code>elapsed_ms</code> duration discipline — scripts can index unconditionally); TTFT becomes the same-clock, same-instant difference <code>elapsed_ms − decode_ms</code> — durations measured with <code>Instant</code> twin anchors (set at the same instant as the wall-clock anchor, which is kept serving <code>decode_started_at_ms</code>), <code>snapshot</code> sampling the same <code>now</code> as <code>elapsed_ms</code>, the frozen value captured at the same event instant, monotonic across wall-clock jumps (also revising the issue snippet&#x27;s <code>SystemTime::elapsed()</code> <code>Result</code> compile error and its &quot;omitted&quot; semantic contradiction — see the issue comment). Boundaries: a no-delta abort → 0; a lost <code>message_end</code> self-heals; <code>peek_fingerprint</code> needs no inclusion. Zero changes to the host/ABI/subscription set; the original 15 fields stay byte-identical; behavior without <code>liveTokens</code> configured is exactly as in TE12. Gates: <code>cargo test -p rpi-ext-statusline</code> 54 unit tests + 3 integration binaries green, clippy/fmt clean.
+</li>
+</ul>
+<h3>Plugin watch items (registered, not implemented)</h3>
+<ul>
+<li>
+<strong>rpi-smart-fetch upstream-drift watch</strong> (requirements baseline <code>03-extensions-requirements.md</code> §4.4, R7.3.6–R7.3.8): the pin stays <code>b0111612</code> (v0.3.17 = upstream <code>main</code> HEAD, zero diff); this release only <strong>registers watch items, implementing nothing</strong> — <strong>M1 new upstream tags</strong>: upstream merges releases as patches; <code>chore(deps)</code>/<code>fix(deps)</code> only → no action; anything touching <code>packages/core/**</code> behavior → establish an ADR first, then evaluate; <strong>M2 caret-dependency drift</strong>: caret ranges like <code>defuddle ^0.19.2</code>/<code>wreq-js ^2.3.1</code> can change behavior with an unchanged tag; any &quot;reproduce upstream behavior&quot; work is judged against the pinned commit + that run&#x27;s <code>bun.lock</code>; <strong>M3 default browser profile raises</strong>: if upstream bumps <code>DEFAULT_BROWSER</code> to <code>chrome_148+</code> → triggers a pin-level evaluation (syncing <code>constants.rs</code>&#x27;s default + the <code>UPSTREAM_PROFILES</code> set) with an ADR.
+</li>
+</ul>
+<h3>Deviation registry summary (D-092…D-100 all closed; plugin-line TE-D38/TE-D39/TE-D40 registered, TE-D41 closed)</h3>
+<table>
+<tr>
+<th>ID</th>
+<th>Task</th>
+<th>Disposition</th>
+</tr>
+<tr>
+<td>D-092</td>
+<td>V14-17</td>
+<td>Registered: main-screen large-render 1MiB chunked writes not ported (#8028; V8&#x27;s string cap is JS-specific; written bytes unchanged)</td>
+</tr>
+<tr>
+<td>D-093</td>
+<td>V14-14</td>
+<td>Registered: the word segmenter&#x27;s <code>is_word_like</code> approximation (calibration corpus fully consistent; the hiragana-run divergence tightened away with merge rules and pinned tests)</td>
+</tr>
+<tr>
+<td>D-094</td>
+<td>V14-13</td>
+<td>Registered: proxy HTTP absolute-URI forwarding vs CONNECT tunneling (#8134; reqwest 0.12 has no tunnel switch; a reproduction test pins the trigger conditions)</td>
+</tr>
+<tr>
+<td>D-095</td>
+<td>V14-05</td>
+<td>Retired (never triggered): the <code>thinking_display</code> parsing chain matches upstream&#x27;s order</td>
+</tr>
+<tr>
+<td>D-096</td>
+<td>V14-06</td>
+<td>Retired (never triggered): <code>Option</code> assignment is equivalent to upstream&#x27;s <code>delete</code> semantics</td>
+</tr>
+<tr>
+<td>D-097</td>
+<td>V14-07</td>
+<td>Retired (never triggered): Bedrock full-header forwarding implemented</td>
+</tr>
+<tr>
+<td>D-098</td>
+<td>V14-08</td>
+<td>Retired (never triggered): NO_PROXY aligned verbatim</td>
+</tr>
+<tr>
+<td>D-099</td>
+<td>V14-09</td>
+<td>Retired (never triggered): the L1 existence matrix 26/26</td>
+</tr>
+<tr>
+<td>D-100</td>
+<td>V14-10</td>
+<td>Retired (never triggered): EXIF segment-scan regression passes</td>
+</tr>
+<tr>
+<td>TE-D30 (addendum)/TE-D38/TE-D39/TE-D40</td>
+<td>TE17/TE31/TE28/TE31</td>
+<td>Plugin-line deviations (notification v2 line shapes / hidden-state Esc unreachable / config path [VARIANT] / dialog visuals [VARIANT]), registered in <code>rpi-docs/plan/v0.1.4/deviations/</code></td>
+</tr>
+<tr>
+<td>TE-D41</td>
+<td>TE21</td>
+<td>Closed (2026-09-11, with TE33&#x27;s migration to the <code>ctx.sessionEntries</code> ABI, ADR-0027; the old-host JSONL fallback retains the clear-on-navigate semantics as a documented known limitation)</td>
+</tr>
+</table>
+<h3>Internal</h3>
+<ul>
+<li>
+G2 expected-change registrations landed with each task&#x27;s documents (4 items for V14-18, 3 for V14-17, 8 for V14-16, etc.; see each task document&#x27;s §7).
+</li>
+<li>
+Full gates: <code>cargo build/clippy -D warnings/fmt --check</code> + workspace tests (<strong>6289 cases</strong>, the rc.16 end state — tests added in rc.14–rc.16 — double-run zero failures) zero failures; the three plugin parity harnesses (the subagents target track / mcp&#x27;s four legs / ask-user-question&#x27;s full set) and interactive-ui-parity&#x27;s dual-carrier 29 scenarios all green; all independently tracked items before the M7 closeout retired (smart-fetch parity temp-directory hygiene / conformance normalization stable sorting including UUID shapes / model_runtime flaky determinism / the offline-env race shared lock (13 sensitive tests pinning RPI_OFFLINE — the self-probe path and the extensions branch&#x27;s PackageManager offline gate, a crate-level shared env lock) / fanout self-extension budget pre-flight checks).
+</li>
+<li>
+Parity baseline pinned to <code>9841914</code> (UPSTREAM.md / ADR-0023); plugin-rebase pins: subagents <code>0fc0eebb</code> (v0.66.0) / mcp-adapter <code>10a45367</code> (v2.32.1); this file is the release changelog&#x27;s single source of truth, mirrored on revpi.dev.
+</li>
+</ul>
+      </div>
+
+    </article>
+
+  </div>
+</div>
+
+
+<footer>
+  <div class="container">
+    <div>
+      <strong style="color: var(--text)">Rpi</strong> ·
+      <span class="l-zh">用 Rust 编写的终端 AI 编程助手</span>
+      <span class="l-en">a terminal AI coding assistant written in Rust</span>
+    </div>
+    <div>
+      <a href="https://github.com/revpidev/rpi">GitHub</a> ·
+      <a href="/"><span class="l-zh">首页</span><span class="l-en">Home</span></a> ·
+      <span>MIT License</span> ·
+      <span class="l-zh">致谢上游 </span><span class="l-en">Thanks to upstream </span><a href="https://github.com/earendil-works/pi">earendil-works/pi</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // 语言切换
+  (function () {
+    function updateTitle() {
+      var en = document.documentElement.dataset.lang === "en";
+      document.title = en ? "v0.1.4 — Changelog — Rpi Docs" : "v0.1.4 — 更新记录 — Rpi 文档";
+    }
+    function setLang(l) {
+      document.documentElement.dataset.lang = l;
+      document.documentElement.lang = (l === "zh") ? "zh-CN" : "en";
+      try { localStorage.setItem("rpi-lang", l); } catch (e) {}
+      updateTitle();
+    }
+    window.__setLang = setLang;
+    document.getElementById("lang-toggle").addEventListener("click", function () {
+      setLang(document.documentElement.dataset.lang === "zh" ? "en" : "zh");
+    });
+    updateTitle();
+  })();
+
+  // 移动端汉堡菜单
+  (function () {
+    var btn = document.getElementById("menu-toggle");
+    var menu = document.getElementById("mobile-menu");
+    if (!btn || !menu) { return; }
+    btn.addEventListener("click", function () { menu.classList.toggle("open"); });
+    menu.addEventListener("click", function (e) {
+      if (e.target.closest && e.target.closest("a")) { menu.classList.remove("open"); }
+    });
+  })();
+</script>
+</body>
+</html>

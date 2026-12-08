@@ -1,0 +1,993 @@
+<!doctype html>
+<html lang="zh-CN" data-lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <title>v0.1.9 — 更新记录 — Rpi 文档</title>
+  <meta name="description" content="Rpi v0.1.9 的变更记录(2026-11-28)。">
+  <script>
+    (function () {
+      var l;
+      try { l = localStorage.getItem("rpi-lang"); } catch (e) {}
+      if (!l) { l = ((navigator.language || "").toLowerCase().indexOf("zh") === 0) ? "zh" : "en"; }
+      document.documentElement.dataset.lang = l;
+      document.documentElement.lang = (l === "zh") ? "zh-CN" : "en";
+    })();
+  </script>
+  <style>
+    :root {
+      --bg: #0b0e14;
+      --bg-soft: #11151d;
+      --bg-code: #080b10;
+      --border: #212833;
+      --border-soft: #1a212c;
+      --text: #e8eef6;
+      --muted: #8a94a3;
+      --green: #4ade80;
+      --green-deep: #22c55e;
+      --blue: #60a5fa;
+      --yellow: #fbbf24;
+      --purple: #c084fc;
+      --mono: ui-monospace, "SF Mono", "Cascadia Code", "JetBrains Mono", Menlo, Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+    }
+    ::selection { background: rgba(74, 222, 128, 0.25); }
+    a { color: var(--blue); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    code {
+      font-family: var(--mono);
+      font-size: 0.88em;
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 0.12em 0.4em;
+    }
+    .container { max-width: 1060px; margin: 0 auto; padding: 0 1.5rem; }
+
+    /* ---------- i18n ---------- */
+    html[data-lang="zh"] .l-en { display: none !important; }
+    html[data-lang="en"] .l-zh { display: none !important; }
+
+    /* ---------- nav ---------- */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(11, 14, 20, 0.88);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-soft);
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 58px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-weight: 700;
+      font-size: 1.08rem;
+      color: var(--text);
+      letter-spacing: -0.01em;
+    }
+    .brand:hover { text-decoration: none; }
+    .brand .logo {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: var(--green);
+      color: #0b0e14;
+      font-family: Georgia, "Times New Roman", serif;
+      font-style: italic;
+      font-weight: 700;
+      font-size: 1.15rem;
+      line-height: 1;
+      padding-bottom: 2px;
+    }
+    .nav-links { display: flex; align-items: center; gap: 1.5rem; font-size: 0.92rem; }
+    .nav-links a { color: var(--muted); }
+    .nav-links a:hover, .nav-links a.active { color: var(--text); text-decoration: none; }
+    .lang-toggle {
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      color: var(--muted);
+      background: none;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 0.3rem 0.7rem;
+      cursor: pointer;
+      transition: border-color 0.15s ease, color 0.15s ease;
+    }
+    .lang-toggle:hover { border-color: var(--muted); color: var(--text); }
+    .nav-gh {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      color: var(--text) !important;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 0.3rem 0.8rem;
+      transition: border-color 0.15s ease;
+    }
+    .nav-gh:hover { border-color: var(--muted); }
+    .nav-gh svg { width: 15px; height: 15px; fill: currentColor; }
+    .menu-toggle { display: none; }
+    .mobile-menu { display: none; }
+
+    /* ---------- docs layout ---------- */
+    .docs-layout {
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 3rem;
+      padding-top: 3rem;
+      padding-bottom: 4.5rem;
+    }
+    .docs-nav {
+      position: sticky;
+      top: 90px;
+      align-self: start;
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+    }
+    .docs-nav .nav-caption {
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 0.7rem;
+      padding-left: 0.8rem;
+    }
+    .docs-nav a {
+      display: block;
+      color: var(--muted);
+      font-size: 0.93rem;
+      padding: 0.42rem 0.8rem;
+      border-radius: 8px;
+      border-left: 2px solid transparent;
+      transition: color 0.15s ease, background 0.15s ease;
+    }
+    .docs-nav a:hover { color: var(--text); text-decoration: none; background: var(--bg-soft); }
+    .docs-nav a.active {
+      color: var(--green);
+      background: rgba(74, 222, 128, 0.08);
+      border-left-color: var(--green);
+    }
+
+    /* ---------- article ---------- */
+    article { max-width: 720px; }
+    article h1 {
+      font-size: 1.9rem;
+      font-weight: 750;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.6rem;
+    }
+    article h1 + .sub { color: var(--muted); margin-bottom: 2rem; }
+    article h2 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin: 2.2rem 0 0.7rem;
+      padding-top: 1.4rem;
+      border-top: 1px solid var(--border-soft);
+    }
+    article h2:first-of-type { border-top: none; padding-top: 0; }
+    article h3 { font-size: 1.02rem; font-weight: 700; margin: 1.4rem 0 0.5rem; }
+    article p { margin-bottom: 0.9rem; color: #c4cdd9; }
+    article ul, article ol { margin: 0 0 1rem 1.3rem; color: #c4cdd9; }
+    article li { margin: 0.35rem 0; }
+    article .muted { color: var(--muted); }
+    .version-tag {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      color: var(--green);
+      background: rgba(74, 222, 128, 0.1);
+      border: 1px solid rgba(74, 222, 128, 0.3);
+      border-radius: 6px;
+      padding: 0.05rem 0.5rem;
+      margin-right: 0.5rem;
+      vertical-align: 2px;
+    }
+
+    /* ---------- footer ---------- */
+    footer {
+      border-top: 1px solid var(--border-soft);
+      padding: 2.8rem 0;
+      color: var(--muted);
+      font-size: 0.89rem;
+    }
+    footer .container { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.8rem 2rem; }
+    footer a { color: var(--muted); }
+    footer a:hover { color: var(--text); text-decoration: none; }
+
+    @media (max-width: 860px) {
+      .container { padding: 0 1.1rem; }
+      .docs-layout { grid-template-columns: 1fr; gap: 1.6rem; padding-top: 2rem; }
+      .docs-content { min-width: 0; }
+      .docs-nav {
+        position: static;
+        flex-direction: row;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        gap: 0.4rem;
+        padding-bottom: 0.3rem;
+      }
+      .docs-nav .nav-caption { display: none; }
+      .docs-nav a { border-left: none; border: 1px solid var(--border); white-space: nowrap; flex-shrink: 0; }
+      .docs-nav a.active { border-color: rgba(74, 222, 128, 0.45); }
+      .nav-links { gap: 0.8rem; font-size: 0.86rem; }
+      .nav-links a:not(.nav-gh) { display: none; }
+      .nav-gh-label { display: none; }
+      .menu-toggle {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 34px;
+        height: 32px;
+        flex-direction: column;
+        gap: 4px;
+        color: var(--muted);
+        background: none;
+        border: 1px solid var(--border);
+        border-radius: 7px;
+        cursor: pointer;
+      }
+      .menu-toggle span { display: block; width: 14px; height: 1.6px; background: currentColor; border-radius: 1px; }
+      .menu-toggle:hover { border-color: var(--muted); color: var(--text); }
+      .mobile-menu {
+        position: absolute;
+        top: 58px;
+        left: 0;
+        right: 0;
+        background: var(--bg);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid var(--border-soft);
+        padding: 0.4rem 1.1rem 0.7rem;
+        flex-direction: column;
+      }
+      .mobile-menu.open { display: flex; }
+      .mobile-menu a {
+        display: block;
+        color: var(--muted);
+        font-size: 0.95rem;
+        padding: 0.6rem 0.2rem;
+        border-bottom: 1px solid var(--border-soft);
+      }
+      .mobile-menu a:last-child { border-bottom: none; }
+      .mobile-menu a:hover { color: var(--text); text-decoration: none; }
+      article h1 { font-size: 1.55rem; }
+      article h2 { font-size: 1.12rem; }
+      article code { word-break: break-all; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+    }
+
+    /* ---- changelog pages: folded older versions, version history, rendered notes ---- */
+    details.changelog-older > summary { cursor: pointer; list-style: none; }
+    details.changelog-older > summary::-webkit-details-marker { display: none; }
+    details.changelog-older > summary h2 { display: flex; align-items: baseline; flex-wrap: wrap; }
+    details.changelog-older > summary h2::before {
+      content: "▸"; color: var(--muted); font-size: 0.85rem; width: 1.1rem; flex: none;
+    }
+    details.changelog-older[open] > summary h2::before { content: "▾"; }
+    details.changelog-older > summary h2:hover .l-zh,
+    details.changelog-older > summary h2:hover .l-en { color: var(--text); }
+    .section-links { margin: -0.3rem 0 1rem; font-size: 0.84rem; color: var(--muted); }
+    .section-links a { color: var(--muted); }
+    .section-links a:hover { color: var(--blue); }
+    .fold-note { font-size: 0.86rem; color: var(--muted); margin: 1.5rem 0 0; }
+    .version-tag.rc { color: var(--yellow); background: rgba(251, 191, 36, 0.1); border-color: rgba(251, 191, 36, 0.35); }
+    .version-tag.nofrag { color: var(--muted); background: rgba(138, 148, 163, 0.08); border-color: rgba(138, 148, 163, 0.3); }
+    .crumbs { font-size: 0.86rem; color: var(--muted); margin-bottom: 1.2rem; }
+    table.versions { width: 100%; border-collapse: collapse; font-size: 0.92rem; margin: 1rem 0 2rem; }
+    table.versions th, table.versions td { text-align: left; vertical-align: top; padding: 0.5rem 0.6rem; border-bottom: 1px solid var(--border-soft); }
+    table.versions th { color: var(--muted); font-weight: 600; font-size: 0.84rem; }
+    table.versions td.date, table.versions th.date { white-space: nowrap; font-family: var(--mono); font-size: 0.84rem; color: var(--muted); }
+    table.versions tr.rc td { color: var(--muted); }
+    table.versions td.summary { color: #c4cdd9; }
+    table.versions tr.rc td.summary { color: var(--muted); }
+    .md h3 { font-size: 1.05rem; font-weight: 700; margin: 1.8rem 0 0.6rem; padding-top: 1rem; border-top: 1px solid var(--border-soft); }
+    .md h4 { font-size: 0.98rem; font-weight: 700; margin: 1.3rem 0 0.4rem; }
+    .md h5 { font-size: 0.94rem; font-weight: 700; margin: 1rem 0 0.3rem; }
+    .md p, .md li { color: #c4cdd9; }
+    .md ul, .md ol { margin: 0 0 1rem 1.3rem; }
+    .md li { margin: 0.35rem 0; }
+    .md table { width: 100%; border-collapse: collapse; font-size: 0.84rem; margin: 0.8rem 0 1.4rem; display: block; overflow-x: auto; }
+    .md th, .md td { text-align: left; padding: 0.3rem 0.5rem; border: 1px solid var(--border-soft); white-space: nowrap; }
+    .md th { color: var(--muted); font-weight: 600; }
+    .md blockquote { margin: 0.8rem 0 1rem; padding: 0.4rem 1rem; border-left: 3px solid var(--border); color: var(--muted); }
+    .src-note { font-size: 0.86rem; color: var(--muted); margin: -0.4rem 0 1.4rem; }
+
+  </style>
+
+</head>
+<body>
+
+<header>
+  <div class="container nav">
+    <a class="brand" href="/">
+      <span class="logo">π</span> Rpi
+    </a>
+    <nav class="nav-links">
+      <a href="/"><span class="l-zh">首页</span><span class="l-en">Home</span></a>
+      <a href="/#features"><span class="l-zh">特性</span><span class="l-en">Features</span></a>
+      <a href="/#quickstart"><span class="l-zh">快速开始</span><span class="l-en">Quickstart</span></a>
+      <a href="/extensions"><span class="l-zh">插件</span><span class="l-en">Extensions</span></a>
+      <a href="/docs"><span class="l-zh">文档</span><span class="l-en">Docs</span></a>
+      <a href="/changelog" class="active"><span class="l-zh">更新日志</span><span class="l-en">Changelog</span></a>
+      <button class="lang-toggle" id="lang-toggle" type="button" aria-label="Switch language">
+        <span class="l-zh">EN</span><span class="l-en">中文</span>
+      </button>
+      <a class="nav-gh" href="https://github.com/revpidev/rpi">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+        <span class="nav-gh-label">GitHub</span>
+      </a>
+      <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Menu"><span></span><span></span><span></span></button>
+    </nav>
+  </div>
+  <div class="mobile-menu" id="mobile-menu">
+    <a href="/"><span class="l-zh">首页</span><span class="l-en">Home</span></a>
+    <a href="/#features"><span class="l-zh">特性</span><span class="l-en">Features</span></a>
+    <a href="/#quickstart"><span class="l-zh">快速开始</span><span class="l-en">Quickstart</span></a>
+    <a href="/extensions"><span class="l-zh">插件</span><span class="l-en">Extensions</span></a>
+    <a href="/docs"><span class="l-zh">文档</span><span class="l-en">Docs</span></a>
+    <a href="/changelog"><span class="l-zh">更新日志</span><span class="l-en">Changelog</span></a>
+  </div>
+</header>
+<div class="container docs-layout">
+
+  <aside class="docs-nav" id="docs-nav">
+    <p class="nav-caption"><span class="l-zh">文档</span><span class="l-en">Docs</span></p>
+    <a href="/docs#/intro"><span class="l-zh">项目介绍</span><span class="l-en">Introduction</span></a>
+    <a href="/docs#/quickstart"><span class="l-zh">快速开始</span><span class="l-en">Quickstart</span></a>
+    <a href="/docs#/settings"><span class="l-zh">配置参考</span><span class="l-en">Configuration</span></a>
+    <a href="/changelog"><span class="l-zh">更新记录（正式版）</span><span class="l-en">Changelog (stable)</span></a>
+    <a href="/versions/" class="active"><span class="l-zh">完整版本历史（含 RC）</span><span class="l-en">Full version history (incl. RC)</span></a>
+    <a href="/docs#/extensions"><span class="l-zh">插件开发指南</span><span class="l-en">Plugin guide</span></a>
+  </aside>
+
+  <div class="docs-content">
+
+    <article>
+      <p class="crumbs"><a href="/versions/"><span class="l-zh">← 完整版本历史</span><span class="l-en">← Full version history</span></a> · <a href="/changelog"><span class="l-zh">更新记录</span><span class="l-en">Changelog</span></a></p>
+      <h1><span class="version-tag">0.1.9</span><span class="l-zh">上游追平 v1.5.2 + 流式性能与 Linux 内存专项 + statusline estimate 计算模式 + Windows 启动时自更新 + 插件重定基(2026-11-28)</span><span class="l-en">Upstream parity to Pi v1.5.2 + streaming performance and Linux memory + statusline estimate mode + Windows startup self-update + extension rebase (2026-11-28)</span></h1>
+      <p>
+        <span class="l-zh">本节是 v0.1.9 的正式发布说明,与源码仓库 <code>changes/v0.1.9.md</code> 同源。行为金标准升级到 Pi v1.5.2(<code>b4afdddf</code>,ADR-0048),pi-subagents 升级 v0.88.1、agent-smart-fetch 升级 v0.3.23、rpiv-mono 保持 v2.15.0;收口时上游已发布 Pi v1.6.0/v1.6.1 与 pi-subagents v0.90.0,本版仍按 v1.5.2 / v0.88.1 收口,移动 pin 留给下一版本的独立 ADR。主线是流式性能与 Linux 内存(ADR-0049):长历史 + 长代码回答 + 全屏跟随场景的进程 CPU 为 v0.1.8 的 38.3%,纯计算帧 p95 为 44.1%,输入到可见延迟为 5.5%;Linux GNU 空会话常驻内存下降 60%、虚拟内存下降 82%,长会话常驻内存约减半;statusline 新增 <code>estimate</code> 计算模式。Windows 侧新增启动时自更新(ADR-0050);Git 安装的扩展在无法写入恢复标记时于重置 checkout 前停止(#79)。所有 v0.1.9 宿主调用均为 additive,<code>rpiAbi</code> 保持 1。</span>
+        <span class="l-en">This is the v0.1.9 release, mirroring <code>changes/v0.1.9.md</code> in the source repository. The behavioral gold standard moves to Pi v1.5.2 (<code>b4afdddf</code>, ADR-0048); pi-subagents moves to v0.88.1, agent-smart-fetch to v0.3.23 and rpiv-mono stays at v2.15.0. Upstream has since released Pi v1.6.0/v1.6.1 and pi-subagents v0.90.0; v0.1.9 closes on v1.5.2 / v0.88.1 as re-confirmed at closeout, and moving the pins is a separate ADR for the next version. The main line is streaming performance and Linux memory (ADR-0049): the long-history + long-code-answer + fullscreen scenario runs at 38.3% of the v0.1.8 process CPU with pure-compute frame p95 at 44.1% and input-to-visible latency at 5.5%; an empty Linux GNU session uses 60% less resident and 82% less virtual memory, a long session about half; the statusline gains the <code>estimate</code> calculation mode. Windows gains the startup self-update (ADR-0050); Git extension updates stop before resetting the checkout when the recovery marker cannot be written (#79). Every v0.1.9 host-call is additive and <code>rpiAbi</code> stays 1.</span>
+      </p>
+      <ul>
+        <li>
+          <span class="l-zh"><b>上游、目录与 pin</b>:行为金标准从 Pi v1.4.0 <code>4a080252f</code> 升级到 v1.5.2 <code>b4afdddf</code>(ADR-0048);再生的 models.dev v2 目录含 43 家 provider、1851 个条目(1698 chat / 71 image / 82 classifier),新增 <code>qwen-token-plan-individual-cn</code> provider,默认模型表、Azure 长上下文定价、GLM allowlist 与 OpenCode 协议端点随上游更新;43 份 provider 模型列表与站点 catalog 逐项一致。</span>
+          <span class="l-en"><b>Upstream, catalog and pins</b>: The behavioral gold standard moves from Pi v1.4.0 <code>4a080252f</code> to v1.5.2 <code>b4afdddf</code> (ADR-0048); the regenerated models.dev v2 catalog holds 43 providers and 1851 entries (1698 chat / 71 image / 82 classifier), adds the <code>qwen-token-plan-individual-cn</code> provider, and carries the target default-model table, Azure long-context pricing, GLM allowlists and OpenCode protocol endpoints; all 43 provider model lists match the site catalog.</span>
+        </li>
+        <li>
+          <span class="l-zh"><b>Schema 与启动内存</b>:<code>jsonschema</code> 固定 0.61.2 并启用公开的 <code>macros</code> feature:native models/settings 校验器使用编译期 meta-validator,不再初始化动态全局 meta-validator;内建目录的各代之间以 Arc/COW 共享不可变模型数据;64 位下 <code>Model</code> 从 1064 字节缩到 480、<code>AnyModel</code> 从 1064 缩到 904(<code>Model.compat</code> 装箱,见 Breaking)。</span>
+          <span class="l-en"><b>Schema and startup memory</b>: <code>jsonschema</code> is pinned to 0.61.2 with its public <code>macros</code> feature, so the native models/settings validators use the compiled meta-validator without initializing the dynamic global one; built-in catalog generations share immutable model data through Arc/COW; on 64-bit <code>Model</code> shrinks from 1064 to 480 bytes and <code>AnyModel</code> from 1064 to 904 (<code>Model.compat</code> is boxed, see Breaking).</span>
+        </li>
+        <li>
+          <span class="l-zh"><b>Linux malloc arena</b>:<code>rpi</code> 与 <code>rpi-rpc</code> 在 Linux GNU 上于解析参数和创建 runtime/工作线程之前把 glibc 的 <code>MALLOC_ARENA_MAX</code> 设为 1;<code>MALLOC_ARENA_MAX=&lt;32 位正整数&gt;</code> 仍是唯一覆盖入口,非法值告警并回退 1;默认值用 <code>mallopt</code> 设置而不写入环境,工具子进程不继承;其他操作系统与 libc 不变。</span>
+          <span class="l-en"><b>Linux malloc arenas</b>: <code>rpi</code> and <code>rpi-rpc</code> set glibc's <code>MALLOC_ARENA_MAX</code> to 1 before argument parsing or runtime/worker creation on Linux GNU; <code>MALLOC_ARENA_MAX=&lt;positive 32-bit integer&gt;</code> remains the sole override, invalid values warn and fall back to 1; the default is applied with <code>mallopt</code> rather than an environment write, so tool children do not inherit it; other operating systems and libc implementations are unchanged.</span>
+        </li>
+        <li>
+          <span class="l-zh"><b>流式性能</b>:无 Mermaid 候选的 Markdown 在内建 transformer 中 0 次 comrak 解析;每个可见文本/思考块复用一个 Markdown 实例,未变化的顶层块不再重复转换、换行和高亮;<code>Component::cache_revision()</code> 为 additive 默认方法;PNG 缓存以 256-bit 内容摘要为键并增加 8 MiB 总字节上限。工具参数增量解析移植上游 #9265:每个 delta 只扫描一次,预览与终态权威解析分离(D-112 登记预览差异)。全屏 transcript 以高度索引量测,滚动子组件只携带视口加 16 行 overscan,搜索/选择/复制/提示符跳转按需读取全文;渲染请求 latest-wins 合并,自适应 60/30/20 fps 背压按实测帧成本降档,输入与 resize 帧保持延迟类且最终帧必达。同机固定帧率 A/B(v0.1.8 → 本版):主场景 CPU 8.892 → 3.409 s (38.3%)、纯计算帧 p95 41.34 → 18.25 ms (44.1%)、输入到可见 p95 23.90 → 1.31 ms (5.5%);背压单独报告(主场景 65 帧而非 247 帧,CPU 为固定帧率的 46.9%)。超长单词行的换行改为单遍处理(见 Fixed),<code>long-arguments</code> 场景 p95 为 v0.1.8 的 101%。</span>
+          <span class="l-en"><b>Streaming performance</b>: Markdown without a Mermaid candidate runs zero comrak parses in the built-in transformer; each visible text/thinking block reuses one Markdown instance and unchanged top-level blocks are no longer re-converted, re-wrapped or re-highlighted; <code>Component::cache_revision()</code> is an additive default method; the PNG cache keys on a 256-bit content digest and adds an 8 MiB total-byte limit. Tool arguments are parsed incrementally (upstream #9265): each delta is scanned once and the preview is separate from the authoritative final parse (preview differences are registered as D-112). Fullscreen transcripts are measured through a height index, the scroll child carries only the viewport plus 16 overscan rows, and search/selection/copy/prompt jumps read the full text on demand; render requests are folded latest-wins, the adaptive 60/30/20 fps backpressure follows the measured frame cost, and input/resize frames stay latency-class with the final frame always delivered. Same-machine fixed-cadence A/B (v0.1.8 → this release): main scenario CPU 8.892 → 3.409 s (38.3%), pure-compute p95 41.34 → 18.25 ms (44.1%), input-to-visible p95 23.90 → 1.31 ms (5.5%); backpressure is reported separately (65 frames instead of 247 at 46.9% of the fixed-cadence CPU). Long single-word lines now wrap in one pass (see Fixed): the <code>long-arguments</code> scenario's p95 is 101% of v0.1.8.</span>
+        </li>
+        <li>
+          <span class="l-zh"><b>statusline:estimate 计算模式、实时总量与紧凑 tokenizer</b>:<code>statusLine.liveTokens</code> 新增可选 <code>calculation: auto|estimate</code>:<code>auto</code>(默认,沿用 Provider → 内置 tokenizer → CJK 启发式)或 <code>estimate</code>(流式始终用轻量启发式并以 <code>~</code> 标记,即使 provider 已给出精确的运行总量,流式期间不加载 tokenizer);旧的 <code>true</code>、<code>{refreshMs}</code> 与缺失键一律为 auto。typed settings schema 为严格枚举,<code>/statusline</code> 提供两值切换并在下一次刷新热生效。items 的 <code>live-total-tokens</code> 改为权威基线 + provider 精确 pending + 本地精确/估算结算 + 当前消息暂估,<code>message_end</code> 原子结算一次;additive 的 <code>ctx.sessionStats({countsOnly:true})</code> 以 O(1) 增量计数回答水位 probe(每个 assistant 终态最多 1 次)。六族 tokenizer 增量计数(任意 delta 边界 finalize 与官方全量一致,>64 KiB 开放片段安全回退),表压缩为单字节池:Kimi 加载后 RssAnon 20644 → 6080 KiB(−71%)、GLM −41%、DeepSeek −31%、Qwen −45%、Hunyuan −51%、MiniMax −19%,模型切换仍释放旧家族。</span>
+          <span class="l-en"><b>Statusline: estimate mode, live total and compact tokenizers</b>: <code>statusLine.liveTokens</code> gains an optional <code>calculation: auto|estimate</code>: <code>auto</code> (default; the Provider → bundled tokenizer → CJK heuristic order) or <code>estimate</code> (always the lightweight heuristic while streaming, every value marked <code>~</code> even when the provider already reports an exact running total, and no tokenizer loaded while streaming); the legacy <code>true</code>, <code>{refreshMs}</code> and missing-key shapes all stay <code>auto</code>. The typed settings schema is a strict enum, and <code>/statusline</code> offers the two-value cycle, applied on the next refresh without a restart. The items <code>live-total-tokens</code> field becomes the authoritative baseline plus pending provider-exact output, settled local exact/estimated contributions and the current message's provisional output, settled once at <code>message_end</code>; the additive <code>ctx.sessionStats({countsOnly:true})</code> answers the watermark probe from O(1) incremental counts (at most once per finished assistant message). The six tokenizer families count incrementally (<code>finalize</code> equals the official full pass at every delta boundary; open pieces above 64 KiB fall back safely) and their tables are compacted into byte pools: Kimi's RssAnon after load falls 20644 → 6080 KiB (−71%), GLM −41%, DeepSeek −31%, Qwen −45%, Hunyuan −51%, MiniMax −19%, and a model switch still releases the previous family.</span>
+        </li>
+        <li>
+          <span class="l-zh"><b>statusline 显示变化(非 Breaking)</b>:<code>auto</code> 下,正常完成消息的本地精确/估算贡献现在跨快照与下一条消息保留在实时总量中(过去在 <code>message_end</code> 丢弃),没有精确来源时 <code>~</code> 标记可以持续到会话结束;配置、流式来源优先级与 <code>TokenSource</code> 不变,abort/error 的消息仍不计入估算。</span>
+          <span class="l-en"><b>Statusline display change (not breaking)</b>: Under <code>auto</code>, the local exact/estimated contribution of a normally completed message now stays in the live session total across snapshots and the next message (it used to be dropped at <code>message_end</code>), so the <code>~</code> marker can persist until the session ends when no exact source exists; configuration, the streaming source precedence and <code>TokenSource</code> are unchanged, and aborted/errored messages still contribute no estimate.</span>
+        </li>
+        <li>
+          <span class="l-zh"><b>Provider 与认证</b>:Anthropic message threads 与按消息的 effort 绑定、idle cache warming、provider 上报成本归因、OpenAI 兼容控制、按 session 的 strict-tool 回退、OpenRouter BYOK/latest 别名与更安全的上下文裁剪、Kimi K3.1/GPT 顶层工具元数据、Bedrock/Gemini schema 修正、GitHub Copilot 的 Microsoft-Decision-1 classifier、结构化刷新告警、仅 http/https 的登录 URL 且不经 shell 打开(含 Windows <code>rundll32</code>)、私有 auth 文件与锁身份、退出前排空凭据写入;<code>rpi auth login|logout &lt;provider&gt;</code> 支持 API key、无浏览器、设备码与复制码流程。</span>
+          <span class="l-en"><b>Providers and authentication</b>: Anthropic message threads and per-message effort binding, idle cache warming, provider-reported cost attribution, OpenAI compatibility controls, per-session strict-tool fallback, OpenRouter BYOK/latest aliases and safer context clamps, Kimi K3.1/GPT top-level tool metadata, Bedrock/Gemini schema fixes, Microsoft-Decision-1 through GitHub Copilot, structured refresh warnings, HTTP(S)-only login URLs opened without a shell (including Windows <code>rundll32</code>), private auth files and lock identity, and credential-write draining at shutdown; <code>rpi auth login|logout &lt;provider&gt;</code> supports API-key, no-browser, device and copy-code flows.</span>
+        </li>
+        <li>
+          <span class="l-zh"><b>MCP 与 codemode</b>:有界的 JSON/SSE/错误体(超限断开)、线性的 SSE 与 stdio 分帧(关闭时取消、进程组/直接子进程清理)、调用方持有的 <code>McpPipe</code>、start/complete 两阶段 OAuth 且 refresh 只复用、prompt 取消与后台 token 持久化、共享的工具命名/schema/输出上限/配置辅助、本地 JSON Pointer 解析,codemode 对 <code>NaN</code>/<code>Infinity</code> 输出 <code>null</code>。</span>
+          <span class="l-en"><b>MCP and codemode</b>: Bounded JSON/SSE/error bodies with connection drop on overflow, linear SSE and stdio framing with close cancellation and process-group/direct-child cleanup, caller-owned <code>McpPipe</code>, two-phase OAuth with refresh-only reuse, prompt cancellation with background token persistence, shared tool naming/schema/output-limit/config helpers, local JSON Pointer resolution, and <code>null</code> instead of <code>NaN</code>/<code>Infinity</code> in codemode output.</span>
+        </li>
+        <li>
+          <span class="l-zh"><b>Coding agent、session 与 TUI</b>:缺失 cwd 的交互入口提供 Continue/Fork/Cancel;磁盘写失败回滚内存条目;<code>exec</code> 增 <code>maxBuffer</code>/<code>truncated</code> 与进程树终止,<code>read</code> 增可选分块流与有界文件窗口,<code>edit</code> 写前生成规范化源跨度 diff;自定义 overlay 汇总 blocked 位图并接收按键提示,Markdown transformer 覆盖 <code>custom</code>/<code>summary</code>/<code>changelog</code>,组件帧增可选 <code>capturesViewportInput</code>;搜索覆盖 NFC Unicode 与本地 <code>$ref</code> 展开。</span>
+          <span class="l-en"><b>Coding agent, sessions and TUI</b>: Missing interactive cwds offer Continue/Fork/Cancel; disk-write failures roll back in-memory entries; <code>exec</code> adds <code>maxBuffer</code>/<code>truncated</code> with process-tree termination, <code>read</code> adds optional chunk streams and bounded file windows, and <code>edit</code> generates normalized source-span diffs before writing; custom overlays aggregate blocked bitmaps and receive key hints, Markdown transformers cover <code>custom</code>/<code>summary</code>/<code>changelog</code>, and component frames add the optional <code>capturesViewportInput</code>; search covers NFC Unicode and local <code>$ref</code> expansion.</span>
+        </li>
+        <li>
+          <span class="l-zh"><b>Windows 启动时自更新</b>:<code>rpi update --self</code> / <code>--all</code> 把已校验的可执行文件与同批扩展暂存到 <code>rpi.exe</code> 旁的 <code>.update\</code>,不再停在手动步骤;下次启动在一个带 journal 与 OS 级锁的事务里换入,旧进程随后用原始命令行启动新的 <code>rpi.exe</code> 并等待它(shell 提示符在 rpi 退出后才返回,退出码与 Ctrl+C 透传)。新版本在首启确认前崩溃会自动回滚(旧可执行文件、扩展指针与安装清单)并进入禁用清单,<code>rpi update --self --version &lt;版本&gt; --force</code> 才能再次暂存;扩展以分代目录 + <code>current.json</code> 指针安装,每次启动清理无人使用的旧文件并给出提示(<code>rpi update --cleanup</code> 重试),<code>rpi self-uninstall</code> 在其他实例运行时拒绝,<code>install.ps1</code> 写入同一布局并修复缺失的 <code>rpi.exe</code>。Linux/macOS 的启动与更新路径不变。</span>
+          <span class="l-en"><b>Windows startup self-update</b>: <code>rpi update --self</code> / <code>--all</code> stage the verified executable and the extensions of the same batch under <code>.update\</code> next to <code>rpi.exe</code> instead of stopping at manual steps; the next start applies them in one journaled, OS-locked transaction, and the old process then starts the new <code>rpi.exe</code> with the original command line and waits for it (the shell prompt returns only when rpi exits; the exit code and Ctrl+C pass through). A new version that crashes before its first start is confirmed is rolled back automatically (previous executable, extension pointers and install manifest) and blocked until <code>rpi update --self --version &lt;version&gt; --force</code> re-stages it; extensions install as versioned directories behind a <code>current.json</code> pointer, every start removes old-version files nobody uses and reports it (<code>rpi update --cleanup</code> retries), <code>rpi self-uninstall</code> refuses while other instances run, and <code>install.ps1</code> writes the same layout and repairs a missing <code>rpi.exe</code>. Linux/macOS startup and update paths are unchanged.</span>
+        </li>
+        <li>
+          <span class="l-zh"><b>Experimental durable 栈</b>:Session Writer group commit 与有序多 batch 存储、<code>Arc</code> 热读、SQLite 语句/读缓存、有界 outcome 队列;tagged watch/observer、deferred 进度与 live v3 迁移、有界 transcript 窗口、只读 Session/Harness/JSONL、崩溃/重试恢复与终态 restart limit;<code>Continue</code>、<code>maxTurns</code>、raw entry 范围、<code>afterRun</code> 子任务排空与有序 provider 载荷钩子。默认 CLI 隔离、Session JSONL 外层与累计扩展事件不变。</span>
+          <span class="l-en"><b>Experimental durable stack</b>: Session Writer group commit with ordered multi-batch storage, <code>Arc</code> hot reads, SQLite statement/read caches and bounded outcome queues; tagged watch/observer calls, deferred progress and live v3 migrations, bounded transcript windows, read-only Session/Harness/JSONL modes, crash/retry recovery and terminal restart limits; <code>Continue</code>, <code>maxTurns</code>, raw entry ranges, <code>afterRun</code> child draining and ordered provider-payload hooks. Default CLI isolation, Session JSONL outer framing and cumulative extension events are unchanged.</span>
+        </li>
+        <li>
+          <span class="l-zh"><b>插件重定基</b>:<code>rpi-subagents</code> 升级到 pi-subagents v0.88.1(parent-owned trusted recovery、workflow <code>subagent_launch</code> 审批与零副作用拒绝、30/90 天保留与安全清理、drain、单调暂停预算、终态 length/acceptance、compaction 后的 <code>session_compact</code>、list/status/fleet/wait/steer 按 owner 过滤、fork 副本布局与清理、MCP <code>directTools</code> 选择器等),<code>rpi-smart-fetch</code> 升级到 agent-smart-fetch v0.3.23(compact <code>fetchSummary</code>/<code>batchSummary</code> details),rpiv-mono 保持 v2.15.0 并重跑零差回归;双轨对拍:subagents 目标 v0.88.1 / 回归 v0.83.0,smart-fetch 目标 v0.3.23 / 回归 v0.3.17。</span>
+          <span class="l-en"><b>Extension rebase</b>: <code>rpi-subagents</code> moves to pi-subagents v0.88.1 (parent-owned trusted recovery, the workflow <code>subagent_launch</code> approval with zero-side-effect deny, 30/90-day retention and safe cleanup, drain, monotonic paused budgets, terminal length/acceptance, <code>session_compact</code> after compaction, owner-scoped list/status/fleet/wait/steer, fork copy layout and cleanup, MCP <code>directTools</code> selectors and more), <code>rpi-smart-fetch</code> moves to agent-smart-fetch v0.3.23 (compact <code>fetchSummary</code>/<code>batchSummary</code> details), and rpiv-mono stays at v2.15.0 with its zero-difference regression re-run; dual-track parity: subagents target v0.88.1 / regression v0.83.0, smart-fetch target v0.3.23 / regression v0.3.17.</span>
+        </li>
+        <li>
+          <span class="l-zh"><b>Breaking:provider、校验与配置</b>:<code>Model.compat</code> 改为 <code>Option&lt;Box&lt;ModelCompat&gt;&gt;</code>(Rust 源码级破坏,models.json 与 wire schema 不变);plain JSON Schema 按最终 pi-schema 的 coercion 与局部未解析 <code>$ref</code> 行为校验,<code>BigInt</code>/<code>Undefined</code> 接受并保留 JSON 输入,<code>Void</code> 始终拒绝,错误路径/文案随之迁移;官方 Anthropic origin 默认使用 message threads(前缀不匹配、历史/压缩/工具变化或线程失败时回退全量,可用 <code>compat.supportsMessageThreads: false</code> 或 <code>StreamOptions.disable_continuation</code> 关闭);<code>cacheWarming</code> 默认从 <code>streaming</code> 改为 <code>idle</code>;OpenAI 兼容端点默认省略空 <code>tools</code>(旧代理可用 <code>compat.requiresToolsWithToolHistory</code> 恢复,新增 <code>promptCacheKeyMode</code> 与 <code>requiresNonNullAssistantContent</code>)。</span>
+          <span class="l-en"><b>Breaking: providers, validation and configuration</b>: <code>Model.compat</code> becomes <code>Option&lt;Box&lt;ModelCompat&gt;&gt;</code> (a Rust source-level break; models.json and the wire schema are unchanged); plain JSON Schema follows the final pi-schema coercion and local-unresolved-<code>$ref</code> behavior, <code>BigInt</code>/<code>Undefined</code> accept and preserve the JSON input, <code>Void</code> always rejects, and validation error paths/messages migrate accordingly; official Anthropic origins use message threads by default (full-request fallback on prefix mismatch, changed history/compaction/tools or thread failure; disable with <code>compat.supportsMessageThreads: false</code> or <code>StreamOptions.disable_continuation</code>); the default <code>cacheWarming</code> mode changes from <code>streaming</code> to <code>idle</code>; OpenAI-compatible endpoints omit empty <code>tools</code> by default (legacy proxies opt back in with <code>compat.requiresToolsWithToolHistory</code>; new <code>promptCacheKeyMode</code> and <code>requiresNonNullAssistantContent</code> controls).</span>
+        </li>
+        <li>
+          <span class="l-zh"><b>Breaking:工具、Markdown 与 session</b>:<code>grep</code> 的上下文行只来自 ripgrep 输出:废弃的 <code>GrepOperations::read_file</code> 默认实现仍保留在 trait 上但不再被调用,通过它影响远程结果的自定义 grep 实现须改为覆盖 <code>AgentTool::execute</code>;<code>MarkdownTransformContext</code> 覆盖 <code>custom</code>/<code>summary</code>/<code>changelog</code> 并带可选消息身份/时间戳,摘要与 changelog 渲染器经同一 transformer/Mermaid 管线后输出可能变化;缺失 cwd 的交互启动、<code>--session</code>/<code>--resume</code>、<code>/resume</code>、<code>/import</code> 与 <code>ctx.switchSession()</code> 必须显式选择 Continue/Fork/Cancel(启动 Fork 改 session ID/cwd,Continue 不持久化,失败/取消的导入删除副本)。</span>
+          <span class="l-en"><b>Breaking: tools, Markdown and sessions</b>: <code>grep</code> builds its context lines from ripgrep's own output: the deprecated <code>GrepOperations::read_file</code> default stays on the trait for source compatibility but is never called, so a custom grep implementation that influenced remote results through <code>read_file</code> must override <code>AgentTool::execute</code>; <code>MarkdownTransformContext</code> covers <code>custom</code>/<code>summary</code>/<code>changelog</code> with optional message identity/timestamp, and summary/changelog renderers can change their output through the shared transformer/Mermaid pipeline; interactive startup, <code>--session</code>/<code>--resume</code>, <code>/resume</code>, <code>/import</code> and <code>ctx.switchSession()</code> require an explicit Continue/Fork/Cancel decision (startup Fork changes the session ID/cwd, Continue does not persist the decision, and failed/cancelled imports remove their copies).</span>
+        </li>
+        <li>
+          <span class="l-zh"><b>Breaking:durable Rust API 迁移(experimental)</b>:durable 公共 Rust API 不保证源码兼容,完整迁移表见 <code>changes/v0.1.9.md</code> 的 Durable Rust API migration 节:<code>Storage::commit</code> 接受有序 batch 并返回 <code>CommitResult</code>,热读返回 <code>Arc</code>;<code>WatchCall</code>/<code>WatchEnd</code> tagged 形状、<code>DocumentChangeKind</code>、<code>subscribeCommits</code> → <code>observeCommits</code>(<code>DocumentCommitChange</code>),旧 watch getter/事件迁至 <code>observeDoc</code>/<code>observeConversation</code>/<code>observeTaskGraph</code>,<code>FileChange</code> 为 <code>Paths</code>/<code>Overflow</code>/<code>Failed</code> 且 watcher 改为 stop;<code>ConversationView</code> 为有界窗口并新增分页 <code>ConversationTranscript</code>,<code>ConversationHandle::submit</code> 与 <code>WhenIdle::Reject</code>;<code>CommitPersistence::Deferred</code>/<code>persist_within_ms</code> 延迟持久化,<code>HarnessOptions</code>/<code>JsonlStorageOptions</code> 的 <code>read_only</code> 两层只读;所有 Harness 错误结果经 <code>afterTool</code>;<code>pi.live</code> v3(<code>reason→trigger</code>、必填 <code>run.turns</code>)、<code>pi.tool</code> v3(可选 <code>unoffered</code>)、<code>pi.generation</code> v2,旧 reader 拒绝新记录、下一写升级 v1/v2 fixture;<code>Report</code> 取代字符串回调,<code>TaskInspectionState::Ready</code> → <code>Pending</code>,<code>retry_task</code>/<code>TaskParked</code> 移除,<code>SubmissionDraft</code>/<code>SubmissionRecord</code> 增 <code>Continue</code>,restart limit 以终态收尾而非 parked 重试;<code>SessionEnd</code> 保持 <code>Closed</code>/<code>Failed</code>,不在迁移内。</span>
+          <span class="l-en"><b>Breaking: durable Rust API migration (experimental)</b>: The public durable Rust API is not source-compatible; the full migration table is the Durable Rust API migration section of <code>changes/v0.1.9.md</code>: <code>Storage::commit</code> takes ordered batches and returns <code>CommitResult</code>, hot reads return <code>Arc</code>; the tagged <code>WatchCall</code>/<code>WatchEnd</code> shapes, <code>DocumentChangeKind</code>, <code>subscribeCommits</code> → <code>observeCommits</code> (<code>DocumentCommitChange</code>), old watch getters/events move to <code>observeDoc</code>/<code>observeConversation</code>/<code>observeTaskGraph</code>, and <code>FileChange</code> is <code>Paths</code>/<code>Overflow</code>/<code>Failed</code> with watchers stopping instead of closing; <code>ConversationView</code> is a bounded window with the paginated <code>ConversationTranscript</code>, plus <code>ConversationHandle::submit</code> and <code>WhenIdle::Reject</code>; <code>CommitPersistence::Deferred</code>/<code>persist_within_ms</code> deferred persistence and the two read-only layers (<code>HarnessOptions</code>/<code>JsonlStorageOptions</code> <code>read_only</code>); every Harness error result passes through <code>afterTool</code>; <code>pi.live</code> v3 (<code>reason→trigger</code>, required <code>run.turns</code>), <code>pi.tool</code> v3 (optional <code>unoffered</code>) and <code>pi.generation</code> v2, with old readers rejecting the new records and the next write upgrading v1/v2 fixtures; <code>Report</code> replaces the string callbacks, <code>TaskInspectionState::Ready</code> becomes <code>Pending</code>, <code>retry_task</code>/<code>TaskParked</code> disappear, <code>SubmissionDraft</code>/<code>SubmissionRecord</code> gain <code>Continue</code>, and restart limits end in terminal outcomes instead of parked retries; <code>SessionEnd</code> intentionally remains <code>Closed</code>/<code>Failed</code>.</span>
+        </li>
+        <li>
+          <span class="l-zh"><b>Breaking:插件</b>:后台 resume/auto-resume 只接受 run 目录外的 parent-owned <code>recovery.json</code>,旧版本创建的 run 被拒绝并提示 relaunch/<code>reuseFrom</code>;capability ceiling 按 session id 而非 session 文件路径(rpi 无路径注册表,允许列表由 session 继承的环境按启动解析);带 <code>outputSchema</code> 的子代理必须经 <code>structured_output</code> 结束,原始 JSON 值在 coercion 前校验(<code>"42"</code>/<code>"x"</code>/null 不再通过数值/字符串类型 schema);smart-fetch 新结果写入 compact <code>fetchSummary</code>/<code>batchSummary</code> 而非完整正文(旧 session 只在内存可读、不改写);managed worktree 在 handoff 记录 removed/branchRemoved、pending capture 或 root/cwd 缺失/越界时拒绝 resume。</span>
+          <span class="l-en"><b>Breaking: extensions</b>: Background resume/auto-resume requires the parent-owned <code>recovery.json</code> beside the runs root; runs created by older versions are refused with a relaunch/<code>reuseFrom</code> hint; the capability ceiling is keyed by session id instead of the session-file path (rpi has no path registry; the allowlist is resolved per launch from the session's inherited environment); a child with <code>outputSchema</code> must finish through <code>structured_output</code>, with the raw JSON value validated before coercion (<code>"42"</code>/<code>"x"</code>/null no longer pass numeric/string-typed schemas); new smart-fetch results persist compact <code>fetchSummary</code>/<code>batchSummary</code> details instead of full bodies (old sessions stay readable in memory and are not rewritten); a managed worktree refuses resume when the handoff records removed/branchRemoved, a pending capture, or a missing/out-of-root cwd.</span>
+        </li>
+        <li>
+          <span class="l-zh"><b>修复</b>:deferred durable commit 折叠 held 操作到下一次读写 stored commit、Session outcome 的 line fence 与失败中毒、crash/retry 恢复与 scheduler fault 的持久化顺序;嵌套宿主对话框保留 deferred 内联组件直到最终关闭;目录刷新区分 configured-only 与凭据来源(stale <code>invalid_grant</code> 降级为告警,<code>rpi update --models</code> 不再整体失败);Bedrock preferred strict 工具一次 non-strict 重试、Gemini 仅把 schema <code>const</code> 改写为单值 enum;MCP OAuth 拆分 start/complete,相对根 <code>$id</code>、坏的百分号转义、缺失与循环引用安全解析;OpenAI Responses 改用 <code>session-id</code>,Zhipu 1308 与 ChatGPT workspace 限制不重试。<code>rpi-tui</code> 的超长单词行换行改为单遍处理:<code>breakLongWord</code> 过去先为每个字素收集一个 segment、两个换行辅助函数逐字节调用 ANSI 扫描器,单行 25–41 KiB 文件的 <code>write</code> 折叠预览在每个流式 delta 重排约 80,000 次调用和一个 40,000 项向量;渲染行不变(差分测试以旧实现为参考),<code>long-arguments-fullscreen</code> 的纯计算帧 p95 从 v0.1.8 的 112% 降到 101%(9 次)。<b>Windows 修复</b>:settings/auth/keybindings 文件不再在启动、升级后及每次写入时报"被锁"——<code>LockFileEx</code> 对加锁进程自身的第二个句柄同样强制,协调写入器的路径重读以 <code>ERROR_LOCK_VIOLATION</code> (33) 失败(每次启动的 <code>lastChangelogVersion</code> 写入都会暴露它,升级后版本号从未持久化所以反复出现;<code>rpi config</code>、<code>rpi install/remove</code>、statusline 编辑器、subagents 覆盖、<code>keybindings.json</code> 迁移与 auth 存储命中同一模式,auth 启动快照为空);所有第一方写入器改为经持锁句柄读取、在 Windows 替换前释放旧锁并把 33 视为争用;崩溃遗留的 <code>.write-lock</code> 死租约在 Windows 也能回收(先关闭已认领的 <code>lease.lock</code>、校验 token 后再重命名目录),不再在此后每次启动超时。 <b>transcript driver 修复</b>:<code>rpi-tui</code> 的全屏 transcript 高度索引在 session 线程于一帧高度测量与行读取之间清空或重建 chat(启动 auto-theme 重建、<code>/clear</code>、树导航、compaction 完成)时不再以 <code>index out of bounds</code> panic(driver 线程退出后 TUI 不再渲染);行读取先重新测量被重构的文档,索引读取在下一次 sync 前回答"未测量";Git 安装的扩展在无法写入恢复标记时于重置 checkout 前停止,错误信息包含标记路径(上游 <code>writeFileSync</code> 语义,#79)。</span>
+          <span class="l-en"><b>Fixed</b>: Deferred durable commits fold held operations into the next stored commit, session outcomes are line-fenced and failure-poisoned, and crash/retry recovery orders scheduler faults after the terminal publication; nested host dialogs keep deferred inline components unmounted until the final close; catalog refresh distinguishes configured-only from credential-backed sources (a stale <code>invalid_grant</code> downgrades to a warning and <code>rpi update --models</code> no longer fails as a whole); Bedrock preferred strict tools retry once non-strict, and Gemini rewrites only schema <code>const</code> nodes to single-value enums; MCP OAuth sign-in is split into start/complete, and relative root <code>$id</code>, bad percent escapes, missing and cyclic references resolve safely; OpenAI Responses uses <code>session-id</code>, and Zhipu 1308 and ChatGPT workspace limits are not retried. In <code>rpi-tui</code>, long single-word lines wrap in one pass: <code>breakLongWord</code> used to collect one segment per grapheme and both wrap helpers called the ANSI scanner once per byte, so the collapsed <code>write</code> preview of a one-line 25–41 KiB file re-wrapped ~80,000 calls and a 40,000-entry vector on every streaming delta; rendered lines are unchanged (a differential test keeps the old implementation as the reference), and the <code>long-arguments-fullscreen</code> pure-compute p95 moves from 112% to 101% (9 repeats) of v0.1.8. <b>Windows fix</b>: settings, auth and keybindings files are no longer reported as locked on startup, after an upgrade and on every write — <code>LockFileEx</code> denies the locking process's own second handle the locked range, so the coordinated writer's path re-read failed with <code>ERROR_LOCK_VIOLATION</code> (33) (the startup <code>lastChangelogVersion</code> write surfaced it on every start, and it recurred after every upgrade because the version never persisted; <code>rpi config</code>, <code>rpi install/remove</code>, the statusline editor, the subagents overrides, the <code>keybindings.json</code> migration and the auth store hit the same pattern, the auth store starting with an empty credential snapshot); every first-party writer now reads through the lock-owning handle, releases the legacy lock before the Windows replace and treats error 33 as contention; a dead <code>.write-lock</code> lease left by a crash is reclaimed on Windows (the claimed <code>lease.lock</code> is closed and the token re-verified before the directory is renamed) instead of timing out on every later start. <b>Transcript driver fix</b>: the fullscreen transcript height index in <code>rpi-tui</code> no longer panics with <code>index out of bounds</code> when the session thread clears or rebuilds the chat between a frame's height measurement and a row read (the startup auto-theme rebuild, <code>/clear</code>, tree navigation, a completed compaction), which took the driver thread down and left the TUI without renders; the row readers re-measure a restructured document first, and the index readers answer "unmeasured" until the next sync; Git extension updates stop before resetting the checkout when the recovery marker cannot be written, with the marker path in the error (upstream <code>writeFileSync</code> semantics, #79).</span>
+        </li>
+        <li>
+          <span class="l-zh"><b>内存证据与边界</b>:同机 release A/B(v0.1.8 → 本版,默认扩展):Linux GNU 空会话启动时 top VIRT 461 → 82 MiB(−82%)、RES 98.9 → 39.3 MiB(−60%)、<code>RssAnon</code> 76.5 → 15.0 MiB、PSS 97 → 37 MiB;归因:<code>MALLOC_ARENA_MAX=1</code> 单独解释 380 MiB VIRT 降幅中的 320 MiB,RES 变化在 ±1 MiB 内(RES 降幅 59.0 MiB 来自编译期 meta-validator 与共享目录)。长会话 RES −51.5%/−51.5%/−49.6%/−43.8%(启动/流式/message_end 与 idle、resume),50 轮 idle、<code>/new</code>、<code>/resume</code> 与模型切换无代际增长;新增只读代码页同路径 A/B 中常驻可执行页平均 +1652 KiB、SHR 增长均值 +3 KiB(10×10 同路径对均值与 canonical 对均在共享 2 MiB 预算内,18/100 对单对读数 2,072–2,780 KiB 已全部公开,评估口径见 ADR-0049 收口实测注记;二进制体积 40.36 → 44.14 MB 仅报告)。边界:provider/OAuth/usage/MCP 仅以离线 fixture 与 loopback 验证,未用真实账号;非 GNU/非 Linux 目标只做编译探针,Windows 未手工验证(设置锁修复已针对 <code>x86_64-pc-windows-gnu</code> 做库与测试目标编译检查,回归测试以 <code>cfg(windows)</code> 门控,未在 Windows 上运行),PowerShell 安装器在本地 pwsh 7.6.9 与 CI 构建中运行;regular 模式的 1 MiB 历史场景按设计仍全文渲染;<code>estimate</code> 在 replay 小输入上与 <code>auto</code> 差异在噪声内(成本证据为计数 benchmark);<code>serde_json</code> 未启用 <code>float_roundtrip</code>(≥17 位有效数字与 JS 最短往返差 1 ulp,与 v0.1.8 相同);durable 仍为 experimental。</span>
+          <span class="l-en"><b>Memory evidence and boundaries</b>: Same-machine release A/B (v0.1.8 → this release, default extensions): an empty Linux GNU session at startup reads top VIRT 461 → 82 MiB (−82%), RES 98.9 → 39.3 MiB (−60%), <code>RssAnon</code> 76.5 → 15.0 MiB and PSS 97 → 37 MiB; attribution: <code>MALLOC_ARENA_MAX=1</code> alone accounts for 320 of the 380 MiB VIRT drop and leaves RES unchanged within 1 MiB (the RES reduction of 59.0 MiB comes from the compiled meta-validator and the shared catalog). A long session reads RES −51.5%/−51.5%/−49.6%/−43.8% (startup/streaming/message_end and idle, resume) with no generational growth across 50 idle turns, <code>/new</code>, <code>/resume</code> or model switches; in the same-path A/B the resident executable pages grow by +1652 KiB on average and SHR by +3 KiB on average (the mean over the 10×10 same-path pairs and the canonical pair both stay within the shared 2 MiB budget; 18 of the 100 individual pairs read 2,072–2,780 KiB and are published in full, with the evaluation statistic recorded in ADR-0049's closeout note; the binary size 40.36 → 44.14 MB is reported only). Boundaries: providers/OAuth/usage/MCP were exercised only with offline fixtures and loopback stubs, never with real accounts; non-GNU/non-Linux targets were compile-probed only, Windows was not exercised by hand (the settings-lock fixes were compile-checked for <code>x86_64-pc-windows-gnu</code> with <code>cfg(windows)</code>-gated regression tests, not run on Windows), and the PowerShell installer suite ran on a local pwsh 7.6.9 and in the CI build; the 1 MiB regular-mode scenarios keep their whole-content render by design; <code>estimate</code> and <code>auto</code> are indistinguishable within noise on the small replay inputs (the cost evidence is the counting benchmark); <code>serde_json</code> does not enable <code>float_roundtrip</code> (17+ significant digits parse 1 ulp away from the shortest JavaScript round-trip, as in v0.1.8); durable remains experimental.</span>
+        </li>
+        <li>
+          <span class="l-zh"><b>内部与 additive ABI</b>:七款第一方插件保持 <code>rpiAbi: 1</code>;v0.1.9 的宿主新增面全部 additive:<code>Component::cache_revision</code>/<code>cache_instance_id</code>/<code>as_transcript_document</code> 为默认方法,<code>ui.renderComponent</code> 帧增可选 <code>capturesViewportInput</code>,<code>ctx.sessionStats</code> 增可选 <code>countsOnly</code>,<code>subagent_launch</code> 为新的 tool-call 审批;冻结的 <code>Component::render</code> 签名、累计扩展事件与 Session JSONL 外层不变。workspace 版本 <code>0.1.9</code>(七款插件随 <code>version.workspace</code>,<code>Cargo.lock</code> 同步)。本页不代表任何打包、registry、端点、tag 或 Release 动作已经发生:分发 dry-run、Release 构建、tag、端点与 issue 关闭均由维护者逐个发起(ADR-0042)。</span>
+          <span class="l-en"><b>Internal and additive ABI</b>: The seven first-party extensions stay on <code>rpiAbi: 1</code>; every v0.1.9 host addition is additive: <code>Component::cache_revision</code>/<code>cache_instance_id</code>/<code>as_transcript_document</code> are default methods, <code>ui.renderComponent</code> frames gain the optional <code>capturesViewportInput</code>, <code>ctx.sessionStats</code> gains the optional <code>countsOnly</code>, and <code>subagent_launch</code> is a new tool-call approval; the frozen <code>Component::render</code> signature, cumulative extension events and Session JSONL outer framing are unchanged. Workspace version <code>0.1.9</code> (the seven plugins follow <code>version.workspace</code>, <code>Cargo.lock</code> synced). This page does not imply that any packaging, registry, endpoint, tag or Release action has happened: distribution dry-runs, release builds, tags, endpoints and issue closing are each initiated by the maintainer (ADR-0042).</span>
+        </li>
+        <li>
+          <span class="l-zh"><b>致谢</b>:@limn2o4 与 @nicksLee 贡献了 Git 扩展更新恢复标记修复(#79)。</span>
+          <span class="l-en"><b>Thanks</b>: @limn2o4 and @nicksLee for the Git extension update recovery-marker fix (#79).</span>
+        </li>
+      </ul>
+      <h2><span class="l-zh">完整说明</span><span class="l-en">Complete notes</span> <span class="muted">— <code>changes/v0.1.9.md</code></span></h2>
+      <p class="src-note"><span class="l-zh">以下为源码仓库 <code>changes/v0.1.9.md</code>(tag <code>v0.1.9</code>)的全文,英文,是该版本 GitHub Release 正文的来源;在 <a href="https://github.com/revpidev/rpi/blob/v0.1.9/changes/v0.1.9.md">GitHub 上查看原文</a>。</span><span class="l-en">The full text of <code>changes/v0.1.9.md</code> at tag <code>v0.1.9</code> — the source of that version's GitHub Release notes; <a href="https://github.com/revpidev/rpi/blob/v0.1.9/changes/v0.1.9.md">read it on GitHub</a>.</span></p>
+      <div class="md">
+<p>This release moves the behavioral gold standard to Pi v1.5.2 (ADR-0048) and re-bases the first-party <code>rpi-subagents</code> and <code>rpi-smart-fetch</code> extensions, and it makes streaming performance and Linux memory the main line (ADR-0049). On the release benchmark the long-history + long-code-answer + fullscreen scenario runs at 38% of the v0.1.8 process CPU with pure-compute frame p95 at 44% and input-to-visible latency at 5%; an empty Linux GNU session uses 60% less resident and 82% less virtual memory, a long session about half; the statusline gains the <code>estimate</code> calculation mode. Breaking changes below cover validation semantics, provider defaults, the <code>Model.compat</code> Rust representation, Markdown transformer surfaces, missing-cwd sessions, grep context, the experimental durable Rust API and the extension rebase. Every v0.1.9 host-call is additive and <code>rpiAbi</code> stays <code>1</code>.</p>
+<h3>Main line</h3>
+<ul>
+<li>
+<strong>Upstream parity to Pi v1.5.2</strong> (ADR-0048): the behavioral gold standard moves from <code>4a080252f</code> (v1.4.0) to <code>b4afdddf</code> (v1.5.2). The regenerated models.dev v2 catalog contains 43 providers and 1851 entries (1698 chat, 71 image, 82 classifier), with the target default model table, Azure long-context pricing, GLM allowlists, OpenCode protocol endpoints and a new <code>qwen-token-plan-individual-cn</code> provider (<code>QWEN_TOKEN_PLAN_CN_API_KEY</code>). The generated manifest is timestamped <code>2026-11-28T12:15:21.456Z</code>; all 43 provider model lists match rpi-pages after unwrapping the site&#x27;s public <code>models</code> envelope. The structure hash is <code>47f8e976c9a5c3802b403ff286d5da16627b26054040713145070571b97d66ea</code>.
+</li>
+<li>
+<strong>Schema and startup memory</strong> (ADR-0049): <code>jsonschema</code> is pinned to 0.61.2 with its public <code>macros</code> feature, so native models/settings validators use the compiled meta-validator without initializing the dynamic global meta-validator. Built-in catalog generations share immutable model data with copy-on-write overrides. On 64-bit, <code>Model</code> shrinks from 1064 to 480 bytes and <code>AnyModel</code> from 1064 to 904 bytes.
+</li>
+<li>
+<strong>Linux malloc arenas</strong> (ADR-0049): <code>rpi</code> and <code>rpi-rpc</code> set glibc&#x27;s <code>MALLOC_ARENA_MAX</code> to 1 before argument parsing or runtime/worker creation on Linux GNU. <code>MALLOC_ARENA_MAX=&lt;positive 32-bit integer&gt;</code> remains the sole override; invalid values warn and fall back to 1. The default uses <code>mallopt</code> rather than an environment write, so tool children do not inherit it. Other operating systems and libc implementations are unchanged.
+</li>
+<li>
+<strong>Providers and authentication</strong>: Anthropic message threads and per-message effort binding, idle cache warming, provider-reported cost attribution, OpenAI compatibility controls, per-session strict-tool fallback, OpenRouter BYOK/latest aliases and safer context clamps, Kimi K3.1/GPT top-level tool metadata, Bedrock/Gemini schema fixes, Microsoft-Decision-1 through GitHub Copilot&#x27;s <code>/v1/systemone</code>, structured refresh warnings, HTTP(S)-only login URLs opened without a shell (including Windows <code>rundll32</code>), private auth files and lock identity, and credential-write draining at shutdown. Transport errors retain their source chain and llama.cpp names its server.
+</li>
+<li>
+<strong>MCP and codemode</strong>: bounded JSON/SSE/error bodies with connection drop on overflow, linear SSE and stdio framing with close cancellation and process-group/direct-child cleanup, caller-owned <code>McpPipe</code>, two-phase OAuth with refresh-only reuse, prompt cancellation with background token persistence and lock classification, shared tool naming/schema/output-limit/config helpers, local JSON Pointer resolution with malformed-escape handling, and console/thrown <code>NaN</code>/<code>Infinity</code> output instead of <code>null</code>.
+</li>
+</ul>
+<h4>Coding agent, sessions and TUI</h4>
+<ul>
+<li>
+<strong>Authentication and packages</strong>: <code>rpi auth login|logout &lt;provider&gt;</code> supports API-key, no-browser, device and copy-code flows, with Radius sharing the MCP credential writer. Startup update notices carry previous/next version-or-commit and a changelog source, collapse per package, and remember last-seen versions through <code>extensionChangelogVersions</code>.
+</li>
+<li>
+<strong>Windows startup self-update</strong> (ADR-0050): <code>rpi update --self</code> / <code>--all</code> download and verify the release into <code>.update\</code> next to <code>rpi.exe</code>, write <code>pending.json</code> and print <code>Downloaded rpi &lt;version&gt;. It takes effect the next time rpi starts.</code> instead of stopping at manual steps. The next start — before argument dispatch and before any extension loads — takes an OS-level exclusive lock, re-verifies every staged file (sha256, and that the installation was not changed by a re-run of the installer in between) and swaps the extensions, their pointers, the executable (the running image is parked as <code>rpi.exe.old-&lt;version&gt;</code>) and the install manifest in one journaled transaction whose undo data is persisted before the first change; the old process then starts the new <code>rpi.exe</code> with the original command line and waits for it, so the shell prompt returns only when rpi exits and the exit code and Ctrl+C pass through. A new version that terminates before its first start is confirmed (<code>--help</code>, <code>--version</code>, an argument error, a one-shot command that exits 0, the TUI main loop, <code>rpc</code>) is rolled back automatically — previous executable, extension pointers and install manifest — written to the block list and reported, and <code>rpi update --self --version &lt;version&gt; --force</code> re-stages it (a plain <code>--force</code> follows the channel&#x27;s latest). Extensions install as versioned directories behind an atomically written <code>current.json</code> pointer (layouts written by earlier versions keep loading; <code>/reload</code> stays on the generation an instance started with; running instances register pins so a generation in use is never deleted), every start removes old-version files nobody uses and the interactive startup notice reports <code>Updated rpi &lt;old&gt; → &lt;new&gt;</code> or warns about files still in use or stuck (<code>rpi update --cleanup</code> retries), <code>rpi self-uninstall</code> refuses while other instances run, and <code>install.ps1</code> writes the same layout and repairs a missing <code>rpi.exe</code>. Known limits: shutting Windows down before the new version confirmed its first start counts as that crash (rollback and block list); a crash after the confirmation is not rolled back — the previous image stays as <code>rpi.exe.old-&lt;version&gt;</code> until the next normal exit, and <code>install.ps1</code> or a manual rename restores it; targets older than <code>0.1.9-rc.4</code> switch without the first-start check; subagent children spawned by an instance that predates the update run the new version; if rpi dies exactly between its two renames, <code>rpi.exe</code> is missing until <code>install.ps1</code> or a manual rename restores it. Linux/macOS startup and update paths are unchanged.
+</li>
+<li>
+<strong>Session reliability</strong>: missing interactive cwds offer Continue/Fork/Cancel; Continue is non-persistent, while startup Fork creates a new ID under the current cwd and resume/import Fork uses the current session directory. Print/RPC retain <code>MissingSessionCwdError</code> and never auto-continue. Disk-write failures roll back in-memory entries, branch metadata keeps live thinking levels, and summaries use current context edits/auth without hidden or failed originals.
+</li>
+<li>
+<strong>Tools and lifecycle</strong>: <code>exec</code> adds bounded <code>maxBuffer</code> output with <code>truncated</code>, UTF-8-safe accumulation and process-tree termination; <code>read</code> adds optional chunk streams, bounded regular-file windows and special-file EOF handling; <code>edit</code> generates normalized source-span diffs before writing while preserving mixed line endings; grep builds its context from ripgrep output only. Bash separates shell exit from output timeout, prompt images share a serial resize queue, shutdown settles results before extension disposal, and exports include deep histories plus system prompt/tool updates.
+</li>
+<li>
+<strong>Interactive and terminal</strong>: custom overlays aggregate visible/hidden blocked bitmaps and receive key text/hints; Markdown transformers accept <code>custom</code>/<code>summary</code>/<code>changelog</code> contexts with optional <code>messageId</code>/<code>timestamp</code>, shared by assistant, summary and changelog surfaces. Mermaid supports pie, author styles and clickable labels without claiming every third-party Mermaid boundary. Component frames add optional <code>capturesViewportInput</code> and renderer options add keybinding hints, while <code>Component::render</code> and <code>rpiAbi=1</code> remain unchanged. Search covers NFC Unicode, name/full-name weighting and local <code>$ref</code> expansion with cycle safety; UAX #29 tokenization is not presented as every <code>Intl.Segmenter</code> dictionary behavior.
+</li>
+<li>
+<strong>Experimental durable stack</strong>: Session Writer group commit with ordered multi-batch storage and <code>CommitResult</code>, shared <code>Arc</code> hot reads, SQLite prepared-statement/read caches and bounded outcome queues; tagged watch/observer calls, address-stable retire/recreate and 10,000-op collapse; deferred progress with bounded Append deltas and read/write/deadline/close flushes; live v3 migrations, bounded transcript windows, read-only Session/Harness/JSONL modes, incremental scheduler indexes, crash/retry recovery and terminal restart limits. <code>read</code> declares text/image structured output for codemode (including an image note) with journaled replay. <code>Continue</code>, <code>maxTurns</code>, raw entry ranges, <code>afterRun</code> child draining and ordered provider-payload hooks are implemented, while default CLI isolation, Session JSONL outer framing and cumulative extension events are unchanged.
+</li>
+</ul>
+<h4>Markdown, Mermaid and rendering reuse</h4>
+<ul>
+<li>
+<strong>Mermaid fast path</strong>: the built-in transformer scans for a fenced <code>mermaid</code> info word before parsing and returns the source unchanged when none exists (zero comrak parses). Its transform result is cached for the current source, width, message type, streaming flag, rendering mode, theme fingerprint and terminal-capability generation with a bounded entry/byte LRU; third-party transformers keep their per-render execution. The candidate scan is conservative: container-prefixed tabs and a case-insensitive word fallback are accepted, so a real diagram is never missed; false positives only run the normal parse and leave the source unchanged.
+</li>
+<li>
+<strong>Assistant slots</strong>: each visible text/thinking block keeps one Markdown instance at its position and kind and updates it with <code>set_text()</code>. The streaming flag is read lazily, so the same instance survives the stream end. Updates copy only visible text/thinking, stop/error and tool presence out of the live-message lock; tool-only deltas never deep-copy tool arguments.
+</li>
+<li>
+<strong>Block and highlight reuse</strong>: Markdown keeps a bounded current/previous generation of top-level rendered blocks. Unchanged blocks are not converted, wrapped or highlighted again; reference definitions anywhere in the document (including blockquotes and list items, labels that span lines, and nested containers with any indentation) disable block reuse, detected outside the parsed code-block ranges and with escaped closing brackets; duplicate raw blocks respect their next-token spacing; code blocks reuse highlighted lines across resizes and spacing changes. Source, transformed text and rendered lines share <code>Arc</code> ownership.
+</li>
+<li>
+<strong>Revision contract</strong>: <code>Component::cache_revision()</code> is an additive default-<code>None</code> method with monotonic revisions for Markdown, Text and Spacer and aggregation for assistant messages. <code>CodeHighlighter</code> keys on a monotonic theme generation, with the theme pointer only as a secondary check; <code>Image</code> revisions also track transcoder registration. Containers whose children are publicly mutable keep returning <code>None</code>.
+</li>
+<li>
+<strong>PNG byte budget</strong>: the conversion cache keys on a construction-time 256-bit content digest with prefix/suffix collision checks, shares converted data with <code>Arc</code>, and enforces the existing 32-entry limit plus an 8 MiB total-byte LRU. Eviction only drops derived PNGs; session images and Kitty behavior are unchanged.
+</li>
+</ul>
+<h4>Streaming tool arguments</h4>
+<ul>
+<li>
+<strong>Shared incremental parser</strong>: a Rust port of upstream #9265&#x27;s <code>StreamingJsonParser</code> / <code>ToolCallArgumentsStream</code> reads each argument delta once. <code>snapshot()</code> returns an immutable tolerant value, while the authoritative final arguments still come from one strict <code>parse_tool_call_arguments</code> at block close. For JSON function arguments, the 33 ms preview cadence gates materializing <code>block.arguments</code>; grammar/custom input keeps its per-delta update (bounded by the input length).
+</li>
+<li>
+<strong>Provider coverage</strong>: Anthropic, Bedrock ConverseStream, OpenAI Completions, OpenAI Responses (including Codex/Azure), Mistral, rpi-messages, faux and the agent proxy keep one parser per tool call in stream state, so raw argument text never reaches content blocks or partial messages. Grammar/custom tool input appends deltas and closes explicitly; pi-messages accepts only the next or an existing <code>contentIndex</code> and rejects skipped or huge indices.
+</li>
+<li>
+<strong>Preview variant (D-112)</strong>: the streaming preview follows upstream #9265 — an open string keeps trailing whitespace, raw control characters and invalid escapes visible; malformed literal or number suffixes, numbers beyond the <code>f64</code> range and missing or extra commas/colons (including a value where a key is expected, or an empty array containing blanks) follow the upstream tolerant rules; an exponent marker with a sign but no digits yet shows its mantissa whatever the case of <code>e</code>/<code>E</code>; and a very large open container may lag until its copy credit catches up. Complete valid documents are unchanged; the strict final parse still rejects invalid JSON, non-objects, out-of-range numbers and schema failures before any tool runs.
+</li>
+</ul>
+<h4>Viewport virtualization and render scheduling</h4>
+<ul>
+<li>
+<strong>Transcript height index</strong>: fullscreen transcripts are measured through a height index instead of a full render. The additive <code>Component::as_transcript_document()</code> (default <code>None</code>) lets a scroll child expose its blocks; <code>Container</code> implements it and nests through the application&#x27;s region wrappers, so the document&#x27;s header, loaded-resources and chat regions flatten into one block sequence. A block is measured once per <code>(instance id, revision, width)</code>; the additive <code>Component::cache_instance_id()</code> gives trusted blocks a process-unique identity, so a replaced block can never be served the cached lines of the block it displaced, not even when the allocator reuses the old address. Blocks without the identity protocol keep a per-frame local render that is counted as a bounded fallback and never disables virtualization for the rest of the transcript. The retained line set is bounded (256 blocks / 16,384 rows beyond the working set); appends touch the tail only, a width change re-measures once, and <code>invalidate()</code> drops it.
+</li>
+<li>
+<strong>Viewport window</strong>: the scroll child carries only the viewport plus a 16-row overscan. The full-text consumers read everything else on demand: scrollbar geometry from the height index, OSC 133 prompt jumps from a prompt index kept with the heights, search from a lazy full-text corpus cached per content stamp and released a frame after its last consumer, selection/copy and Kitty residual crops from row ranges. Regular mode keeps its whole-content render and <code>previous_lines</code> diff unchanged.
+</li>
+<li>
+<strong>Cross-frame layout cache</strong>: the layout engine keeps a renderer-owned <code>LayoutRenderCache</code> behind its frame-local cache. Entries are keyed by component address, width, revision and a frame generation, hold their owner (a hit also requires <code>Arc::ptr_eq</code>), and are bounded by an LRU; invalidation, layout-root swaps and restarts clear it and removals drop their entries. Components without a trusted revision still render every frame and are never stored.
+</li>
+<li>
+<strong>Latest-wins scheduling with adaptive backpressure</strong>: every render request bumps a generation, and a request that arrives while a frame is pending is folded into that frame (counted), so slow frames never queue stale intermediate frames; renders owed to message_end, resize, theme and the final invalidate are always delivered — input and resize frames are latency-class at the 16 ms baseline, the others wait at most one tier interval — and forced renders are immediate. The minimum render interval follows the measured frame cost — 30 fps above 16 ms, 20 fps above 33 ms, recovering one tier after 30 cheap frames. The thresholds are internal constants; there is no new setting.
+</li>
+<li>
+<strong>Benchmark harness</strong>: <code>run_suite.py --suite backpressure</code> runs the CPU scenarios in the throttled render mode (adaptive tiers enabled, input-driven frames measured on the real schedule) and reports tier frame counts, folded requests, latency promotions and frame intervals separately from the fixed-cadence CPU gate; each frame event carries the schedule state.
+</li>
+</ul>
+<h4>Statusline calculation, live total and tokenizer</h4>
+<ul>
+<li>
+<strong>Calculation policy</strong>: <code>statusLine.liveTokens</code> accepts an optional <code>calculation</code> of <code>auto</code> (default; the previous Provider → bundled tokenizer → CJK heuristic order) or <code>estimate</code> (always the lightweight Han/other heuristic while streaming, every total/tier/rate value marked <code>~</code> even when the provider already reports an exact running total, and no tokenizer loaded or run while streaming). The legacy <code>true</code>, <code>{refreshMs}</code> and missing-key shapes all stay <code>auto</code> and gain no key. The typed settings schema is a strict enum (an illegal value fails the <code>statusLine</code> scope at startup and keeps the previous in-memory settings on reload); the statusline&#x27;s own raw parser only falls its policy back to <code>auto</code> with one diagnostic per unknown value. <code>/statusline</code> offers the two-value cycle and saves only the legal enum through the existing A+B lock, fingerprint-conflict and atomic-write path; the policy applies on the next refresh without a restart, and command and items mode share it.
+</li>
+<li>
+<strong>Mid-stream policy switch</strong>: switching while a message streams rebuilds the current message&#x27;s counter once from a shared full-text snapshot (<code>CountReset</code>): <code>auto → estimate</code> rebuilds only the Han/other buckets (no BPE), <code>estimate → auto</code> adopts the provider&#x27;s streaming exact total directly when there is one and no tier row is selected, otherwise rebuilds the local count. Message generations, timing, provider usage and the <code>pending_provider_exact</code> / <code>settled_local_exact</code> / <code>settled_estimated</code> overlay are kept; the <code>~</code> marker follows the new policy, the rate numerator hold of ADR-0047 stays, and <code>message_end</code> still runs the official full-tokenizer correction under both policies.
+</li>
+<li>
+<strong>Live session total</strong>: items <code>live-total-tokens</code> is now <code>sessionStats.total + pending provider-exact output + settled local exact + settled estimated + the current message&#x27;s provisional output</code>. <code>message_end</code> settles the current message exactly once: a provider terminal <code>output &gt; 0</code> becomes pending with a persistence watermark, otherwise the official full tokenizer result becomes local exact, otherwise a normally completed message keeps its final heuristic as settled estimated (<code>~</code>); aborted/errored messages drop their final estimate. Pending entries are cleared by the <code>assistant_messages</code> watermark of any applied snapshot (never by trigger category); local settled sums survive snapshots and the next <code>message_start</code>; a new session clears every generation. Command mode keeps its complete <code>rpi.live_output</code> payload and never creates pending entries.
+</li>
+<li>
+<strong>Counts-only watermark probe</strong>: <code>ctx.sessionStats</code> gains the optional additive argument <code>{countsOnly:true}</code>, answered in O(1) as <code>{sessionId, sessionFile?, startedAt, entryCount, userMessages, assistantMessages}</code> by incrementally maintained <code>SessionManager</code> counts — no entry clone, iteration or usage aggregation. The statusline reads it once per finished assistant message with provider usage, inside the <code>message_end</code> callback and before the host persists that message (the host order is pinned by a regression test), deciding from its reconciled field cache rather than the raw settings file. A failed probe hides the row until a boundary read issued after that message clears it best-effort; entries that survive three applied snapshots are diagnosed; a slow probe (an old host answering the full snapshot) switches to the cached <code>assistant_messages + pending</code> lower bound, never to the full stats. <code>rpiAbi</code> stays 1; an older host answers the full snapshot to the same call and the SDK reports either shape.
+</li>
+<li>
+<strong>Incremental counting</strong>: the items path feeds the bundled tokenizers delta by delta. Each tier keeps the open raw added-token prefix (proper-prefix oracle, match-snapped cut), the open NFC composition sequence (normalization boundaries covering combining marks and Hangul jamo) and the layered split chain with a per-pattern tail guard, so stable pieces are counted exactly once by byte range and only the open tail plus the new bytes are processed per tick; the items live tick no longer deep-copies the message. Open pieces or NFC sequences above 64 KiB fall back to the refresh-cadence full recount (<code>CountFallback</code>), and <code>finalize</code> equals the official full pass for all six families at every delta boundary (arbitrary chunk sizes, contractions, added tokens, Hangul, NFC and long words).
+</li>
+<li>
+<strong>Compact tokenizer tables</strong>: every token byte is stored once — a contiguous byte pool with a rank→range table and an open-addressed index whose lookups compare the full bytes for tiktoken, a sorted merge-pair table for HF BPE, and shared byte-pool indexes for the <code>ignore_merges</code> vocabulary and the added-token prefix oracle. A model switch still releases the previous family, and cold load plus first count stays at roughly 10–40 ms per family (the merge table is built by one sort).
+</li>
+<li>
+<strong>Display change (not breaking)</strong>: under <code>auto</code>, the local exact/estimated contribution of a normally completed message now stays in the live session total across snapshots and the next message instead of being dropped at <code>message_end</code>, so the <code>~</code> marker can persist until the session ends when no exact source exists. Configuration, the streaming source precedence and <code>TokenSource</code> are unchanged; aborted/errored messages still contribute no estimate.
+</li>
+</ul>
+<h4>Extensions rebase</h4>
+<ul>
+<li>
+<strong>pi-subagents v0.88.1</strong> (<code>83cf25f8</code>): trusted parent-owned recovery records beside the runs root; resume/auto-resume refuses legacy runs and run-dir identity/definition/cwd/launcher changes; <code>requireLauncher</code> verifies name + definition digest, and <code>action:get</code> exposes the digest; the definition digest includes the file path/content and <code>defaultReads</code>/<code>defaultProgress</code>; the recorded output path is reused by resume. 30/90-day retention keeps a trusted record while its run folder survives, and the stale-run reconciler reads a parent-owned pid ledger, refuses to signal itself/init/ancestors/non-run process groups, and repairs a dead owner&#x27;s run from its result file. Workflow children now emit the additive <code>subagent_launch</code> tool_call approval with agent/task/cwd/workflow/gate commands and the effective absolute output (including the agent default); deny is zero-side-effect and a handler-rewritten task applies only to non-resume children. Drain stops new admissions and lets started children finish; run budgets are monotonic and pause on blocking supervisor waits; terminal <code>length</code> fails unless a validated structured_output exists; terminal acceptance reports close steer/follow-up guidance immediately (before the step is recorded terminal); manual compaction emits <code>session_compact</code> after the compaction lock is released, so the deferred wake sees idle without polling; live result→final-status windows keep the runner&#x27;s status. Session switches offer stay/take/leave and move the trusted owner generation; list/status/fleet/wait/steer are owner-scoped, and a taken run&#x27;s completion is deferred to the next <code>session_start</code> (the result file stays readable through wait/status); fork copies live under <code>&lt;parent stem&gt;/forks/&lt;run id&gt;/</code> and are swept only when no active run references them and nothing wrote for <code>cleanupDays</code>; supervisor requests keep stopped/interrupted/expired/closed tombstones for late replies; progress updates, list search, lane/error UTF-8 bounds, untrusted zero-probe discovery, discovery generations, model <code>unavailable</code> markers, MCP <code>directTools</code>/<code>${NAME:-default}</code> selectors, raw outputSchema validation and cyclic-schema admission checks are implemented; structured_output is re-validated after redaction.
+</li>
+<li>
+<strong>agent-smart-fetch v0.3.23</strong> (<code>feb6da00</code>): empty/zero-word Defuddle results follow a matching declared alternate before the DOM fallback; successful single and batch results write compact <code>fetchSummary</code>/<code>batchSummary</code> details with effective maxChars and durationMs and no full body; legacy <code>fetchResult</code> sessions derive a summary in memory only; collapsed/expanded rendering shows metadata/stats only and the pending URL reads <code>fetchSummary</code>.
+</li>
+<li>
+<strong>Parity</strong>: subagents target v0.88.1 / regression v0.83.0 and smart-fetch target v0.3.23 / regression v0.3.17 replay from committed fixtures; the only subagents model diagnostics difference is the intentional S10 provider/extension-load hint, attributed in both track manifests. rpiv-mono stays at v2.15.0 and its zero-difference regression was re-run.
+</li>
+</ul>
+<h3>Breaking changes</h3>
+<h4>Providers, validation and configuration</h4>
+<ul>
+<li>
+<strong>Rust model representation</strong>: <code>Model.compat</code> is now <code>Option&lt;Box&lt;ModelCompat&gt;&gt;</code> (64-bit <code>ModelCompat</code> remains 592 bytes). Rust callers constructing a <code>Model</code> must box the compat value. This is a source-level API break, not a models.json or wire-schema change.
+</li>
+<li>
+<strong>Validation semantics</strong>: plain JSON Schema follows the final pi-schema coercion and local-unresolved-<code>$ref</code> behavior. <code>BigInt</code>/<code>Undefined</code> accept and preserve the JSON input; <code>Void</code> always rejects. Validation error paths/messages have migrated accordingly. Refine/codec/custom-format execution and fabricated JS BigInt/undefined values are not introduced.
+</li>
+<li>
+<strong>Anthropic continuation</strong>: official Anthropic origins use message threads by default. Continue only while the request prefix matches; changed history, compaction, tools or thread failures fall back to a full request. Set <code>compat.supportsMessageThreads: false</code> or <code>StreamOptions.disable_continuation</code> to disable; proxy defaults remain off and cache-warming replays never read or replace thread state.
+</li>
+<li>
+<strong>Cache warming</strong>: the default <code>cacheWarming</code> mode is now <code>idle</code>, not <code>streaming</code>. Explicit <code>streaming</code> and <code>off</code> are unchanged, and an absent or invalid setting also resolves to <code>idle</code>.
+</li>
+<li>
+<strong>OpenAI compatibility</strong>: empty <code>tools</code> arrays are omitted by default. Legacy proxies can opt back into <code>compat.requiresToolsWithToolHistory</code>; new <code>promptCacheKeyMode</code> (<code>auto</code>/<code>enabled</code>/<code>disabled</code>) and <code>requiresNonNullAssistantContent</code> controls are available. Generated models schemas include all three fields.
+</li>
+</ul>
+<h4>Tools, Markdown and sessions</h4>
+<ul>
+<li>
+<strong>grep context and <code>GrepOperations::read_file</code></strong>: <code>grep</code> builds its context lines from ripgrep&#x27;s own output. The deprecated <code>GrepOperations::read_file</code> default stays on the trait for source compatibility but is never called, so a custom grep implementation that influenced remote results through <code>read_file</code> must override <code>AgentTool::execute</code> instead. Globs are matched relative to the path with symlink awareness, a leading <code>./</code> is ignored, lone CR and UTF-16 files are read, and an exact <code>limit</code> hit is not reported as truncation; <code>find</code>/<code>ls</code> normalize <code>limit &lt; 1</code> to 1.
+</li>
+<li>
+<strong>Markdown surfaces</strong>: <code>MarkdownTransformContext</code> now covers <code>custom</code>/<code>summary</code>/<code>changelog</code> with optional message identity/timestamp. Existing user/assistant/thinking defaults are unchanged, but summary/changelog renderers now use the same transformer/Mermaid pipeline and can change their output.
+</li>
+<li>
+<strong>Missing-cwd sessions</strong>: interactive startup, <code>--session</code>/<code>--resume</code>, <code>/resume</code>, <code>/import</code> and <code>ctx.switchSession()</code> now require an explicit Continue/Fork/Cancel decision. Startup Fork changes session ID/cwd; Continue does not persist that decision, and failed/cancelled imports remove their copies.
+</li>
+</ul>
+<h4>Durable Rust API migration (experimental, not source-compatible)</h4>
+<ul>
+<li>
+<strong>Public types</strong>: <code>Storage::commit</code> accepts ordered batches and returns <code>CommitResult { stored, refused }</code>; <code>commit_one</code> preserves the ordinary helper, and hot <code>conversation</code>/<code>task</code>/<code>submission</code> reads return <code>Arc&lt;T&gt;</code>. <code>WatchCall</code>/<code>WatchEnd</code> use the final tagged forms, <code>DocumentChangeKind::{Change,Retire}</code> replaces retirement inference, <code>subscribeCommits</code> becomes <code>observeCommits</code> (advance/end/detach) with <code>DocumentCommitChange</code> as the change shape, and old watch getters/events move to <code>observeDoc</code>/<code>observeConversation</code>/<code>observeTaskGraph</code>; <code>FileChange</code> uses <code>Paths</code>/<code>Overflow</code>/<code>Failed</code> and watchers stop rather than close. <code>ConversationView</code> becomes a bounded window (default min 50 / max 100 entries, independent observers, <code>before</code>/<code>from</code>/<code>resume</code>) and the paginated <code>ConversationTranscript</code> is new; <code>ConversationHandle::submit</code> takes an <code>InputSubmissionDraft</code>, and <code>WhenIdle::Reject</code> refuses a submission while the conversation is busy. <code>SearchDocument</code>/<code>ToolSearchDocument</code> add <code>namespace_text</code> for namespace-weighted ranking. <code>SourceInfo</code> and <code>ResourcePathMetadata</code> add optional <code>changelog_path</code>; package resolution fills it from the package changelog and preserves it through <code>ResolvedPackageResource</code>/<code>PackageResource</code>. <code>CommitPersistence::Deferred { within_ms }</code> and <code>ProgressPolicy.persist_within_ms</code> are new. <code>LIVE_DOC</code> (the <code>pi.live</code> record) is v3 with <code>reason→trigger</code> and required <code>run.turns</code>, <code>pi.tool</code> is v3 with optional <code>unoffered</code>, and <code>pi.generation</code> is v2 with saved thinking levels and sequential pending unoffered calls; older task records are rejected by the new reader and the next write upgrades v1/v2 fixtures (JSONL and SQLite). <code>HarnessOptions</code>/<code>JsonlStorageOptions</code> add <code>read_only</code>, <code>Report</code> replaces the string+info callbacks with one channel containing <code>ReportInfo</code>, <code>ReportTask</code>, <code>ReportFrom</code>, <code>StorageFailed</code> and <code>TaskInterrupted</code>, <code>TaskInspectionState::Ready</code> becomes <code>Pending</code>, and <code>retry_task</code>/<code>TaskParked</code> disappear. <code>SubmissionDraft</code>/<code>SubmissionRecord</code> add <code>Continue</code> and <code>ContinueSubmissionStatus</code>, drafts add <code>when_idle</code>, agent state/change adds <code>max_turns</code> and conversation compaction settings, <code>TaskRuntime</code> adds <code>entries</code> and <code>commit_with_options</code>, <code>HookApi</code> adds <code>entry</code>/<code>entries</code>, and generation hooks add <code>after_run</code>/<code>before_provider_request</code> with <code>RunSummary</code>, <code>RunEndTask(s)</code> and <code>ProviderRequest</code>. <code>SessionEnd</code> intentionally remains <code>Closed</code>/<code>Failed</code> and is not part of this migration.
+</li>
+<li>
+<strong>Behavioral migration details</strong>: restart limits now end in terminal outcomes rather than parked retry state, unoffered calls create pending <code>pi.tool</code> tasks without resolving/executing, all seven Harness error classes pass through <code>afterTool</code> with rebinding and structured-output/control gating, deferred poll recovery retries the same provider response, and handoff orders reset → selected steer/write → final follow-up. <code>trace_in(start, callback, context)</code> is context-last; no Chord registry-value adapter, JS runtime, remote stack or default durable CLI endpoint is added.
+</li>
+</ul>
+<h4>Extensions</h4>
+<ul>
+<li>
+<strong>Recovery trust</strong>: background resume/auto-resume now requires the parent-owned <code>recovery.json</code>; runs created by older versions without it are refused with a relaunch/<code>reuseFrom</code> hint instead of trusting <code>status.json</code>.
+</li>
+<li>
+<strong>Capability ceiling identity</strong>: rpi has no session-file-path capability registry; the descendant allowlist is carried by the session&#x27;s inherited environment and resolved per launch, so an old path registration cannot remain active.
+</li>
+<li>
+<strong>Structured output</strong>: a child with <code>outputSchema</code> must finish through <code>structured_output</code>; the raw JSON value is validated before coercion, so <code>&quot;42&quot;</code>/<code>&quot;x&quot;</code>/null no longer pass for numeric/string-typed schemas.
+</li>
+<li>
+<strong>smart-fetch details</strong>: new tool results persist compact <code>fetchSummary</code>/<code>batchSummary</code> details instead of full <code>fetchResult</code>/<code>batchResult</code> bodies; old sessions remain readable in memory and are not rewritten.
+</li>
+<li>
+<strong>Worktree resume (S01)</strong>: a background child whose recorded cwd is a managed worktree is refused when the handoff records the worktree/branch as removed, when a pending durable handoff capture is still finalizing, or when the root/cwd is missing or outside the root. A preserved (retained) worktree whose cwd still exists is resumable, matching the upstream <code>resolveRetainedWorktreeCwd</code> semantics.
+</li>
+</ul>
+<h3>Fixed</h3>
+<ul>
+<li>
+Deferred durable commits fold held operations into the next read/write stored commit while unrelated and read-only commits keep them held; they publish only current internal deltas, flush before unload/version reload and before close ends commit observers, reject invalid <code>within_ms</code>, and release every retention pin. Session outcomes are line-fenced and failure-poisoned, document reads and attach operations are fenced behind earlier outcomes, failed Writer parts open gates only after Session failure, repeated close returns the same failure, SQLite group commits accumulate writes per table, and watch pins follow the current incarnation while view observers detach outside mount locks. A maintenance/deadline flush advances the cached stored-delta count, and an overflowed hold stores a base instead of a replace delta (later held operations are covered by it); a watch, document-state or conversation-view attach that races close rejects instead of hanging, close listeners registered during close run once, <code>unloadDocuments</code> waits for admitted publications, a view observer&#x27;s <code>end</code> waits for its in-flight <code>advance</code>, and scheduler fault reports wait for the terminal publication to become durable. Storage/adoption publication failures reject commits (a component listener throw settles the commit and fails the Session), and Writer panics settle every outcome and gate.
+</li>
+<li>
+Nested host dialogs keep deferred inline components unmounted until the final close, and extension terminal titles use the same control-character replacement as direct terminal titles.
+</li>
+<li>
+Refreshing catalogs distinguishes configured-only from credential-backed sources: configured sources never refresh OAuth, stale credential failures become provider warnings while other providers continue, and non-auth catalog errors remain fatal. <code>rpi update --models</code> therefore succeeds past a stale <code>invalid_grant</code> without hiding a network failure.
+</li>
+<li>
+Bedrock preferred strict tools retry once non-strict while required tools stay strict, with session memory isolated from Anthropic. Gemini rewrites only schema <code>const</code> nodes to single-value enums and preserves literal/default/example/<code>__proto__</code> subtrees. Faux cache writes no longer also count as input tokens.
+</li>
+<li>
+MCP OAuth sign-in is split into start/complete: refresh never registers a new client or replaces pending PKCE state, lock busy and other failures are distinguished, and callback shutdown aborts idle keep-alive connections. Relative root <code>$id</code>, bad percent escapes, missing and cyclic references resolve without unsafe recursion.
+</li>
+<li>
+<strong>The fullscreen transcript driver no longer panics when the session thread restructures the chat between a frame&#x27;s measurement and a row read</strong> (<code>rpi-tui</code>): the V19-06 height index lives in the <code>Container</code> behind the <code>Arc&lt;Mutex&lt;..&gt;&gt;</code> that the interactive mode shares with the <code>rpi-tui-driver</code> thread, and the row readers resolved a row to a direct child through the slot vector of the last <code>sync</code> before indexing <code>children</code>. A <code>/clear</code>, a theme rebuild (<code>rebuildChatFromMessages</code> — on startup the auto-theme resolution runs on the session task right after the driver thread starts), a tree navigation or a completed compaction could land between the driver&#x27;s <code>sync</code> and its <code>rows</code> (the layout&#x27;s viewport window, the residual image crop) or between frames (selection copy, prompt jump), so the reader indexed the new — possibly empty — <code>children</code> with a stale position and the driver thread died with <code>index out of bounds: the len is 0 but the index is N</code>, leaving the TUI without renders. The row readers (<code>rows</code>, <code>line</code>, <code>render_range</code>, <code>materialize</code>) now re-measure a restructured document first — the next frame&#x27;s <code>sync</code> moved ahead of the read, so trusted blocks keep their heights through the identity carry-over and only changed blocks render — and the index readers (<code>revision_at</code>, <code>height_at</code>, <code>visible_range</code>, <code>prompt_rows</code>, <code>block_row</code>) answer &quot;unmeasured&quot; until the next sync instead of reporting a displaced block. Regression tests cover the clear and the rebuild between a <code>sync</code> and the reads, and the between-frame scroll-content reads (residual crop, selection).
+</li>
+<li>
+<strong>The <code>edit</code> tool no longer panics with <code>byte index N is not a char boundary</code> on files with multi-byte text around the edited block</strong> (<code>rpi</code>): the windowed diff the tool returns in <code>details.diff</code> / <code>details.patch</code> located the window of each replacement with <code>str</code> slices at <code>match_index - 1</code> (<code>line_start_before</code>) and at <code>match_end - 1</code> (the end of the last touched line), and the 32-line margin walk sliced at <code>start - 2</code>, the last byte of the character before the line feed. Each of those indices lies inside a multi-byte character as soon as the old text starts or ends right next to one (an ideographic full stop, a full-width comma or parenthesis, a CJK word, an emoji) or as soon as one of the lines in front of the window ends with one, so on CJK text every edit panicked unless both edges of the old text touched ASCII and so did all of the up to 32 lines in front of it — on the tokio worker thread (<code>edit_diff.rs:1226</code>, the byte index landing inside U+3002), before the write: the edit was not applied and the panic text was printed while the fullscreen UI was running, and a long session meets its first such edit sooner or later. The three line lookups (<code>line_start_before</code>, the window-end search, <code>count_line_feeds</code>) now run on bytes — <code>\n</code> is ASCII and never part of a multi-byte sequence, so the result is the same and no longer depends on a char boundary. The whole-file oracle added with the fix (a randomised differential test of the windowed diff against a diff of the complete file: 1–4-byte characters, up to 5 edits per file, merged and separate windows, files with and without a trailing newline) also caught two display defects of the same windowing: the <code> ...</code> fold marker inside a window was laid out with the window&#x27;s — narrower — line-number width instead of the file&#x27;s, and the collapse of the two markers between neighbouring windows compared the raw line, so a file of 100+ lines with edits near its top printed the marker twice. Regression tests: the <code>edit_diff_window_*</code> cases in <code>crates/rpi/tests/edit_diff.rs</code> and <code>test_edit_multibyte_neighbours_mid_file</code> in <code>crates/rpi/tests/edit.rs</code> (all panic at the reported sites with the fix reverted); the oracle runs 600 seeds in the suite (asserting that at least half of them reach the comparison) and passed 100,000-seed and 20,000-seed soaks, the latter with up to 400 lines and 12 edits per file.
+</li>
+<li>
+<strong>Long single-word lines wrap in one pass</strong> (<code>rpi-tui</code>): <code>breakLongWord</code> used to collect one segment per grapheme and both wrap helpers advanced one byte at a time with an ANSI-scanner call per byte, so the collapsed <code>write</code> preview of a one-line 25–41 KiB file re-wrapped ~80,000 scanner calls and a 40,000-entry vector on every streaming delta. The wrap now walks the non-ANSI runs once, processes graphemes as they are found and locates the next escape byte with a byte search. Rendered lines are unchanged (a differential test keeps the previous implementation as the reference over random ANSI/CJK/emoji/tab inputs and 20,000-character words). On the release benchmark the <code>long-arguments-fullscreen</code> scenario moves from 112% to 101% of the v0.1.8 pure-compute frame p95 (9 repeats) with process CPU at 81% of v0.1.8, byte-identical output.
+</li>
+<li>
+<code>session-id</code> replaces <code>session_id</code> on OpenAI Responses. Zhipu code 1308 and ChatGPT workspace limits are not retried, LiteLLM context overflow is recognized, and dropped provider streams are retryable without matching digits inside request IDs.
+</li>
+<li>
+<strong>Windows no longer reports settings, auth and keybindings files as locked</strong> on startup, after an upgrade and on every write. A <code>LockFileEx</code> range is mandatory for every other handle of the locking process (&quot;it cannot access the specified region through this second handle&quot;), so the A+B coordinated settings writer failed the re-read of an existing <code>settings.json</code> through a second handle with <code>ERROR_LOCK_VIOLATION</code> (33) on every write. The first write on each start is the <code>lastChangelogVersion</code> update, surfaced as <code>Invalid settings file …: The process cannot access the file because another process has locked a portion of the file</code>, and it recurred after every upgrade because the version never persisted. The same read pattern failed <code>rpi config</code>, <code>rpi install</code>/<code>rpi remove</code> (<code>packages</code>), the statusline editor save, the subagents agent-override write, the <code>keybindings.json</code> startup migration, and the auth store (an empty startup credential snapshot, failed logins and OAuth refreshes). Every first-party writer now reads through the handle that owns the lock; the statusline and auth writers also release the legacy lock before the atomic replace on Windows as the host already did; and the keybindings, trust and auth lock retries treat <code>ERROR_LOCK_VIOLATION</code> as contention. A dead <code>&lt;target&gt;.write-lock</code> lease left by a crashed process is reclaimed on Windows as well: a directory cannot be renamed while it contains an open handle, so the reclaimer closes the claimed <code>lease.lock</code> first and re-verifies the token before moving the directory aside (the live release does the same) instead of waiting 200 ms and reporting <code>Timed out waiting for another process to finish updating …</code> on every later start. A legacy lease recording <code>processStart</code> is no longer evicted on Windows merely because the start time cannot be read there. The <code>rpi</code> library test target compiles on Windows again (one symlink test is Unix-only now), so the Windows-gated regression tests for these paths run there.
+</li>
+<li>
+Two load-sensitive tests no longer flake in the full parallel suite. <code>agent_session_test::in_memory_fork_waits_for_active_tool_turn</code> hung for good when the blocking tool&#x27;s <code>notify_waiters()</code> landed before the test created its <code>notified()</code> future (92 of 288 runs under 48-way parallel load on 16 cores); the tool now signals through a permit-storing <code>notify_one()</code>. <code>fullscreen_transcript_measures_history_through_the_height_index</code> missed its stable-frame floor when other tests bumped the process-wide Mermaid-mode or terminal-capability generations during its frames (3–5 bumps per 10 ms window under load, each a by-design re-measure); it now counts only frames bracketed by unchanged generations, requires every counted frame to be re-render free, and gathers the twelve frames it needs across as many renders as the loaded run takes.
+</li>
+</ul>
+<ul>
+<li>
+<strong>Git extension updates stop before resetting the checkout when the recovery marker cannot be written</strong> (<code>rpi</code>): <code>ensure_git_ref</code> writes <code>.&lt;name&gt;.rpi-update-incomplete</code> before <code>git reset --hard</code>; the write was best-effort (<code>let _ = std::fs::write</code>), so a read-only parent directory or a non-file at the marker path let the update reset the checkout and run the dependency clean+install without a resume marker. The write now fails the update with the marker path in the error, before any reset, clean or dependency install, matching upstream&#x27;s unguarded <code>writeFileSync</code>. A regression test occupies the marker path with a directory and asserts that no reset, clean or dependency install runs.
+</li>
+</ul>
+<h3>Performance and memory evidence (v0.1.8 → v0.1.9)</h3>
+<ul>
+<li>
+<strong>Method</strong>: same machine (AMD Ryzen 7 8845HS, 16 logical CPUs, Linux 6.12.113, glibc 2.41, rustc 1.98.1), release builds of the v0.1.8 stable source plus the reviewed V19-00 measurement overlay and of this release, the same 17 CPU and 7 memory replay bundles (byte-identical to the V19-00 manifest), fixed cadence with adaptive backpressure disabled, 3 repeats per CPU scenario (9 for the sub-millisecond scenarios and <code>long-arguments-fullscreen</code>), 1 repeat per memory scenario (3 or 10 for the empty session). The rebuilt v0.1.8 baseline reproduces the archived V19-00 outputs exactly (17/17 final screens, terminal byte streams and frame sequences) with CPU within 98–105% and pure-compute p95 within 90–108% across the scenarios, so the archived and fresh baselines agree within the run-to-run noise of this harness.
+</li>
+<li>
+<strong>Main scenario</strong> (<code>code-fullscreen-1mib-main</code>: 1 MiB history, 240-delta code answer, fullscreen follow, 80×24): process CPU 8.892 → 3.409 s (<strong>38.3%</strong> of v0.1.8), CPU/wall 0.994 → 0.685, CPU per rendered frame 36.00 → 13.80 ms, CPU per input delta 37.05 → 14.20 ms, pure-compute frame p95 (layout + paint + write) 41.34 → 18.25 ms (<strong>44.1%</strong>), frame-interval p95 43.67 → 18.38 ms, input-to-visible p95 23.90 → 1.31 ms (<strong>5.5%</strong>). Against the archived V19-00 baseline the same run reads 39.9% / 47.0% / 6.0%.
+</li>
+<li>
+<strong>Other scenarios</strong> (3 repeats, candidate/v0.1.8; the 9-repeat column covers the sub-millisecond scenarios and <code>long-arguments-fullscreen</code>):
+</li>
+</ul>
+<table>
+<tr>
+<th>scenario</th>
+<th>CPU</th>
+<th>pure-compute p95</th>
+<th>CPU/frame ms</th>
+<th>pure p95 ms</th>
+<th>input p95 ms</th>
+<th>9 repeats: CPU / pure p95</th>
+</tr>
+<tr>
+<td><code>cjk-fullscreen-1mib-200</code></td>
+<td>38.6%</td>
+<td>6.2%</td>
+<td>36.67 → 14.14</td>
+<td>24.50 → 1.53</td>
+<td>24.68 → 1.53</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>code-fullscreen-1mib-main</code></td>
+<td>38.3%</td>
+<td>44.1%</td>
+<td>36.00 → 13.80</td>
+<td>41.34 → 18.25</td>
+<td>23.90 → 1.31</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>code-fullscreen-history-scroll</code></td>
+<td>74.4%</td>
+<td>76.0%</td>
+<td>14.22 → 10.59</td>
+<td>12.95 → 9.84</td>
+<td>3.97 → 0.84</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>code-fullscreen-resize</code></td>
+<td>72.7%</td>
+<td>82.5%</td>
+<td>17.15 → 12.47</td>
+<td>12.85 → 10.61</td>
+<td>4.04 → 0.75</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>code-regular-1mib-200</code></td>
+<td>75.0%</td>
+<td>69.1%</td>
+<td>49.70 → 37.28</td>
+<td>45.27 → 31.26</td>
+<td>38.02 → 27.37</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>code-regular-1mib-80</code></td>
+<td>59.4%</td>
+<td>58.3%</td>
+<td>49.14 → 29.21</td>
+<td>49.24 → 28.70</td>
+<td>39.34 → 21.14</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>long-arguments-fullscreen</code></td>
+<td>82.0%</td>
+<td>104.3%</td>
+<td>2.64 → 2.16</td>
+<td>2.68 → 2.80</td>
+<td>0.88 → 1.03</td>
+<td>80.5% / 101.3% (2.71 → 2.75 ms; input 0.89 → 0.97 ms, 108%)</td>
+</tr>
+<tr>
+<td><code>mermaid-off-fullscreen</code></td>
+<td>66.6%</td>
+<td>107.7%</td>
+<td>1.84 → 1.22</td>
+<td>0.47 → 0.50</td>
+<td>0.80 → 0.89</td>
+<td>67.2% / 106.7% (0.49 → 0.52 ms; input 0.82 → 0.90 ms, 109%)</td>
+</tr>
+<tr>
+<td><code>mermaid-streaming-fullscreen</code></td>
+<td>70.2%</td>
+<td>96.0%</td>
+<td>2.36 → 1.66</td>
+<td>1.67 → 1.60</td>
+<td>1.05 → 0.82</td>
+<td>73.0% / 100.1% (1.56 → 1.56 ms; input 1.21 → 0.90 ms, 74%)</td>
+</tr>
+<tr>
+<td><code>text-fullscreen-cumulative-extension</code></td>
+<td>64.9%</td>
+<td>88.3%</td>
+<td>2.04 → 1.32</td>
+<td>0.53 → 0.47</td>
+<td>0.88 → 0.85</td>
+<td>68.6% / 90.2% (0.52 → 0.47 ms; input 0.91 → 0.94 ms, 103%)</td>
+</tr>
+<tr>
+<td><code>text-fullscreen-default-statusline</code></td>
+<td>63.7%</td>
+<td>96.5%</td>
+<td>1.80 → 1.15</td>
+<td>0.55 → 0.53</td>
+<td>0.89 → 0.57</td>
+<td>67.2% / 98.2% (0.57 → 0.56 ms; input 0.83 → 0.89 ms, 108%)</td>
+</tr>
+<tr>
+<td><code>text-fullscreen-glm</code></td>
+<td>67.4%</td>
+<td>106.5%</td>
+<td>1.81 → 1.22</td>
+<td>0.57 → 0.61</td>
+<td>0.90 → 0.92</td>
+<td>67.1% / 99.5% (0.57 → 0.56 ms; input 0.90 → 0.93 ms, 104%)</td>
+</tr>
+<tr>
+<td><code>text-fullscreen-kimi</code></td>
+<td>64.4%</td>
+<td>95.5%</td>
+<td>1.84 → 1.19</td>
+<td>0.55 → 0.52</td>
+<td>1.00 → 0.92</td>
+<td>67.3% / 101.9% (0.56 → 0.57 ms; input 0.84 → 0.92 ms, 110%)</td>
+</tr>
+<tr>
+<td><code>text-fullscreen-new-200</code></td>
+<td>70.2%</td>
+<td>107.4%</td>
+<td>1.93 → 1.35</td>
+<td>0.59 → 0.63</td>
+<td>1.04 → 0.97</td>
+<td>70.7% / 97.8% (0.63 → 0.61 ms; input 1.03 → 1.14 ms, 110%)</td>
+</tr>
+<tr>
+<td><code>text-fullscreen-new-80</code></td>
+<td>63.1%</td>
+<td>98.4%</td>
+<td>1.80 → 1.14</td>
+<td>0.54 → 0.53</td>
+<td>0.85 → 0.85</td>
+<td>64.0% / 99.2% (0.55 → 0.55 ms; input 0.77 → 0.93 ms, 121%)</td>
+</tr>
+<tr>
+<td><code>text-regular-livetokens-off</code></td>
+<td>61.1%</td>
+<td>89.2%</td>
+<td>1.70 → 1.04</td>
+<td>0.54 → 0.48</td>
+<td>0.77 → 0.59</td>
+<td>62.8% / 93.7% (0.52 → 0.49 ms; input 0.62 → 0.59 ms, 96%)</td>
+</tr>
+<tr>
+<td><code>text-regular-new-80</code></td>
+<td>62.2%</td>
+<td>91.7%</td>
+<td>1.69 → 1.05</td>
+<td>0.52 → 0.48</td>
+<td>0.67 → 0.60</td>
+<td>63.5% / 94.1% (0.52 → 0.48 ms; input 0.54 → 0.59 ms, 109%)</td>
+</tr>
+</table>
+<p>Every scenario uses less CPU (38.6–82.0% at 3 repeats); pure-compute p95 stays within the 10% line at 9 repeats (90.2–106.7%) except for the noise band of three sub-millisecond scenarios at 3 repeats (<code>mermaid-off-fullscreen</code> 107.7%, <code>text-fullscreen-glm</code> 106.5%, <code>text-fullscreen-new-200</code> 107.4%). Regular mode still renders its whole content by design, so the two 1 MiB regular scenarios improve less.</p>
+<ul>
+<li>
+<strong><code>long-arguments-fullscreen</code></strong> (160 × 257-byte <code>write</code> argument deltas forming a one-line 41 KiB file): the release build first measured 112% of the v0.1.8 pure-compute p95 with 15% less CPU; the single-pass wrap fix above brings it to <strong>101%</strong> at 9 repeats (2.71 → 2.75 ms; 104.3% at 3 repeats) with process CPU at 81% of v0.1.8, and the frame stream, terminal bytes and final screen stay byte-identical to v0.1.8. The remaining per-frame cost is the re-wrap of the growing single-line preview itself, which v0.1.8 pays as well.
+</li>
+<li>
+<strong>Input latency</strong> (p95, 9 repeats): the sub-millisecond new-session fullscreen scenarios read 0.89–1.14 ms against 0.77–1.03 ms on v0.1.8 (+0.03 to +0.16 ms), the regular-mode ones 0.59 ms against 0.54–0.62 ms, <code>mermaid-streaming</code> 0.90 against 1.21 ms; the long-history scenarios drop to 19–79% of v0.1.8 and the main scenario to 5.5%. Input and resize frames remain latency-class and bypass the adaptive tiers.
+</li>
+<li>
+<strong>Backpressure report</strong> (separate measurement, never counted towards the 50% targets): with adaptive tiers enabled the main scenario renders 65 frames instead of 247 at 1.598 s CPU — 46.9% of the fixed-cadence candidate and 18.0% of v0.1.8 — mostly in the 20 fps tier (2/0/63 frames at 60/30/20 fps) with 235 folded requests, input-to-visible p95 10.33 ms and frame-interval p95 64.56 ms, with the same final screens as the fixed-cadence run for all 17 scenarios.
+</li>
+<li>
+<strong>Output equivalence</strong>: this release&#x27;s final screens and terminal byte streams equal the reviewed V19-04, V19-05 and V19-06 release binaries on all 17 scenarios (frame sequences on the archived main and resize logs). Against v0.1.8 the final screens are identical in 16 of 17 scenarios — <code>text-fullscreen-kimi</code> shows the regenerated catalog&#x27;s <code>high</code> thinking level for <code>kimi-coding/k3.1-pro</code> where v0.1.8 showed <code>medium</code> — the terminal byte streams are identical in 12 (the four regular-mode scenarios and <code>text-fullscreen-kimi</code> differ, with identical final screens for the regular ones), and the fullscreen frame streams differ only in the final frame&#x27;s non-emitted line hash (<code>long-arguments-fullscreen</code> is identical frame by frame).
+</li>
+<li>
+<strong>Empty session, default extensions</strong> (Linux GNU, startup sample): top VIRT 461 → 82 MiB (<strong>−82%</strong>), RES 98.9 → 39.3 MiB (<strong>−60%</strong>; −60.1% over three runs), <code>RssAnon</code> 76.5 → 15.0 MiB, PSS 97 → 37 MiB, <code>VmHWM</code> 98.9 → 39.3 MiB. Attribution: <code>MALLOC_ARENA_MAX=1</code> alone on the v0.1.8 binary accounts for 320 of the 380 MiB VIRT drop and leaves RES unchanged within 1 MiB (the RES reduction of 59.0 MiB comes from the compiled meta-validator and the shared catalog; the V19-01 gate measured −61% before any later task). <code>MALLOC_ARENA_MAX=4</code> raises VIRT to 274 MiB with RES unchanged, confirming the override; no-extension runs (attribution only) read 52–61% less RES.
+</li>
+<li>
+<strong>Long and image sessions</strong> (<code>memory-long-default</code>): RES −51.5% at startup (155.5 → 75.4 MiB), −51.5% while streaming, −49.6% after <code>message_end</code>, 50 idle turns and <code>/new</code>, −43.8% after <code>/resume</code>; <code>RssAnon</code> −81.8 MiB, PSS 153 → 73 MiB. No growth across the 50 idle turns, <code>/new</code>, <code>/resume</code> or the Kimi ↔ GLM switches (both −60%); the PNG-over-budget session reads −58% RES. Loaded tokenizers are smaller and still released on a model switch: same-machine <code>RssAnon</code> after load Kimi 20644 → 6080 KiB (−71%), GLM 20244 → 12020 KiB (−41%), DeepSeek −31%, Qwen −45%, Hunyuan −51%, MiniMax −19%.
+</li>
+<li>
+<strong>New read-only code pages</strong> (same-path binary replacement on ext4, 10 runs per side, empty default session): resident executable pages grow by +1652 KiB on average at startup (95% confidence interval ±244 KiB; +1485 KiB main binary, +160 KiB statusline cdylib, the rest system-library residency) and by +1511–+1652 KiB at the later sample points; the shared (SHR) growth is +3 KiB on average and at most 100 KiB; PSS falls. The canonical run-1 pair reports 2,020 KiB RssFile / 4 KiB SHR against the shared 2,048 KiB budget (<code>check-budget</code> passes, attribution complete); 82 of the 100 baseline × candidate pairs stay within budget and the 18 above (2,072–2,780 KiB) pair either low-residency v0.1.8 runs or high-residency candidate runs — page-residency noise on both sides (per-run standard deviation 266 KiB on v0.1.8 and 291 KiB on this release) — so the margin is narrow. Binary size, reported separately and not added: 40.36 → 44.14 MB, <code>.text</code> +2,941 KiB (measured binaries <code>bae93b71…</code> → <code>eebcfbad…</code>).
+</li>
+<li>
+<strong>Statusline cost</strong>: the counting benchmark streams a 21.8 KiB mixed answer in 24-byte deltas — the previous per-tick official pass performs 652k–697k BPE piece evaluations in 225–369 ms CPU, the incremental counter 6.4k–11.8k in 6–10 ms with the same official total and no fallbacks, <code>estimate</code> none. The counts-only probe costs p95 541 ns (debug) / 71 ns (release) on both a 2-entry and a 4502-entry, 3 MiB session (ratio 100%, budget ≤ 110%) with 2 allocations and 76 bytes per probe on either history. In the replay bundles <code>estimate</code> and <code>auto</code> are indistinguishable within noise (CPU 100–102%, pure-compute p95 98–100%); v0.1.8 has no <code>estimate</code> mode and no such baseline is claimed.
+</li>
+</ul>
+<h3>Known boundaries</h3>
+<ul>
+<li>
+<strong>Not verified with real accounts.</strong> Providers, OAuth, usage quotas and MCP were exercised only with offline fixtures and loopback stubs; a real-subscription smoke remains a manual opt-in outside the gates.
+</li>
+<li>
+<strong>Platform coverage.</strong> The arena default, override and invalid-value matrix ran on Linux GNU only; non-GNU/non-Linux targets were compile-probed with rust-std 1.95.0 (musl and FreeBSD) rather than run, and a full musl check still needs a musl C toolchain for <code>ring</code>. Windows was not exercised by hand in this window. The Windows settings-lock fixes were compile-checked for <code>x86_64-pc-windows-gnu</code> (library and test targets of <code>rpi</code>, <code>rpi-ai</code>, <code>rpi-ext-subagents</code> and <code>rpi-ext-statusline</code>) with their regression tests <code>cfg(windows)</code>-gated, but not run on Windows in this window. The PowerShell installer suite ran on a local PowerShell 7.6.9 with invariant globalization; Linux <code>pwsh</code> and Windows PowerShell 5.1 run in the manually started release build.
+</li>
+<li>
+<strong>Regular mode.</strong> The two 1 MiB-history regular scenarios keep the whole-content render and <code>previous_lines</code> diff by design and improve less than fullscreen (CPU 59–75% of v0.1.8).
+</li>
+<li>
+<strong>Sub-millisecond frame noise.</strong> The cheap scenarios&#x27; pure-compute p95 (0.5–1.6 ms frames) moves within ±8% between runs of the same binary; <code>mermaid-off-fullscreen</code> reads 106.0–111.8% of v0.1.8 across three independent 9-repeat rounds of the final binary (pooled 108.8% over 27 + 27 runs) — a systematic pure-compute regression of about 8–9% on a 0.5 ms frame plus ±4% run noise — with 32% less CPU, and <code>long-arguments-fullscreen</code> 101.3%. The 50% targets apply to the main scenario only; these readings stay within the 10% line on their central estimates.
+</li>
+<li>
+<strong>The 2 MiB code-page budget passes narrowly</strong> (canonical pair 2,020 of 2,048 KiB; mean +1,652 KiB): 18 of the 100 measured baseline × candidate pairs read 2,072–2,780 KiB, all pairing either low-residency v0.1.8 runs or high-residency candidate runs — page-residency noise on both sides (per-run standard deviation 266/291 KiB). ADR-0049&#x27;s closeout note publishes the full distribution and records the accepted evaluation statistic — the mean over the 10×10 same-path pairs and the canonical pair must each stay within 2,048 KiB — as confirmed by the maintainer on 2026-11-26; the jsonschema compile-time meta-validator accounts for most of the growth, and the next version budgets it explicitly.
+</li>
+<li>
+<strong>Numbers are not floating-point round-tripped.</strong> The workspace&#x27;s <code>serde_json</code> does not enable <code>float_roundtrip</code>; numbers with 17 or more significant digits parse 1 ulp away from the shortest JavaScript round-trip in the streaming preview and the final parse alike, as in v0.1.8.
+</li>
+<li>
+<strong>Upstream moved on.</strong> Pi v1.6.0 (2026-11-20) and v1.6.1 (2026-11-25) and pi-subagents v0.89.0–v0.90.0 were released after ADR-0048 adopted the v1.5.2 / v0.88.1 pins. This release stays on those pins (re-confirmed at closeout on 2026-11-26); moving them is a separate ADR for the next version.
+</li>
+<li>
+<strong><code>rpi-durable</code> remains experimental</strong> (the API changes without notice between releases) and is not on the default CLI path. Upstream&#x27;s Fleet inspector, remote/JS stacks and other registered deferrals stay deferred.
+</li>
+</ul>
+<h3>Internal</h3>
+<ul>
+<li>
+The seven first-party extensions remain on <code>rpiAbi: 1</code>; Session JSONL outer framing, durable default isolation and distribution trust boundaries are unchanged. No packaging, registry, endpoint, tag, release or issue-closing action is implied by this file; every distribution dry-run, release build, tag, endpoint and issue closing is initiated by the maintainer (ADR-0042).
+</li>
+<li>
+R2-A14&#x27;s unified incremental tool-argument parser is delivered by V19-05, and V19-02 D16 wires the shared <code>rpi-ai</code> argument validator into durable <code>afterTool</code>. Node-specific lazy imports and the Codex retry listener are structural non-applications, not missing Rust behavior.
+</li>
+<li>
+The v0.1.9 host-calls are additive: <code>Component::cache_revision</code>, <code>cache_instance_id</code> and <code>as_transcript_document</code> are default methods, <code>ui.renderComponent</code> frames gain the optional <code>capturesViewportInput</code>, <code>ctx.sessionStats</code> gains the optional <code>countsOnly</code> argument, and <code>subagent_launch</code> is a new tool-call approval; the frozen <code>Component::render</code> signature, cumulative extension events and Session JSONL outer framing are unchanged.
+</li>
+<li>
+Workspace version <code>0.1.9</code> (the seven first-party extension crates follow <code>version.workspace</code>; <code>Cargo.lock</code> is synced in the same change). Verification uses offline fixtures, loopback servers and real release processes, never paid provider accounts.
+</li>
+</ul>
+<h3>Thanks</h3>
+<ul>
+<li>
+@limn2o4 and @nicksLee for the Git extension update recovery-marker fix (#79).
+</li>
+</ul>
+      </div>
+
+    </article>
+
+  </div>
+</div>
+
+
+<footer>
+  <div class="container">
+    <div>
+      <strong style="color: var(--text)">Rpi</strong> ·
+      <span class="l-zh">用 Rust 编写的终端 AI 编程助手</span>
+      <span class="l-en">a terminal AI coding assistant written in Rust</span>
+    </div>
+    <div>
+      <a href="https://github.com/revpidev/rpi">GitHub</a> ·
+      <a href="/"><span class="l-zh">首页</span><span class="l-en">Home</span></a> ·
+      <span>MIT License</span> ·
+      <span class="l-zh">致谢上游 </span><span class="l-en">Thanks to upstream </span><a href="https://github.com/earendil-works/pi">earendil-works/pi</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // 语言切换
+  (function () {
+    function updateTitle() {
+      var en = document.documentElement.dataset.lang === "en";
+      document.title = en ? "v0.1.9 — Changelog — Rpi Docs" : "v0.1.9 — 更新记录 — Rpi 文档";
+    }
+    function setLang(l) {
+      document.documentElement.dataset.lang = l;
+      document.documentElement.lang = (l === "zh") ? "zh-CN" : "en";
+      try { localStorage.setItem("rpi-lang", l); } catch (e) {}
+      updateTitle();
+    }
+    window.__setLang = setLang;
+    document.getElementById("lang-toggle").addEventListener("click", function () {
+      setLang(document.documentElement.dataset.lang === "zh" ? "en" : "zh");
+    });
+    updateTitle();
+  })();
+
+  // 移动端汉堡菜单
+  (function () {
+    var btn = document.getElementById("menu-toggle");
+    var menu = document.getElementById("mobile-menu");
+    if (!btn || !menu) { return; }
+    btn.addEventListener("click", function () { menu.classList.toggle("open"); });
+    menu.addEventListener("click", function (e) {
+      if (e.target.closest && e.target.closest("a")) { menu.classList.remove("open"); }
+    });
+  })();
+</script>
+</body>
+</html>

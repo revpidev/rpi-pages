@@ -1,0 +1,528 @@
+<!doctype html>
+<html lang="zh-CN" data-lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <title>v0.1.10-rc.4 — 更新记录 — Rpi 文档</title>
+  <meta name="description" content="Rpi v0.1.10-rc.4 的变更记录(2026-12-06)。">
+  <script>
+    (function () {
+      var l;
+      try { l = localStorage.getItem("rpi-lang"); } catch (e) {}
+      if (!l) { l = ((navigator.language || "").toLowerCase().indexOf("zh") === 0) ? "zh" : "en"; }
+      document.documentElement.dataset.lang = l;
+      document.documentElement.lang = (l === "zh") ? "zh-CN" : "en";
+    })();
+  </script>
+  <style>
+    :root {
+      --bg: #0b0e14;
+      --bg-soft: #11151d;
+      --bg-code: #080b10;
+      --border: #212833;
+      --border-soft: #1a212c;
+      --text: #e8eef6;
+      --muted: #8a94a3;
+      --green: #4ade80;
+      --green-deep: #22c55e;
+      --blue: #60a5fa;
+      --yellow: #fbbf24;
+      --purple: #c084fc;
+      --mono: ui-monospace, "SF Mono", "Cascadia Code", "JetBrains Mono", Menlo, Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+    }
+    ::selection { background: rgba(74, 222, 128, 0.25); }
+    a { color: var(--blue); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    code {
+      font-family: var(--mono);
+      font-size: 0.88em;
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 0.12em 0.4em;
+    }
+    .container { max-width: 1060px; margin: 0 auto; padding: 0 1.5rem; }
+
+    /* ---------- i18n ---------- */
+    html[data-lang="zh"] .l-en { display: none !important; }
+    html[data-lang="en"] .l-zh { display: none !important; }
+
+    /* ---------- nav ---------- */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(11, 14, 20, 0.88);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-soft);
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 58px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-weight: 700;
+      font-size: 1.08rem;
+      color: var(--text);
+      letter-spacing: -0.01em;
+    }
+    .brand:hover { text-decoration: none; }
+    .brand .logo {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: var(--green);
+      color: #0b0e14;
+      font-family: Georgia, "Times New Roman", serif;
+      font-style: italic;
+      font-weight: 700;
+      font-size: 1.15rem;
+      line-height: 1;
+      padding-bottom: 2px;
+    }
+    .nav-links { display: flex; align-items: center; gap: 1.5rem; font-size: 0.92rem; }
+    .nav-links a { color: var(--muted); }
+    .nav-links a:hover, .nav-links a.active { color: var(--text); text-decoration: none; }
+    .lang-toggle {
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      color: var(--muted);
+      background: none;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 0.3rem 0.7rem;
+      cursor: pointer;
+      transition: border-color 0.15s ease, color 0.15s ease;
+    }
+    .lang-toggle:hover { border-color: var(--muted); color: var(--text); }
+    .nav-gh {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      color: var(--text) !important;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 0.3rem 0.8rem;
+      transition: border-color 0.15s ease;
+    }
+    .nav-gh:hover { border-color: var(--muted); }
+    .nav-gh svg { width: 15px; height: 15px; fill: currentColor; }
+    .menu-toggle { display: none; }
+    .mobile-menu { display: none; }
+
+    /* ---------- docs layout ---------- */
+    .docs-layout {
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 3rem;
+      padding-top: 3rem;
+      padding-bottom: 4.5rem;
+    }
+    .docs-nav {
+      position: sticky;
+      top: 90px;
+      align-self: start;
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+    }
+    .docs-nav .nav-caption {
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 0.7rem;
+      padding-left: 0.8rem;
+    }
+    .docs-nav a {
+      display: block;
+      color: var(--muted);
+      font-size: 0.93rem;
+      padding: 0.42rem 0.8rem;
+      border-radius: 8px;
+      border-left: 2px solid transparent;
+      transition: color 0.15s ease, background 0.15s ease;
+    }
+    .docs-nav a:hover { color: var(--text); text-decoration: none; background: var(--bg-soft); }
+    .docs-nav a.active {
+      color: var(--green);
+      background: rgba(74, 222, 128, 0.08);
+      border-left-color: var(--green);
+    }
+
+    /* ---------- article ---------- */
+    article { max-width: 720px; }
+    article h1 {
+      font-size: 1.9rem;
+      font-weight: 750;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.6rem;
+    }
+    article h1 + .sub { color: var(--muted); margin-bottom: 2rem; }
+    article h2 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin: 2.2rem 0 0.7rem;
+      padding-top: 1.4rem;
+      border-top: 1px solid var(--border-soft);
+    }
+    article h2:first-of-type { border-top: none; padding-top: 0; }
+    article h3 { font-size: 1.02rem; font-weight: 700; margin: 1.4rem 0 0.5rem; }
+    article p { margin-bottom: 0.9rem; color: #c4cdd9; }
+    article ul, article ol { margin: 0 0 1rem 1.3rem; color: #c4cdd9; }
+    article li { margin: 0.35rem 0; }
+    article .muted { color: var(--muted); }
+    .version-tag {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      color: var(--green);
+      background: rgba(74, 222, 128, 0.1);
+      border: 1px solid rgba(74, 222, 128, 0.3);
+      border-radius: 6px;
+      padding: 0.05rem 0.5rem;
+      margin-right: 0.5rem;
+      vertical-align: 2px;
+    }
+
+    /* ---------- footer ---------- */
+    footer {
+      border-top: 1px solid var(--border-soft);
+      padding: 2.8rem 0;
+      color: var(--muted);
+      font-size: 0.89rem;
+    }
+    footer .container { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.8rem 2rem; }
+    footer a { color: var(--muted); }
+    footer a:hover { color: var(--text); text-decoration: none; }
+
+    @media (max-width: 860px) {
+      .container { padding: 0 1.1rem; }
+      .docs-layout { grid-template-columns: 1fr; gap: 1.6rem; padding-top: 2rem; }
+      .docs-content { min-width: 0; }
+      .docs-nav {
+        position: static;
+        flex-direction: row;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        gap: 0.4rem;
+        padding-bottom: 0.3rem;
+      }
+      .docs-nav .nav-caption { display: none; }
+      .docs-nav a { border-left: none; border: 1px solid var(--border); white-space: nowrap; flex-shrink: 0; }
+      .docs-nav a.active { border-color: rgba(74, 222, 128, 0.45); }
+      .nav-links { gap: 0.8rem; font-size: 0.86rem; }
+      .nav-links a:not(.nav-gh) { display: none; }
+      .nav-gh-label { display: none; }
+      .menu-toggle {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 34px;
+        height: 32px;
+        flex-direction: column;
+        gap: 4px;
+        color: var(--muted);
+        background: none;
+        border: 1px solid var(--border);
+        border-radius: 7px;
+        cursor: pointer;
+      }
+      .menu-toggle span { display: block; width: 14px; height: 1.6px; background: currentColor; border-radius: 1px; }
+      .menu-toggle:hover { border-color: var(--muted); color: var(--text); }
+      .mobile-menu {
+        position: absolute;
+        top: 58px;
+        left: 0;
+        right: 0;
+        background: var(--bg);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid var(--border-soft);
+        padding: 0.4rem 1.1rem 0.7rem;
+        flex-direction: column;
+      }
+      .mobile-menu.open { display: flex; }
+      .mobile-menu a {
+        display: block;
+        color: var(--muted);
+        font-size: 0.95rem;
+        padding: 0.6rem 0.2rem;
+        border-bottom: 1px solid var(--border-soft);
+      }
+      .mobile-menu a:last-child { border-bottom: none; }
+      .mobile-menu a:hover { color: var(--text); text-decoration: none; }
+      article h1 { font-size: 1.55rem; }
+      article h2 { font-size: 1.12rem; }
+      article code { word-break: break-all; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+    }
+
+    /* ---- changelog pages: folded older versions, version history, rendered notes ---- */
+    details.changelog-older > summary { cursor: pointer; list-style: none; }
+    details.changelog-older > summary::-webkit-details-marker { display: none; }
+    details.changelog-older > summary h2 { display: flex; align-items: baseline; flex-wrap: wrap; }
+    details.changelog-older > summary h2::before {
+      content: "▸"; color: var(--muted); font-size: 0.85rem; width: 1.1rem; flex: none;
+    }
+    details.changelog-older[open] > summary h2::before { content: "▾"; }
+    details.changelog-older > summary h2:hover .l-zh,
+    details.changelog-older > summary h2:hover .l-en { color: var(--text); }
+    .section-links { margin: -0.3rem 0 1rem; font-size: 0.84rem; color: var(--muted); }
+    .section-links a { color: var(--muted); }
+    .section-links a:hover { color: var(--blue); }
+    .fold-note { font-size: 0.86rem; color: var(--muted); margin: 1.5rem 0 0; }
+    .version-tag.rc { color: var(--yellow); background: rgba(251, 191, 36, 0.1); border-color: rgba(251, 191, 36, 0.35); }
+    .version-tag.nofrag { color: var(--muted); background: rgba(138, 148, 163, 0.08); border-color: rgba(138, 148, 163, 0.3); }
+    .crumbs { font-size: 0.86rem; color: var(--muted); margin-bottom: 1.2rem; }
+    table.versions { width: 100%; border-collapse: collapse; font-size: 0.92rem; margin: 1rem 0 2rem; }
+    table.versions th, table.versions td { text-align: left; vertical-align: top; padding: 0.5rem 0.6rem; border-bottom: 1px solid var(--border-soft); }
+    table.versions th { color: var(--muted); font-weight: 600; font-size: 0.84rem; }
+    table.versions td.date, table.versions th.date { white-space: nowrap; font-family: var(--mono); font-size: 0.84rem; color: var(--muted); }
+    table.versions tr.rc td { color: var(--muted); }
+    table.versions td.summary { color: #c4cdd9; }
+    table.versions tr.rc td.summary { color: var(--muted); }
+    .md h3 { font-size: 1.05rem; font-weight: 700; margin: 1.8rem 0 0.6rem; padding-top: 1rem; border-top: 1px solid var(--border-soft); }
+    .md h4 { font-size: 0.98rem; font-weight: 700; margin: 1.3rem 0 0.4rem; }
+    .md h5 { font-size: 0.94rem; font-weight: 700; margin: 1rem 0 0.3rem; }
+    .md p, .md li { color: #c4cdd9; }
+    .md ul, .md ol { margin: 0 0 1rem 1.3rem; }
+    .md li { margin: 0.35rem 0; }
+    .md table { width: 100%; border-collapse: collapse; font-size: 0.84rem; margin: 0.8rem 0 1.4rem; display: block; overflow-x: auto; }
+    .md th, .md td { text-align: left; padding: 0.3rem 0.5rem; border: 1px solid var(--border-soft); white-space: nowrap; }
+    .md th { color: var(--muted); font-weight: 600; }
+    .md blockquote { margin: 0.8rem 0 1rem; padding: 0.4rem 1rem; border-left: 3px solid var(--border); color: var(--muted); }
+    .src-note { font-size: 0.86rem; color: var(--muted); margin: -0.4rem 0 1.4rem; }
+
+  </style>
+
+</head>
+<body>
+
+<header>
+  <div class="container nav">
+    <a class="brand" href="/">
+      <span class="logo">π</span> Rpi
+    </a>
+    <nav class="nav-links">
+      <a href="/"><span class="l-zh">首页</span><span class="l-en">Home</span></a>
+      <a href="/#features"><span class="l-zh">特性</span><span class="l-en">Features</span></a>
+      <a href="/#quickstart"><span class="l-zh">快速开始</span><span class="l-en">Quickstart</span></a>
+      <a href="/extensions"><span class="l-zh">插件</span><span class="l-en">Extensions</span></a>
+      <a href="/docs"><span class="l-zh">文档</span><span class="l-en">Docs</span></a>
+      <a href="/changelog" class="active"><span class="l-zh">更新日志</span><span class="l-en">Changelog</span></a>
+      <button class="lang-toggle" id="lang-toggle" type="button" aria-label="Switch language">
+        <span class="l-zh">EN</span><span class="l-en">中文</span>
+      </button>
+      <a class="nav-gh" href="https://github.com/revpidev/rpi">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+        <span class="nav-gh-label">GitHub</span>
+      </a>
+      <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Menu"><span></span><span></span><span></span></button>
+    </nav>
+  </div>
+  <div class="mobile-menu" id="mobile-menu">
+    <a href="/"><span class="l-zh">首页</span><span class="l-en">Home</span></a>
+    <a href="/#features"><span class="l-zh">特性</span><span class="l-en">Features</span></a>
+    <a href="/#quickstart"><span class="l-zh">快速开始</span><span class="l-en">Quickstart</span></a>
+    <a href="/extensions"><span class="l-zh">插件</span><span class="l-en">Extensions</span></a>
+    <a href="/docs"><span class="l-zh">文档</span><span class="l-en">Docs</span></a>
+    <a href="/changelog"><span class="l-zh">更新日志</span><span class="l-en">Changelog</span></a>
+  </div>
+</header>
+<div class="container docs-layout">
+
+  <aside class="docs-nav" id="docs-nav">
+    <p class="nav-caption"><span class="l-zh">文档</span><span class="l-en">Docs</span></p>
+    <a href="/docs#/intro"><span class="l-zh">项目介绍</span><span class="l-en">Introduction</span></a>
+    <a href="/docs#/quickstart"><span class="l-zh">快速开始</span><span class="l-en">Quickstart</span></a>
+    <a href="/docs#/settings"><span class="l-zh">配置参考</span><span class="l-en">Configuration</span></a>
+    <a href="/changelog"><span class="l-zh">更新记录（正式版）</span><span class="l-en">Changelog (stable)</span></a>
+    <a href="/versions/" class="active"><span class="l-zh">完整版本历史（含 RC）</span><span class="l-en">Full version history (incl. RC)</span></a>
+    <a href="/docs#/extensions"><span class="l-zh">插件开发指南</span><span class="l-en">Plugin guide</span></a>
+  </aside>
+
+  <div class="docs-content">
+
+    <article>
+      <p class="crumbs"><a href="/versions/"><span class="l-zh">← 完整版本历史</span><span class="l-en">← Full version history</span></a> · <a href="/changelog"><span class="l-zh">更新记录</span><span class="l-en">Changelog</span></a></p>
+      <h1><span class="version-tag">0.1.10-rc.4</span><span class="l-zh">rc.3 + 流式预览换行在尾部重写时的字符边界 panic 修复(KI-25;候选版 2026-12-06)</span><span class="l-en">rc.3 + the streaming-preview wrap no longer panics on a rewritten tail (KI-25; release candidate 2026-12-06)</span></h1>
+      <p>
+        <span class="l-zh">第四个 v0.1.10 候选版(预发布通道),取代 2026-12-06 自 <code>70cbd263</code> 发布的 rc.3;rc.1 的候选内容(流式 CPU 主线 ADR-0052、上游追平 Pi v1.7.0 ADR-0051、子代理停止与中断修复、含 ADR-0053 的已知问题批量处置)不变,完整说明见下方 0.1.10-rc.1 节与源码仓库 <code>changes/v0.1.10.md</code>,Breaking changes 与 rc.1、rc.2、rc.3 逐字相同;stable 发布时本节折入 0.1.10。安装:已有用户执行 <code>rpi update --rc</code>(<code>rpi update --all --rc</code> 同时把七个锁步扩展更新到 <code>0.1.10-rc.4</code>);install.sh 不分发 RC(<code>releases/latest</code> 仍为稳定版 0.1.9)。本节与源码仓库 <code>changes/v0.1.10-rc.4.md</code> 同源。</span>
+        <span class="l-en">The fourth v0.1.10 release candidate (pre-release channel), superseding rc.3 published on 2026-12-06 from <code>70cbd263</code>; the rc.1 candidate content (the streaming CPU main line ADR-0052, upstream parity to Pi v1.7.0 ADR-0051, the subagent stop/interrupt fix, the known-issue batch including ADR-0053) is unchanged — see the 0.1.10-rc.1 section below and <code>changes/v0.1.10.md</code> in the source repository for the full text; the breaking changes are identical to rc.1, rc.2 and rc.3; this section folds into 0.1.10 at stable-release time. Install: existing users run <code>rpi update --rc</code> (<code>rpi update --all --rc</code> also updates the seven lockstep extensions to <code>0.1.10-rc.4</code>); install.sh does not serve RCs (<code>releases/latest</code> stays at the stable 0.1.9). This section mirrors <code>changes/v0.1.10-rc.4.md</code> in the source repository.</span>
+      </p>
+      <ul>
+        <li>
+          <span class="l-zh"><b>修复:流式预览换行在尾部重写时不再触发字符边界 panic(KI-25,rpi <code>340a6758</code>)</b>:rc.3 的 <code>rpi-tui-driver</code> 线程可能在流式工具调用预览渲染时死亡,报 <code>start byte index N is not a char boundary; it is inside '&lt;char&gt;'</code>(<code>crates/rpi-tui/src/utils.rs:1724</code>;真实会话两次,分别带 <code>件</code> 与 <code>；</code>)。<code>write</code>/<code>bash</code> 预览的可恢复换行(V110-07 的 <code>TextWrapResume</code>)只比较暂停点之前的字节,然后以旧文本长度索引新文本判断追加字符是否与最后一个字素合并;该偏移只在“新文本延长旧文本”时是字符边界,而预览会重写尾部(<code>write</code> 的计数行、部分 <code>args</code> 对象、重新高亮的开放行、内容之后才到的 <code>path</code> 键、<code>theme.fg</code> 的尾部复位码移到新末尾),一旦内容是 CJK 或 emoji,旧长度就落在多字节字符内部。修复:边界改在暂停点读取,两个偏移都走 <code>get</code>,非字符边界回退整段换行;带可见内容的重写尾部回退整段换行(它可能重新分词暂停点之前的 token,或改变整段换行保留的尾随空白),只有 codes-only 尾部——主题化流式预览的形态——继续 resume;escape 守卫更严格:被畸形 CSI 吞掉的 ESC 与 ST 终止的码都拒绝 resume,因为追加可能改变已读字节的解析。同一暂停/恢复机的两个状态缺陷一并修复:<code>close_open_line</code> 在重读尾部为空时套用了旧文本的 paused token;对完全相同的文本再次换行会把暂停的长单词降级为 token 阶段。回归测试:<code>rewritten_tail_with_a_multibyte_character_does_not_panic</code>、<code>rewritten_tails_match_the_full_wrap</code>(4,000 次随机重写)、<code>appended_merging_character_falls_back</code>、<code>incomplete_escape_detection</code>,以及 renderer 级 <code>rehighlighted_multibyte_preview_rewrites_the_tail</code>(<code>write</code>)与 <code>timeout_suffix_before_a_multibyte_command_rewrites_the_tail</code>(<code>bash</code>),每帧与同文本的整段渲染比较;差分语料新增 CJK、emoji ZWJ 簇、组合标记、控制字符、未终止与 ST 终止 escape、宽度 0。离线 soak:三个种子共 330,000 次换行与 215,000 次 resume,无分歧;159 个 resume 帧的 <code>long-arguments</code> renderer 测试仍每帧 resume。</span>
+          <span class="l-en"><b>Fixed: the streaming-preview wrap no longer panics on a rewritten tail (KI-25, rpi <code>340a6758</code>)</b>: rc.3's <code>rpi-tui-driver</code> thread could die while a streaming tool-call preview was rendered, with <code>start byte index N is not a char boundary; it is inside '&lt;char&gt;'</code> (<code>crates/rpi-tui/src/utils.rs:1724</code>; reported twice from real sessions, with <code>件</code> and <code>；</code>). The resumable wrap of a <code>write</code>/<code>bash</code> preview (V110-07's <code>TextWrapResume</code>) compared only the bytes up to its pause point and then indexed the new text at the old text's length to decide whether the appended character merges with the last grapheme; that offset is a char boundary only while the new text extends the old one, and a preview rewrites its tail (the <code>write</code> counter line, a partial <code>args</code> object, a re-highlighted open line, a <code>path</code> key that arrives after the content, the trailing reset codes of <code>theme.fg</code> moving to the new end), so as soon as the content is CJK or emoji the old length lands inside a multi-byte character. The boundary is now read at the pause point, both offsets come from <code>get</code> so a non-boundary falls back to the whole-text wrap, a rewritten tail that carries visible content takes the whole-text wrap (it can re-tokenize the token in front of the pause point, or change the trailing whitespace a whole-text wrap keeps) while a codes-only tail — the shape every themed streaming preview has — keeps resuming, and the escape guard is strict: an ESC that a malformed CSI swallows, and an ST-terminated code, refuse the resume because an append can change how the bytes already read are parsed. Two state defects of the same pause/resume machine are fixed with it: <code>close_open_line</code> applied the old text's paused token when the re-read tail was empty, and re-wrapping the identical text degraded a paused long word to the token phase. Regression tests: <code>rewritten_tail_with_a_multibyte_character_does_not_panic</code>, <code>rewritten_tails_match_the_full_wrap</code> (4,000 random rewrites), <code>appended_merging_character_falls_back</code> and <code>incomplete_escape_detection</code> in <code>rpi-tui</code>, plus the renderer-level <code>rehighlighted_multibyte_preview_rewrites_the_tail</code> (<code>write</code>) and <code>timeout_suffix_before_a_multibyte_command_rewrites_the_tail</code> (<code>bash</code>), each comparing every frame with a whole-text render of the same text; the differential corpora gained CJK, emoji ZWJ clusters, combining marks, control characters, unterminated and ST-terminated escapes, and width 0. Offline soak: 330,000 wraps and 215,000 resumes across three seeds without a divergence, and the 159-resumed-frame <code>long-arguments</code> renderer test still resumes every frame.</span>
+        </li>
+        <li>
+          <span class="l-zh"><b>验证请求</b>:在预览流式输出 CJK 或 emoji 内容的会话中,观察一次超过 10 行预览窗口的 <code>write</code>(计数行每帧变化)、一次 <code>content</code> 先于 <code>path</code> 到达的 <code>write</code>、一次 <code>timeout</code> 参数先于长多字节 <code>command</code> 到达的 <code>bash</code>,以及一个最后一行被重新高亮的流式文件(一个字符串闭合)。预览必须一直渲染到结束——<code>rpi-tui-driver</code> 线程上不得出现 <code>start byte index N is not a char boundary</code>——且预览文本必须与该工具调用完成时的同内容渲染一致(<code>Ctrl+O</code> 展开整个文件)。其余验证请求与 rc.3 相同(流式主线、Breaking 面、子代理修复、插件线、设置与工具、SSH 鼠标报告修复、Windows 启动与 <code>rpi update</code> 冒烟)。</span>
+          <span class="l-en"><b>Verification requests</b>: in a session whose previews stream CJK or emoji content, watch a <code>write</code> of a file longer than the 10-line preview window (the counter line changes on every frame), a <code>write</code> whose <code>content</code> arrives before its <code>path</code>, a <code>bash</code> call whose <code>timeout</code> argument arrives before a long multi-byte <code>command</code>, and a streamed file whose last line is re-highlighted (a string that closes). The preview must keep rendering to the end — no <code>start byte index N is not a char boundary</code> on the <code>rpi-tui-driver</code> thread — and the preview text must match what the same content renders as when the tool call completes (<code>Ctrl+O</code> expands the whole file). The other requests are those of rc.3 (the streaming main line, the BREAKING surfaces, the subagent fix, the plugin line, settings and tools, the SSH mouse-report fix, the Windows startup and <code>rpi update</code> smoke).</span>
+        </li>
+        <li>
+          <span class="l-zh"><b>已知边界(KI-25/KI-26)</b>:可恢复换行仍只在文本延长上一帧或尾部仅含码时 resume,所以重写可见内容的预览(数字变化的计数行、重新高亮的开放行、内容之后到达的 <code>path</code>)在该帧整段重排——这是这些帧在 v0.1.10 之前的成本,受预览窗口约束(折叠的 <code>write</code> 预览最多 10 行加计数行;展开视图打开时重排一次)。未终止的 escape、吞掉后续 ESC 的畸形 CSI、ST 终止的码同样回退整段换行。resumed 路径另有一条既有分歧(已登记 KI-26,本候选不修):在 1–4 列的极小宽度下,控制字符或长串尾随空格可能让 resume 与整段换行相差一行——仅输出差异,永不 panic;差分测试语料保留预览会产生的形态。</span>
+          <span class="l-en"><b>Known boundary (KI-25, KI-26)</b>: the resumable wrap still resumes only while the text extends the previous frame or its tail is codes only, so a preview that rewrites visible content (a counter line whose digits change, a re-highlighted open line, a <code>path</code> arriving after the content) re-wraps its whole text on that frame — the pre-v0.1.10 cost for those frames, bounded by the preview window (the collapsed <code>write</code> preview is at most 10 lines plus the counter; the expanded view re-wraps once when it is opened). An unterminated escape, a malformed CSI that swallows a later ESC, or an ST-terminated code also falls back to the whole-text wrap. One pre-existing divergence of the resumed path is registered (KI-26, not fixed by this candidate): with control characters or long runs of trailing spaces at tiny widths (1–4 columns), a resume can differ from the whole-text wrap by one line — output only, never a panic; the differential corpus keeps the shapes a preview produces.</span>
+        </li>
+        <li>
+          <span class="l-zh"><b>已知边界</b>:RC 端点(<code>https://revpi.dev/api/latest-rc-version.json</code>)只在 Release 资产就位后才切换;stable 端点、schema/模型目录与扩展 registry 保持稳定值。Windows 行为与 rc.3 相同:KI-25 只改 <code>rpi-tui</code> 与两个工具 renderer,无 <code>cfg(windows)</code> 代码;Windows 自更新的既有限制(ADR-0050)与 rc.3 清理探测的两条限制不变。性能数字与 rc.1 相同(同一候选内容,九次对 v0.1.9 的同会话 A/B)。</span>
+          <span class="l-en"><b>Known boundaries</b>: the RC endpoint (<code>https://revpi.dev/api/latest-rc-version.json</code>) moves only after the Release assets are in place; the stable endpoint, the schema/model-catalog files and the extension registry stay at their stable values. Windows behaviour is that of rc.3: KI-25 touches <code>rpi-tui</code> and the two tool renderers only, with no <code>cfg(windows)</code> code; the known limits of the Windows self-update (ADR-0050) and the two cleanup-probe limits of rc.3 are unchanged. The performance figures are those of rc.1 (same candidate content, the same-session nine-run A/B against v0.1.9).</span>
+        </li>
+      </ul>
+      <h2><span class="l-zh">完整说明</span><span class="l-en">Complete notes</span> <span class="muted">— <code>changes/v0.1.10-rc.4.md</code></span></h2>
+      <p class="src-note"><span class="l-zh">以下为源码仓库 <code>changes/v0.1.10-rc.4.md</code>(tag <code>v0.1.10-rc.4</code>)的全文,英文,是该版本 GitHub Release 正文的来源;在 <a href="https://github.com/revpidev/rpi/blob/v0.1.10-rc.4/changes/v0.1.10-rc.4.md">GitHub 上查看原文</a>。</span><span class="l-en">The full text of <code>changes/v0.1.10-rc.4.md</code> at tag <code>v0.1.10-rc.4</code> — the source of that version's GitHub Release notes; <a href="https://github.com/revpidev/rpi/blob/v0.1.10-rc.4/changes/v0.1.10-rc.4.md">read it on GitHub</a>.</span></p>
+      <div class="md">
+<p><strong>Pre-release (pre-release channel)</strong>: candidate for the <code>0.1.10</code> stable release, superseding <code>0.1.10-rc.3</code> (published 2026-12-06 from <code>70cbd263</code>). The candidate content is that of rc.1 — <code>changes/v0.1.10.md</code> (the streaming-CPU main line under ADR-0052, upstream parity to Pi v1.7.0 with pi-subagents v0.90.0 and rpiv-mono v2.16.0 under ADR-0051, the subagent stop/interrupt fix, and the known-issue batch including ADR-0053) plus the fixes listed below; at stable-release time this file&#x27;s entries fold into <code>v0.1.10.md</code>. Install: existing rpi users run <code>rpi update --rc</code> (or <code>rpi update --all --rc</code> to also update the seven lockstep extensions to <code>0.1.10-rc.4</code>); install.sh does not serve RCs (<code>releases/latest</code> stays stable at <code>0.1.9</code>). This RC does not change any registry, schema, model-catalog or stable version endpoint: those move only in the human-initiated release steps, assets before endpoints (ADR-0042).</p>
+<h3>What changed since rc.3</h3>
+<ul>
+<li>
+<strong>Streaming preview wrap: no char-boundary panic on a rewritten tail (KI-25)</strong>. rc.3&#x27;s <code>rpi-tui-driver</code> thread could die while a streaming tool-call preview was rendered, with <code>start byte index N is not a char boundary; it is inside &#x27;&lt;char&gt;&#x27;</code> at <code>crates/rpi-tui/src/utils.rs:1724</code> — reported twice from real sessions, with <code>件</code> and <code>；</code>. The resumable wrap of a <code>write</code>/<code>bash</code> preview (<code>TextWrapResume</code>, V110-07) compares the text of the current frame with the text of the previous one and resumes from its pause point; the &quot;does the appended character merge with the last grapheme&quot; check read the <em>new</em> text at the <em>old</em> text&#x27;s length, which is only a char boundary while the new text extends the old one. A preview rewrites its tail on many frames — the <code>write</code> preview&#x27;s <code>... (N more lines, M total, ...)</code> counter, a partial <code>args</code> object, a re-highlighted open line, a <code>path</code> key that arrives after the content, and the trailing reset codes of <code>theme.fg</code> moving to the new end — and as soon as the content is CJK or emoji the old length lands inside a multi-byte character. The panic killed the driver thread, so the session rendered nothing afterwards. The check now reads the boundary at the pause point (the only offset the continuation re-reads), both offsets come from <code>get</code> so an offset that is not a char boundary falls back to the whole-text wrap instead of panicking, a rewritten tail that carries visible content takes the whole-text wrap (it can re-tokenize the token in front of the pause point, or change the trailing whitespace a whole-text wrap keeps) while a codes-only tail — the shape every themed streaming preview has — keeps resuming, and the escape guard is strict: an ESC that a malformed CSI swallows, and an ST-terminated code, refuse the resume, because an append can change how the bytes already read are parsed (an unterminated OSC 8 link completed by a later BEL was parsed as text before and as a code after). Two state defects of the same pause/resume machine are fixed with it: <code>close_open_line</code> applied the <em>old</em> text&#x27;s paused token when the re-read tail was empty, so a line closed with text that had been rewritten away; and re-wrapping the identical text degraded a paused long word to the token phase, so the next append put the codes between them on the wrong line. Regression tests: <code>rewritten_tail_with_a_multibyte_character_does_not_panic</code> (the reported shape), <code>rewritten_tails_match_the_full_wrap</code> (4,000 random rewrites), <code>appended_merging_character_falls_back</code> and <code>incomplete_escape_detection</code> in <code>rpi-tui</code>, plus the renderer-level <code>rehighlighted_multibyte_preview_rewrites_the_tail</code> (<code>write</code>) and <code>timeout_suffix_before_a_multibyte_command_rewrites_the_tail</code> (<code>bash</code>), each comparing every frame with a whole-text render of the same text; the differential corpora of <code>resumed_wrap_matches_the_full_wrap</code> gained CJK, emoji ZWJ clusters, combining marks, control characters, unterminated and ST-terminated escapes, and width 0. Offline soak: 330,000 wraps and 215,000 resumes across three seeds without a divergence, and the 159-resumed-frame <code>long-arguments</code> renderer test still resumes every frame, so the streaming fast path is intact.
+</li>
+</ul>
+<h3>New in the v0.1.10 candidate (as in rc.1, rc.2 and rc.3)</h3>
+<ul>
+<li>
+<strong>Streaming CPU</strong> (ADR-0052): while a fenced code block streams, each frame highlights only the lines that completed plus the open line (resumable syntect state), reuses the final output of every complete line from a content-validated line cache, and assembles frames from shared segments without copying a rendered line; the fullscreen transcript&#x27;s height index re-examines only the components whose revision was announced (a scroll frame touches none, upstream #9549 anchors ported); streaming <code>write</code>/<code>bash</code> previews wrap only the appended tail; the shared SSE decoder and the line readers examine each byte once (upstream #12224). The per-frame cost of a streaming code block no longer grows with its length (slope under 2 µs per active-block line, about 42 µs in v0.1.9 on the 100 tps scenario), and every replay frame is byte-identical to the whole-block path.
+</li>
+<li>
+<strong>Upstream parity to Pi v1.7.0</strong> (ADR-0051; behavioral gold standard <code>fb0fe823</code>, the v1.6.0–v1.7.0 window folded in): the regenerated catalog (43 providers, 1840 entries, GPT-6.2 Astra/Sol, the Qwen Token Plan split), the provider request shapes and retry classification, Copilot/Google/images-and-decisions/<code>onResponse</code>, the shared SSE decoder, the MCP id-match and codemode <code>generateImages</code> increments; Program Resume (OSC 7577), <code>--agent-dir</code>, the bash/<code>!</code>, <code>pi.exec</code>, <code>read</code>, <code>find</code>, <code>/login</code>, <code>/llama</code>, key-hint, autocomplete, search, terminal, Markdown and Mermaid fixes, the additive <code>blockedKind</code> and <code>task:subagent:lifecycle</code> surfaces, and the experimental durable v1.6–v1.7 port. pi-subagents moves to v0.90.0 and rpiv-mono to v2.16.0; agent-smart-fetch stays at v0.3.23 (zero-diff regression).
+</li>
+<li>
+<strong>Subagent stop and interrupt</strong> (ADR-0052 decision 8): the <code>subagent</code> tool schema declares <code>id</code>/<code>runId</code> like upstream and describes the stop call shape; completed management actions and single-mode errors no longer render as running; a successful <code>stop</code> answers with the real terminal snapshot; <code>interrupt</code> aborts the running child&#x27;s current turn at once (SIGTERM to its process group, SIGKILL after 3 s) and settles the run as <code>paused</code>, which <code>resume</code> continues.
+</li>
+<li>
+<strong>Known issues closed</strong>: the SGR mouse-report tail no longer lands in the editor after a window restore over SSH (KI-01, ADR-0053 — a timed-out CSI prefix is kept for a bounded 500 ms join window); the SSE decoder matches upstream&#x27;s two <code>sse.test.ts</code> edge cases (KI-12); the llama.cpp model-event watch uses the shared decoder (D-113); the subagent timeout recovery summary and the Fleet expanded view match upstream (TE-D57, TE-D56); twelve load-sensitive tests are deterministic (KI-04–KI-06, KI-09–KI-11, KI-13–KI-16, KI-19, KI-20), the Kitty image cache is per TUI instance (KI-17), a wasm (L1) extension loads again — on Windows every extension with data segments failed at instantiation, on every platform a guest with a <code>start</code> function did (KI-18) — the Windows startup cleanup classifies a directory that holds a mapped library before anything moves (KI-23), the Windows test gate runs end to end (KI-21, KI-22), two processes writing settings at once keep each other&#x27;s keys (KI-24), and a streaming preview whose tail is rewritten while the text grows no longer panics the <code>rpi-tui-driver</code> thread (KI-25).
+</li>
+<li>
+<strong>Tooling</strong>: <code>bash scripts/run-gates.sh</code> is the single local gate entry (<code>--full</code> is the release run); integration test files drop from 216 to 21 with zero <code>mod.rs</code>; third-party dev debuginfo is stripped; the <code>windows-tests</code> workflow runs the end-to-end carrier probe and its whole test selection on Windows. No product behaviour changes.
+</li>
+</ul>
+<h3>Breaking changes in this RC (unchanged from rc.1, rc.2 and rc.3)</h3>
+<ul>
+<li>
+<strong>Providers, catalog and MCP</strong>: <code>openai-completions</code> sends reasoning models&#x27; system messages with the <code>developer</code> role only to <code>api.openai.com</code> (<code>compat.supportsDeveloperRole</code> overrides); Copilot GPT‑5.3 Codex and MAI‑Code receive a later system message in place (#12316); Mistral gets strict tools only with <code>compat.supportsStrictMode</code>; <code>strict: &quot;prefer&quot;</code> falls back to a non-strict tool for an untyped schema node and <code>strict: &quot;require&quot;</code> fails locally (#12049); non-strict Anthropic requests keep the root <code>additionalProperties</code> (#12067) and the <code>$schema</code> of Draft 7 tuples (#12212); Copilot Responses sends <code>strict: false</code> and <code>true</code> only when constrained (#12286); both Google APIs take <code>compat.supportsStrictMode</code>, with prefixed Gemini 3+ ids strict (#12321); Cloudflare Workers AI sends an empty string instead of <code>null</code> after a text-less tool call (#12194); Anthropic message threads are on by default for <code>api.anthropic.com</code> (<code>compat.supportsMessageThreads: false</code> or <code>StreamOptions.disable_continuation</code> restores a full request); Codex sends <code>max_output_tokens</code>, a leading developer item and <code>configuration_update</code> items; Sol is the OpenAI/Azure/Codex default and several retired models are gone; codemode <code>models.generateImages</code> takes an optional third argument and throws on unknown keys.
+</li>
+<li>
+<strong>Settings, tools and sessions</strong>: install telemetry is removed (<code>enableInstallTelemetry</code>, <code>RPI_TELEMETRY</code>/<code>RPI_TELEMETRY_URL</code>, <code>telemetryUrl</code> gone; old files load and drop the keys on the next save); <code>notices.{cacheMisses,cacheWarming,compactionCosts,reasoningDrops}</code> replace <code>showCacheMissNotices</code> (migrated on load); <code>find</code> path patterns are relative to the search directory (<code>**/src/*.ts</code> for any depth); first-time setup asks only about analytics; a <code>stop</code>/<code>interrupt</code> without <code>id</code> is rejected with the active runs listed; <code>options.script</code> is refused and <code>args.concurrency</code> on <code>parallel</code> points at <code>globalConcurrencyLimit</code>.
+</li>
+<li>
+<strong>Durable Rust API</strong> (experimental, not source-compatible): signals, tools that park, hooks that start tasks, tagged unions and <code>admit(tx, draft)</code>, <code>durationMs</code>/optional <code>until</code> with <strong><code>pi.tool</code> v4 / <code>pi.generation</code> v3</strong> (old readers refuse new records; the next write upgrades), extension-declared codemode namespaces (<code>CodemodeNamespace</code>/<code>namespace_of</code>/<code>CodemodeToolOptions.namespaces</code> removed, no fallback), <code>onAbort: &quot;keep&quot;</code>, and <code>CommitResult</code> as a tagged union (breaking for custom <code>Storage</code> implementations). The complete table is in <code>changes/v0.1.10.md</code>.
+</li>
+<li>
+<strong>Rust additive is not upstream additive</strong>: every host-call is additive and <code>rpiAbi</code> stays 1, but public structs gained fields (<code>Usage.imageOutput</code>, <code>cost.imageOutput</code>, <code>ClassifierResult.responseId</code>, <code>ImagesOptions</code>/<code>ClassifierOptions</code> fields, <code>MarkdownTheme.streaming_highlighter</code>, the durable fields listed in <code>changes/v0.1.10.md</code>), so direct literal construction must add the field or <code>..Default::default()</code>; <code>Markdown::render_shared</code> returns <code>SharedLines</code>.
+</li>
+<li>
+<strong>Kept as rpi variants</strong>: <code>Component::render()</code> keeps its frozen <code>Vec&lt;String&gt;</code> signature (upstream&#x27;s <code>readonly string[]</code>, #9549, is delivered inside rpi-tui — extensions need no change); <code>interrupt</code> aborts with SIGTERM; a timed-out CSI prefix is joined for 500 ms (ADR-0053). pi-subagents v0.88.1→v0.90.0 and rpiv-mono v2.15.0→v2.16.0 carry no upstream BREAKING entries.
+</li>
+</ul>
+<h3>Verification requests (the point of the RC)</h3>
+<ul>
+<li>
+<strong>The panic of this RC (KI-25)</strong>: in a session whose previews stream CJK or emoji content, watch a <code>write</code> of a file longer than the 10-line preview window (the counter line changes on every frame), a <code>write</code> whose <code>content</code> arrives before its <code>path</code>, a <code>bash</code> call whose <code>timeout</code> argument arrives before a long multi-byte <code>command</code>, and a streamed file whose last line is re-highlighted (a string that closes). The preview must keep rendering to the end — no <code>start byte index N is not a char boundary</code> on the <code>rpi-tui-driver</code> thread — and the preview text must match what the same content renders as when the tool call completes (<code>Ctrl+O</code> expands the whole file).
+</li>
+<li>
+The streaming main line on real hardware: long streaming code answers in fullscreen over a long history (lower CPU, scroll frames that do not re-render, input staying responsive), a theme or grammar switch mid-stream (whole-block fallback, counted), Mermaid blocks during streaming, and the <code>write</code>/<code>bash</code> preview of a large one-line argument (the resumed path: 159 of 160 frames in the renderer replay).
+</li>
+<li>
+The BREAKING surfaces on real providers: an <code>api.openai.com</code> reasoning model receiving <code>developer</code> system messages and an OpenAI-compatible proxy that needs <code>compat.supportsDeveloperRole</code>; an Anthropic continuation that reuses the thread and one that falls back; a Copilot GPT‑5.3 Codex or MAI‑Code conversation with a later system message; Codex <code>max_output_tokens</code> and <code>configuration_update</code> on a live Codex subscription; a Mistral model with and without <code>compat.supportsStrictMode</code>; a tool declared <code>strict: &quot;prefer&quot;</code> whose schema has an untyped node (it must run non-strict) and one declared <code>strict: &quot;require&quot;</code> (it must fail locally); an Anthropic model sent a non-strict tool with root <code>additionalProperties</code>; a Gemini 3+ model through <code>compat.supportsStrictMode</code>.
+</li>
+<li>
+The subagent fix: <code>stop</code>/<code>interrupt</code> by id on a real child (SIGTERM ladder, <code>paused</code> then <code>resume</code>, <code>stopped</code> when both are requested), an id-less stop listing the active runs, the terminal run cards, a detached intercom child listed by <code>status</code>.
+</li>
+<li>
+The plugin line: <code>label</code>, <code>globalConcurrencyLimit: 1</code>, <code>disabledFeatures</code>, <code>task:subagent:lifecycle</code> in a subscriber extension, nested background runs in <code>status</code>/Fleet, a timed-out child&#x27;s recovery summary with artifact lines, the Fleet expanded view wrapping long <code>bash</code> lines, ask-user-question&#x27;s OSC 7501 <code>blocked</code> status, and the todo heading click.
+</li>
+<li>
+Settings and tools: an old <code>settings.json</code> carrying <code>enableInstallTelemetry</code>/<code>telemetryUrl</code>/<code>showCacheMissNotices</code> loading and saving cleanly; the <code>/settings</code> Notices submenu; <code>find</code> with <code>src/*.ts</code> against <code>**/src/*.ts</code>; <code>--agent-dir</code> on a resumed session with a custom profile; Program Resume in a terminal that sets <code>OSC7577_TOKEN</code>; two rpi processes changing settings at the same time keep both changes.
+</li>
+<li>
+The SSH mouse-report fix (KI-01): switch away from and back to a minimized terminal window over SSH in fullscreen mode and click the terminal area — no <code>4;38;16M</code>-like text may appear in the editor; a key pressed right after such a restore must not be swallowed.
+</li>
+<li>
+Windows: a normal startup and <code>rpi update</code> on Windows; Git Bash discovery through <code>git var GIT_SHELL_PATH</code> (Git 2.47+); closing the console window during a <code>!</code> command; a workflow&#x27;s locked <code>status.json</code> at its end; the <code>rpi-durable</code> crate (<code>cargo test -p rpi-durable</code>) on a Windows toolchain; the first-party wasm extension carrier — a wasm (L1) extension with data segments loads on Windows since rc.2; the startup cleanup of rc.3 — with another rpi instance running a native extension, <code>rpi update</code> (or <code>rpi update --cleanup</code>) must leave that instance&#x27;s extension directory whole and under its own name; <code>scripts/test-windows-wasm-carrier.ps1 -Rpi &lt;rpi.exe&gt;</code> from the source repository checks an installed binary (the wasm and native carriers, and the <code>--verify-extension</code> preflight child of <code>rpi update</code>). KI-25 touches <code>rpi-tui</code> and the two tool renderers only (no <code>cfg(windows)</code> code), so the Windows behaviour of this RC is that of rc.3.
+</li>
+</ul>
+<p>Known limits (Windows startup self-update, ADR-0050; unchanged since v0.1.9): shutting Windows down before the new version confirmed its first start counts as that crash (rollback and block list); a crash after the confirmation is not rolled back — the previous image stays as <code>rpi.exe.old-&lt;version&gt;</code> until the next normal exit, and <code>install.ps1</code> or a manual rename restores it; targets older than <code>0.1.9-rc.4</code> switch without the first-start check; subagent children spawned by an instance that predates the update run the new version; if rpi dies exactly between its two renames, <code>rpi.exe</code> is missing until <code>install.ps1</code> or a manual rename restores it; a cleanup that leaves files in use is retried with <code>rpi update --cleanup</code>, and a rolled-back version is re-staged with <code>rpi update --self --version &lt;version&gt; --force</code>. The startup-cleanup probe of rc.3 has a known limit of its own: a library mapped between the probe and the deletion is still reported only by the deletion failing (as <code>stuck</code>, at the aside path), and a subtree the probe cannot read is not probed.</p>
+<p>Known boundary of the wrap fix (KI-25): the resumable wrap still resumes only while the text extends the previous frame or its tail is codes only, so a preview that rewrites visible content (a counter line whose digits change, a re-highlighted open line, a <code>path</code> arriving after the content) re-wraps its whole text on that frame. That is the pre-v0.1.10 cost for those frames and is bounded by the preview window (the collapsed <code>write</code> preview is at most 10 lines plus the counter; the expanded view re-wraps once when it is opened). An unterminated escape sequence — or a malformed one that swallows a later ESC, or an ST-terminated one — falls back to the whole-text wrap as well. One pre-existing divergence of the resumed path is registered and not fixed by this RC: with control characters or long runs of trailing spaces at tiny widths (1–4 columns), a resume can differ from the whole-text wrap by one line — an output difference only, never a panic; the corpus of the differential tests keeps the shapes a preview produces.</p>
+<p>Known boundary: the RC endpoint (<code>https://revpi.dev/api/latest-rc-version.json</code>) goes live only after the Release assets are in place; the stable endpoint (<code>latest-version</code>), the schema/model-catalog files and the extension registry stay at their current stable values for this RC. The performance figures in <code>changes/v0.1.10.md</code> are the final same-session A/B of this release against v0.1.9 (nine runs per side): the main scenario runs at 35.6% of the v0.1.9 process CPU with pure-compute p95 at 5.7%, <code>code-fullscreen-new-100tps</code> at 49.5% / 23.7% and <code>code-fullscreen-1mib-100tps</code> at 77.6% / 22.2%; the CPU-median targets (≤ 30%) of these three, <code>mermaid-streaming</code> (p95 1.01 against 0.90) and the sub-millisecond text scenarios&#x27; CPU (1.06–1.16 against the 1.10 bound) are not met and are recorded as measured (ADR-0052 maintainer note); the fixed-cadence input-to-visible ratio exceeds 1.10 on 15 of the 26 scenarios (up to 2.36 on <code>lang-typescript-240</code>; candidate absolutes 0.97–1.36 ms on the fullscreen scenarios); the new read-only code pages read 667–761 KiB on average (0 of 100 pairs over the 2 MiB budget at every label) and the empty session reads RES +3.6% in the single run and +2.6% on 5-run medians (inside the ±3% band). Providers, private subscription endpoints, image/decision APIs and the Windows/pwsh paths were exercised only with offline fixtures/loopback and the CI build environment, not with real accounts or a local Windows machine, except for the maintainer&#x27;s <code>rpi-durable</code> compile-and-run verification on Windows on 2026-12-03.</p>
+      </div>
+
+    </article>
+
+  </div>
+</div>
+
+
+<footer>
+  <div class="container">
+    <div>
+      <strong style="color: var(--text)">Rpi</strong> ·
+      <span class="l-zh">用 Rust 编写的终端 AI 编程助手</span>
+      <span class="l-en">a terminal AI coding assistant written in Rust</span>
+    </div>
+    <div>
+      <a href="https://github.com/revpidev/rpi">GitHub</a> ·
+      <a href="/"><span class="l-zh">首页</span><span class="l-en">Home</span></a> ·
+      <span>MIT License</span> ·
+      <span class="l-zh">致谢上游 </span><span class="l-en">Thanks to upstream </span><a href="https://github.com/earendil-works/pi">earendil-works/pi</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // 语言切换
+  (function () {
+    function updateTitle() {
+      var en = document.documentElement.dataset.lang === "en";
+      document.title = en ? "v0.1.10-rc.4 — Changelog — Rpi Docs" : "v0.1.10-rc.4 — 更新记录 — Rpi 文档";
+    }
+    function setLang(l) {
+      document.documentElement.dataset.lang = l;
+      document.documentElement.lang = (l === "zh") ? "zh-CN" : "en";
+      try { localStorage.setItem("rpi-lang", l); } catch (e) {}
+      updateTitle();
+    }
+    window.__setLang = setLang;
+    document.getElementById("lang-toggle").addEventListener("click", function () {
+      setLang(document.documentElement.dataset.lang === "zh" ? "en" : "zh");
+    });
+    updateTitle();
+  })();
+
+  // 移动端汉堡菜单
+  (function () {
+    var btn = document.getElementById("menu-toggle");
+    var menu = document.getElementById("mobile-menu");
+    if (!btn || !menu) { return; }
+    btn.addEventListener("click", function () { menu.classList.toggle("open"); });
+    menu.addEventListener("click", function (e) {
+      if (e.target.closest && e.target.closest("a")) { menu.classList.remove("open"); }
+    });
+  })();
+</script>
+</body>
+</html>

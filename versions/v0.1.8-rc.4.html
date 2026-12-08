@@ -1,0 +1,541 @@
+<!doctype html>
+<html lang="zh-CN" data-lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <title>v0.1.8-rc.4 — 更新记录 — Rpi 文档</title>
+  <meta name="description" content="Rpi v0.1.8-rc.4 的变更记录(2026-11-09)。">
+  <script>
+    (function () {
+      var l;
+      try { l = localStorage.getItem("rpi-lang"); } catch (e) {}
+      if (!l) { l = ((navigator.language || "").toLowerCase().indexOf("zh") === 0) ? "zh" : "en"; }
+      document.documentElement.dataset.lang = l;
+      document.documentElement.lang = (l === "zh") ? "zh-CN" : "en";
+    })();
+  </script>
+  <style>
+    :root {
+      --bg: #0b0e14;
+      --bg-soft: #11151d;
+      --bg-code: #080b10;
+      --border: #212833;
+      --border-soft: #1a212c;
+      --text: #e8eef6;
+      --muted: #8a94a3;
+      --green: #4ade80;
+      --green-deep: #22c55e;
+      --blue: #60a5fa;
+      --yellow: #fbbf24;
+      --purple: #c084fc;
+      --mono: ui-monospace, "SF Mono", "Cascadia Code", "JetBrains Mono", Menlo, Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+    }
+    ::selection { background: rgba(74, 222, 128, 0.25); }
+    a { color: var(--blue); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    code {
+      font-family: var(--mono);
+      font-size: 0.88em;
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 0.12em 0.4em;
+    }
+    .container { max-width: 1060px; margin: 0 auto; padding: 0 1.5rem; }
+
+    /* ---------- i18n ---------- */
+    html[data-lang="zh"] .l-en { display: none !important; }
+    html[data-lang="en"] .l-zh { display: none !important; }
+
+    /* ---------- nav ---------- */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(11, 14, 20, 0.88);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-soft);
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 58px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-weight: 700;
+      font-size: 1.08rem;
+      color: var(--text);
+      letter-spacing: -0.01em;
+    }
+    .brand:hover { text-decoration: none; }
+    .brand .logo {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: var(--green);
+      color: #0b0e14;
+      font-family: Georgia, "Times New Roman", serif;
+      font-style: italic;
+      font-weight: 700;
+      font-size: 1.15rem;
+      line-height: 1;
+      padding-bottom: 2px;
+    }
+    .nav-links { display: flex; align-items: center; gap: 1.5rem; font-size: 0.92rem; }
+    .nav-links a { color: var(--muted); }
+    .nav-links a:hover, .nav-links a.active { color: var(--text); text-decoration: none; }
+    .lang-toggle {
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      color: var(--muted);
+      background: none;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 0.3rem 0.7rem;
+      cursor: pointer;
+      transition: border-color 0.15s ease, color 0.15s ease;
+    }
+    .lang-toggle:hover { border-color: var(--muted); color: var(--text); }
+    .nav-gh {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      color: var(--text) !important;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 0.3rem 0.8rem;
+      transition: border-color 0.15s ease;
+    }
+    .nav-gh:hover { border-color: var(--muted); }
+    .nav-gh svg { width: 15px; height: 15px; fill: currentColor; }
+    .menu-toggle { display: none; }
+    .mobile-menu { display: none; }
+
+    /* ---------- docs layout ---------- */
+    .docs-layout {
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 3rem;
+      padding-top: 3rem;
+      padding-bottom: 4.5rem;
+    }
+    .docs-nav {
+      position: sticky;
+      top: 90px;
+      align-self: start;
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+    }
+    .docs-nav .nav-caption {
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 0.7rem;
+      padding-left: 0.8rem;
+    }
+    .docs-nav a {
+      display: block;
+      color: var(--muted);
+      font-size: 0.93rem;
+      padding: 0.42rem 0.8rem;
+      border-radius: 8px;
+      border-left: 2px solid transparent;
+      transition: color 0.15s ease, background 0.15s ease;
+    }
+    .docs-nav a:hover { color: var(--text); text-decoration: none; background: var(--bg-soft); }
+    .docs-nav a.active {
+      color: var(--green);
+      background: rgba(74, 222, 128, 0.08);
+      border-left-color: var(--green);
+    }
+
+    /* ---------- article ---------- */
+    article { max-width: 720px; }
+    article h1 {
+      font-size: 1.9rem;
+      font-weight: 750;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.6rem;
+    }
+    article h1 + .sub { color: var(--muted); margin-bottom: 2rem; }
+    article h2 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin: 2.2rem 0 0.7rem;
+      padding-top: 1.4rem;
+      border-top: 1px solid var(--border-soft);
+    }
+    article h2:first-of-type { border-top: none; padding-top: 0; }
+    article h3 { font-size: 1.02rem; font-weight: 700; margin: 1.4rem 0 0.5rem; }
+    article p { margin-bottom: 0.9rem; color: #c4cdd9; }
+    article ul, article ol { margin: 0 0 1rem 1.3rem; color: #c4cdd9; }
+    article li { margin: 0.35rem 0; }
+    article .muted { color: var(--muted); }
+    .version-tag {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      color: var(--green);
+      background: rgba(74, 222, 128, 0.1);
+      border: 1px solid rgba(74, 222, 128, 0.3);
+      border-radius: 6px;
+      padding: 0.05rem 0.5rem;
+      margin-right: 0.5rem;
+      vertical-align: 2px;
+    }
+
+    /* ---------- footer ---------- */
+    footer {
+      border-top: 1px solid var(--border-soft);
+      padding: 2.8rem 0;
+      color: var(--muted);
+      font-size: 0.89rem;
+    }
+    footer .container { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.8rem 2rem; }
+    footer a { color: var(--muted); }
+    footer a:hover { color: var(--text); text-decoration: none; }
+
+    @media (max-width: 860px) {
+      .container { padding: 0 1.1rem; }
+      .docs-layout { grid-template-columns: 1fr; gap: 1.6rem; padding-top: 2rem; }
+      .docs-content { min-width: 0; }
+      .docs-nav {
+        position: static;
+        flex-direction: row;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        gap: 0.4rem;
+        padding-bottom: 0.3rem;
+      }
+      .docs-nav .nav-caption { display: none; }
+      .docs-nav a { border-left: none; border: 1px solid var(--border); white-space: nowrap; flex-shrink: 0; }
+      .docs-nav a.active { border-color: rgba(74, 222, 128, 0.45); }
+      .nav-links { gap: 0.8rem; font-size: 0.86rem; }
+      .nav-links a:not(.nav-gh) { display: none; }
+      .nav-gh-label { display: none; }
+      .menu-toggle {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 34px;
+        height: 32px;
+        flex-direction: column;
+        gap: 4px;
+        color: var(--muted);
+        background: none;
+        border: 1px solid var(--border);
+        border-radius: 7px;
+        cursor: pointer;
+      }
+      .menu-toggle span { display: block; width: 14px; height: 1.6px; background: currentColor; border-radius: 1px; }
+      .menu-toggle:hover { border-color: var(--muted); color: var(--text); }
+      .mobile-menu {
+        position: absolute;
+        top: 58px;
+        left: 0;
+        right: 0;
+        background: var(--bg);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid var(--border-soft);
+        padding: 0.4rem 1.1rem 0.7rem;
+        flex-direction: column;
+      }
+      .mobile-menu.open { display: flex; }
+      .mobile-menu a {
+        display: block;
+        color: var(--muted);
+        font-size: 0.95rem;
+        padding: 0.6rem 0.2rem;
+        border-bottom: 1px solid var(--border-soft);
+      }
+      .mobile-menu a:last-child { border-bottom: none; }
+      .mobile-menu a:hover { color: var(--text); text-decoration: none; }
+      article h1 { font-size: 1.55rem; }
+      article h2 { font-size: 1.12rem; }
+      article code { word-break: break-all; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+    }
+
+    /* ---- changelog pages: folded older versions, version history, rendered notes ---- */
+    details.changelog-older > summary { cursor: pointer; list-style: none; }
+    details.changelog-older > summary::-webkit-details-marker { display: none; }
+    details.changelog-older > summary h2 { display: flex; align-items: baseline; flex-wrap: wrap; }
+    details.changelog-older > summary h2::before {
+      content: "▸"; color: var(--muted); font-size: 0.85rem; width: 1.1rem; flex: none;
+    }
+    details.changelog-older[open] > summary h2::before { content: "▾"; }
+    details.changelog-older > summary h2:hover .l-zh,
+    details.changelog-older > summary h2:hover .l-en { color: var(--text); }
+    .section-links { margin: -0.3rem 0 1rem; font-size: 0.84rem; color: var(--muted); }
+    .section-links a { color: var(--muted); }
+    .section-links a:hover { color: var(--blue); }
+    .fold-note { font-size: 0.86rem; color: var(--muted); margin: 1.5rem 0 0; }
+    .version-tag.rc { color: var(--yellow); background: rgba(251, 191, 36, 0.1); border-color: rgba(251, 191, 36, 0.35); }
+    .version-tag.nofrag { color: var(--muted); background: rgba(138, 148, 163, 0.08); border-color: rgba(138, 148, 163, 0.3); }
+    .crumbs { font-size: 0.86rem; color: var(--muted); margin-bottom: 1.2rem; }
+    table.versions { width: 100%; border-collapse: collapse; font-size: 0.92rem; margin: 1rem 0 2rem; }
+    table.versions th, table.versions td { text-align: left; vertical-align: top; padding: 0.5rem 0.6rem; border-bottom: 1px solid var(--border-soft); }
+    table.versions th { color: var(--muted); font-weight: 600; font-size: 0.84rem; }
+    table.versions td.date, table.versions th.date { white-space: nowrap; font-family: var(--mono); font-size: 0.84rem; color: var(--muted); }
+    table.versions tr.rc td { color: var(--muted); }
+    table.versions td.summary { color: #c4cdd9; }
+    table.versions tr.rc td.summary { color: var(--muted); }
+    .md h3 { font-size: 1.05rem; font-weight: 700; margin: 1.8rem 0 0.6rem; padding-top: 1rem; border-top: 1px solid var(--border-soft); }
+    .md h4 { font-size: 0.98rem; font-weight: 700; margin: 1.3rem 0 0.4rem; }
+    .md h5 { font-size: 0.94rem; font-weight: 700; margin: 1rem 0 0.3rem; }
+    .md p, .md li { color: #c4cdd9; }
+    .md ul, .md ol { margin: 0 0 1rem 1.3rem; }
+    .md li { margin: 0.35rem 0; }
+    .md table { width: 100%; border-collapse: collapse; font-size: 0.84rem; margin: 0.8rem 0 1.4rem; display: block; overflow-x: auto; }
+    .md th, .md td { text-align: left; padding: 0.3rem 0.5rem; border: 1px solid var(--border-soft); white-space: nowrap; }
+    .md th { color: var(--muted); font-weight: 600; }
+    .md blockquote { margin: 0.8rem 0 1rem; padding: 0.4rem 1rem; border-left: 3px solid var(--border); color: var(--muted); }
+    .src-note { font-size: 0.86rem; color: var(--muted); margin: -0.4rem 0 1.4rem; }
+
+  </style>
+
+</head>
+<body>
+
+<header>
+  <div class="container nav">
+    <a class="brand" href="/">
+      <span class="logo">π</span> Rpi
+    </a>
+    <nav class="nav-links">
+      <a href="/"><span class="l-zh">首页</span><span class="l-en">Home</span></a>
+      <a href="/#features"><span class="l-zh">特性</span><span class="l-en">Features</span></a>
+      <a href="/#quickstart"><span class="l-zh">快速开始</span><span class="l-en">Quickstart</span></a>
+      <a href="/extensions"><span class="l-zh">插件</span><span class="l-en">Extensions</span></a>
+      <a href="/docs"><span class="l-zh">文档</span><span class="l-en">Docs</span></a>
+      <a href="/changelog" class="active"><span class="l-zh">更新日志</span><span class="l-en">Changelog</span></a>
+      <button class="lang-toggle" id="lang-toggle" type="button" aria-label="Switch language">
+        <span class="l-zh">EN</span><span class="l-en">中文</span>
+      </button>
+      <a class="nav-gh" href="https://github.com/revpidev/rpi">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+        <span class="nav-gh-label">GitHub</span>
+      </a>
+      <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Menu"><span></span><span></span><span></span></button>
+    </nav>
+  </div>
+  <div class="mobile-menu" id="mobile-menu">
+    <a href="/"><span class="l-zh">首页</span><span class="l-en">Home</span></a>
+    <a href="/#features"><span class="l-zh">特性</span><span class="l-en">Features</span></a>
+    <a href="/#quickstart"><span class="l-zh">快速开始</span><span class="l-en">Quickstart</span></a>
+    <a href="/extensions"><span class="l-zh">插件</span><span class="l-en">Extensions</span></a>
+    <a href="/docs"><span class="l-zh">文档</span><span class="l-en">Docs</span></a>
+    <a href="/changelog"><span class="l-zh">更新日志</span><span class="l-en">Changelog</span></a>
+  </div>
+</header>
+<div class="container docs-layout">
+
+  <aside class="docs-nav" id="docs-nav">
+    <p class="nav-caption"><span class="l-zh">文档</span><span class="l-en">Docs</span></p>
+    <a href="/docs#/intro"><span class="l-zh">项目介绍</span><span class="l-en">Introduction</span></a>
+    <a href="/docs#/quickstart"><span class="l-zh">快速开始</span><span class="l-en">Quickstart</span></a>
+    <a href="/docs#/settings"><span class="l-zh">配置参考</span><span class="l-en">Configuration</span></a>
+    <a href="/changelog"><span class="l-zh">更新记录（正式版）</span><span class="l-en">Changelog (stable)</span></a>
+    <a href="/versions/" class="active"><span class="l-zh">完整版本历史（含 RC）</span><span class="l-en">Full version history (incl. RC)</span></a>
+    <a href="/docs#/extensions"><span class="l-zh">插件开发指南</span><span class="l-en">Plugin guide</span></a>
+  </aside>
+
+  <div class="docs-content">
+
+    <article>
+      <p class="crumbs"><a href="/versions/"><span class="l-zh">← 完整版本历史</span><span class="l-en">← Full version history</span></a> · <a href="/changelog"><span class="l-zh">更新记录</span><span class="l-en">Changelog</span></a></p>
+      <h1><span class="version-tag">0.1.8-rc.4</span><span class="l-zh">V18-13 安装 profile 交付修复(2026-11-09,RC 候选)</span><span class="l-en">V18-13 install-profile delivery fixes (2026-11-09, RC candidate)</span></h1>
+      <p>
+        <span class="l-zh">本 RC 与源码仓库 <code>changes/v0.1.8-rc.4.md</code> 同源,收口独立复核发现的安装器与发布链缺陷:PowerShell 完整 semver 校验、双端二进制/manifest 事务替换与回滚、profile 索引强制 sidecar 与 digest 一致、206 缺失/变化验证器必须从头重下、PowerShell 播种失败只告警、连接/Retry-After/jitter/超时环境变量对齐、严格 JSON 索引解析(重复键/类型/扁平结构/按字节限长)、交互提示超时、缓存 7 天 GC,以及 Alpine 3.21 动态 + 七插件运行时门禁脚本（手工执行，不在 build.yml 内）。本次仍不更新 stable 端点、registry 或 schema 文件。</span>
+        <span class="l-en">This RC mirrors <code>changes/v0.1.8-rc.4.md</code> in the source repository and closes the installer/release-chain defects found by the independent review: full PowerShell semver validation, transactional binary/manifest replacement with rollback on both installers, profile-index sidecar/digest agreement, a 206 without a matching response validator forcing a clean restart, warning-only PowerShell settings seeding, connect/Retry-After/jitter/timeout env parity, a strict JSON index parser (duplicate keys, types, flat schema, byte bound), prompt timeouts, seven-day cache GC, and an Alpine 3.21 dynamic + seven-plugin runtime gate script (manual, not part of build.yml). This RC still does not move the stable endpoint, registry or schema files.</span>
+      </p>
+      <ul>
+        <li>
+          <span class="l-zh"><b>安装与分发</b>:mini/standard/full 三档均只下载一个固定 bundle;standard/full 必须通过 <code>api/install-profiles/&lt;ver&gt;.json</code> 的外层哈希锚,索引缺失/非法直接失败并提示显式 <code>--profile mini</code>,不再自动降级。V18-13 Release 使用 124 文件清单(20 archives + 20 sidecars + 42 <code>.rpix</code> + 42 sidecars);musl 主产物改为动态链接(需要 <code>libgcc</code>,standard/full 还需 <code>libstdc++</code>),每个 musl target 增加仅含二进制的 <code>-static</code> 回退。</span>
+          <span class="l-en"><b>Install and distribution</b>: mini/standard/full each download one pinned bundle; standard/full require the <code>api/install-profiles/&lt;ver&gt;.json</code> outer hash anchor and fail closed with an explicit <code>--profile mini</code> hint instead of auto-downgrading. The V18-13 Release uses the 124-file manifest (20 archives + 20 sidecars + 42 <code>.rpix</code> + 42 sidecars); musl main artifacts are dynamic (install <code>libgcc</code>, plus <code>libstdc++</code> for standard/full), and each musl target gains a binary-only <code>-static</code> fallback.</span>
+        </li>
+        <li>
+          <span class="l-zh"><b>安装器支持通道选择</b>:<code>install.sh</code>/<code>install.ps1</code> 新增 <code>RPI_INSTALL_CHANNEL=stable|rc</code>(默认 stable)。RC 安装先读 <code>latest-rc-version.json</code>,只接受同版本 tag Release 的元数据,并使用该 RC 的 profile 索引与 bundle;收尾明确显示实际通道。</span>
+          <span class="l-en"><b>Installer channel selection</b>: <code>install.sh</code>/<code>install.ps1</code> accept <code>RPI_INSTALL_CHANNEL=stable|rc</code> (default stable). RC installs resolve <code>latest-rc-version.json</code>, accept metadata only from the matching tag Release, and use the RC profile index and bundles; the completion summary names the selected channel.</span>
+        </li>
+        <li>
+          <span class="l-zh"><b>扩展升级输出精简且保留下载进度</b>:已最新插件在计划中只合并显示一次,实际升级展示紧凑的来源/类型/能力/完整性信息与一次 L0 确认;默认不再重复首连 URL、校验阶段和临时路径。下载百分比、字节数与速度继续实时显示,收尾只保留文件名、安装结果与重启摘要。</span>
+          <span class="l-en"><b>Concise extension updates retain download progress</b>: already-current extensions are grouped once in the plan, actual updates show compact metadata and one L0 confirmation, and default output drops repeated connection URLs, verification stages and temporary paths. Live download percentage, bytes and speed remain, with concise filename/install completion and restart summaries.</span>
+        </li>
+        <li>
+          <span class="l-zh"><b>流式管线</b>:issue #78 修复每 delta 整消息重物化。扩展面新增 additive <code>message_update_delta</code>(delta 形状与 JSON/RPC 一致);statusline 以双订阅自探测,收到 delta 后忽略累积 twin(首条消息不双计数),settled 后改订阅;累积形状与 <code>rpiAbi: 1</code> 不变。所有 provider 与 proxy 改为 serde 透明的共享 live partial,终态消息只物化一次;驱动线程:edit diff 离线程并在完成后由弱引用定向重建该工具组件,write 只物化可见窗口并在完成/展开时纠正流式高亮,bash 增量样式,工具参数 preview 按显示节奏刷新,<code>message_end</code> 不再深拷贝,drain 4ms 预算按序回队;<code>live-output-rate</code> 在估算/provider 分子换源帧保持上一读数。</span>
+          <span class="l-en"><b>Streaming pipeline</b>: issue #78 eliminates per-delta whole-message re-materialization. The extension surface gains the additive <code>message_update_delta</code> event (the JSON/RPC delta shape); statusline probes with both update subscriptions, ignores the cumulative twin after the first delta so the first message is not counted twice, and switches subscriptions once settled, while the cumulative shape and <code>rpiAbi: 1</code> stay unchanged. Every provider and the proxy now share one serde-transparent live partial and materialize the terminal message once; on the driver thread the edit diff runs off-thread and rebuilds exactly that tool through a weak handle when it lands, write materializes the visible window and corrects streamed highlighting at completion/expand, bash styles incrementally, tool-argument previews refresh at display cadence, <code>message_end</code> no longer deep-clones, and the drain has a 4ms in-order budget; <code>live-output-rate</code> holds the previous reading across the estimate/provider numerator switch.</span>
+        </li>
+        <li>
+          <span class="l-zh"><b>启动插件更新提示按主体通道选择</b>:交互启动现会异步检查 npm、git、registry 与 <code>github:</code> 插件,包括未写入 settings 的发现式安装。正式版主体只比较最新正式版,RC 主体只比较最新 RC;仅在存在更新且兼容的版本时列出插件,RC 提示使用 <code>rpi update --extensions --rc</code>。此前 registry/GitHub 插件被跳过,交互界面也未接入插件更新提示。</span>
+          <span class="l-en"><b>Startup extension update notices follow the host channel</b>: interactive startup now checks npm, git, registry and <code>github:</code> packages asynchronously, including discovered installs without a settings entry. Stable hosts compare registry versions against the latest stable release and RC hosts against the latest RC; only newer compatible versions produce a package list, and the RC action is <code>rpi update --extensions --rc</code>. Registry/GitHub sources were previously skipped and the interactive package-update notification was not connected.</span>
+        </li>
+        <li>
+          <span class="l-zh"><b>卸载命令按 rpi 安装形态工作</b>:<code>rpi remove</code>/<code>rpi uninstall</code> 帮助改用 rpi 插件示例,并明确本体卸载使用 <code>rpi self-uninstall [--purge]</code>;未写入 settings 的 registry/GitHub 插件现在删除目录后正常退出,不再误报 <code>No matching package found</code>。本地路径源仍只移除 settings 条目。</span>
+          <span class="l-en"><b>Uninstall matches rpi installations</b>: <code>rpi remove</code>/<code>rpi uninstall</code> help now uses rpi plugin examples and points binary removal to <code>rpi self-uninstall [--purge]</code>. Registry/GitHub plugins without a settings entry now exit successfully after their directory is deleted instead of reporting <code>No matching package found</code>. Local path sources still only lose their settings entry.</span>
+        </li>
+        <li>
+          <span class="l-zh"><b>BREAKING(旧静态 musl 迁移)</b>:旧静态安装执行 <code>rpi update --self</code> 前必须先安装 <code>libgcc libstdc++</code>;旧二进制无法预检新动态运行时。也可通过 <code>install.sh</code>/<code>install.ps1</code> 重装,由安装器检测缺库并在用户明确同意后使用无插件的静态回退;静态回退不能加载 native 插件,已有 native 插件会阻止切换。</span>
+          <span class="l-en"><b>BREAKING (old static musl migration)</b>: install <code>libgcc libstdc++</code> before running <code>rpi update --self</code> from an old static install; the old binary cannot preflight the new dynamic runtime. Reinstalling through <code>install.sh</code>/<code>install.ps1</code> detects the missing libraries and, with explicit consent, offers the plugin-less static fallback; the static fallback cannot load native plugins, and an existing native plugin blocks the switch.</span>
+        </li>
+      </ul>
+      <h2><span class="l-zh">完整说明</span><span class="l-en">Complete notes</span> <span class="muted">— <code>changes/v0.1.8-rc.4.md</code></span></h2>
+      <p class="src-note"><span class="l-zh">以下为源码仓库 <code>changes/v0.1.8-rc.4.md</code>(tag <code>v0.1.8-rc.4</code>)的全文,英文,是该版本 GitHub Release 正文的来源;在 <a href="https://github.com/revpidev/rpi/blob/v0.1.8-rc.4/changes/v0.1.8-rc.4.md">GitHub 上查看原文</a>。</span><span class="l-en">The full text of <code>changes/v0.1.8-rc.4.md</code> at tag <code>v0.1.8-rc.4</code> — the source of that version's GitHub Release notes; <a href="https://github.com/revpidev/rpi/blob/v0.1.8-rc.4/changes/v0.1.8-rc.4.md">read it on GitHub</a>.</span></p>
+      <div class="md">
+<p><strong>Pre-release (pre-release channel)</strong>: the fourth candidate for the <code>0.1.8</code> stable release. It carries the V18-13 delivery fixes found by the independent review (installer transactionality, PowerShell semver/network/prompt parity, strict profile-index parsing, a real Alpine runtime gate, and release-notes/index hardening) plus the rpi#78 streaming-pipeline fix. The rc.1-rc.3 feature set is otherwise unchanged; at stable-release time this file&#x27;s entries fold into <code>changes/v0.1.8.md</code>.</p>
+<p>Install: existing rpi users run <code>rpi update --rc</code> (or <code>rpi update --all --rc</code>); <code>install.sh</code>/<code>install.ps1</code> do not serve RCs. This RC does not move the stable endpoint, registry or schema files.</p>
+<h3>Fixed in this RC</h3>
+<ul>
+<li>
+<strong>Streaming pipeline: per-delta whole-message re-serialization stalled the TUI at tool-call boundaries</strong> (rpi#78, ADR-0047): every streamed delta re-materialized the whole accumulated assistant message six times whenever an extension subscribed (deep clone + <code>serde_json::to_value</code> + a full JSON round trip across the extension ABI) and the dispatch was awaited before the UI was notified, so a single response cost O(n²). The extension seam adds a <code>message_update_delta</code> event carrying <code>{type, usage, assistantMessageEvent}</code> — the delta shape the JSON/RPC wire already used — built from the typed event without touching the cumulative snapshot, while the cumulative shape stays unchanged for third-party subscribers. <code>rpi-statusline</code> probes with both update subscriptions, ignores the cumulative twin as soon as a delta arrives so the first message is not counted twice, and drops it at the next settled reconciliation. <code>on</code>&#x27;s opt-in <code>throttleMs</code> is restricted to the cumulative <code>message_update</code> (delta and result-bearing events are rejected, since coalescing would lose delta text or a <code>{cancel:true}</code> decision) and unsubscribe releases the held payload. All eight provider processors plus the proxy share one serde-transparent live partial, so buffered events observe the latest accumulated state while the terminal <code>done</code>/<code>error</code> message is materialized once and the legacy cumulative event takes one coherent snapshot outside the lock. The interactive driver runs the <code>edit</code> preview diff off-thread and enqueues a weak, component-targeted rebuild when it lands, <code>write</code> highlights only the visible window and corrects streamed single-line tails at completion/expand, <code>bash</code> styles incrementally, streamed tool-argument previews refresh at display cadence with byte-scanning JSON repair, <code>message_end</code> no longer deep-clones twice, an unchanged tool call skips the tree rebuild, and the UI drain has a 4ms budget that re-queues foldable commands in order. <code>live-output-rate</code> holds its previous reading across the frame where the numerator switches between the local estimate and provider-reported usage. Regressions: <code>regression_78_ext_event_delta.rs</code>, the six <code>test_large_tool_argument_interleaved_close_is_authoritative</code> adapter cases, the <code>SharedAssistantMessage</code> backlog/serde/lock tests, the statusline probe/rate cases and the off-thread/windowed renderer tests. The short-window/coarse-first-chunk rate case stays the registered limitation in <code>rpi-docs/extensions/rpi-statusline/01-requirements.md</code>.
+</li>
+<li>
+<strong>PowerShell semver validation</strong> (<code>install.ps1</code>): both sides of <code>minHostVersion</code> are now fully parsed and validated before any ordering decision. A numeric prerelease identifier with a leading zero (<code>0.1.0-01</code>), an empty prerelease/build identifier, an invalid character, or a 20-digit core component is <code>invalid</code> instead of being treated as lower/higher. Core and prerelease numeric components compare by length/ordinal order, so they no longer overflow <code>int64</code>. The value must cover the whole string (<code>\z</code> plus an explicit length check), so a trailing LF can no longer compare <code>eq</code>. Regression matrix covers invalid values on both sides against stable and prerelease peers, including trailing LF/CR/TAB/space.
+</li>
+<li>
+<strong>Transactional binary/manifest replacement</strong> (<code>install.sh</code>, <code>install.ps1</code>): the two renames are one commit. The old pair is backed up in the destination directory; if the manifest rename fails, the old binary is restored (first install removes the new binary). A failed restore keeps the backups and prints their paths. Non-file destinations are rejected before the binary is staged, and every failure path removes the staging binary/manifest instead of leaving <code>.rpi.stage-&lt;pid&gt;</code> residue. Tests cover upgrade rollback, first-install rollback, success, no stage/backup residue, and a directory occupying the manifest path.
+</li>
+<li>
+<strong>Profile index digest/sidecar consistency</strong> (<code>rpi-pages/scripts/generate-site.py</code>): <code>--publish-profiles</code> always reads every <code>.sha256</code> sidecar, even when the Release API returns a valid <code>digest</code>, and requires the two values to be equal. A stale, malformed or unreadable sidecar now fails before any index is written. Tests cover digest+sidecar agreement, mismatch, unreadable/malformed sidecars, and the unchanged digest fast path for extension indexes.
+</li>
+<li>
+<strong>206 resume validators</strong> (<code>install.sh</code>, <code>install.ps1</code>): a <code>206</code> is appended only when the current response carries a validator and it equals the validator the partial was requested with. A missing or changed validator discards the partial and restarts from zero. PowerShell decides before opening the append stream and no longer persists a mixed partial&#x27;s validators after a broken transfer. Tests cover <code>206</code> without a validator and the clean <code>200</code> retry.
+</li>
+<li>
+<strong>PowerShell settings seeding</strong> (<code>install.ps1</code>): a directory/permission/lock failure while seeding <code>settings.json</code> is a warning and returns <code>false</code>; the successful binary + plugin install still exits 0. The cleanup in <code>finally</code> is itself non-throwing (<code>Test-Path -ErrorAction SilentlyContinue</code> under <code>$ErrorActionPreference=&#x27;Stop&#x27;</code>), so an inaccessible agent directory cannot turn the warning into a fatal error. The summary distinguishes seeded/existing/failed, so a fresh install that failed to seed no longer claims &quot;existing settings were not rewritten&quot;. Tests cover a non-file agent path, a denied stage parent, and the failed-seed summary.
+</li>
+<li>
+<strong>PowerShell download parity</strong> (<code>install.ps1</code>): <code>HttpWebRequest.Timeout</code> again bounds DNS/connect/response headers (default 10s, <code>RPI_INSTALL_CONNECT_TIMEOUT</code>); the body uses the stall timeout with no total timeout. <code>429</code>/<code>503</code> carry <code>Retry-After</code> (delta-seconds or HTTP-date, capped at 60s), backoff has ±20% jitter, and <code>RPI_INSTALL_ATTEMPTS</code>/<code>RPI_INSTALL_STALL_TIMEOUT</code>/<code>RPI_INSTALL_CONNECT_TIMEOUT</code> are wired and validated. An explicitly detected truncation (early EOF without an exception) resumes with the same 1/2/4/8s jittered backoff instead of a fixed 1s pause. Shell ordinary retries and the invalid-<code>Retry-After</code> fallback now use a portable awk-based ±20% jitter (dash/busybox, no <code>$RANDOM</code>), while a valid <code>Retry-After</code> is honored exactly. End-to-end tests cover a slow-header connect timeout, <code>429</code> + <code>Retry-After</code> measured between server-side request timestamps, a truncated download, ordinary 5xx retry jitter, and the invalid-<code>Retry-After</code> fallback.
+</li>
+<li>
+<strong>Strict profile-index parsing</strong> (<code>install.sh</code>, <code>install.ps1</code>): a dependency-free JSON parser validates the flat schema and detects duplicate keys at every object level. The shell parser replaces line-counting <code>grep</code>/<code>sed</code>; the PowerShell parser replaces <code>ConvertFrom-Json</code> coercion. <code>schemaVersion</code> must be the JSON number <code>1</code> (not <code>&quot;1&quot;</code>), <code>version</code> must match exactly, <code>assets</code> must be a flat <code>name -&gt; 64-hex</code> map containing the target, optional <code>sizes</code> must be a flat non-negative integer map over known assets, and arrays/nested objects/trailing data/unknown keys are rejected. JSON escapes are case-sensitive in both parsers: <code>\u</code> is the only accepted form, so <code>\U0061</code> and friends are a parse error rather than a decoded key. Metadata reads are bounded by bytes (256 KiB), not characters, and are checked before/while reading.
+</li>
+<li>
+<strong>PowerShell prompt timeout</strong> (<code>install.ps1</code>): profile and PATH prompts now honor <code>RPI_INSTALL_PROMPT_TIMEOUT</code> (default 60s) through a console key poller. A timeout is <code>__timeout__</code>, never an empty consent; the profile timeout selects the default profile but refuses native-plugin consent, and PATH times out without modifying the user PATH. A host that cannot poll the console (ISE/remoting) returns <code>__unavailable__</code> instead of degrading to an unbounded <code>Read-Host</code>, and a <code>$null</code>/unavailable PATH answer is treated as &quot;no&quot;, never as the default Yes.
+</li>
+<li>
+<strong>PowerShell cache GC</strong> (<code>install.ps1</code>, <code>install.sh</code>): parts older than seven days are removed unless a <code>.lock</code> sibling marks an active transfer; <code>-NoCache</code> skips GC. An auxiliary <code>&lt;asset&gt;.meta</code> probes the lock of its base asset, so an in-flight resume no longer loses its validators. Tests cover a locked part, a locked meta, and an unlocked old part+meta.
+</li>
+<li>
+<strong>Installer summary text</strong>: <code>registered in settings.json</code> is no longer printed when existing settings were merely left untouched; the summary reports seeded settings, existing settings, or the extension directory the plugins were installed in.
+</li>
+<li>
+<strong>Alpine runtime gate</strong> (<code>scripts/alpine-gate.sh</code>, manual): not part of <code>build.yml</code> — the build workflow only produces the assets, and runtime verification happens separately after the RC is published. Run against a built release in an Alpine 3.21 container: x86_64 builds the dynamic binary, static fallback and all seven native plugins, then asserts dynamic + 7 plugins <code>get_commands</code>, missing <code>libgcc</code> dynamic failure, static fallback startup without libs, missing <code>libstdc++</code> smart-fetch failure, existing-native-plugin static refusal, and <code>--static-fallback</code> ignored while dynamic is usable. aarch64 builds under QEMU and asserts dynamic/static linkage; its full runtime remains the explicit R3.11.16 untested boundary.
+</li>
+<li>
+<strong>Test coverage</strong>: <code>scripts/test-install-ps1-main.ps1</code> runs the full PowerShell installer against a fake local Release (mini/standard/full, plugin materialization, settings seeding, existing settings, failed seeding, corrupt archive, non-file install target, 206, 429, slow headers, prompt timeout). <code>429</code> Retry-After is measured between the fake server&#x27;s monotonic request timestamps instead of the whole child-process runtime, so a slow start can no longer mask a missing wait. <code>scripts/test-install-ps1.ps1</code> adds uppercase-JSON-escape, semver trailing-byte, GC meta-lock, failed-seed, and prompt-sentinel cases. <code>scripts/test-install-sh.sh</code> adds strict-index, transaction, 206, GC meta-lock and backoff-jitter cases (unit bounds plus end-to-end 5xx/429-invalid retry logs); <code>scripts/test_generate_site.py</code> adds digest/sidecar cases.
+</li>
+<li>
+<strong>P3 cleanup</strong>: removed the trailing whitespace in <code>scripts/test-install-sh.sh</code>, added the missing <code>Cross.toml</code> final newline, and corrected the V18-13 status drift in <code>RELEASING.md</code> and the rpi-docs plan/README.
+</li>
+</ul>
+<h3>Breaking changes</h3>
+<ul>
+<li>
+<strong>musl main artifacts are dynamically linked from this release line.</strong> They need <code>libgcc</code>; <code>standard</code>/<code>full</code> additionally need <code>libstdc++</code> for <code>rpi-smart-fetch</code>. On Alpine: <code>apk add libgcc libstdc++</code>.
+</li>
+<li>
+<strong>Old static musl installations must install the runtime libraries before <code>rpi update --self</code>.</strong> The old static binary downloads the new dynamic asset and cannot preflight the libraries; on a base Alpine system the updated binary will fail to start. Either install <code>libgcc libstdc++</code> first, or reinstall through <code>install.sh</code>/<code>install.ps1</code>, which detects the missing runtime and offers the binary-only <code>-static</code> fallback with explicit consent. Static fallback cannot load native plugins, and an existing native plugin blocks the switch.
+</li>
+<li>
+<strong>Profile installation is fail-closed.</strong> <code>standard</code>/<code>full</code> require the <code>rpi-pages</code> profile index; a missing/invalid index exits 1 with a <code>--profile mini</code> hint. It never auto-falls back to mini and never trusts only the Release sidecar.
+</li>
+</ul>
+<h3>Packaging and verification</h3>
+<ul>
+<li>
+The V18-13 target manifest is <strong>20 archives + 20 <code>.sha256</code> + 42 <code>.rpix</code> + 42 <code>.rpix.sha256</code> = 124 files</strong>.
+</li>
+<li>
+<code>python3 rpi-pages/scripts/generate-site.py --publish-profiles 0.1.8-rc.4</code> must run first, after all assets and sidecars are uploaded; then the normal site generation syncs <code>install.sh</code>/<code>install.ps1</code> and the extension index. Verify the deployed <code>206</code> is <code>Cache-Control: no-store</code>, the <code>200</code> is <code>public, max-age=3600</code>, and <code>/api/install-profiles/0.1.8-rc.4.json</code> is JSON (not the SPA fallback).
+</li>
+<li>
+Verification requests: install standard/full on Alpine and glibc Linux; run the static fallback on base Alpine; test the missing <code>libgcc</code>/<code>libstdc++</code> messages; install on Windows; update an old static musl install after adding the libraries; confirm the seven plugins load and <code>rpi list</code>/<code>get_commands</code> show them.
+</li>
+<li>
+Streaming: a long tool-call stream (large <code>edit</code>/<code>write</code>/<code>bash</code> arguments) must no longer stall the TUI at tool-call boundaries, and the statusline session total must not double count the first streamed message. The statusline probe change ships in the <code>rpi-statusline</code> extension, so reinstall it (<code>rpi update --extensions --rc</code>) before testing the statusline side.
+</li>
+</ul>
+      </div>
+
+    </article>
+
+  </div>
+</div>
+
+
+<footer>
+  <div class="container">
+    <div>
+      <strong style="color: var(--text)">Rpi</strong> ·
+      <span class="l-zh">用 Rust 编写的终端 AI 编程助手</span>
+      <span class="l-en">a terminal AI coding assistant written in Rust</span>
+    </div>
+    <div>
+      <a href="https://github.com/revpidev/rpi">GitHub</a> ·
+      <a href="/"><span class="l-zh">首页</span><span class="l-en">Home</span></a> ·
+      <span>MIT License</span> ·
+      <span class="l-zh">致谢上游 </span><span class="l-en">Thanks to upstream </span><a href="https://github.com/earendil-works/pi">earendil-works/pi</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // 语言切换
+  (function () {
+    function updateTitle() {
+      var en = document.documentElement.dataset.lang === "en";
+      document.title = en ? "v0.1.8-rc.4 — Changelog — Rpi Docs" : "v0.1.8-rc.4 — 更新记录 — Rpi 文档";
+    }
+    function setLang(l) {
+      document.documentElement.dataset.lang = l;
+      document.documentElement.lang = (l === "zh") ? "zh-CN" : "en";
+      try { localStorage.setItem("rpi-lang", l); } catch (e) {}
+      updateTitle();
+    }
+    window.__setLang = setLang;
+    document.getElementById("lang-toggle").addEventListener("click", function () {
+      setLang(document.documentElement.dataset.lang === "zh" ? "en" : "zh");
+    });
+    updateTitle();
+  })();
+
+  // 移动端汉堡菜单
+  (function () {
+    var btn = document.getElementById("menu-toggle");
+    var menu = document.getElementById("mobile-menu");
+    if (!btn || !menu) { return; }
+    btn.addEventListener("click", function () { menu.classList.toggle("open"); });
+    menu.addEventListener("click", function (e) {
+      if (e.target.closest && e.target.closest("a")) { menu.classList.remove("open"); }
+    });
+  })();
+</script>
+</body>
+</html>
