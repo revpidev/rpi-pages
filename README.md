@@ -26,6 +26,7 @@ Since ADR-0009, the default values of rpi's product endpoints point at `revpi.de
 | `/versions/v<version>` | `versions/v<version>.html` (generated) | One page per version: the bilingual section fragment (`scripts/changelog-sections/v<version>.html`, when one was written) and the complete English notes rendered from `changes/v<version>.md` |
 | `/docs` | `docs.html` | User guide / settings reference (bilingual); linked from the site navigation and the startup onboarding line |
 | `/README.md`, `/wrangler.toml`, `/registry/*`, `/scripts/*` | `functions/README.md.js`, `functions/wrangler.toml.js`, `functions/registry/[[path]].js`, `functions/scripts/[[path]].js` | Internal repository files are not published: route-level Functions return a bare 404 (the SPA fallback and `.assetsignore` are not sufficient on direct upload) |
+| `/changelog-sections/*` | `functions/changelog-sections/[[path]].js` | Former home of the changelog section fragments (now `scripts/changelog-sections/`, not deployed); bare 404 so an edge-cached copy of the first deployment cannot answer |
 
 ## Generation + deployment
 
