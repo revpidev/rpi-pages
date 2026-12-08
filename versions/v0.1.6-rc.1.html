@@ -6,8 +6,8 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <title>v0.1.6-rc.1 — 更新记录 — Rpi 文档</title>
-  <meta name="description" content="Rpi v0.1.6-rc.1 的变更记录(2026-10-05)。">
+  <title>v0.1.6-rc.1 — 版本变更记录 — Rpi 文档</title>
+  <meta name="description" content="Rpi v0.1.6-rc.1 变更记录。">
   <script>
     (function () {
       var l;
@@ -295,7 +295,7 @@
     .section-links { margin: -0.3rem 0 1rem; font-size: 0.84rem; color: var(--muted); }
     .section-links a { color: var(--muted); }
     .section-links a:hover { color: var(--blue); }
-    .fold-note { font-size: 0.86rem; color: var(--muted); margin: 1.5rem 0 0; }
+    .more-history { margin: 2.5rem 0 0; font-size: 0.95rem; }
     .version-tag.rc { color: var(--yellow); background: rgba(251, 191, 36, 0.1); border-color: rgba(251, 191, 36, 0.35); }
     .version-tag.nofrag { color: var(--muted); background: rgba(138, 148, 163, 0.08); border-color: rgba(138, 148, 163, 0.3); }
     .crumbs { font-size: 0.86rem; color: var(--muted); margin-bottom: 1.2rem; }
@@ -316,7 +316,8 @@
     .md th, .md td { text-align: left; padding: 0.3rem 0.5rem; border: 1px solid var(--border-soft); white-space: nowrap; }
     .md th { color: var(--muted); font-weight: 600; }
     .md blockquote { margin: 0.8rem 0 1rem; padding: 0.4rem 1rem; border-left: 3px solid var(--border); color: var(--muted); }
-    .src-note { font-size: 0.86rem; color: var(--muted); margin: -0.4rem 0 1.4rem; }
+    article h2 .muted a { color: var(--muted); font-weight: 400; }
+    article h2 .muted a:hover { color: var(--blue); }
 
   </style>
 
@@ -361,15 +362,15 @@
     <a href="/docs#/intro"><span class="l-zh">项目介绍</span><span class="l-en">Introduction</span></a>
     <a href="/docs#/quickstart"><span class="l-zh">快速开始</span><span class="l-en">Quickstart</span></a>
     <a href="/docs#/settings"><span class="l-zh">配置参考</span><span class="l-en">Configuration</span></a>
-    <a href="/changelog"><span class="l-zh">更新记录（正式版）</span><span class="l-en">Changelog (stable)</span></a>
-    <a href="/versions/" class="active"><span class="l-zh">完整版本历史（含 RC）</span><span class="l-en">Full version history (incl. RC)</span></a>
+    <a href="/changelog"><span class="l-zh">版本变更记录</span><span class="l-en">Changelog</span></a>
+    <a href="/versions/" class="active"><span class="l-zh">完整版本历史</span><span class="l-en">Version history</span></a>
     <a href="/docs#/extensions"><span class="l-zh">插件开发指南</span><span class="l-en">Plugin guide</span></a>
   </aside>
 
   <div class="docs-content">
 
     <article>
-      <p class="crumbs"><a href="/versions/"><span class="l-zh">← 完整版本历史</span><span class="l-en">← Full version history</span></a> · <a href="/changelog"><span class="l-zh">更新记录</span><span class="l-en">Changelog</span></a></p>
+      <p class="crumbs"><a href="/versions/"><span class="l-zh">← 完整版本历史</span><span class="l-en">← Full version history</span></a> · <a href="/changelog"><span class="l-zh">版本变更记录</span><span class="l-en">Changelog</span></a></p>
       <h1><span class="version-tag">0.1.6-rc.1</span><span class="l-zh">上游追平 v1.0.0 + 内建 codemode/MCP + 八插件锁步(预发布,2026-10-05)</span><span class="l-en">Upstream parity to v1.0.0 + built-in codemode/MCP + eight-plugin lockstep (pre-release, 2026-10-05)</span></h1>
       <p>
         <span class="l-zh">预发布候选(0.1.6 的 RC 通道候选,内容与 changes/v0.1.6.md 同源,正式版时并入):行为金标准升级至 v1.0.0(a13d35a74,ADR-0034 + ADR-0035,含 v0.99.x 增量),宿主 v1.0.0 对齐随 codemode / 内建 MCP / 主题系统 / 认证面 / virtual models 全量落地;两款新插件 rpi-plan-mode / rpi-usage;八插件锁步(两款改名 + subagents v0.74.0 / mcp-adapter v4.0.0 重定基)。安装:老用户 rpi update --rc(或 rpi update --all --rc);新插件 rpi install rpi-plan-mode --rc / rpi install rpi-usage --rc。多处 Breaking,见下。</span>
@@ -405,8 +406,7 @@
           <span class="l-en"><b>RC review hardening (two rounds)</b>: codemode's 16 MiB output cap with cancel/timeout closures; MCP numeric-id matching, rotated-token / atomic-store / lock-error handling, mcp-adapter dropping server grants on branch navigation, brokering before the server grant, and failing closed on non-array approveTools (including the still-deferred destructive); plan-mode keeping the boundary across transient host failures plus notified exit-cleanup retries (once per entry); subagents resolving every task/step agent before any side effect (async included) and per-agent modelScope failing closed without a parent; extension-host exposure validation, stale contexts, fail-closed re-entrancy, and skipped events for blocked extensions (D-105); usage timeout injection, ${VAR}, and Windows shim errors. rc.2/rc.3 verification fixes: the built-in MCP servers/connection lock inversion could freeze the interactive run loop (first prompt unanswered and Ctrl+C unable to quit while a server was still connecting) &mdash; readers snapshot servers before per-server locks and the connection callbacks clone the connection out of its guard, with the same guard-lifetime class fixed in reconnect/sign_out/hide_tools; the built-in codemode tool now renders through the ported upstream renderer (10-line script fold with the expand hint, nested calls with models.* costs and their total, output folded to 5 lines with the Script completed/Wall time header dropped) instead of the full-script-JSON and unfolded-output fallback; renderResult's isError also covers the transcript-rebuild path. Full detail in changes/v0.1.6.md.</span>
         </li>
       </ul>
-      <h2><span class="l-zh">完整说明</span><span class="l-en">Complete notes</span> <span class="muted">— <code>changes/v0.1.6-rc.1.md</code></span></h2>
-      <p class="src-note"><span class="l-zh">以下为源码仓库 <code>changes/v0.1.6-rc.1.md</code>(tag <code>v0.1.6-rc.1</code>)的全文,英文,是该版本 GitHub Release 正文的来源;在 <a href="https://github.com/revpidev/rpi/blob/v0.1.6-rc.1/changes/v0.1.6-rc.1.md">GitHub 上查看原文</a>。</span><span class="l-en">The full text of <code>changes/v0.1.6-rc.1.md</code> at tag <code>v0.1.6-rc.1</code> — the source of that version's GitHub Release notes; <a href="https://github.com/revpidev/rpi/blob/v0.1.6-rc.1/changes/v0.1.6-rc.1.md">read it on GitHub</a>.</span></p>
+      <h2><span class="l-zh">完整说明</span><span class="l-en">Complete notes</span> <span class="muted">— <a href="https://github.com/revpidev/rpi/blob/v0.1.6-rc.1/changes/v0.1.6-rc.1.md"><code>changes/v0.1.6-rc.1.md</code></a></span></h2>
       <div class="md">
 <p><strong>Pre-release (pre-release channel)</strong>: candidate for the <code>0.1.6</code> stable release, published ahead of it for verification. Content matches <code>changes/v0.1.6.md</code> (the upstream-parity v1.0.0 main line, the codemode / built-in MCP landing, the theme / auth / virtual-model / fixes family, the rpi-own mode + usage framework, and the eight-plugin lockstep line); at stable-release time this file&#x27;s entries fold into <code>v0.1.6.md</code>. Install: existing rpi users run <code>rpi update --rc</code> (or <code>rpi update --all --rc</code> to also update the eight lockstep extensions to <code>0.1.6-rc.1</code>); install.sh does not serve RCs (<code>releases/latest</code> stays stable). The two new first-party plugins install from the RC channel with <code>rpi install rpi-plan-mode --rc</code> and <code>rpi install rpi-usage --rc</code> (they have no stable release yet — without <code>--rc</code> the bare names resolve to nothing). The renamed <code>rpi-ask-user-question</code> / <code>rpi-todo</code> follow the clean-switch migration: the former names and install paths are retired (no alias, no redirect — remove the old install and reinstall).</p>
 <h3>New in this RC (first release of the v0.1.6 window)</h3>
@@ -527,7 +527,7 @@ The guest-facing surfaces of the window: codemode / tool_search /
   (function () {
     function updateTitle() {
       var en = document.documentElement.dataset.lang === "en";
-      document.title = en ? "v0.1.6-rc.1 — Changelog — Rpi Docs" : "v0.1.6-rc.1 — 更新记录 — Rpi 文档";
+      document.title = en ? "v0.1.6-rc.1 — Changelog — Rpi Docs" : "v0.1.6-rc.1 — 版本变更记录 — Rpi 文档";
     }
     function setLang(l) {
       document.documentElement.dataset.lang = l;

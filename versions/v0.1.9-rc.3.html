@@ -6,8 +6,8 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <title>v0.1.9-rc.3 — 更新记录 — Rpi 文档</title>
-  <meta name="description" content="Rpi v0.1.9-rc.3 的变更记录(2026-11-27)。">
+  <title>v0.1.9-rc.3 — 版本变更记录 — Rpi 文档</title>
+  <meta name="description" content="Rpi v0.1.9-rc.3 变更记录。">
   <script>
     (function () {
       var l;
@@ -295,7 +295,7 @@
     .section-links { margin: -0.3rem 0 1rem; font-size: 0.84rem; color: var(--muted); }
     .section-links a { color: var(--muted); }
     .section-links a:hover { color: var(--blue); }
-    .fold-note { font-size: 0.86rem; color: var(--muted); margin: 1.5rem 0 0; }
+    .more-history { margin: 2.5rem 0 0; font-size: 0.95rem; }
     .version-tag.rc { color: var(--yellow); background: rgba(251, 191, 36, 0.1); border-color: rgba(251, 191, 36, 0.35); }
     .version-tag.nofrag { color: var(--muted); background: rgba(138, 148, 163, 0.08); border-color: rgba(138, 148, 163, 0.3); }
     .crumbs { font-size: 0.86rem; color: var(--muted); margin-bottom: 1.2rem; }
@@ -316,7 +316,8 @@
     .md th, .md td { text-align: left; padding: 0.3rem 0.5rem; border: 1px solid var(--border-soft); white-space: nowrap; }
     .md th { color: var(--muted); font-weight: 600; }
     .md blockquote { margin: 0.8rem 0 1rem; padding: 0.4rem 1rem; border-left: 3px solid var(--border); color: var(--muted); }
-    .src-note { font-size: 0.86rem; color: var(--muted); margin: -0.4rem 0 1.4rem; }
+    article h2 .muted a { color: var(--muted); font-weight: 400; }
+    article h2 .muted a:hover { color: var(--blue); }
 
   </style>
 
@@ -361,15 +362,15 @@
     <a href="/docs#/intro"><span class="l-zh">项目介绍</span><span class="l-en">Introduction</span></a>
     <a href="/docs#/quickstart"><span class="l-zh">快速开始</span><span class="l-en">Quickstart</span></a>
     <a href="/docs#/settings"><span class="l-zh">配置参考</span><span class="l-en">Configuration</span></a>
-    <a href="/changelog"><span class="l-zh">更新记录（正式版）</span><span class="l-en">Changelog (stable)</span></a>
-    <a href="/versions/" class="active"><span class="l-zh">完整版本历史（含 RC）</span><span class="l-en">Full version history (incl. RC)</span></a>
+    <a href="/changelog"><span class="l-zh">版本变更记录</span><span class="l-en">Changelog</span></a>
+    <a href="/versions/" class="active"><span class="l-zh">完整版本历史</span><span class="l-en">Version history</span></a>
     <a href="/docs#/extensions"><span class="l-zh">插件开发指南</span><span class="l-en">Plugin guide</span></a>
   </aside>
 
   <div class="docs-content">
 
     <article>
-      <p class="crumbs"><a href="/versions/"><span class="l-zh">← 完整版本历史</span><span class="l-en">← Full version history</span></a> · <a href="/changelog"><span class="l-zh">更新记录</span><span class="l-en">Changelog</span></a></p>
+      <p class="crumbs"><a href="/versions/"><span class="l-zh">← 完整版本历史</span><span class="l-en">← Full version history</span></a> · <a href="/changelog"><span class="l-zh">版本变更记录</span><span class="l-en">Changelog</span></a></p>
       <h1><span class="version-tag">0.1.9-rc.3</span><span class="l-zh">rc.2 + edit 工具多字节文本 panic 修复(候选版 2026-11-27)</span><span class="l-en">rc.2 + the edit tool multi-byte text panic fix (release candidate 2026-11-27)</span></h1>
       <p>
         <span class="l-zh">第三个 v0.1.9 候选版(预发布通道),携带长时间全屏会话中出现的 <code>edit</code> 工具 panic 的修复;rc.1 的功能集与 rc.2 的修复不变,完整说明见下方 0.1.9-rc.1 / 0.1.9-rc.2 节与源码仓库 <code>changes/v0.1.9-rc.3.md</code>;stable 发布时折叠为 0.1.9。已安装用户运行 <code>rpi update --rc</code>(<code>rpi update --all --rc</code> 同时把七款锁步扩展更新到 <code>0.1.9-rc.3</code>);install.sh 不提供 RC。除本 RC 的 RC 端点与 profile 索引外,不改动 registry、schema、模型目录或 stable 版本端点。</span>
@@ -385,8 +386,7 @@
           <span class="l-en"><b>Verification requests</b>: run <code>edit</code> on CJK text in fullscreen and in regular mode — an old text that starts or ends right next to a multi-byte character (after an ideographic full stop, a CJK word, an emoji), or an edit with such a line ending among the 32 lines in front of it, must apply and return its diff with no <code>tokio-rt-worker</code> panic <code>byte index N is not a char boundary</code>; the <code> ...</code> fold markers in the returned diff should match a whole-file diff's. The rc.2 request (fullscreen over a session with history — <code>/theme</code>, <code>/clear</code>, <code>/tree</code>, an auto-compaction finishing while frames render, with no <code>rpi-tui-driver</code> panic) and the rc.1 requests (the Windows lock fix, the BREAKING surfaces on real providers, the performance main line on real hardware, the plugin line) remain open.</span>
         </li>
       </ul>
-      <h2><span class="l-zh">完整说明</span><span class="l-en">Complete notes</span> <span class="muted">— <code>changes/v0.1.9-rc.3.md</code></span></h2>
-      <p class="src-note"><span class="l-zh">以下为源码仓库 <code>changes/v0.1.9-rc.3.md</code>(tag <code>v0.1.9-rc.3</code>)的全文,英文,是该版本 GitHub Release 正文的来源;在 <a href="https://github.com/revpidev/rpi/blob/v0.1.9-rc.3/changes/v0.1.9-rc.3.md">GitHub 上查看原文</a>。</span><span class="l-en">The full text of <code>changes/v0.1.9-rc.3.md</code> at tag <code>v0.1.9-rc.3</code> — the source of that version's GitHub Release notes; <a href="https://github.com/revpidev/rpi/blob/v0.1.9-rc.3/changes/v0.1.9-rc.3.md">read it on GitHub</a>.</span></p>
+      <h2><span class="l-zh">完整说明</span><span class="l-en">Complete notes</span> <span class="muted">— <a href="https://github.com/revpidev/rpi/blob/v0.1.9-rc.3/changes/v0.1.9-rc.3.md"><code>changes/v0.1.9-rc.3.md</code></a></span></h2>
       <div class="md">
 <p><strong>Pre-release (pre-release channel)</strong>: the third candidate for the <code>0.1.9</code> stable release, carrying the fix for the <code>edit</code> tool panic that a long fullscreen session ran into (<code>tokio-rt-worker</code>: <code>byte index N is not a char boundary</code>). The rc.1 feature set (upstream parity to Pi v1.5.2, the streaming-performance and Linux-memory main line, the statusline <code>estimate</code> calculation mode, the provider/MCP/coding-agent increments and the <code>rpi-subagents</code> / <code>rpi-smart-fetch</code> rebase) and the rc.2 fix are unchanged — see <code>changes/v0.1.9-rc.1.md</code>, <code>changes/v0.1.9-rc.2.md</code> and <code>changes/v0.1.9.md</code>; at stable-release time this file&#x27;s entries fold into <code>changes/v0.1.9.md</code>. Install: existing rpi users run <code>rpi update --rc</code> (or <code>rpi update --all --rc</code> to also move the seven lockstep extensions to <code>0.1.9-rc.3</code>); install.sh does not serve RCs (<code>releases/latest</code> stays stable at <code>0.1.8</code>). This RC does not change any registry, schema, model-catalog or version endpoint beyond the RC endpoint and the profile index of this RC (ADR-0042: assets before endpoints).</p>
 <h3>Fixed in this RC</h3>
@@ -434,7 +434,7 @@ The earlier verification requests remain open: from rc.2, fullscreen mode (alt-s
   (function () {
     function updateTitle() {
       var en = document.documentElement.dataset.lang === "en";
-      document.title = en ? "v0.1.9-rc.3 — Changelog — Rpi Docs" : "v0.1.9-rc.3 — 更新记录 — Rpi 文档";
+      document.title = en ? "v0.1.9-rc.3 — Changelog — Rpi Docs" : "v0.1.9-rc.3 — 版本变更记录 — Rpi 文档";
     }
     function setLang(l) {
       document.documentElement.dataset.lang = l;

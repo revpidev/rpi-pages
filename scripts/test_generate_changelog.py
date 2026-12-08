@@ -109,6 +109,8 @@ class PageTests(unittest.TestCase):
             self.assertIn(f"<summary><h2><span class=\"version-tag\">{version}</span>", page)
         for version in stable:
             self.assertIn(f'href="/versions/v{version}"', page)
+        self.assertIn('<a href="/versions/"><span class="l-zh">更多变更历史 →</span>', page)
+        self.assertNotIn('class="sub"', page)
 
     def test_history_lists_every_version_newest_first(self):
         page = self.pages["versions/index.html"]
@@ -117,6 +119,8 @@ class PageTests(unittest.TestCase):
         self.assertEqual(order[0], "0.1.10")
         self.assertEqual(page.count('<tr class="rc">'), sum(1 for item in self.versions if item["rc"]))
         self.assertEqual(page.count('<tr class="stable">'), sum(1 for item in self.versions if not item["rc"]))
+        self.assertNotIn('class="sub"', page)
+        self.assertNotIn("没有中文摘要", page)
 
     def test_one_page_per_version_with_the_complete_notes(self):
         for item in self.versions:
@@ -126,10 +130,9 @@ class PageTests(unittest.TestCase):
             self.assertIn('class="md"', page)
             self.assertIn("/versions/", page)
             self.assertIn('href="/changelog"', page)
-            if item["fragment"]:
-                self.assertIn("<h1><span class=\"version-tag", page)
-            else:
-                self.assertIn("No bilingual summary", page)
+            self.assertIn("<h1><span class=\"version-tag", page)
+            self.assertNotIn("没有为站点编写双语摘要", page)
+            self.assertIn(f"https://github.com/revpidev/rpi/blob/v{item['version']}/{item['source']}", page)
 
     def test_generated_pages_match_the_committed_ones(self):
         for relative, content in self.pages.items():

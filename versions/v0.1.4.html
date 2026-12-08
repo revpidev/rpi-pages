@@ -6,8 +6,8 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <title>v0.1.4 — 更新记录 — Rpi 文档</title>
-  <meta name="description" content="Rpi v0.1.4 的变更记录(2026-09-18)。">
+  <title>v0.1.4 — 版本变更记录 — Rpi 文档</title>
+  <meta name="description" content="Rpi v0.1.4 变更记录。">
   <script>
     (function () {
       var l;
@@ -295,7 +295,7 @@
     .section-links { margin: -0.3rem 0 1rem; font-size: 0.84rem; color: var(--muted); }
     .section-links a { color: var(--muted); }
     .section-links a:hover { color: var(--blue); }
-    .fold-note { font-size: 0.86rem; color: var(--muted); margin: 1.5rem 0 0; }
+    .more-history { margin: 2.5rem 0 0; font-size: 0.95rem; }
     .version-tag.rc { color: var(--yellow); background: rgba(251, 191, 36, 0.1); border-color: rgba(251, 191, 36, 0.35); }
     .version-tag.nofrag { color: var(--muted); background: rgba(138, 148, 163, 0.08); border-color: rgba(138, 148, 163, 0.3); }
     .crumbs { font-size: 0.86rem; color: var(--muted); margin-bottom: 1.2rem; }
@@ -316,7 +316,8 @@
     .md th, .md td { text-align: left; padding: 0.3rem 0.5rem; border: 1px solid var(--border-soft); white-space: nowrap; }
     .md th { color: var(--muted); font-weight: 600; }
     .md blockquote { margin: 0.8rem 0 1rem; padding: 0.4rem 1rem; border-left: 3px solid var(--border); color: var(--muted); }
-    .src-note { font-size: 0.86rem; color: var(--muted); margin: -0.4rem 0 1.4rem; }
+    article h2 .muted a { color: var(--muted); font-weight: 400; }
+    article h2 .muted a:hover { color: var(--blue); }
 
   </style>
 
@@ -361,15 +362,15 @@
     <a href="/docs#/intro"><span class="l-zh">项目介绍</span><span class="l-en">Introduction</span></a>
     <a href="/docs#/quickstart"><span class="l-zh">快速开始</span><span class="l-en">Quickstart</span></a>
     <a href="/docs#/settings"><span class="l-zh">配置参考</span><span class="l-en">Configuration</span></a>
-    <a href="/changelog"><span class="l-zh">更新记录（正式版）</span><span class="l-en">Changelog (stable)</span></a>
-    <a href="/versions/" class="active"><span class="l-zh">完整版本历史（含 RC）</span><span class="l-en">Full version history (incl. RC)</span></a>
+    <a href="/changelog"><span class="l-zh">版本变更记录</span><span class="l-en">Changelog</span></a>
+    <a href="/versions/" class="active"><span class="l-zh">完整版本历史</span><span class="l-en">Version history</span></a>
     <a href="/docs#/extensions"><span class="l-zh">插件开发指南</span><span class="l-en">Plugin guide</span></a>
   </aside>
 
   <div class="docs-content">
 
     <article>
-      <p class="crumbs"><a href="/versions/"><span class="l-zh">← 完整版本历史</span><span class="l-en">← Full version history</span></a> · <a href="/changelog"><span class="l-zh">更新记录</span><span class="l-en">Changelog</span></a></p>
+      <p class="crumbs"><a href="/versions/"><span class="l-zh">← 完整版本历史</span><span class="l-en">← Full version history</span></a> · <a href="/changelog"><span class="l-zh">版本变更记录</span><span class="l-en">Changelog</span></a></p>
       <h1><span class="version-tag">0.1.4</span><span class="l-zh">上游追平 v0.85.0 + 16 轮 RC 验证(2026-09-18)</span><span class="l-en">Upstream parity to v0.85.0 + 16 RC rounds (2026-09-18)</span></h1>
       <p>
         <span class="l-zh">主线:行为金标准从 v0.84.1+ 升级到 v0.85.0+(698 commits / 866 文件,ADR-0023),18 个对拍任务(V14-01…18)按「上游锚点→rpi 落点→断言证据」三元组逐条恢复行为对拍绿;M5 收口完成主题校验拆分移植与 fixtures 全量重录。偏离 D-092…D-100 全数闭环。正式版经 16 轮 RC 预发布验证(rc.1…rc.16):实机验证修复、三轮全面审查闭环(rc.5/rc.11/rc.12)、去品牌化(rc.9)、模型目录刷新(rc.13)、高亮引擎根治(rc.14)与 statusline 两轮增强(rc.15/rc.16),见下方 RC 窗口各条。</span>
@@ -451,8 +452,7 @@
           <span class="l-en"><b>statusline live_output frozen decode_ms</b> (rc.16): <code>decode_ms</code> joins the payload (first delta&rarr;now while streaming; frozen at first delta&rarr;end after message_end; always present, 0 before the first delta) — idle ticks recompute the same rate and TTFT becomes the same-clock difference elapsed_ms &minus; decode_ms; precise tok/s scripts now render from a single snapshot as pure functions, with no per-session state file (both the resume-orphan and stale-rate failure modes are structurally eliminated). The previous fifteen fields stay byte-identical.</span>
         </li>
       </ul>
-      <h2><span class="l-zh">完整说明</span><span class="l-en">Complete notes</span> <span class="muted">— <code>changes/v0.1.4.md</code></span></h2>
-      <p class="src-note"><span class="l-zh">以下为源码仓库 <code>changes/v0.1.4.md</code>(tag <code>v0.1.4</code>)的全文,英文,是该版本 GitHub Release 正文的来源;在 <a href="https://github.com/revpidev/rpi/blob/v0.1.4/changes/v0.1.4.md">GitHub 上查看原文</a>。</span><span class="l-en">The full text of <code>changes/v0.1.4.md</code> at tag <code>v0.1.4</code> — the source of that version's GitHub Release notes; <a href="https://github.com/revpidev/rpi/blob/v0.1.4/changes/v0.1.4.md">read it on GitHub</a>.</span></p>
+      <h2><span class="l-zh">完整说明</span><span class="l-en">Complete notes</span> <span class="muted">— <a href="https://github.com/revpidev/rpi/blob/v0.1.4/changes/v0.1.4.md"><code>changes/v0.1.4.md</code></a></span></h2>
       <div class="md">
 <p>The main line of this release: <strong>upstream parity</strong> — the behavioral gold standard moves from <code>4181f66</code> (v0.84.1+) to <strong><code>9841914</code> (v0.85.0+)</strong> (ADR-0023, 698 commits / 866 files +109554/−28676). Eighteen parity tasks (V14-01…18, five domains: agent / ai / coding-agent / tui / ecosystem reconnaissance) restored behavioral parity green item by item with an &quot;upstream anchor → rpi landing → assertion evidence&quot; triple each, and the M5 closeout completed the theme-validation split port (eb3e9feed, retiring the V14-15 carry-over gap) and a full re-record of the fixtures. Zero new ADRs; deviations D-092…D-100 all closed (3 registered, 5 retired, 2 retired-untriggered — see the summary at the end).</p>
 <p>The same release folds in three parallel lines (decided 2026-09-08 to include in full): the <strong>plugin rebases</strong> (TE13–TE27, an atomic dual-plugin pin switch: subagents v0.48.0→v0.66.0 / mcp-adapter v2.24.0→v2.32.1, ADR-0025), the <strong>interactive custom-UI ABI</strong> (V14-20–V14-25, native + wasm dual carriers, ADR-0024/0027), and the <strong>new plugin rpi-ask-user-question</strong> (TE28–TE32, ported from v2.9.0); each has its own section below.</p>
@@ -880,7 +880,7 @@ Parity baseline pinned to <code>9841914</code> (UPSTREAM.md / ADR-0023); plugin-
   (function () {
     function updateTitle() {
       var en = document.documentElement.dataset.lang === "en";
-      document.title = en ? "v0.1.4 — Changelog — Rpi Docs" : "v0.1.4 — 更新记录 — Rpi 文档";
+      document.title = en ? "v0.1.4 — Changelog — Rpi Docs" : "v0.1.4 — 版本变更记录 — Rpi 文档";
     }
     function setLang(l) {
       document.documentElement.dataset.lang = l;

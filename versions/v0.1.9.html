@@ -6,8 +6,8 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <title>v0.1.9 — 更新记录 — Rpi 文档</title>
-  <meta name="description" content="Rpi v0.1.9 的变更记录(2026-11-28)。">
+  <title>v0.1.9 — 版本变更记录 — Rpi 文档</title>
+  <meta name="description" content="Rpi v0.1.9 变更记录。">
   <script>
     (function () {
       var l;
@@ -295,7 +295,7 @@
     .section-links { margin: -0.3rem 0 1rem; font-size: 0.84rem; color: var(--muted); }
     .section-links a { color: var(--muted); }
     .section-links a:hover { color: var(--blue); }
-    .fold-note { font-size: 0.86rem; color: var(--muted); margin: 1.5rem 0 0; }
+    .more-history { margin: 2.5rem 0 0; font-size: 0.95rem; }
     .version-tag.rc { color: var(--yellow); background: rgba(251, 191, 36, 0.1); border-color: rgba(251, 191, 36, 0.35); }
     .version-tag.nofrag { color: var(--muted); background: rgba(138, 148, 163, 0.08); border-color: rgba(138, 148, 163, 0.3); }
     .crumbs { font-size: 0.86rem; color: var(--muted); margin-bottom: 1.2rem; }
@@ -316,7 +316,8 @@
     .md th, .md td { text-align: left; padding: 0.3rem 0.5rem; border: 1px solid var(--border-soft); white-space: nowrap; }
     .md th { color: var(--muted); font-weight: 600; }
     .md blockquote { margin: 0.8rem 0 1rem; padding: 0.4rem 1rem; border-left: 3px solid var(--border); color: var(--muted); }
-    .src-note { font-size: 0.86rem; color: var(--muted); margin: -0.4rem 0 1.4rem; }
+    article h2 .muted a { color: var(--muted); font-weight: 400; }
+    article h2 .muted a:hover { color: var(--blue); }
 
   </style>
 
@@ -361,15 +362,15 @@
     <a href="/docs#/intro"><span class="l-zh">项目介绍</span><span class="l-en">Introduction</span></a>
     <a href="/docs#/quickstart"><span class="l-zh">快速开始</span><span class="l-en">Quickstart</span></a>
     <a href="/docs#/settings"><span class="l-zh">配置参考</span><span class="l-en">Configuration</span></a>
-    <a href="/changelog"><span class="l-zh">更新记录（正式版）</span><span class="l-en">Changelog (stable)</span></a>
-    <a href="/versions/" class="active"><span class="l-zh">完整版本历史（含 RC）</span><span class="l-en">Full version history (incl. RC)</span></a>
+    <a href="/changelog"><span class="l-zh">版本变更记录</span><span class="l-en">Changelog</span></a>
+    <a href="/versions/" class="active"><span class="l-zh">完整版本历史</span><span class="l-en">Version history</span></a>
     <a href="/docs#/extensions"><span class="l-zh">插件开发指南</span><span class="l-en">Plugin guide</span></a>
   </aside>
 
   <div class="docs-content">
 
     <article>
-      <p class="crumbs"><a href="/versions/"><span class="l-zh">← 完整版本历史</span><span class="l-en">← Full version history</span></a> · <a href="/changelog"><span class="l-zh">更新记录</span><span class="l-en">Changelog</span></a></p>
+      <p class="crumbs"><a href="/versions/"><span class="l-zh">← 完整版本历史</span><span class="l-en">← Full version history</span></a> · <a href="/changelog"><span class="l-zh">版本变更记录</span><span class="l-en">Changelog</span></a></p>
       <h1><span class="version-tag">0.1.9</span><span class="l-zh">上游追平 v1.5.2 + 流式性能与 Linux 内存专项 + statusline estimate 计算模式 + Windows 启动时自更新 + 插件重定基(2026-11-28)</span><span class="l-en">Upstream parity to Pi v1.5.2 + streaming performance and Linux memory + statusline estimate mode + Windows startup self-update + extension rebase (2026-11-28)</span></h1>
       <p>
         <span class="l-zh">本节是 v0.1.9 的正式发布说明,与源码仓库 <code>changes/v0.1.9.md</code> 同源。行为金标准升级到 Pi v1.5.2(<code>b4afdddf</code>,ADR-0048),pi-subagents 升级 v0.88.1、agent-smart-fetch 升级 v0.3.23、rpiv-mono 保持 v2.15.0;收口时上游已发布 Pi v1.6.0/v1.6.1 与 pi-subagents v0.90.0,本版仍按 v1.5.2 / v0.88.1 收口,移动 pin 留给下一版本的独立 ADR。主线是流式性能与 Linux 内存(ADR-0049):长历史 + 长代码回答 + 全屏跟随场景的进程 CPU 为 v0.1.8 的 38.3%,纯计算帧 p95 为 44.1%,输入到可见延迟为 5.5%;Linux GNU 空会话常驻内存下降 60%、虚拟内存下降 82%,长会话常驻内存约减半;statusline 新增 <code>estimate</code> 计算模式。Windows 侧新增启动时自更新(ADR-0050);Git 安装的扩展在无法写入恢复标记时于重置 checkout 前停止(#79)。所有 v0.1.9 宿主调用均为 additive,<code>rpiAbi</code> 保持 1。</span>
@@ -457,8 +458,7 @@
           <span class="l-en"><b>Thanks</b>: @limn2o4 and @nicksLee for the Git extension update recovery-marker fix (#79).</span>
         </li>
       </ul>
-      <h2><span class="l-zh">完整说明</span><span class="l-en">Complete notes</span> <span class="muted">— <code>changes/v0.1.9.md</code></span></h2>
-      <p class="src-note"><span class="l-zh">以下为源码仓库 <code>changes/v0.1.9.md</code>(tag <code>v0.1.9</code>)的全文,英文,是该版本 GitHub Release 正文的来源;在 <a href="https://github.com/revpidev/rpi/blob/v0.1.9/changes/v0.1.9.md">GitHub 上查看原文</a>。</span><span class="l-en">The full text of <code>changes/v0.1.9.md</code> at tag <code>v0.1.9</code> — the source of that version's GitHub Release notes; <a href="https://github.com/revpidev/rpi/blob/v0.1.9/changes/v0.1.9.md">read it on GitHub</a>.</span></p>
+      <h2><span class="l-zh">完整说明</span><span class="l-en">Complete notes</span> <span class="muted">— <a href="https://github.com/revpidev/rpi/blob/v0.1.9/changes/v0.1.9.md"><code>changes/v0.1.9.md</code></a></span></h2>
       <div class="md">
 <p>This release moves the behavioral gold standard to Pi v1.5.2 (ADR-0048) and re-bases the first-party <code>rpi-subagents</code> and <code>rpi-smart-fetch</code> extensions, and it makes streaming performance and Linux memory the main line (ADR-0049). On the release benchmark the long-history + long-code-answer + fullscreen scenario runs at 38% of the v0.1.8 process CPU with pure-compute frame p95 at 44% and input-to-visible latency at 5%; an empty Linux GNU session uses 60% less resident and 82% less virtual memory, a long session about half; the statusline gains the <code>estimate</code> calculation mode. Breaking changes below cover validation semantics, provider defaults, the <code>Model.compat</code> Rust representation, Markdown transformer surfaces, missing-cwd sessions, grep context, the experimental durable Rust API and the extension rebase. Every v0.1.9 host-call is additive and <code>rpiAbi</code> stays <code>1</code>.</p>
 <h3>Main line</h3>
@@ -963,7 +963,7 @@ Workspace version <code>0.1.9</code> (the seven first-party extension crates fol
   (function () {
     function updateTitle() {
       var en = document.documentElement.dataset.lang === "en";
-      document.title = en ? "v0.1.9 — Changelog — Rpi Docs" : "v0.1.9 — 更新记录 — Rpi 文档";
+      document.title = en ? "v0.1.9 — Changelog — Rpi Docs" : "v0.1.9 — 版本变更记录 — Rpi 文档";
     }
     function setLang(l) {
       document.documentElement.dataset.lang = l;

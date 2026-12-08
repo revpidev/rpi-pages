@@ -301,37 +301,25 @@ def version_page_path(version: str) -> str:
 
 def build_main(versions: list[dict]) -> str:
     stable = [item for item in versions if not item["rc"]]
-    parts = [
-        '      <h1><span class="l-zh">更新记录</span><span class="l-en">Changelog</span></h1>',
-        '      <p class="sub">',
-        '        <span class="l-zh">每个正式版本的变更记录,与源码仓库 <code>changes/</code> 目录同源;程序内的新版本提示也链接到本页。最近三个版本展开显示,更早的版本折叠(点击标题展开);每个版本可点进单独页面查看完整说明。全部候选版(RC)与正式版的完整历史见 <a href="/versions/">完整版本历史</a>。</span>',
-        '        <span class="l-en">What changed in each stable release, mirroring the <code>changes/</code> directory of the source repository. The in-app update notice links here too. The three newest versions are expanded and older ones are folded (click a heading to open); each version links to its own page with the complete notes. Every release candidate (RC) and stable release is listed in the <a href="/versions/">full version history</a>.</span>',
-        '      </p>',
-    ]
+    parts = ['      <h1><span class="l-zh">版本变更记录</span><span class="l-en">Changelog</span></h1>']
     for index, item in enumerate(stable):
         if item["fragment"] is None:
             raise SystemExit(f"stable version {item['version']} has no section fragment under {SECTIONS}")
         heading, rest, _, _ = split_fragment(item["fragment"])
         links = (
             f'      <p class="section-links"><a href="{version_page_path(item["version"])}">'
-            '<span class="l-zh">本版本单独页面与完整说明 →</span>'
-            '<span class="l-en">This version\'s page and complete notes →</span></a></p>'
+            '<span class="l-zh">完整说明 →</span>'
+            '<span class="l-en">Full notes →</span></a></p>'
         )
         section = "\n".join([f"      {heading.strip()}", rest, links])
         if index < EXPANDED_STABLE:
             parts.append(section)
         else:
             parts.append(f'      <details class="changelog-older">\n      <summary>{heading.strip()}</summary>\n{rest}\n{links}\n      </details>')
-    folded = [item["version"] for item in stable[EXPANDED_STABLE:]]
-    if folded:
-        parts.append(
-            '      <p class="fold-note"><span class="l-zh">更早的版本('
-            + ", ".join(folded)
-            + ')已折叠,点击标题展开;候选版(RC)与全部版本见 <a href="/versions/">完整版本历史</a>。</span>'
-            '<span class="l-en">Older releases ('
-            + ", ".join(folded)
-            + ') are folded — click a heading to open; release candidates and every version are in the <a href="/versions/">full version history</a>.</span></p>'
-        )
+    parts.append(
+        '      <p class="more-history"><a href="/versions/">'
+        '<span class="l-zh">更多变更历史 →</span><span class="l-en">More version history →</span></a></p>'
+    )
     return "\n".join(parts) + "\n"
 
 
@@ -344,11 +332,7 @@ def build_history(versions: list[dict]) -> str:
             _, _, zh, en = split_fragment(item["fragment"])
             summary = f'<span class="l-zh">{zh}</span><span class="l-en">{en}</span>'
         else:
-            sentence = html.escape(first_sentence(item["markdown"]))
-            summary = (
-                f'<span class="l-en">{sentence}</span>'
-                f'<span class="l-zh"><em>(此版本没有中文摘要;英文摘要:) </em>{sentence}</span>'
-            )
+            summary = html.escape(first_sentence(item["markdown"]))
         rows.append(
             f'        <tr class="{"rc" if item["rc"] else "stable"}">'
             f'<td class="version"><a href="{version_page_path(version)}"><span class="version-tag {tag_class}">{version}</span></a></td>'
@@ -357,11 +341,7 @@ def build_history(versions: list[dict]) -> str:
             '</tr>'
         )
     head = [
-        '      <h1><span class="l-zh">完整版本历史</span><span class="l-en">Full version history</span></h1>',
-        '      <p class="sub">',
-        '        <span class="l-zh">源码仓库 <code>changes/</code> 目录中的每一个版本:正式版与候选版(RC),按时间倒序;点击版本进入该版本的 changelog(有双语小节的显示在页首,之后是 <code>changes/v&lt;version&gt;.md</code> 的完整英文说明)。正式版的变更记录见 <a href="/changelog">更新记录</a>。</span>',
-        '        <span class="l-en">Every version in the source repository\'s <code>changes/</code> directory — stable releases and release candidates (RC), newest first; click a version for its own changelog (the bilingual section where one was written, then the complete English notes from <code>changes/v&lt;version&gt;.md</code>). Stable releases only are on the <a href="/changelog">changelog</a> page.</span>',
-        '      </p>',
+        '      <h1><span class="l-zh">完整版本历史</span><span class="l-en">Version history</span></h1>',
         '      <table class="versions">',
         '        <thead><tr><th><span class="l-zh">版本</span><span class="l-en">Version</span></th><th class="date"><span class="l-zh">日期</span><span class="l-en">Date</span></th><th><span class="l-zh">摘要</span><span class="l-en">Summary</span></th></tr></thead>',
         '        <tbody>',
@@ -375,7 +355,7 @@ def build_version_page(item: dict) -> str:
     kind_zh, kind_en = ("候选版", "release candidate") if item["rc"] else ("正式版", "stable release")
     crumbs = (
         '      <p class="crumbs"><a href="/versions/"><span class="l-zh">← 完整版本历史</span><span class="l-en">← Full version history</span></a>'
-        ' · <a href="/changelog"><span class="l-zh">更新记录</span><span class="l-en">Changelog</span></a></p>'
+        ' · <a href="/changelog"><span class="l-zh">版本变更记录</span><span class="l-en">Changelog</span></a></p>'
     )
     parts = [crumbs]
     if item["fragment"]:
@@ -388,19 +368,10 @@ def build_version_page(item: dict) -> str:
             f'      <h1><span class="version-tag {"rc" if item["rc"] else ""}">{version}</span>'
             f'<span class="l-zh">{kind_zh} · {item["date"]}</span><span class="l-en">{kind_en} · {item["date"]}</span></h1>'
         )
-        parts.append(
-            '      <p class="sub"><span class="l-zh">这个版本没有为站点编写双语摘要;以下是源码仓库中的完整说明。</span>'
-            '<span class="l-en">No bilingual summary was written for this version on the site; the complete notes from the source repository follow.</span></p>'
-        )
+    github = f"https://github.com/revpidev/rpi/blob/v{version}/{item['source']}"
     parts.append(
         '      <h2><span class="l-zh">完整说明</span><span class="l-en">Complete notes</span>'
-        f' <span class="muted">— <code>{item["source"]}</code></span></h2>'
-    )
-    parts.append(
-        '      <p class="src-note">'
-        f'<span class="l-zh">以下为源码仓库 <code>{item["source"]}</code>(tag <code>v{version}</code>)的全文,英文,是该版本 GitHub Release 正文的来源;在 <a href="https://github.com/revpidev/rpi/blob/v{version}/{item["source"]}">GitHub 上查看原文</a>。</span>'
-        f'<span class="l-en">The full text of <code>{item["source"]}</code> at tag <code>v{version}</code> — the source of that version\'s GitHub Release notes; <a href="https://github.com/revpidev/rpi/blob/v{version}/{item["source"]}">read it on GitHub</a>.</span>'
-        '</p>'
+        f' <span class="muted">— <a href="{github}"><code>{item["source"]}</code></a></span></h2>'
     )
     parts.append(f'      <div class="md">\n{markdown_to_html(item["markdown"])}\n      </div>')
     return "\n".join(parts) + "\n"
@@ -410,20 +381,20 @@ def generate(rpi_repo: pathlib.Path) -> dict[str, str]:
     versions = load_versions(rpi_repo)
     pages = {
         "changelog.html": render_template(
-            build_main(versions), "更新记录 — Rpi 文档", "Changelog — Rpi Docs",
-            "Rpi 更新日志:每个正式版本的变更记录(最近三个版本展开,更早的折叠)。", "changelog",
+            build_main(versions), "版本变更记录 — Rpi 文档", "Changelog — Rpi Docs",
+            "Rpi 版本变更记录。", "changelog",
         ),
         "versions/index.html": render_template(
             build_history(versions), "完整版本历史 — Rpi 文档", "Version history — Rpi Docs",
-            "Rpi 的全部版本:候选版(RC)与正式版,按时间倒序,每个版本可进入单独的 changelog。", "versions",
+            "Rpi 完整版本历史。", "versions",
         ),
     }
     for item in versions:
         pages[f"versions/v{item['version']}.html"] = render_template(
             build_version_page(item),
-            f"v{item['version']} — 更新记录 — Rpi 文档",
+            f"v{item['version']} — 版本变更记录 — Rpi 文档",
             f"v{item['version']} — Changelog — Rpi Docs",
-            f"Rpi v{item['version']} 的变更记录({item['date']})。", "versions",
+            f"Rpi v{item['version']} 变更记录。", "versions",
         )
     return pages
 

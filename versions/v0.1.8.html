@@ -6,8 +6,8 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <title>v0.1.8 — 更新记录 — Rpi 文档</title>
-  <meta name="description" content="Rpi v0.1.8 的变更记录(2026-11-12)。">
+  <title>v0.1.8 — 版本变更记录 — Rpi 文档</title>
+  <meta name="description" content="Rpi v0.1.8 变更记录。">
   <script>
     (function () {
       var l;
@@ -295,7 +295,7 @@
     .section-links { margin: -0.3rem 0 1rem; font-size: 0.84rem; color: var(--muted); }
     .section-links a { color: var(--muted); }
     .section-links a:hover { color: var(--blue); }
-    .fold-note { font-size: 0.86rem; color: var(--muted); margin: 1.5rem 0 0; }
+    .more-history { margin: 2.5rem 0 0; font-size: 0.95rem; }
     .version-tag.rc { color: var(--yellow); background: rgba(251, 191, 36, 0.1); border-color: rgba(251, 191, 36, 0.35); }
     .version-tag.nofrag { color: var(--muted); background: rgba(138, 148, 163, 0.08); border-color: rgba(138, 148, 163, 0.3); }
     .crumbs { font-size: 0.86rem; color: var(--muted); margin-bottom: 1.2rem; }
@@ -316,7 +316,8 @@
     .md th, .md td { text-align: left; padding: 0.3rem 0.5rem; border: 1px solid var(--border-soft); white-space: nowrap; }
     .md th { color: var(--muted); font-weight: 600; }
     .md blockquote { margin: 0.8rem 0 1rem; padding: 0.4rem 1rem; border-left: 3px solid var(--border); color: var(--muted); }
-    .src-note { font-size: 0.86rem; color: var(--muted); margin: -0.4rem 0 1.4rem; }
+    article h2 .muted a { color: var(--muted); font-weight: 400; }
+    article h2 .muted a:hover { color: var(--blue); }
 
   </style>
 
@@ -361,15 +362,15 @@
     <a href="/docs#/intro"><span class="l-zh">项目介绍</span><span class="l-en">Introduction</span></a>
     <a href="/docs#/quickstart"><span class="l-zh">快速开始</span><span class="l-en">Quickstart</span></a>
     <a href="/docs#/settings"><span class="l-zh">配置参考</span><span class="l-en">Configuration</span></a>
-    <a href="/changelog"><span class="l-zh">更新记录（正式版）</span><span class="l-en">Changelog (stable)</span></a>
-    <a href="/versions/" class="active"><span class="l-zh">完整版本历史（含 RC）</span><span class="l-en">Full version history (incl. RC)</span></a>
+    <a href="/changelog"><span class="l-zh">版本变更记录</span><span class="l-en">Changelog</span></a>
+    <a href="/versions/" class="active"><span class="l-zh">完整版本历史</span><span class="l-en">Version history</span></a>
     <a href="/docs#/extensions"><span class="l-zh">插件开发指南</span><span class="l-en">Plugin guide</span></a>
   </aside>
 
   <div class="docs-content">
 
     <article>
-      <p class="crumbs"><a href="/versions/"><span class="l-zh">← 完整版本历史</span><span class="l-en">← Full version history</span></a> · <a href="/changelog"><span class="l-zh">更新记录</span><span class="l-en">Changelog</span></a></p>
+      <p class="crumbs"><a href="/versions/"><span class="l-zh">← 完整版本历史</span><span class="l-en">← Full version history</span></a> · <a href="/changelog"><span class="l-zh">版本变更记录</span><span class="l-en">Changelog</span></a></p>
       <h1><span class="version-tag">0.1.8</span><span class="l-zh">上游追平 v1.4.0 + 五轮 RC 收口 + 安装 profile(2026-11-12)</span><span class="l-en">Upstream parity to v1.4.0 + five RC rounds + install profiles (2026-11-12)</span></h1>
       <p>
         <span class="l-zh">主线:行为金标准升级至 Pi v1.4.0(<code>4a080252f</code>,ADR-0038);issue 线 #72/#73/#76;durable 运行时与存储增量;扩展、session、settings 与七款锁步插件;mini/standard/full 安装 profile、动态 musl 与静态回退。正式版经 rc.1&hellip;rc.5 五轮预发布验证,并折叠流式提交、终端尺寸、statusline、流式管线、安装器与扩展更新修复。安装:老用户 <code>rpi update</code>(或 <code>rpi update --all</code> 同时升级七款锁步插件);新用户运行安装脚本。多处 Breaking,见下。</span>
@@ -457,8 +458,7 @@
           <span class="l-en"><b>Internal and boundaries</b>: the workspace moves through five RC rounds to <code>0.1.8</code> (<code>Cargo.lock</code> synced, seven plugins in lockstep); every v0.1.8 host-call is additive (<code>rpiAbi: 1</code>); deviations D-107&ndash;D-110 and TE-D47&ndash;TE-D55 are registered; the private usage endpoints were verified only with offline fixtures/loopback (no real-account claim); Windows/pwsh paths were not exercised locally; <code>rpi-durable</code> remains experimental; menu/settings, cross-period token activity, <code>titleItems</code> and third-party CLI credentials are out of scope.</span>
         </li>
       </ul>
-      <h2><span class="l-zh">完整说明</span><span class="l-en">Complete notes</span> <span class="muted">— <code>changes/v0.1.8.md</code></span></h2>
-      <p class="src-note"><span class="l-zh">以下为源码仓库 <code>changes/v0.1.8.md</code>(tag <code>v0.1.8</code>)的全文,英文,是该版本 GitHub Release 正文的来源;在 <a href="https://github.com/revpidev/rpi/blob/v0.1.8/changes/v0.1.8.md">GitHub 上查看原文</a>。</span><span class="l-en">The full text of <code>changes/v0.1.8.md</code> at tag <code>v0.1.8</code> — the source of that version's GitHub Release notes; <a href="https://github.com/revpidev/rpi/blob/v0.1.8/changes/v0.1.8.md">read it on GitHub</a>.</span></p>
+      <h2><span class="l-zh">完整说明</span><span class="l-en">Complete notes</span> <span class="muted">— <a href="https://github.com/revpidev/rpi/blob/v0.1.8/changes/v0.1.8.md"><code>changes/v0.1.8.md</code></a></span></h2>
       <div class="md">
 <p>The main line of this release: <strong>upstream parity to Pi v1.4.0</strong> (behavioral gold standard <code>4a080252f</code>, ADR-0038; the v1.2.0–v1.4.0 windows folded in), the <strong>issue line #72/#73/#76</strong>, the <strong>durable runtime and storage increments</strong> (<code>rpi-durable</code>, experimental: schema v2, sleeping/timers/crash-loop recovery, nested tools and deterministic replay), the <strong>extension, session and settings family</strong> (typed configuration schemas, additive host calls, coordinated settings writes, extension startup and overlay stacks), and the <strong>plugin rebase</strong> (<code>rpi-subagents</code> → pi-subagents v0.83.0, <code>rpi-ask-user-question</code>/<code>rpi-todo</code> → rpiv-mono v2.15.0, plus the <code>rpi-statusline</code> items mode and the <code>rpi-usage</code> typed provider/footer work). Task-level evidence lives in <code>rpi-docs/plan/v0.1.8/</code> and <code>rpi-docs/plan/extensions/</code>.</p>
 <h3>Distribution</h3>
@@ -863,7 +863,7 @@ Project-owned <code>pi_*</code>/<code>Pi*</code>/<code>PI_*</code> identifiers w
   (function () {
     function updateTitle() {
       var en = document.documentElement.dataset.lang === "en";
-      document.title = en ? "v0.1.8 — Changelog — Rpi Docs" : "v0.1.8 — 更新记录 — Rpi 文档";
+      document.title = en ? "v0.1.8 — Changelog — Rpi Docs" : "v0.1.8 — 版本变更记录 — Rpi 文档";
     }
     function setLang(l) {
       document.documentElement.dataset.lang = l;

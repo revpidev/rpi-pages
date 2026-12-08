@@ -6,8 +6,8 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <title>v0.1.4-rc.10 — 更新记录 — Rpi 文档</title>
-  <meta name="description" content="Rpi v0.1.4-rc.10 的变更记录(2026-09-12)。">
+  <title>v0.1.4-rc.10 — 版本变更记录 — Rpi 文档</title>
+  <meta name="description" content="Rpi v0.1.4-rc.10 变更记录。">
   <script>
     (function () {
       var l;
@@ -295,7 +295,7 @@
     .section-links { margin: -0.3rem 0 1rem; font-size: 0.84rem; color: var(--muted); }
     .section-links a { color: var(--muted); }
     .section-links a:hover { color: var(--blue); }
-    .fold-note { font-size: 0.86rem; color: var(--muted); margin: 1.5rem 0 0; }
+    .more-history { margin: 2.5rem 0 0; font-size: 0.95rem; }
     .version-tag.rc { color: var(--yellow); background: rgba(251, 191, 36, 0.1); border-color: rgba(251, 191, 36, 0.35); }
     .version-tag.nofrag { color: var(--muted); background: rgba(138, 148, 163, 0.08); border-color: rgba(138, 148, 163, 0.3); }
     .crumbs { font-size: 0.86rem; color: var(--muted); margin-bottom: 1.2rem; }
@@ -316,7 +316,8 @@
     .md th, .md td { text-align: left; padding: 0.3rem 0.5rem; border: 1px solid var(--border-soft); white-space: nowrap; }
     .md th { color: var(--muted); font-weight: 600; }
     .md blockquote { margin: 0.8rem 0 1rem; padding: 0.4rem 1rem; border-left: 3px solid var(--border); color: var(--muted); }
-    .src-note { font-size: 0.86rem; color: var(--muted); margin: -0.4rem 0 1.4rem; }
+    article h2 .muted a { color: var(--muted); font-weight: 400; }
+    article h2 .muted a:hover { color: var(--blue); }
 
   </style>
 
@@ -361,19 +362,17 @@
     <a href="/docs#/intro"><span class="l-zh">项目介绍</span><span class="l-en">Introduction</span></a>
     <a href="/docs#/quickstart"><span class="l-zh">快速开始</span><span class="l-en">Quickstart</span></a>
     <a href="/docs#/settings"><span class="l-zh">配置参考</span><span class="l-en">Configuration</span></a>
-    <a href="/changelog"><span class="l-zh">更新记录（正式版）</span><span class="l-en">Changelog (stable)</span></a>
-    <a href="/versions/" class="active"><span class="l-zh">完整版本历史（含 RC）</span><span class="l-en">Full version history (incl. RC)</span></a>
+    <a href="/changelog"><span class="l-zh">版本变更记录</span><span class="l-en">Changelog</span></a>
+    <a href="/versions/" class="active"><span class="l-zh">完整版本历史</span><span class="l-en">Version history</span></a>
     <a href="/docs#/extensions"><span class="l-zh">插件开发指南</span><span class="l-en">Plugin guide</span></a>
   </aside>
 
   <div class="docs-content">
 
     <article>
-      <p class="crumbs"><a href="/versions/"><span class="l-zh">← 完整版本历史</span><span class="l-en">← Full version history</span></a> · <a href="/changelog"><span class="l-zh">更新记录</span><span class="l-en">Changelog</span></a></p>
+      <p class="crumbs"><a href="/versions/"><span class="l-zh">← 完整版本历史</span><span class="l-en">← Full version history</span></a> · <a href="/changelog"><span class="l-zh">版本变更记录</span><span class="l-en">Changelog</span></a></p>
       <h1><span class="version-tag rc">0.1.4-rc.10</span><span class="l-zh">候选版 · 2026-09-12</span><span class="l-en">release candidate · 2026-09-12</span></h1>
-      <p class="sub"><span class="l-zh">这个版本没有为站点编写双语摘要;以下是源码仓库中的完整说明。</span><span class="l-en">No bilingual summary was written for this version on the site; the complete notes from the source repository follow.</span></p>
-      <h2><span class="l-zh">完整说明</span><span class="l-en">Complete notes</span> <span class="muted">— <code>changes/v0.1.4-rc.10.md</code></span></h2>
-      <p class="src-note"><span class="l-zh">以下为源码仓库 <code>changes/v0.1.4-rc.10.md</code>(tag <code>v0.1.4-rc.10</code>)的全文,英文,是该版本 GitHub Release 正文的来源;在 <a href="https://github.com/revpidev/rpi/blob/v0.1.4-rc.10/changes/v0.1.4-rc.10.md">GitHub 上查看原文</a>。</span><span class="l-en">The full text of <code>changes/v0.1.4-rc.10.md</code> at tag <code>v0.1.4-rc.10</code> — the source of that version's GitHub Release notes; <a href="https://github.com/revpidev/rpi/blob/v0.1.4-rc.10/changes/v0.1.4-rc.10.md">read it on GitHub</a>.</span></p>
+      <h2><span class="l-zh">完整说明</span><span class="l-en">Complete notes</span> <span class="muted">— <a href="https://github.com/revpidev/rpi/blob/v0.1.4-rc.10/changes/v0.1.4-rc.10.md"><code>changes/v0.1.4-rc.10.md</code></a></span></h2>
       <div class="md">
 <p><strong>Pre-release (pre-release channel)</strong>: round ten of the <code>0.1.4</code> stable candidates. This round = <strong>the ask-user-question dialog height-stability second-round fix</strong> (rc.9 field report: ① total height jumps when focus moves to the &quot;Type something.&quot; row; ② the Submit page&#x27;s footer hint row floats far from the terminal bottom). The baseline content matches <code>changes/v0.1.4.md</code>; at stable-release time each rc file&#x27;s entries fold into <code>v0.1.4.md</code>. Install/upgrade: existing rpi users run <code>rpi update --rc</code> (or <code>rpi update --all --rc</code> to sync extensions to <code>0.1.4-rc.10</code>); force-install via the official script with <code>RPI_GITHUB_API_URL=https://api.github.com/repos/revpidev/rpi/releases/tags/v0.1.4-rc.10</code>.</p>
 <h3>Increments relative to rc.9</h3>
@@ -426,7 +425,7 @@ Remaining verification surface as in rc.9 (de-branding) and rc.8 (dialog height 
   (function () {
     function updateTitle() {
       var en = document.documentElement.dataset.lang === "en";
-      document.title = en ? "v0.1.4-rc.10 — Changelog — Rpi Docs" : "v0.1.4-rc.10 — 更新记录 — Rpi 文档";
+      document.title = en ? "v0.1.4-rc.10 — Changelog — Rpi Docs" : "v0.1.4-rc.10 — 版本变更记录 — Rpi 文档";
     }
     function setLang(l) {
       document.documentElement.dataset.lang = l;

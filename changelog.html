@@ -6,8 +6,8 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <title>更新记录 — Rpi 文档</title>
-  <meta name="description" content="Rpi 更新日志:每个正式版本的变更记录(最近三个版本展开,更早的折叠)。">
+  <title>版本变更记录 — Rpi 文档</title>
+  <meta name="description" content="Rpi 版本变更记录。">
   <script>
     (function () {
       var l;
@@ -295,7 +295,7 @@
     .section-links { margin: -0.3rem 0 1rem; font-size: 0.84rem; color: var(--muted); }
     .section-links a { color: var(--muted); }
     .section-links a:hover { color: var(--blue); }
-    .fold-note { font-size: 0.86rem; color: var(--muted); margin: 1.5rem 0 0; }
+    .more-history { margin: 2.5rem 0 0; font-size: 0.95rem; }
     .version-tag.rc { color: var(--yellow); background: rgba(251, 191, 36, 0.1); border-color: rgba(251, 191, 36, 0.35); }
     .version-tag.nofrag { color: var(--muted); background: rgba(138, 148, 163, 0.08); border-color: rgba(138, 148, 163, 0.3); }
     .crumbs { font-size: 0.86rem; color: var(--muted); margin-bottom: 1.2rem; }
@@ -316,7 +316,8 @@
     .md th, .md td { text-align: left; padding: 0.3rem 0.5rem; border: 1px solid var(--border-soft); white-space: nowrap; }
     .md th { color: var(--muted); font-weight: 600; }
     .md blockquote { margin: 0.8rem 0 1rem; padding: 0.4rem 1rem; border-left: 3px solid var(--border); color: var(--muted); }
-    .src-note { font-size: 0.86rem; color: var(--muted); margin: -0.4rem 0 1.4rem; }
+    article h2 .muted a { color: var(--muted); font-weight: 400; }
+    article h2 .muted a:hover { color: var(--blue); }
 
   </style>
 
@@ -361,19 +362,15 @@
     <a href="/docs#/intro"><span class="l-zh">项目介绍</span><span class="l-en">Introduction</span></a>
     <a href="/docs#/quickstart"><span class="l-zh">快速开始</span><span class="l-en">Quickstart</span></a>
     <a href="/docs#/settings"><span class="l-zh">配置参考</span><span class="l-en">Configuration</span></a>
-    <a href="/changelog" class="active"><span class="l-zh">更新记录（正式版）</span><span class="l-en">Changelog (stable)</span></a>
-    <a href="/versions/"><span class="l-zh">完整版本历史（含 RC）</span><span class="l-en">Full version history (incl. RC)</span></a>
+    <a href="/changelog" class="active"><span class="l-zh">版本变更记录</span><span class="l-en">Changelog</span></a>
+    <a href="/versions/"><span class="l-zh">完整版本历史</span><span class="l-en">Version history</span></a>
     <a href="/docs#/extensions"><span class="l-zh">插件开发指南</span><span class="l-en">Plugin guide</span></a>
   </aside>
 
   <div class="docs-content">
 
     <article>
-      <h1><span class="l-zh">更新记录</span><span class="l-en">Changelog</span></h1>
-      <p class="sub">
-        <span class="l-zh">每个正式版本的变更记录,与源码仓库 <code>changes/</code> 目录同源;程序内的新版本提示也链接到本页。最近三个版本展开显示,更早的版本折叠(点击标题展开);每个版本可点进单独页面查看完整说明。全部候选版(RC)与正式版的完整历史见 <a href="/versions/">完整版本历史</a>。</span>
-        <span class="l-en">What changed in each stable release, mirroring the <code>changes/</code> directory of the source repository. The in-app update notice links here too. The three newest versions are expanded and older ones are folded (click a heading to open); each version links to its own page with the complete notes. Every release candidate (RC) and stable release is listed in the <a href="/versions/">full version history</a>.</span>
-      </p>
+      <h1><span class="l-zh">版本变更记录</span><span class="l-en">Changelog</span></h1>
       <h2><span class="version-tag">0.1.10</span><span class="l-zh">流式 CPU 主线 + 上游追平 Pi v1.7.0 + 子代理停止与中断修复 + 已知问题批量处置 + 六轮候选版修复折入(2026-12-08)</span><span class="l-en">Streaming CPU main line + upstream parity to Pi v1.7.0 + subagent stop/interrupt fix + known-issue batch + six RC rounds folded in (2026-12-08)</span></h2>
       <p>
         <span class="l-zh">本节是 v0.1.10 的正式发布说明,与源码仓库 <code>changes/v0.1.10.md</code> 同源。行为金标准升级到 Pi v1.7.0(<code>fb0fe823</code>,ADR-0051);插件 pin 随插件重定基切到 pi-subagents v0.90.0 / rpiv-mono v2.16.0(agent-smart-fetch 维持 v0.3.23);性能主线(ADR-0052)落地活动代码块增量高亮与行缓存/行集免深拷贝组装(P0)、transcript 同步脏标记/滚动帧切片/可恢复工具调用预览(P1)与 SSE 解码/行读取线性化(P2),每一帧与整块路径逐字节一致;子代理停止与中断修复(ADR-0052 决策 8)与已知问题批量处置(含 ADR-0053 的 SSH 鼠标报告修复)关闭了 v0.1.9 登记的缺陷。六轮候选版(rc.1 2026-12-05 自 <code>265b07c8</code> 发布,rc.2–rc.6 2026-12-05 至 2026-12-07)的修复折入本节;正式版在 rc.6 之上加入 rc.6 后续修复(<code>rpi update --extensions</code> 不再静默退出、<code>--version &lt;ver&gt;</code> 钉住整批扩展)、首轮 Dependabot 依赖更新(含 sha2 0.11 / hmac 0.13 的 digest 0.11 迁移)与 2026-12-08 的模型目录刷新(43 家 provider、1854 个条目)。全部 v0.1.10 host-call 为 additive,<code>rpiAbi</code> 保持 1;冻结的 <code>Component::render</code> 签名作为上游只读数组的 rpi 变体保留。安装:install.sh / install.ps1 与 <code>releases/latest</code> 现在分发 0.1.10;已有用户执行 <code>rpi update</code>(<code>rpi update --all</code> 同时把七个锁步扩展更新到 0.1.10);RC 通道用户执行不带 <code>--rc</code> 的 <code>rpi update</code> 即切到正式版(semver 序 <code>0.1.10 &gt; 0.1.10-rc.6</code>)。</span>
@@ -525,7 +522,7 @@
           <span class="l-en"><b>Known boundaries (recorded as measured)</b>: <b>Known boundaries (recorded as measured)</b>: the R1.3 CPU-median targets are not met — in the final same-session A/B of the rc.1–rc.4 candidate (nine runs per side) the main scenario and the two 100 tps code scenarios (limit ≤ 30%) read 35.6% / 49.5% / 77.6% (their pure-compute p95 ratios of 5.7% / 23.7% / 22.2% are met), <code>mermaid-streaming-fullscreen</code> reads 1.01 on p95 and 1.04 on CPU (limits 0.90/1.00; the Mermaid transformer re-renders the growing diagram on every frame, a cache miss by construction), <code>mermaid-off</code> reads 1.08 on CPU (p95 0.78 is met), the sub-millisecond text scenarios read 1.06–1.16 on the CPU median (limit 1.10; the difference sits outside pure compute — harness frame-log and start-up cost, 1.05 with the log disabled), the fixed-cadence input-to-visible ratio exceeds 1.10 on 15 of the 26 scenarios (<code>lang-typescript-240</code> 2.36, <code>cumulative-extension</code> 1.25, <code>new-100tps</code> 1.23, <code>lang-rust-240</code> 1.22, the rest 1.10–1.19; a harness artifact over one or two keystrokes per scenario, the candidate's fullscreen absolutes 0.97–1.36 ms), and the backpressure run's 60 fps tier share for the main scenario is 35% (the scheduler spends 30 frames each at 20 and 30 fps recovering from the one-time 368 ms first render; input-to-visible p95 1.06 ms against 10.84 ms on v0.1.9); the maintainer decided on 2026-12-03 (ADR-0052 maintainer note) not to add an optimization round or change the thresholds, and the measured numbers and attribution are in the Known boundaries of the release notes. Memory: the empty session reads RES +3.6% in the single run and +2.6% on the 5-run medians (40144 → 41196 KiB, inside the ±3% band), VIRT +0.7%, file-backed (RssFile +1.2 MiB); the long session reads 96.3–100.6% RES of v0.1.9 with no generational growth; the new read-only code pages read 667–761 KiB on average over the 10×10 same-path pairs with 0 of 100 pairs over the 2 MiB budget at each of the seven labels. The backpressure report is observation only; every whole-block fallback, re-wrapped line, materialized byte and sync traversal is counted by the probe fields and judged per frame. Windows: the first rc.1 build failed to compile and rc.1's wasm carrier carried the KI-18 defect; since rc.3 the <code>windows-tests</code> workflow passes end to end on windows-latest (fmt, clippy -D warnings, the all-target check, the rpi-durable check, the <code>rpi-ext-host</code> unit and integration binaries, the <code>rpi</code> update test selection, <code>extension_host_w7_test</code>, the PowerShell installer suites under PowerShell 7 and 5.1), and it passed on the rc.5 and rc.6 candidates (rc.6: run 47768849255) and again on the release commit: the first run (47988233676, `c6e63db4`) failed one test in the "Update tests" step only — `empty_plan_output_is_never_silent` of the rc.6 follow-up pinned the directory as `/x/agent/extensions` while `Path::join` displays a backslash on Windows (no product change; `c2893790` builds the expectation with the platform separator), with the other 324 tests and both installer suites passing; the rerun 48000242926 (`c2893790`, the release commit) passes all 21 steps (the `rpi` update test selection 325 passed / 0 failed / 1 ignored); the other Windows-specific regression tests are mostly <code>cfg(windows)</code>-gated or pwsh-simulated on Linux; providers, subscription endpoints, image/decision APIs and MCP were exercised with offline fixtures/loopback only. The limits registered across the candidates stand: the resumable wrap resumes only while the text extends the previous frame or its tail is codes only, so a preview that rewrites visible content re-wraps its whole text on that frame (KI-25), and at tiny widths a resume can differ from the whole-text wrap by one line — output only (KI-26); the driver crash path exits with code 101 and skips the transcript exit output, a crash that lands while the run loop awaits a built-in extension dialog is noticed only when that dialog closes, and on Windows the first-boot confirmation of an applied update is given before the first render, so a first-render panic is not rolled back (ADR-0050); the two limits of the Windows startup cleanup probe (a library mapped between the probe and the deletion is reported only by the deletion failing; a subtree the probe cannot read is not probed); and a refusal on Windows that outlasts the staged-move budget of about four seconds is still the original error and leaves the staged tree in place (re-run the command). The full table and raw numbers are in <code>changes/v0.1.10.md</code>.</span>
         </li>
       </ul>
-      <p class="section-links"><a href="/versions/v0.1.10"><span class="l-zh">本版本单独页面与完整说明 →</span><span class="l-en">This version's page and complete notes →</span></a></p>
+      <p class="section-links"><a href="/versions/v0.1.10"><span class="l-zh">完整说明 →</span><span class="l-en">Full notes →</span></a></p>
       <h2><span class="version-tag">0.1.9</span><span class="l-zh">上游追平 v1.5.2 + 流式性能与 Linux 内存专项 + statusline estimate 计算模式 + Windows 启动时自更新 + 插件重定基(2026-11-28)</span><span class="l-en">Upstream parity to Pi v1.5.2 + streaming performance and Linux memory + statusline estimate mode + Windows startup self-update + extension rebase (2026-11-28)</span></h2>
       <p>
         <span class="l-zh">本节是 v0.1.9 的正式发布说明,与源码仓库 <code>changes/v0.1.9.md</code> 同源。行为金标准升级到 Pi v1.5.2(<code>b4afdddf</code>,ADR-0048),pi-subagents 升级 v0.88.1、agent-smart-fetch 升级 v0.3.23、rpiv-mono 保持 v2.15.0;收口时上游已发布 Pi v1.6.0/v1.6.1 与 pi-subagents v0.90.0,本版仍按 v1.5.2 / v0.88.1 收口,移动 pin 留给下一版本的独立 ADR。主线是流式性能与 Linux 内存(ADR-0049):长历史 + 长代码回答 + 全屏跟随场景的进程 CPU 为 v0.1.8 的 38.3%,纯计算帧 p95 为 44.1%,输入到可见延迟为 5.5%;Linux GNU 空会话常驻内存下降 60%、虚拟内存下降 82%,长会话常驻内存约减半;statusline 新增 <code>estimate</code> 计算模式。Windows 侧新增启动时自更新(ADR-0050);Git 安装的扩展在无法写入恢复标记时于重置 checkout 前停止(#79)。所有 v0.1.9 宿主调用均为 additive,<code>rpiAbi</code> 保持 1。</span>
@@ -613,7 +610,7 @@
           <span class="l-en"><b>Thanks</b>: @limn2o4 and @nicksLee for the Git extension update recovery-marker fix (#79).</span>
         </li>
       </ul>
-      <p class="section-links"><a href="/versions/v0.1.9"><span class="l-zh">本版本单独页面与完整说明 →</span><span class="l-en">This version's page and complete notes →</span></a></p>
+      <p class="section-links"><a href="/versions/v0.1.9"><span class="l-zh">完整说明 →</span><span class="l-en">Full notes →</span></a></p>
       <h2><span class="version-tag">0.1.8</span><span class="l-zh">上游追平 v1.4.0 + 五轮 RC 收口 + 安装 profile(2026-11-12)</span><span class="l-en">Upstream parity to v1.4.0 + five RC rounds + install profiles (2026-11-12)</span></h2>
       <p>
         <span class="l-zh">主线:行为金标准升级至 Pi v1.4.0(<code>4a080252f</code>,ADR-0038);issue 线 #72/#73/#76;durable 运行时与存储增量;扩展、session、settings 与七款锁步插件;mini/standard/full 安装 profile、动态 musl 与静态回退。正式版经 rc.1&hellip;rc.5 五轮预发布验证,并折叠流式提交、终端尺寸、statusline、流式管线、安装器与扩展更新修复。安装:老用户 <code>rpi update</code>(或 <code>rpi update --all</code> 同时升级七款锁步插件);新用户运行安装脚本。多处 Breaking,见下。</span>
@@ -701,7 +698,7 @@
           <span class="l-en"><b>Internal and boundaries</b>: the workspace moves through five RC rounds to <code>0.1.8</code> (<code>Cargo.lock</code> synced, seven plugins in lockstep); every v0.1.8 host-call is additive (<code>rpiAbi: 1</code>); deviations D-107&ndash;D-110 and TE-D47&ndash;TE-D55 are registered; the private usage endpoints were verified only with offline fixtures/loopback (no real-account claim); Windows/pwsh paths were not exercised locally; <code>rpi-durable</code> remains experimental; menu/settings, cross-period token activity, <code>titleItems</code> and third-party CLI credentials are out of scope.</span>
         </li>
       </ul>
-      <p class="section-links"><a href="/versions/v0.1.8"><span class="l-zh">本版本单独页面与完整说明 →</span><span class="l-en">This version's page and complete notes →</span></a></p>
+      <p class="section-links"><a href="/versions/v0.1.8"><span class="l-zh">完整说明 →</span><span class="l-en">Full notes →</span></a></p>
       <details class="changelog-older">
       <summary><h2><span class="version-tag">0.1.7</span><span class="l-zh">上游追平 v1.1.0 + issue #57–#71 + durable 栈 + mcp-adapter 移除 + 安装器加固(2026-10-19)</span><span class="l-en">Upstream parity to v1.1.0 + issues #57&ndash;#71 + durable stack + mcp-adapter removal + installer hardening (2026-10-19)</span></h2></summary>
       <p>
@@ -750,7 +747,7 @@
           <span class="l-en"><b>Pre-stable review hardening</b>: Windows clipboard text/file-drop reads (Get-Clipboard -Raw, FileDropList, off-thread reads, 0600 temp files); compaction-queue messages join the first run; /usage all adds provider labels; durable SQLite transaction cancellation/close safety with 0700/0600 temp files; terminal MCP close state; literal tool patterns without a * are anchored again; test-flake fixes; MSRV 1.95 and the wasmtime 48.0.6 / rustls 0.23.46 / quinn-proto 0.11.18 security updates. Known issue: the MCP OAuth issuer binding is deferred to v0.1.8 (GHSA-6qxp-vccf-f47h).</span>
         </li>
       </ul>
-      <p class="section-links"><a href="/versions/v0.1.7"><span class="l-zh">本版本单独页面与完整说明 →</span><span class="l-en">This version's page and complete notes →</span></a></p>
+      <p class="section-links"><a href="/versions/v0.1.7"><span class="l-zh">完整说明 →</span><span class="l-en">Full notes →</span></a></p>
       </details>
       <details class="changelog-older">
       <summary><h2><span class="version-tag">0.1.6</span><span class="l-zh">上游追平 v1.0.0 + 内建 codemode/MCP + 八插件锁步 + 5 轮 RC 验证(2026-10-09)</span><span class="l-en">Upstream parity to v1.0.0 + built-in codemode/MCP + eight-plugin lockstep + 5 RC rounds (2026-10-09)</span></h2></summary>
@@ -788,7 +785,7 @@
           <span class="l-en"><b>RC review hardening (two rounds) + RC-window verification fixes (rc.2&ndash;rc.5)</b>: codemode's 16 MiB output cap with cancel/timeout closures; MCP numeric-id matching, rotated-token / atomic-store / lock-error handling, mcp-adapter dropping server grants on branch navigation, brokering before the server grant, and failing closed on non-array approveTools (including the still-deferred destructive); plan-mode keeping the boundary across transient host failures plus notified exit-cleanup retries (once per entry); subagents resolving every task/step agent before any side effect (async included) and per-agent modelScope failing closed without a parent; extension-host exposure validation, stale contexts, fail-closed re-entrancy, and skipped events for blocked extensions (D-105); usage timeout injection, ${VAR}, and Windows shim errors. rc.2/rc.3 verification fixes: the built-in MCP servers/connection lock inversion could freeze the interactive run loop (first prompt unanswered and Ctrl+C unable to quit while a server was still connecting) &mdash; readers snapshot servers before per-server locks and the connection callbacks clone the connection out of its guard, with the same guard-lifetime class fixed in reconnect/sign_out/hide_tools; the built-in codemode tool now renders through the ported upstream renderer (10-line script fold with the expand hint, nested calls with models.* costs and their total, output folded to 5 lines with the Script completed/Wall time header dropped) instead of the full-script-JSON and unfolded-output fallback; renderResult's isError also covers the transcript-rebuild path. rc.4/rc.5 verification fixes: raw reqwest transport failures (connect timeout, refused, DNS, reset, truncated body) classify as retryable again (a shared format_reqwest_error normalizes them to the upstream SDK wording with the cause chain; the default 1 initial + 3 retries fires) across the custom-fetch / Google / Vertex / Bedrock / Mistral / idle-body conversion points; the built-in model catalog is refreshed to the 2026-10-08 snapshot (1601&rarr;1647 models: Claude Haiku 5.5, GPT-6.1 Sol, Mistral Large 4, and new image/classifier families; Together drops three models.dev-retired ids); injected-writer terminals no longer manage the process raw mode (off-TTY, crossterm resolves the tty through /dev/tty and blocks forever &mdash; an owns_raw_mode flag separates new() from with_writer(); the test hang is gone, production behavior unchanged). Full detail in changes/v0.1.6.md.</span>
         </li>
       </ul>
-      <p class="section-links"><a href="/versions/v0.1.6"><span class="l-zh">本版本单独页面与完整说明 →</span><span class="l-en">This version's page and complete notes →</span></a></p>
+      <p class="section-links"><a href="/versions/v0.1.6"><span class="l-zh">完整说明 →</span><span class="l-en">Full notes →</span></a></p>
       </details>
       <details class="changelog-older">
       <summary><h2><span class="version-tag">0.1.5</span><span class="l-zh">上游追平 v0.86.1 + rpi-todo + 6 轮 RC 验证(2026-09-29)</span><span class="l-en">Upstream parity to v0.86.1 + rpi-todo + 6 RC rounds (2026-09-29)</span></h2></summary>
@@ -832,7 +829,7 @@
           <span class="l-en"><b>Pre-stable review round 2</b> (rc.4): overlay composition matches applyModelsJson (config.models upsert into the base catalog with defaults inheritance, a configured apiKey no longer dropped, the base OAuth method preserved, dynamic catalogs recomputed per call; streaming follows streamWith); no post-abort billable compaction (prepare_retry returns false when an abort cancels the backoff sleep); MCP OAuth token exchange/refresh carry the same-origin service headers; the client_credentials registration is read URL-scoped with dead ones cleared first; the SDK toolExecute route releases the state lock before running a tool handler (subscribe/unsubscribe no longer self-deadlock); further core/TUI repairs &mdash; complete_summarization uses the biased select, cache-warming timers exit on clear_run, WSL temp files created 0600 atomically, and more.</span>
         </li>
       </ul>
-      <p class="section-links"><a href="/versions/v0.1.5"><span class="l-zh">本版本单独页面与完整说明 →</span><span class="l-en">This version's page and complete notes →</span></a></p>
+      <p class="section-links"><a href="/versions/v0.1.5"><span class="l-zh">完整说明 →</span><span class="l-en">Full notes →</span></a></p>
       </details>
       <details class="changelog-older">
       <summary><h2><span class="version-tag">0.1.4</span><span class="l-zh">上游追平 v0.85.0 + 16 轮 RC 验证(2026-09-18)</span><span class="l-en">Upstream parity to v0.85.0 + 16 RC rounds (2026-09-18)</span></h2></summary>
@@ -916,7 +913,7 @@
           <span class="l-en"><b>statusline live_output frozen decode_ms</b> (rc.16): <code>decode_ms</code> joins the payload (first delta&rarr;now while streaming; frozen at first delta&rarr;end after message_end; always present, 0 before the first delta) — idle ticks recompute the same rate and TTFT becomes the same-clock difference elapsed_ms &minus; decode_ms; precise tok/s scripts now render from a single snapshot as pure functions, with no per-session state file (both the resume-orphan and stale-rate failure modes are structurally eliminated). The previous fifteen fields stay byte-identical.</span>
         </li>
       </ul>
-      <p class="section-links"><a href="/versions/v0.1.4"><span class="l-zh">本版本单独页面与完整说明 →</span><span class="l-en">This version's page and complete notes →</span></a></p>
+      <p class="section-links"><a href="/versions/v0.1.4"><span class="l-zh">完整说明 →</span><span class="l-en">Full notes →</span></a></p>
       </details>
       <details class="changelog-older">
       <summary><h2><span class="version-tag">0.1.3</span><span class="l-zh">性能与并发治理(2026-09-03)</span><span class="l-en">Performance &amp; concurrency governance (2026-09-03)</span></h2></summary>
@@ -962,7 +959,7 @@
           <span class="l-en"><b>Misc cleanup</b>: blocking-pool secret resolution, no wasted status-bar pushes without a UI, lazy <code>getAllTools</code>, ctx-fetch reuse on statusline change ticks, and 4→1 terminal size reads per TUI frame.</span>
         </li>
       </ul>
-      <p class="section-links"><a href="/versions/v0.1.3"><span class="l-zh">本版本单独页面与完整说明 →</span><span class="l-en">This version's page and complete notes →</span></a></p>
+      <p class="section-links"><a href="/versions/v0.1.3"><span class="l-zh">完整说明 →</span><span class="l-en">Full notes →</span></a></p>
       </details>
       <details class="changelog-older">
       <summary><h2><span class="version-tag">0.1.2</span><span class="l-zh">statusline 插件与修复簇(2026-08-19)</span><span class="l-en">statusline plugin &amp; fix wave (2026-08-19)</span></h2></summary>
@@ -990,7 +987,7 @@
         <li><span class="l-zh">subagents 编排 skill 文档与 prompt 模板按结构化入口本地化(ADR-0021):去除 <code>workflowScript</code> 教学与未实现机制段落,安装侧 <code>.rpi-layout-version</code> marker 自动升级旧版;工具描述补齐 <code>tasks</code>/<code>steps</code> 组合入口(ADR-0018 决策 5)。</span><span class="l-en">Subagents orchestration skill docs and prompt templates localized to the structured entry points (ADR-0021): <code>workflowScript</code> teaching and unimplemented-mechanism sections removed, an install-side <code>.rpi-layout-version</code> marker upgrades older copies automatically; tool descriptions now document the <code>tasks</code>/<code>steps</code> composition entries (ADR-0018 decision 5).</span></li>
         <li><span class="l-zh">registry / package_manager / package_command rustfmt 清账(纯格式化)。</span><span class="l-en">rustfmt cleanup across registry / package_manager / package_command (formatting only).</span></li>
       </ul>
-      <p class="section-links"><a href="/versions/v0.1.2"><span class="l-zh">本版本单独页面与完整说明 →</span><span class="l-en">This version's page and complete notes →</span></a></p>
+      <p class="section-links"><a href="/versions/v0.1.2"><span class="l-zh">完整说明 →</span><span class="l-en">Full notes →</span></a></p>
       </details>
       <details class="changelog-older">
       <summary><h2><span class="version-tag">0.1.1</span><span class="l-zh">插件生态与上游对齐(2026-08-16)</span><span class="l-en">Plugin ecosystem &amp; upstream alignment (2026-08-16)</span></h2></summary>
@@ -1051,7 +1048,7 @@
         <li><span class="l-zh">首页三平台安装面板;docs 快速开始重构;移动端导航与布局修复;favicon。</span><span class="l-en">Three-platform install panel on the landing page; quickstart restructured; mobile nav and layout fixes; favicon.</span></li>
         <li><span class="l-zh">docs 新增配置参考页:全部设置键、默认值与作用域,含请求超时与重试、隐私开关、环境变量。</span><span class="l-en">New configuration reference in docs: every settings key with defaults and scope, including request timeouts and retries, privacy switches, and environment variables.</span></li>
       </ul>
-      <p class="section-links"><a href="/versions/v0.1.1"><span class="l-zh">本版本单独页面与完整说明 →</span><span class="l-en">This version's page and complete notes →</span></a></p>
+      <p class="section-links"><a href="/versions/v0.1.1"><span class="l-zh">完整说明 →</span><span class="l-en">Full notes →</span></a></p>
       </details>
       <details class="changelog-older">
       <summary><h2><span class="version-tag">0.1.0</span><span class="l-zh">首个版本(2026-08-15)</span><span class="l-en">Initial release (2026-08-15)</span></h2></summary>
@@ -1062,9 +1059,9 @@
         <li><span class="l-zh">插件系统:WebAssembly 与原生动态库,支持热重载。</span><span class="l-en">Plugin system: WebAssembly and native dynamic libraries, with hot reload.</span></li>
         <li><span class="l-zh">会话导出 HTML 与链接分享。</span><span class="l-en">Session export to HTML and link sharing.</span></li>
       </ul>
-      <p class="section-links"><a href="/versions/v0.1.0"><span class="l-zh">本版本单独页面与完整说明 →</span><span class="l-en">This version's page and complete notes →</span></a></p>
+      <p class="section-links"><a href="/versions/v0.1.0"><span class="l-zh">完整说明 →</span><span class="l-en">Full notes →</span></a></p>
       </details>
-      <p class="fold-note"><span class="l-zh">更早的版本(0.1.7, 0.1.6, 0.1.5, 0.1.4, 0.1.3, 0.1.2, 0.1.1, 0.1.0)已折叠,点击标题展开;候选版(RC)与全部版本见 <a href="/versions/">完整版本历史</a>。</span><span class="l-en">Older releases (0.1.7, 0.1.6, 0.1.5, 0.1.4, 0.1.3, 0.1.2, 0.1.1, 0.1.0) are folded — click a heading to open; release candidates and every version are in the <a href="/versions/">full version history</a>.</span></p>
+      <p class="more-history"><a href="/versions/"><span class="l-zh">更多变更历史 →</span><span class="l-en">More version history →</span></a></p>
 
     </article>
 
@@ -1093,7 +1090,7 @@
   (function () {
     function updateTitle() {
       var en = document.documentElement.dataset.lang === "en";
-      document.title = en ? "Changelog — Rpi Docs" : "更新记录 — Rpi 文档";
+      document.title = en ? "Changelog — Rpi Docs" : "版本变更记录 — Rpi 文档";
     }
     function setLang(l) {
       document.documentElement.dataset.lang = l;

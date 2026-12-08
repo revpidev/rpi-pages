@@ -6,8 +6,8 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <title>v0.1.9-rc.4 — 更新记录 — Rpi 文档</title>
-  <meta name="description" content="Rpi v0.1.9-rc.4 的变更记录(2026-11-28)。">
+  <title>v0.1.9-rc.4 — 版本变更记录 — Rpi 文档</title>
+  <meta name="description" content="Rpi v0.1.9-rc.4 变更记录。">
   <script>
     (function () {
       var l;
@@ -295,7 +295,7 @@
     .section-links { margin: -0.3rem 0 1rem; font-size: 0.84rem; color: var(--muted); }
     .section-links a { color: var(--muted); }
     .section-links a:hover { color: var(--blue); }
-    .fold-note { font-size: 0.86rem; color: var(--muted); margin: 1.5rem 0 0; }
+    .more-history { margin: 2.5rem 0 0; font-size: 0.95rem; }
     .version-tag.rc { color: var(--yellow); background: rgba(251, 191, 36, 0.1); border-color: rgba(251, 191, 36, 0.35); }
     .version-tag.nofrag { color: var(--muted); background: rgba(138, 148, 163, 0.08); border-color: rgba(138, 148, 163, 0.3); }
     .crumbs { font-size: 0.86rem; color: var(--muted); margin-bottom: 1.2rem; }
@@ -316,7 +316,8 @@
     .md th, .md td { text-align: left; padding: 0.3rem 0.5rem; border: 1px solid var(--border-soft); white-space: nowrap; }
     .md th { color: var(--muted); font-weight: 600; }
     .md blockquote { margin: 0.8rem 0 1rem; padding: 0.4rem 1rem; border-left: 3px solid var(--border); color: var(--muted); }
-    .src-note { font-size: 0.86rem; color: var(--muted); margin: -0.4rem 0 1.4rem; }
+    article h2 .muted a { color: var(--muted); font-weight: 400; }
+    article h2 .muted a:hover { color: var(--blue); }
 
   </style>
 
@@ -361,15 +362,15 @@
     <a href="/docs#/intro"><span class="l-zh">项目介绍</span><span class="l-en">Introduction</span></a>
     <a href="/docs#/quickstart"><span class="l-zh">快速开始</span><span class="l-en">Quickstart</span></a>
     <a href="/docs#/settings"><span class="l-zh">配置参考</span><span class="l-en">Configuration</span></a>
-    <a href="/changelog"><span class="l-zh">更新记录（正式版）</span><span class="l-en">Changelog (stable)</span></a>
-    <a href="/versions/" class="active"><span class="l-zh">完整版本历史（含 RC）</span><span class="l-en">Full version history (incl. RC)</span></a>
+    <a href="/changelog"><span class="l-zh">版本变更记录</span><span class="l-en">Changelog</span></a>
+    <a href="/versions/" class="active"><span class="l-zh">完整版本历史</span><span class="l-en">Version history</span></a>
     <a href="/docs#/extensions"><span class="l-zh">插件开发指南</span><span class="l-en">Plugin guide</span></a>
   </aside>
 
   <div class="docs-content">
 
     <article>
-      <p class="crumbs"><a href="/versions/"><span class="l-zh">← 完整版本历史</span><span class="l-en">← Full version history</span></a> · <a href="/changelog"><span class="l-zh">更新记录</span><span class="l-en">Changelog</span></a></p>
+      <p class="crumbs"><a href="/versions/"><span class="l-zh">← 完整版本历史</span><span class="l-en">← Full version history</span></a> · <a href="/changelog"><span class="l-zh">版本变更记录</span><span class="l-en">Changelog</span></a></p>
       <h1><span class="version-tag">0.1.9-rc.4</span><span class="l-zh">rc.3 + Windows 启动时自更新(候选版 2026-11-28)</span><span class="l-en">rc.3 + the Windows startup self-update (release candidate 2026-11-28)</span></h1>
       <p>
         <span class="l-zh">第四个 v0.1.9 候选版(预发布通道),新增 Windows 启动时自更新(ADR-0050);rc.1 的功能集、rc.2 与 rc.3 的修复不变,完整说明见下方各 RC 节与源码仓库 <code>changes/v0.1.9-rc.4.md</code>;stable 发布时折叠为 0.1.9。已安装用户运行 <code>rpi update --rc</code>(<code>rpi update --all --rc</code> 同时把七款锁步扩展更新到 <code>0.1.9-rc.4</code>);install.sh 不提供 RC。除本 RC 的 RC 端点与 profile 索引外,不改动 registry、schema、模型目录或 stable 版本端点。</span>
@@ -389,8 +390,7 @@
           <span class="l-en"><b>Verification requests</b>: this RC's Windows runtime behavior was developed without a Windows machine — the state machine, journal, rollback, pins, cleanup and pointer logic are unit-tested on Linux with per-step fault injection, both PowerShell installer suites pass on Linux pwsh 7, and the <code>#[cfg(windows)]</code> code cross-compiles and lints for <code>x86_64-pc-windows-gnu</code>; none of the following has been executed on Windows yet, every item is a request: with rpi closed, upgrade from rc.3 to rc.4 with <code>install.ps1</code> (the older version has no staging code, so its <code>rpi update --self</code> still ends with the manual steps) and check that <code>extensions\&lt;name&gt;\current.json</code> names rc.4 and the plugins load; then from rc.4 run <code>rpi update --self --rc</code> to a newer release (expect <code>Downloaded rpi &lt;version&gt;. …</code> and exit 0, <code>rpi.exe</code> unchanged), then start rpi from cmd, PowerShell, Windows Terminal and the VS Code terminal — the new version comes up, the prompt returns only when rpi exits, the exit code passes through, Ctrl+C reaches the new instance only; with the rc.4 instance still open in another window run <code>rpi update --all --rc</code> and start a second rpi (both instances coexist; <code>rpi.exe.old-&lt;old&gt;</code> disappears at the first start after the old one exited); end the newest <code>rpi.exe</code> (the trampoline's child) before the TUI is up to exercise the automatic rollback, the block list and <code>--force</code>, and confirm that <code>rpi --version</code>, <code>--help</code>, a mistyped command, a failing one-shot command, Ctrl+C during the first start and a cancelled <code>rpi --resume</code> do not roll back; the exit codes of <code>rpi update --cleanup</code>. Instances older than rc.4 write no pins: close them before updating extensions. The rc.3 and earlier requests remain open.</span>
         </li>
       </ul>
-      <h2><span class="l-zh">完整说明</span><span class="l-en">Complete notes</span> <span class="muted">— <code>changes/v0.1.9-rc.4.md</code></span></h2>
-      <p class="src-note"><span class="l-zh">以下为源码仓库 <code>changes/v0.1.9-rc.4.md</code>(tag <code>v0.1.9-rc.4</code>)的全文,英文,是该版本 GitHub Release 正文的来源;在 <a href="https://github.com/revpidev/rpi/blob/v0.1.9-rc.4/changes/v0.1.9-rc.4.md">GitHub 上查看原文</a>。</span><span class="l-en">The full text of <code>changes/v0.1.9-rc.4.md</code> at tag <code>v0.1.9-rc.4</code> — the source of that version's GitHub Release notes; <a href="https://github.com/revpidev/rpi/blob/v0.1.9-rc.4/changes/v0.1.9-rc.4.md">read it on GitHub</a>.</span></p>
+      <h2><span class="l-zh">完整说明</span><span class="l-en">Complete notes</span> <span class="muted">— <a href="https://github.com/revpidev/rpi/blob/v0.1.9-rc.4/changes/v0.1.9-rc.4.md"><code>changes/v0.1.9-rc.4.md</code></a></span></h2>
       <div class="md">
 <p><strong>Pre-release (pre-release channel)</strong>: the fourth candidate for the <code>0.1.9</code> stable release, adding the Windows startup self-update (ADR-0050). The rc.1 feature set (upstream parity to Pi v1.5.2, the streaming-performance and Linux-memory main line, the statusline <code>estimate</code> calculation mode, the provider/MCP/coding-agent increments and the <code>rpi-subagents</code> / <code>rpi-smart-fetch</code> rebase), the rc.2 fix and the rc.3 fix are unchanged — see <code>changes/v0.1.9-rc.1.md</code>, <code>changes/v0.1.9-rc.2.md</code>, <code>changes/v0.1.9-rc.3.md</code> and <code>changes/v0.1.9.md</code>; at stable-release time this file&#x27;s entries fold into <code>changes/v0.1.9.md</code>. Install: existing rpi users run <code>rpi update --rc</code> (or <code>rpi update --all --rc</code> to also move the seven lockstep extensions to <code>0.1.9-rc.4</code>); install.sh does not serve RCs (<code>releases/latest</code> stays stable at <code>0.1.8</code>). This RC does not change any registry, schema, model-catalog or version endpoint beyond the RC endpoint and the profile index of this RC (ADR-0042: assets before endpoints).</p>
 <h3>New in this RC</h3>
@@ -472,7 +472,7 @@ The earlier verification requests remain open: from rc.3, <code>edit</code> on C
   (function () {
     function updateTitle() {
       var en = document.documentElement.dataset.lang === "en";
-      document.title = en ? "v0.1.9-rc.4 — Changelog — Rpi Docs" : "v0.1.9-rc.4 — 更新记录 — Rpi 文档";
+      document.title = en ? "v0.1.9-rc.4 — Changelog — Rpi Docs" : "v0.1.9-rc.4 — 版本变更记录 — Rpi 文档";
     }
     function setLang(l) {
       document.documentElement.dataset.lang = l;

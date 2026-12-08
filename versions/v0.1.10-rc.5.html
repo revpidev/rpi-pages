@@ -6,8 +6,8 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <title>v0.1.10-rc.5 — 更新记录 — Rpi 文档</title>
-  <meta name="description" content="Rpi v0.1.10-rc.5 的变更记录(2026-12-07)。">
+  <title>v0.1.10-rc.5 — 版本变更记录 — Rpi 文档</title>
+  <meta name="description" content="Rpi v0.1.10-rc.5 变更记录。">
   <script>
     (function () {
       var l;
@@ -295,7 +295,7 @@
     .section-links { margin: -0.3rem 0 1rem; font-size: 0.84rem; color: var(--muted); }
     .section-links a { color: var(--muted); }
     .section-links a:hover { color: var(--blue); }
-    .fold-note { font-size: 0.86rem; color: var(--muted); margin: 1.5rem 0 0; }
+    .more-history { margin: 2.5rem 0 0; font-size: 0.95rem; }
     .version-tag.rc { color: var(--yellow); background: rgba(251, 191, 36, 0.1); border-color: rgba(251, 191, 36, 0.35); }
     .version-tag.nofrag { color: var(--muted); background: rgba(138, 148, 163, 0.08); border-color: rgba(138, 148, 163, 0.3); }
     .crumbs { font-size: 0.86rem; color: var(--muted); margin-bottom: 1.2rem; }
@@ -316,7 +316,8 @@
     .md th, .md td { text-align: left; padding: 0.3rem 0.5rem; border: 1px solid var(--border-soft); white-space: nowrap; }
     .md th { color: var(--muted); font-weight: 600; }
     .md blockquote { margin: 0.8rem 0 1rem; padding: 0.4rem 1rem; border-left: 3px solid var(--border); color: var(--muted); }
-    .src-note { font-size: 0.86rem; color: var(--muted); margin: -0.4rem 0 1.4rem; }
+    article h2 .muted a { color: var(--muted); font-weight: 400; }
+    article h2 .muted a:hover { color: var(--blue); }
 
   </style>
 
@@ -361,15 +362,15 @@
     <a href="/docs#/intro"><span class="l-zh">项目介绍</span><span class="l-en">Introduction</span></a>
     <a href="/docs#/quickstart"><span class="l-zh">快速开始</span><span class="l-en">Quickstart</span></a>
     <a href="/docs#/settings"><span class="l-zh">配置参考</span><span class="l-en">Configuration</span></a>
-    <a href="/changelog"><span class="l-zh">更新记录（正式版）</span><span class="l-en">Changelog (stable)</span></a>
-    <a href="/versions/" class="active"><span class="l-zh">完整版本历史（含 RC）</span><span class="l-en">Full version history (incl. RC)</span></a>
+    <a href="/changelog"><span class="l-zh">版本变更记录</span><span class="l-en">Changelog</span></a>
+    <a href="/versions/" class="active"><span class="l-zh">完整版本历史</span><span class="l-en">Version history</span></a>
     <a href="/docs#/extensions"><span class="l-zh">插件开发指南</span><span class="l-en">Plugin guide</span></a>
   </aside>
 
   <div class="docs-content">
 
     <article>
-      <p class="crumbs"><a href="/versions/"><span class="l-zh">← 完整版本历史</span><span class="l-en">← Full version history</span></a> · <a href="/changelog"><span class="l-zh">更新记录</span><span class="l-en">Changelog</span></a></p>
+      <p class="crumbs"><a href="/versions/"><span class="l-zh">← 完整版本历史</span><span class="l-en">← Full version history</span></a> · <a href="/changelog"><span class="l-zh">版本变更记录</span><span class="l-en">Changelog</span></a></p>
       <h1><span class="version-tag">0.1.10-rc.5</span><span class="l-zh">rc.4 + 全面审查六项观察的处置(KI-27/KI-28/KI-29;候选版 2026-12-07)</span><span class="l-en">rc.4 + the six review observations closed (KI-27/KI-28/KI-29; release candidate 2026-12-07)</span></h1>
       <p>
         <span class="l-zh">第五个 v0.1.10 候选版(预发布通道),取代 2026-12-06 自 <code>340a6758</code> 发布的 rc.4;rc.1 的候选内容(流式 CPU 主线 ADR-0052、上游追平 Pi v1.7.0 ADR-0051、子代理停止与中断修复、含 ADR-0053 的已知问题批量处置)不变,完整说明见下方 0.1.10-rc.1 节与源码仓库 <code>changes/v0.1.10.md</code>,Breaking changes 与 rc.1–rc.4 逐字相同;stable 发布时本节折入 0.1.10。rc.5 在本发布线内处置 rc.4 全面审查留下的六条观察(维护者裁决),三条是产品修复,一条是依赖更新,两条是结构/文档项。安装:已有用户执行 <code>rpi update --rc</code>(<code>rpi update --all --rc</code> 同时把七个锁步扩展更新到 <code>0.1.10-rc.5</code>);install.sh 不分发 RC(<code>releases/latest</code> 仍为稳定版 0.1.9)。本节与源码仓库 <code>changes/v0.1.10-rc.5.md</code> 同源。</span>
@@ -401,8 +402,7 @@
           <span class="l-en"><b>Known boundaries</b>: the driver crash path exits with code 101 and skips the transcript exit output, so the last screen is the main-screen one the panic hook restored rather than the re-rendered transcript; the session file is complete up to the aborted turn. Two limits of that path are stated rather than closed in this release: a crash that lands while the run loop is awaiting one of the built-in extension dialogs (the <code>/branch</code> summary, the custom summarization prompt, the missing-cwd prompt, the <code>/import</code> confirmation) is noticed only when that dialog closes — those dialogs do not watch the shutdown channel, which is equally true of SIGTERM today; Ctrl+C still exits with 130. On Windows the first-boot confirmation of an applied update is given unconditionally right after the driver thread starts, so a new version whose first render panics is a crash after the confirmation and is not rolled back (ADR-0050). The RC endpoint (<code>https://revpi.dev/api/latest-rc-version.json</code>) moves only after the Release assets are in place; the stable endpoint, the schema/model-catalog files and the extension registry stay at their stable values. rc.5 touches Windows-relevant code again (the shared lock crate's handle identity check and <code>COMPUTERNAME</code>, the driver crash boundary, rusqlite 0.41); the Windows test workflow runs on this candidate; the known limits of the Windows self-update (ADR-0050) and the two cleanup-probe limits of rc.3 are unchanged. The performance figures are those of rc.1.</span>
         </li>
       </ul>
-      <h2><span class="l-zh">完整说明</span><span class="l-en">Complete notes</span> <span class="muted">— <code>changes/v0.1.10-rc.5.md</code></span></h2>
-      <p class="src-note"><span class="l-zh">以下为源码仓库 <code>changes/v0.1.10-rc.5.md</code>(tag <code>v0.1.10-rc.5</code>)的全文,英文,是该版本 GitHub Release 正文的来源;在 <a href="https://github.com/revpidev/rpi/blob/v0.1.10-rc.5/changes/v0.1.10-rc.5.md">GitHub 上查看原文</a>。</span><span class="l-en">The full text of <code>changes/v0.1.10-rc.5.md</code> at tag <code>v0.1.10-rc.5</code> — the source of that version's GitHub Release notes; <a href="https://github.com/revpidev/rpi/blob/v0.1.10-rc.5/changes/v0.1.10-rc.5.md">read it on GitHub</a>.</span></p>
+      <h2><span class="l-zh">完整说明</span><span class="l-en">Complete notes</span> <span class="muted">— <a href="https://github.com/revpidev/rpi/blob/v0.1.10-rc.5/changes/v0.1.10-rc.5.md"><code>changes/v0.1.10-rc.5.md</code></a></span></h2>
       <div class="md">
 <p><strong>Pre-release (pre-release channel)</strong>: candidate for the <code>0.1.10</code> stable release, superseding <code>0.1.10-rc.4</code> (published 2026-12-06 from <code>340a6758</code>). The candidate content is that of rc.1 — <code>changes/v0.1.10.md</code> (the streaming-CPU main line under ADR-0052, upstream parity to Pi v1.7.0 with pi-subagents v0.90.0 and rpiv-mono v2.16.0 under ADR-0051, the subagent stop/interrupt fix, and the known-issue batch including ADR-0053) plus the fixes listed below; at stable-release time this file&#x27;s entries fold into <code>v0.1.10.md</code>. Install: existing rpi users run <code>rpi update --rc</code> (or <code>rpi update --all --rc</code> to also update the seven lockstep extensions to <code>0.1.10-rc.5</code>); install.sh does not serve RCs (<code>releases/latest</code> stays stable at <code>0.1.9</code>). This RC does not change any registry, schema, model-catalog or stable version endpoint: those move only in the human-initiated release steps, assets before endpoints (ADR-0042).</p>
 <h3>What changed since rc.4</h3>
@@ -522,7 +522,7 @@ Windows: a normal startup and <code>rpi update</code> on Windows; Git Bash disco
   (function () {
     function updateTitle() {
       var en = document.documentElement.dataset.lang === "en";
-      document.title = en ? "v0.1.10-rc.5 — Changelog — Rpi Docs" : "v0.1.10-rc.5 — 更新记录 — Rpi 文档";
+      document.title = en ? "v0.1.10-rc.5 — Changelog — Rpi Docs" : "v0.1.10-rc.5 — 版本变更记录 — Rpi 文档";
     }
     function setLang(l) {
       document.documentElement.dataset.lang = l;

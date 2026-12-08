@@ -6,8 +6,8 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <title>v0.1.7-rc.3 — 更新记录 — Rpi 文档</title>
-  <meta name="description" content="Rpi v0.1.7-rc.3 的变更记录(2026-10-19)。">
+  <title>v0.1.7-rc.3 — 版本变更记录 — Rpi 文档</title>
+  <meta name="description" content="Rpi v0.1.7-rc.3 变更记录。">
   <script>
     (function () {
       var l;
@@ -295,7 +295,7 @@
     .section-links { margin: -0.3rem 0 1rem; font-size: 0.84rem; color: var(--muted); }
     .section-links a { color: var(--muted); }
     .section-links a:hover { color: var(--blue); }
-    .fold-note { font-size: 0.86rem; color: var(--muted); margin: 1.5rem 0 0; }
+    .more-history { margin: 2.5rem 0 0; font-size: 0.95rem; }
     .version-tag.rc { color: var(--yellow); background: rgba(251, 191, 36, 0.1); border-color: rgba(251, 191, 36, 0.35); }
     .version-tag.nofrag { color: var(--muted); background: rgba(138, 148, 163, 0.08); border-color: rgba(138, 148, 163, 0.3); }
     .crumbs { font-size: 0.86rem; color: var(--muted); margin-bottom: 1.2rem; }
@@ -316,7 +316,8 @@
     .md th, .md td { text-align: left; padding: 0.3rem 0.5rem; border: 1px solid var(--border-soft); white-space: nowrap; }
     .md th { color: var(--muted); font-weight: 600; }
     .md blockquote { margin: 0.8rem 0 1rem; padding: 0.4rem 1rem; border-left: 3px solid var(--border); color: var(--muted); }
-    .src-note { font-size: 0.86rem; color: var(--muted); margin: -0.4rem 0 1.4rem; }
+    article h2 .muted a { color: var(--muted); font-weight: 400; }
+    article h2 .muted a:hover { color: var(--blue); }
 
   </style>
 
@@ -361,15 +362,15 @@
     <a href="/docs#/intro"><span class="l-zh">项目介绍</span><span class="l-en">Introduction</span></a>
     <a href="/docs#/quickstart"><span class="l-zh">快速开始</span><span class="l-en">Quickstart</span></a>
     <a href="/docs#/settings"><span class="l-zh">配置参考</span><span class="l-en">Configuration</span></a>
-    <a href="/changelog"><span class="l-zh">更新记录（正式版）</span><span class="l-en">Changelog (stable)</span></a>
-    <a href="/versions/" class="active"><span class="l-zh">完整版本历史（含 RC）</span><span class="l-en">Full version history (incl. RC)</span></a>
+    <a href="/changelog"><span class="l-zh">版本变更记录</span><span class="l-en">Changelog</span></a>
+    <a href="/versions/" class="active"><span class="l-zh">完整版本历史</span><span class="l-en">Version history</span></a>
     <a href="/docs#/extensions"><span class="l-zh">插件开发指南</span><span class="l-en">Plugin guide</span></a>
   </aside>
 
   <div class="docs-content">
 
     <article>
-      <p class="crumbs"><a href="/versions/"><span class="l-zh">← 完整版本历史</span><span class="l-en">← Full version history</span></a> · <a href="/changelog"><span class="l-zh">更新记录</span><span class="l-en">Changelog</span></a></p>
+      <p class="crumbs"><a href="/versions/"><span class="l-zh">← 完整版本历史</span><span class="l-en">← Full version history</span></a> · <a href="/changelog"><span class="l-zh">版本变更记录</span><span class="l-en">Changelog</span></a></p>
       <h1><span class="version-tag">0.1.7-rc.3</span><span class="l-zh">安装器与卸载 PATH 加固(预发布,2026-10-19)</span><span class="l-en">installer and uninstall PATH hardening (pre-release, 2026-10-19)</span></h1>
       <p>
         <span class="l-zh">内容 = 0.1.7-rc.2 + 安装器/卸载的 PATH 与 profile 加固;正式版发布时并入 0.1.7。安装:rpi update --rc(或 rpi update --all --rc 同时把七款锁步插件升到 0.1.7-rc.3);install.sh 不提供 RC。CI/pty 自动化请显式设置 RPI_INSTALL_ADD_PATH=0,避免安装等待输入。</span>
@@ -397,8 +398,7 @@
           <span class="l-en"><b>Tests and docs</b>: <code>scripts/test-install-sh.sh</code> is hermetic (clears <code>ZDOTDIR</code>/<code>XDG_CONFIG_HOME</code>) and grows to 95 checks covering symlinked profiles and mode preservation, prefix changes, HOME trailing slash, special-character paths, legacy absolute lines, mixed-case environment, mutual-exclusion flags, unsupported shells, bash <code>.bash_profile</code>, the interactive pty prompt (n/y), and the <code>read -t</code> timeout. The new <code>scripts/test-install-ps1.ps1</code> (45 checks on Linux pwsh, 46 on Windows PowerShell 5.1) also guards the ASCII-only requirement: 5.1 decodes a BOM-less script as ANSI, where a UTF-8 em dash becomes a smart quote and breaks parsing (caught by this RC's first CI run). README/README.zh-CN and the site docs describe the interactive/non-interactive policy, <code>RPI_NONINTERACTIVE</code>/<code>RPI_INSTALL_PROMPT_TIMEOUT</code>, unsupported-shell behavior, and the Windows machine-PATH warning.</span>
         </li>
       </ul>
-      <h2><span class="l-zh">完整说明</span><span class="l-en">Complete notes</span> <span class="muted">— <code>changes/v0.1.7-rc.3.md</code></span></h2>
-      <p class="src-note"><span class="l-zh">以下为源码仓库 <code>changes/v0.1.7-rc.3.md</code>(tag <code>v0.1.7-rc.3</code>)的全文,英文,是该版本 GitHub Release 正文的来源;在 <a href="https://github.com/revpidev/rpi/blob/v0.1.7-rc.3/changes/v0.1.7-rc.3.md">GitHub 上查看原文</a>。</span><span class="l-en">The full text of <code>changes/v0.1.7-rc.3.md</code> at tag <code>v0.1.7-rc.3</code> — the source of that version's GitHub Release notes; <a href="https://github.com/revpidev/rpi/blob/v0.1.7-rc.3/changes/v0.1.7-rc.3.md">read it on GitHub</a>.</span></p>
+      <h2><span class="l-zh">完整说明</span><span class="l-en">Complete notes</span> <span class="muted">— <a href="https://github.com/revpidev/rpi/blob/v0.1.7-rc.3/changes/v0.1.7-rc.3.md"><code>changes/v0.1.7-rc.3.md</code></a></span></h2>
       <div class="md">
 <p><strong>Pre-release (pre-release channel)</strong>: candidate for the <code>0.1.7</code> stable release. Content = <code>v0.1.7-rc.2</code> plus the installer/uninstall PATH hardening below; at stable-release time these entries fold into <code>changes/v0.1.7.md</code>. Upgrade: <code>rpi update --rc</code> (or <code>rpi update --all --rc</code> to also move the seven lockstep extensions to <code>0.1.7-rc.3</code>); <code>install.sh</code> does not serve RCs (<code>releases/latest</code> stays stable).</p>
 <h3>Fixed in this RC (installer and uninstall hardening)</h3>
@@ -466,7 +466,7 @@ README/README.zh-CN and the site docs describe the interactive/non-interactive p
   (function () {
     function updateTitle() {
       var en = document.documentElement.dataset.lang === "en";
-      document.title = en ? "v0.1.7-rc.3 — Changelog — Rpi Docs" : "v0.1.7-rc.3 — 更新记录 — Rpi 文档";
+      document.title = en ? "v0.1.7-rc.3 — Changelog — Rpi Docs" : "v0.1.7-rc.3 — 版本变更记录 — Rpi 文档";
     }
     function setLang(l) {
       document.documentElement.dataset.lang = l;

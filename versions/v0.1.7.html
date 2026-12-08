@@ -6,8 +6,8 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <title>v0.1.7 — 更新记录 — Rpi 文档</title>
-  <meta name="description" content="Rpi v0.1.7 的变更记录(2026-10-19)。">
+  <title>v0.1.7 — 版本变更记录 — Rpi 文档</title>
+  <meta name="description" content="Rpi v0.1.7 变更记录。">
   <script>
     (function () {
       var l;
@@ -295,7 +295,7 @@
     .section-links { margin: -0.3rem 0 1rem; font-size: 0.84rem; color: var(--muted); }
     .section-links a { color: var(--muted); }
     .section-links a:hover { color: var(--blue); }
-    .fold-note { font-size: 0.86rem; color: var(--muted); margin: 1.5rem 0 0; }
+    .more-history { margin: 2.5rem 0 0; font-size: 0.95rem; }
     .version-tag.rc { color: var(--yellow); background: rgba(251, 191, 36, 0.1); border-color: rgba(251, 191, 36, 0.35); }
     .version-tag.nofrag { color: var(--muted); background: rgba(138, 148, 163, 0.08); border-color: rgba(138, 148, 163, 0.3); }
     .crumbs { font-size: 0.86rem; color: var(--muted); margin-bottom: 1.2rem; }
@@ -316,7 +316,8 @@
     .md th, .md td { text-align: left; padding: 0.3rem 0.5rem; border: 1px solid var(--border-soft); white-space: nowrap; }
     .md th { color: var(--muted); font-weight: 600; }
     .md blockquote { margin: 0.8rem 0 1rem; padding: 0.4rem 1rem; border-left: 3px solid var(--border); color: var(--muted); }
-    .src-note { font-size: 0.86rem; color: var(--muted); margin: -0.4rem 0 1.4rem; }
+    article h2 .muted a { color: var(--muted); font-weight: 400; }
+    article h2 .muted a:hover { color: var(--blue); }
 
   </style>
 
@@ -361,15 +362,15 @@
     <a href="/docs#/intro"><span class="l-zh">项目介绍</span><span class="l-en">Introduction</span></a>
     <a href="/docs#/quickstart"><span class="l-zh">快速开始</span><span class="l-en">Quickstart</span></a>
     <a href="/docs#/settings"><span class="l-zh">配置参考</span><span class="l-en">Configuration</span></a>
-    <a href="/changelog"><span class="l-zh">更新记录（正式版）</span><span class="l-en">Changelog (stable)</span></a>
-    <a href="/versions/" class="active"><span class="l-zh">完整版本历史（含 RC）</span><span class="l-en">Full version history (incl. RC)</span></a>
+    <a href="/changelog"><span class="l-zh">版本变更记录</span><span class="l-en">Changelog</span></a>
+    <a href="/versions/" class="active"><span class="l-zh">完整版本历史</span><span class="l-en">Version history</span></a>
     <a href="/docs#/extensions"><span class="l-zh">插件开发指南</span><span class="l-en">Plugin guide</span></a>
   </aside>
 
   <div class="docs-content">
 
     <article>
-      <p class="crumbs"><a href="/versions/"><span class="l-zh">← 完整版本历史</span><span class="l-en">← Full version history</span></a> · <a href="/changelog"><span class="l-zh">更新记录</span><span class="l-en">Changelog</span></a></p>
+      <p class="crumbs"><a href="/versions/"><span class="l-zh">← 完整版本历史</span><span class="l-en">← Full version history</span></a> · <a href="/changelog"><span class="l-zh">版本变更记录</span><span class="l-en">Changelog</span></a></p>
       <h1><span class="version-tag">0.1.7</span><span class="l-zh">上游追平 v1.1.0 + issue #57–#71 + durable 栈 + mcp-adapter 移除 + 安装器加固(2026-10-19)</span><span class="l-en">Upstream parity to v1.1.0 + issues #57&ndash;#71 + durable stack + mcp-adapter removal + installer hardening (2026-10-19)</span></h1>
       <p>
         <span class="l-zh">主线:行为金标准升级至 v1.1.0(abe508e1b,ADR-0036,含 v1.0.1–v1.1.0 增量);issue 线 #57–#71 十五条修复;mcp-adapter 移除(ADR-0037);durable 栈首次落地(rpi-durable:存储/运行时/工具链,experimental,默认 CLI 路径零变化);插件线:subagents v0.76.1 与 ask-user-question/todo rpiv-mono v2.13.8 重定基、usage footer 紧凑化、mcp-adapter 退役;安装器/卸载与模型目录同步加固。正式版经 rc.1…rc.3 三轮预发布验证。安装:老用户 rpi update(或 rpi update --all 同时升级七款锁步插件);新用户运行下方安装脚本。多处 Breaking,见下。</span>
@@ -417,8 +418,7 @@
           <span class="l-en"><b>Pre-stable review hardening</b>: Windows clipboard text/file-drop reads (Get-Clipboard -Raw, FileDropList, off-thread reads, 0600 temp files); compaction-queue messages join the first run; /usage all adds provider labels; durable SQLite transaction cancellation/close safety with 0700/0600 temp files; terminal MCP close state; literal tool patterns without a * are anchored again; test-flake fixes; MSRV 1.95 and the wasmtime 48.0.6 / rustls 0.23.46 / quinn-proto 0.11.18 security updates. Known issue: the MCP OAuth issuer binding is deferred to v0.1.8 (GHSA-6qxp-vccf-f47h).</span>
         </li>
       </ul>
-      <h2><span class="l-zh">完整说明</span><span class="l-en">Complete notes</span> <span class="muted">— <code>changes/v0.1.7.md</code></span></h2>
-      <p class="src-note"><span class="l-zh">以下为源码仓库 <code>changes/v0.1.7.md</code>(tag <code>v0.1.7</code>)的全文,英文,是该版本 GitHub Release 正文的来源;在 <a href="https://github.com/revpidev/rpi/blob/v0.1.7/changes/v0.1.7.md">GitHub 上查看原文</a>。</span><span class="l-en">The full text of <code>changes/v0.1.7.md</code> at tag <code>v0.1.7</code> — the source of that version's GitHub Release notes; <a href="https://github.com/revpidev/rpi/blob/v0.1.7/changes/v0.1.7.md">read it on GitHub</a>.</span></p>
+      <h2><span class="l-zh">完整说明</span><span class="l-en">Complete notes</span> <span class="muted">— <a href="https://github.com/revpidev/rpi/blob/v0.1.7/changes/v0.1.7.md"><code>changes/v0.1.7.md</code></a></span></h2>
       <div class="md">
 <p>The main line of this release: <strong>upstream parity to v1.1.0</strong> (behavioral gold standard <code>abe508e1b</code>, ADR-0036; the v1.0.1–v1.1.0 windows folded in), the <strong>issue line #57–#71</strong> (fifteen fixes across startup notices, interactive commands, settings/autocomplete, the platform/terminal layer and the extension pipeline), the <strong>rpi-mcp-adapter removal</strong> (ADR-0037), and the first cut of the <strong>durable stack</strong> (<code>rpi-durable</code>: storage, runtime and tools — experimental, off the default CLI path). Plugin line: <code>rpi-subagents</code> rebased to pi-subagents v0.76.1 and <code>rpi-ask-user-question</code>/<code>rpi-todo</code> to rpiv-mono v2.13.8, the compact usage footer, and the mcp-adapter retirement. Task-level details and evidence live in <code>rpi-docs/plan/v0.1.7/</code>.</p>
 <h3>Breaking Changes</h3>
@@ -707,7 +707,7 @@ The version-level ABI minor bump (V17-06) is recorded in <code>extension-abi.md<
   (function () {
     function updateTitle() {
       var en = document.documentElement.dataset.lang === "en";
-      document.title = en ? "v0.1.7 — Changelog — Rpi Docs" : "v0.1.7 — 更新记录 — Rpi 文档";
+      document.title = en ? "v0.1.7 — Changelog — Rpi Docs" : "v0.1.7 — 版本变更记录 — Rpi 文档";
     }
     function setLang(l) {
       document.documentElement.dataset.lang = l;

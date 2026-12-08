@@ -6,8 +6,8 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <title>v0.1.10 — 更新记录 — Rpi 文档</title>
-  <meta name="description" content="Rpi v0.1.10 的变更记录(2026-12-08)。">
+  <title>v0.1.10 — 版本变更记录 — Rpi 文档</title>
+  <meta name="description" content="Rpi v0.1.10 变更记录。">
   <script>
     (function () {
       var l;
@@ -295,7 +295,7 @@
     .section-links { margin: -0.3rem 0 1rem; font-size: 0.84rem; color: var(--muted); }
     .section-links a { color: var(--muted); }
     .section-links a:hover { color: var(--blue); }
-    .fold-note { font-size: 0.86rem; color: var(--muted); margin: 1.5rem 0 0; }
+    .more-history { margin: 2.5rem 0 0; font-size: 0.95rem; }
     .version-tag.rc { color: var(--yellow); background: rgba(251, 191, 36, 0.1); border-color: rgba(251, 191, 36, 0.35); }
     .version-tag.nofrag { color: var(--muted); background: rgba(138, 148, 163, 0.08); border-color: rgba(138, 148, 163, 0.3); }
     .crumbs { font-size: 0.86rem; color: var(--muted); margin-bottom: 1.2rem; }
@@ -316,7 +316,8 @@
     .md th, .md td { text-align: left; padding: 0.3rem 0.5rem; border: 1px solid var(--border-soft); white-space: nowrap; }
     .md th { color: var(--muted); font-weight: 600; }
     .md blockquote { margin: 0.8rem 0 1rem; padding: 0.4rem 1rem; border-left: 3px solid var(--border); color: var(--muted); }
-    .src-note { font-size: 0.86rem; color: var(--muted); margin: -0.4rem 0 1.4rem; }
+    article h2 .muted a { color: var(--muted); font-weight: 400; }
+    article h2 .muted a:hover { color: var(--blue); }
 
   </style>
 
@@ -361,15 +362,15 @@
     <a href="/docs#/intro"><span class="l-zh">项目介绍</span><span class="l-en">Introduction</span></a>
     <a href="/docs#/quickstart"><span class="l-zh">快速开始</span><span class="l-en">Quickstart</span></a>
     <a href="/docs#/settings"><span class="l-zh">配置参考</span><span class="l-en">Configuration</span></a>
-    <a href="/changelog"><span class="l-zh">更新记录（正式版）</span><span class="l-en">Changelog (stable)</span></a>
-    <a href="/versions/" class="active"><span class="l-zh">完整版本历史（含 RC）</span><span class="l-en">Full version history (incl. RC)</span></a>
+    <a href="/changelog"><span class="l-zh">版本变更记录</span><span class="l-en">Changelog</span></a>
+    <a href="/versions/" class="active"><span class="l-zh">完整版本历史</span><span class="l-en">Version history</span></a>
     <a href="/docs#/extensions"><span class="l-zh">插件开发指南</span><span class="l-en">Plugin guide</span></a>
   </aside>
 
   <div class="docs-content">
 
     <article>
-      <p class="crumbs"><a href="/versions/"><span class="l-zh">← 完整版本历史</span><span class="l-en">← Full version history</span></a> · <a href="/changelog"><span class="l-zh">更新记录</span><span class="l-en">Changelog</span></a></p>
+      <p class="crumbs"><a href="/versions/"><span class="l-zh">← 完整版本历史</span><span class="l-en">← Full version history</span></a> · <a href="/changelog"><span class="l-zh">版本变更记录</span><span class="l-en">Changelog</span></a></p>
       <h1><span class="version-tag">0.1.10</span><span class="l-zh">流式 CPU 主线 + 上游追平 Pi v1.7.0 + 子代理停止与中断修复 + 已知问题批量处置 + 六轮候选版修复折入(2026-12-08)</span><span class="l-en">Streaming CPU main line + upstream parity to Pi v1.7.0 + subagent stop/interrupt fix + known-issue batch + six RC rounds folded in (2026-12-08)</span></h1>
       <p>
         <span class="l-zh">本节是 v0.1.10 的正式发布说明,与源码仓库 <code>changes/v0.1.10.md</code> 同源。行为金标准升级到 Pi v1.7.0(<code>fb0fe823</code>,ADR-0051);插件 pin 随插件重定基切到 pi-subagents v0.90.0 / rpiv-mono v2.16.0(agent-smart-fetch 维持 v0.3.23);性能主线(ADR-0052)落地活动代码块增量高亮与行缓存/行集免深拷贝组装(P0)、transcript 同步脏标记/滚动帧切片/可恢复工具调用预览(P1)与 SSE 解码/行读取线性化(P2),每一帧与整块路径逐字节一致;子代理停止与中断修复(ADR-0052 决策 8)与已知问题批量处置(含 ADR-0053 的 SSH 鼠标报告修复)关闭了 v0.1.9 登记的缺陷。六轮候选版(rc.1 2026-12-05 自 <code>265b07c8</code> 发布,rc.2–rc.6 2026-12-05 至 2026-12-07)的修复折入本节;正式版在 rc.6 之上加入 rc.6 后续修复(<code>rpi update --extensions</code> 不再静默退出、<code>--version &lt;ver&gt;</code> 钉住整批扩展)、首轮 Dependabot 依赖更新(含 sha2 0.11 / hmac 0.13 的 digest 0.11 迁移)与 2026-12-08 的模型目录刷新(43 家 provider、1854 个条目)。全部 v0.1.10 host-call 为 additive,<code>rpiAbi</code> 保持 1;冻结的 <code>Component::render</code> 签名作为上游只读数组的 rpi 变体保留。安装:install.sh / install.ps1 与 <code>releases/latest</code> 现在分发 0.1.10;已有用户执行 <code>rpi update</code>(<code>rpi update --all</code> 同时把七个锁步扩展更新到 0.1.10);RC 通道用户执行不带 <code>--rc</code> 的 <code>rpi update</code> 即切到正式版(semver 序 <code>0.1.10 &gt; 0.1.10-rc.6</code>)。</span>
@@ -521,8 +522,7 @@
           <span class="l-en"><b>Known boundaries (recorded as measured)</b>: <b>Known boundaries (recorded as measured)</b>: the R1.3 CPU-median targets are not met — in the final same-session A/B of the rc.1–rc.4 candidate (nine runs per side) the main scenario and the two 100 tps code scenarios (limit ≤ 30%) read 35.6% / 49.5% / 77.6% (their pure-compute p95 ratios of 5.7% / 23.7% / 22.2% are met), <code>mermaid-streaming-fullscreen</code> reads 1.01 on p95 and 1.04 on CPU (limits 0.90/1.00; the Mermaid transformer re-renders the growing diagram on every frame, a cache miss by construction), <code>mermaid-off</code> reads 1.08 on CPU (p95 0.78 is met), the sub-millisecond text scenarios read 1.06–1.16 on the CPU median (limit 1.10; the difference sits outside pure compute — harness frame-log and start-up cost, 1.05 with the log disabled), the fixed-cadence input-to-visible ratio exceeds 1.10 on 15 of the 26 scenarios (<code>lang-typescript-240</code> 2.36, <code>cumulative-extension</code> 1.25, <code>new-100tps</code> 1.23, <code>lang-rust-240</code> 1.22, the rest 1.10–1.19; a harness artifact over one or two keystrokes per scenario, the candidate's fullscreen absolutes 0.97–1.36 ms), and the backpressure run's 60 fps tier share for the main scenario is 35% (the scheduler spends 30 frames each at 20 and 30 fps recovering from the one-time 368 ms first render; input-to-visible p95 1.06 ms against 10.84 ms on v0.1.9); the maintainer decided on 2026-12-03 (ADR-0052 maintainer note) not to add an optimization round or change the thresholds, and the measured numbers and attribution are in the Known boundaries of the release notes. Memory: the empty session reads RES +3.6% in the single run and +2.6% on the 5-run medians (40144 → 41196 KiB, inside the ±3% band), VIRT +0.7%, file-backed (RssFile +1.2 MiB); the long session reads 96.3–100.6% RES of v0.1.9 with no generational growth; the new read-only code pages read 667–761 KiB on average over the 10×10 same-path pairs with 0 of 100 pairs over the 2 MiB budget at each of the seven labels. The backpressure report is observation only; every whole-block fallback, re-wrapped line, materialized byte and sync traversal is counted by the probe fields and judged per frame. Windows: the first rc.1 build failed to compile and rc.1's wasm carrier carried the KI-18 defect; since rc.3 the <code>windows-tests</code> workflow passes end to end on windows-latest (fmt, clippy -D warnings, the all-target check, the rpi-durable check, the <code>rpi-ext-host</code> unit and integration binaries, the <code>rpi</code> update test selection, <code>extension_host_w7_test</code>, the PowerShell installer suites under PowerShell 7 and 5.1), and it passed on the rc.5 and rc.6 candidates (rc.6: run 47768849255) and again on the release commit: the first run (47988233676, `c6e63db4`) failed one test in the "Update tests" step only — `empty_plan_output_is_never_silent` of the rc.6 follow-up pinned the directory as `/x/agent/extensions` while `Path::join` displays a backslash on Windows (no product change; `c2893790` builds the expectation with the platform separator), with the other 324 tests and both installer suites passing; the rerun 48000242926 (`c2893790`, the release commit) passes all 21 steps (the `rpi` update test selection 325 passed / 0 failed / 1 ignored); the other Windows-specific regression tests are mostly <code>cfg(windows)</code>-gated or pwsh-simulated on Linux; providers, subscription endpoints, image/decision APIs and MCP were exercised with offline fixtures/loopback only. The limits registered across the candidates stand: the resumable wrap resumes only while the text extends the previous frame or its tail is codes only, so a preview that rewrites visible content re-wraps its whole text on that frame (KI-25), and at tiny widths a resume can differ from the whole-text wrap by one line — output only (KI-26); the driver crash path exits with code 101 and skips the transcript exit output, a crash that lands while the run loop awaits a built-in extension dialog is noticed only when that dialog closes, and on Windows the first-boot confirmation of an applied update is given before the first render, so a first-render panic is not rolled back (ADR-0050); the two limits of the Windows startup cleanup probe (a library mapped between the probe and the deletion is reported only by the deletion failing; a subtree the probe cannot read is not probed); and a refusal on Windows that outlasts the staged-move budget of about four seconds is still the original error and leaves the staged tree in place (re-run the command). The full table and raw numbers are in <code>changes/v0.1.10.md</code>.</span>
         </li>
       </ul>
-      <h2><span class="l-zh">完整说明</span><span class="l-en">Complete notes</span> <span class="muted">— <code>changes/v0.1.10.md</code></span></h2>
-      <p class="src-note"><span class="l-zh">以下为源码仓库 <code>changes/v0.1.10.md</code>(tag <code>v0.1.10</code>)的全文,英文,是该版本 GitHub Release 正文的来源;在 <a href="https://github.com/revpidev/rpi/blob/v0.1.10/changes/v0.1.10.md">GitHub 上查看原文</a>。</span><span class="l-en">The full text of <code>changes/v0.1.10.md</code> at tag <code>v0.1.10</code> — the source of that version's GitHub Release notes; <a href="https://github.com/revpidev/rpi/blob/v0.1.10/changes/v0.1.10.md">read it on GitHub</a>.</span></p>
+      <h2><span class="l-zh">完整说明</span><span class="l-en">Complete notes</span> <span class="muted">— <a href="https://github.com/revpidev/rpi/blob/v0.1.10/changes/v0.1.10.md"><code>changes/v0.1.10.md</code></a></span></h2>
       <div class="md">
 <p>This release makes streaming CPU its main line (ADR-0052): while a fenced code block streams, every frame highlights, wraps and assembles only what the chunk added, the fullscreen transcript re-measures only the components whose revision changed, streaming tool-call previews resume their wrap from their last breakpoint, and the last quadratic read paths in the SSE decoder and the line readers are gone; every frame stays byte-identical to the whole-block path, which remains the oracle and the fallback. The behavioral gold standard moves to Pi v1.7.0 (ADR-0051) with pi-subagents v0.90.0 and rpiv-mono v2.16.0 (agent-smart-fetch stays at v0.3.23). The subagent <code>stop</code>/<code>interrupt</code> fix (ADR-0052 decision 8) and the known-issue batch — including the SSH mouse-report fix under ADR-0053 — close the defects v0.1.9 registered. Breaking changes below cover the provider request shapes, the removed install telemetry, the per-notice settings, the <code>find</code> pattern semantics, the experimental durable Rust API and the Rust struct fields behind otherwise additive surfaces. Every v0.1.10 host-call is additive and <code>rpiAbi</code> stays <code>1</code>; the frozen <code>Component::render</code> signature is kept as an rpi variant of upstream&#x27;s read-only array. The six RC rounds are folded into this file (rc.1 was published from <code>265b07c8</code>; rc.2 added the wasm carrier fix and the carrier probe; rc.3 added the Windows startup-cleanup probe (KI-23) and the settings-writer fix (KI-24); rc.4 fixes the streaming-preview wrap panic, KI-25; rc.5 closes the six observations of the rc.4 overall review — the TUI driver&#x27;s crash boundary, KI-28; one settings-lock protocol for the three settings writers, KI-27; the dependency advisory update and its gate, KI-29; and three structural and documentation items; rc.6 fixes the Windows extension update of KI-32 — <code>rpi update --extensions</code> placed only the first extension of a batch and failed the rest with an access denial — and moves serde_json past an advisory the new gate flagged), and the stable release adds the rc.6 follow-up (<code>rpi update --extensions</code> never exits silently; <code>--version &lt;ver&gt;</code> pins the whole batch), the first Dependabot dependency round and the 2026-12-08 catalog refresh; the figures under Performance and memory evidence are the final same-session release A/B of the rc.1–rc.4 candidate against v0.1.9 (nine runs per side) — rc.5 and everything after it change no rendering or streaming code path, and the dependency moves (wasmtime/cranelift 48.0.11, zstd, the TLS root bundles, tokio, url, rustix, SQLite; sha2 0.11 / hmac 0.13, base64 0.23 and the cargo-patch group) sit outside the measured paths.</p>
 <h3>Main line</h3>
@@ -1613,7 +1613,7 @@ No product behaviour changes: the gate runner, test consolidation and dev profil
   (function () {
     function updateTitle() {
       var en = document.documentElement.dataset.lang === "en";
-      document.title = en ? "v0.1.10 — Changelog — Rpi Docs" : "v0.1.10 — 更新记录 — Rpi 文档";
+      document.title = en ? "v0.1.10 — Changelog — Rpi Docs" : "v0.1.10 — 版本变更记录 — Rpi 文档";
     }
     function setLang(l) {
       document.documentElement.dataset.lang = l;

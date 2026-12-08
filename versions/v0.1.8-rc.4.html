@@ -6,8 +6,8 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <title>v0.1.8-rc.4 — 更新记录 — Rpi 文档</title>
-  <meta name="description" content="Rpi v0.1.8-rc.4 的变更记录(2026-11-09)。">
+  <title>v0.1.8-rc.4 — 版本变更记录 — Rpi 文档</title>
+  <meta name="description" content="Rpi v0.1.8-rc.4 变更记录。">
   <script>
     (function () {
       var l;
@@ -295,7 +295,7 @@
     .section-links { margin: -0.3rem 0 1rem; font-size: 0.84rem; color: var(--muted); }
     .section-links a { color: var(--muted); }
     .section-links a:hover { color: var(--blue); }
-    .fold-note { font-size: 0.86rem; color: var(--muted); margin: 1.5rem 0 0; }
+    .more-history { margin: 2.5rem 0 0; font-size: 0.95rem; }
     .version-tag.rc { color: var(--yellow); background: rgba(251, 191, 36, 0.1); border-color: rgba(251, 191, 36, 0.35); }
     .version-tag.nofrag { color: var(--muted); background: rgba(138, 148, 163, 0.08); border-color: rgba(138, 148, 163, 0.3); }
     .crumbs { font-size: 0.86rem; color: var(--muted); margin-bottom: 1.2rem; }
@@ -316,7 +316,8 @@
     .md th, .md td { text-align: left; padding: 0.3rem 0.5rem; border: 1px solid var(--border-soft); white-space: nowrap; }
     .md th { color: var(--muted); font-weight: 600; }
     .md blockquote { margin: 0.8rem 0 1rem; padding: 0.4rem 1rem; border-left: 3px solid var(--border); color: var(--muted); }
-    .src-note { font-size: 0.86rem; color: var(--muted); margin: -0.4rem 0 1.4rem; }
+    article h2 .muted a { color: var(--muted); font-weight: 400; }
+    article h2 .muted a:hover { color: var(--blue); }
 
   </style>
 
@@ -361,15 +362,15 @@
     <a href="/docs#/intro"><span class="l-zh">项目介绍</span><span class="l-en">Introduction</span></a>
     <a href="/docs#/quickstart"><span class="l-zh">快速开始</span><span class="l-en">Quickstart</span></a>
     <a href="/docs#/settings"><span class="l-zh">配置参考</span><span class="l-en">Configuration</span></a>
-    <a href="/changelog"><span class="l-zh">更新记录（正式版）</span><span class="l-en">Changelog (stable)</span></a>
-    <a href="/versions/" class="active"><span class="l-zh">完整版本历史（含 RC）</span><span class="l-en">Full version history (incl. RC)</span></a>
+    <a href="/changelog"><span class="l-zh">版本变更记录</span><span class="l-en">Changelog</span></a>
+    <a href="/versions/" class="active"><span class="l-zh">完整版本历史</span><span class="l-en">Version history</span></a>
     <a href="/docs#/extensions"><span class="l-zh">插件开发指南</span><span class="l-en">Plugin guide</span></a>
   </aside>
 
   <div class="docs-content">
 
     <article>
-      <p class="crumbs"><a href="/versions/"><span class="l-zh">← 完整版本历史</span><span class="l-en">← Full version history</span></a> · <a href="/changelog"><span class="l-zh">更新记录</span><span class="l-en">Changelog</span></a></p>
+      <p class="crumbs"><a href="/versions/"><span class="l-zh">← 完整版本历史</span><span class="l-en">← Full version history</span></a> · <a href="/changelog"><span class="l-zh">版本变更记录</span><span class="l-en">Changelog</span></a></p>
       <h1><span class="version-tag">0.1.8-rc.4</span><span class="l-zh">V18-13 安装 profile 交付修复(2026-11-09,RC 候选)</span><span class="l-en">V18-13 install-profile delivery fixes (2026-11-09, RC candidate)</span></h1>
       <p>
         <span class="l-zh">本 RC 与源码仓库 <code>changes/v0.1.8-rc.4.md</code> 同源,收口独立复核发现的安装器与发布链缺陷:PowerShell 完整 semver 校验、双端二进制/manifest 事务替换与回滚、profile 索引强制 sidecar 与 digest 一致、206 缺失/变化验证器必须从头重下、PowerShell 播种失败只告警、连接/Retry-After/jitter/超时环境变量对齐、严格 JSON 索引解析(重复键/类型/扁平结构/按字节限长)、交互提示超时、缓存 7 天 GC,以及 Alpine 3.21 动态 + 七插件运行时门禁脚本（手工执行，不在 build.yml 内）。本次仍不更新 stable 端点、registry 或 schema 文件。</span>
@@ -405,8 +406,7 @@
           <span class="l-en"><b>BREAKING (old static musl migration)</b>: install <code>libgcc libstdc++</code> before running <code>rpi update --self</code> from an old static install; the old binary cannot preflight the new dynamic runtime. Reinstalling through <code>install.sh</code>/<code>install.ps1</code> detects the missing libraries and, with explicit consent, offers the plugin-less static fallback; the static fallback cannot load native plugins, and an existing native plugin blocks the switch.</span>
         </li>
       </ul>
-      <h2><span class="l-zh">完整说明</span><span class="l-en">Complete notes</span> <span class="muted">— <code>changes/v0.1.8-rc.4.md</code></span></h2>
-      <p class="src-note"><span class="l-zh">以下为源码仓库 <code>changes/v0.1.8-rc.4.md</code>(tag <code>v0.1.8-rc.4</code>)的全文,英文,是该版本 GitHub Release 正文的来源;在 <a href="https://github.com/revpidev/rpi/blob/v0.1.8-rc.4/changes/v0.1.8-rc.4.md">GitHub 上查看原文</a>。</span><span class="l-en">The full text of <code>changes/v0.1.8-rc.4.md</code> at tag <code>v0.1.8-rc.4</code> — the source of that version's GitHub Release notes; <a href="https://github.com/revpidev/rpi/blob/v0.1.8-rc.4/changes/v0.1.8-rc.4.md">read it on GitHub</a>.</span></p>
+      <h2><span class="l-zh">完整说明</span><span class="l-en">Complete notes</span> <span class="muted">— <a href="https://github.com/revpidev/rpi/blob/v0.1.8-rc.4/changes/v0.1.8-rc.4.md"><code>changes/v0.1.8-rc.4.md</code></a></span></h2>
       <div class="md">
 <p><strong>Pre-release (pre-release channel)</strong>: the fourth candidate for the <code>0.1.8</code> stable release. It carries the V18-13 delivery fixes found by the independent review (installer transactionality, PowerShell semver/network/prompt parity, strict profile-index parsing, a real Alpine runtime gate, and release-notes/index hardening) plus the rpi#78 streaming-pipeline fix. The rc.1-rc.3 feature set is otherwise unchanged; at stable-release time this file&#x27;s entries fold into <code>changes/v0.1.8.md</code>.</p>
 <p>Install: existing rpi users run <code>rpi update --rc</code> (or <code>rpi update --all --rc</code>); <code>install.sh</code>/<code>install.ps1</code> do not serve RCs. This RC does not move the stable endpoint, registry or schema files.</p>
@@ -511,7 +511,7 @@ Streaming: a long tool-call stream (large <code>edit</code>/<code>write</code>/<
   (function () {
     function updateTitle() {
       var en = document.documentElement.dataset.lang === "en";
-      document.title = en ? "v0.1.8-rc.4 — Changelog — Rpi Docs" : "v0.1.8-rc.4 — 更新记录 — Rpi 文档";
+      document.title = en ? "v0.1.8-rc.4 — Changelog — Rpi Docs" : "v0.1.8-rc.4 — 版本变更记录 — Rpi 文档";
     }
     function setLang(l) {
       document.documentElement.dataset.lang = l;
