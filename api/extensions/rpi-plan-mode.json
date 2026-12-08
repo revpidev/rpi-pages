@@ -8,6 +8,57 @@
   "official": true,
   "versions": [
     {
+      "version": "0.1.10",
+      "rpiAbi": 1,
+      "minHostVersion": "0.1.10",
+      "capabilities": [
+        "commands",
+        "tools",
+        "ui",
+        "session",
+        "events"
+      ],
+      "yanked": false,
+      "artifacts": [
+        {
+          "target": "aarch64-apple-darwin",
+          "file": "rpi-plan-mode-0.1.10-aarch64-apple-darwin.rpix",
+          "sha256": "e19a24302e615ffccb7cbba25e7999b272267961540001f4647e99faac09ecfa",
+          "release": "v0.1.10"
+        },
+        {
+          "target": "aarch64-unknown-linux-gnu",
+          "file": "rpi-plan-mode-0.1.10-aarch64-unknown-linux-gnu.rpix",
+          "sha256": "dd19005605ec364b429e01b3a8d0b920039835b88d19d46e1434add406530e46",
+          "release": "v0.1.10"
+        },
+        {
+          "target": "aarch64-unknown-linux-musl",
+          "file": "rpi-plan-mode-0.1.10-aarch64-unknown-linux-musl.rpix",
+          "sha256": "d94c81d9b454557cffcc66f102419705c2e57de667b09be0586231461c8f59f2",
+          "release": "v0.1.10"
+        },
+        {
+          "target": "x86_64-pc-windows-msvc",
+          "file": "rpi-plan-mode-0.1.10-x86_64-pc-windows-msvc.rpix",
+          "sha256": "a65033580b1088e404660cb7dcc3fd205fcbddd0fa99e52efa018d3d5e0db2c9",
+          "release": "v0.1.10"
+        },
+        {
+          "target": "x86_64-unknown-linux-gnu",
+          "file": "rpi-plan-mode-0.1.10-x86_64-unknown-linux-gnu.rpix",
+          "sha256": "e490d2b6e4810c8293c9cbcae96ffa965cfc0f8cbe2253c4fb50d96e8b3f13a4",
+          "release": "v0.1.10"
+        },
+        {
+          "target": "x86_64-unknown-linux-musl",
+          "file": "rpi-plan-mode-0.1.10-x86_64-unknown-linux-musl.rpix",
+          "sha256": "9486546169ad077d632fbc8c11d07210e077ea87d96fcbd87bc340f3678cfe9f",
+          "release": "v0.1.10"
+        }
+      ]
+    },
+    {
       "version": "0.1.10-rc.6",
       "rpiAbi": 1,
       "minHostVersion": "0.1.10-rc.6",

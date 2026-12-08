@@ -8,6 +8,56 @@
   "official": true,
   "versions": [
     {
+      "version": "0.1.10",
+      "rpiAbi": 1,
+      "minHostVersion": "0.1.10",
+      "capabilities": [
+        "tools",
+        "ui",
+        "session",
+        "events"
+      ],
+      "yanked": false,
+      "artifacts": [
+        {
+          "target": "aarch64-apple-darwin",
+          "file": "rpi-ask-user-question-0.1.10-aarch64-apple-darwin.rpix",
+          "sha256": "cafc8f00f86b133d7fbe227ed5f5701ea240b9ff38247fd4092c1fb55ece0ea2",
+          "release": "v0.1.10"
+        },
+        {
+          "target": "aarch64-unknown-linux-gnu",
+          "file": "rpi-ask-user-question-0.1.10-aarch64-unknown-linux-gnu.rpix",
+          "sha256": "ae12b73826f74a483364929431abf1cdcb5b30471c2b3f07e93f429fb2a7d2e3",
+          "release": "v0.1.10"
+        },
+        {
+          "target": "aarch64-unknown-linux-musl",
+          "file": "rpi-ask-user-question-0.1.10-aarch64-unknown-linux-musl.rpix",
+          "sha256": "cb5eb4b168c927fa529e5ef681910200977e37ed0fd8c1cddd50e6f56b55720d",
+          "release": "v0.1.10"
+        },
+        {
+          "target": "x86_64-pc-windows-msvc",
+          "file": "rpi-ask-user-question-0.1.10-x86_64-pc-windows-msvc.rpix",
+          "sha256": "3b2d4b4cb43ee4228e0184eab718c69252d8dec50f6c85ae67de9b353327ea23",
+          "release": "v0.1.10"
+        },
+        {
+          "target": "x86_64-unknown-linux-gnu",
+          "file": "rpi-ask-user-question-0.1.10-x86_64-unknown-linux-gnu.rpix",
+          "sha256": "0205d9e95b6febe04c8add9561d6827842b8beed642be1b0e6c5873dbbab6b73",
+          "release": "v0.1.10"
+        },
+        {
+          "target": "x86_64-unknown-linux-musl",
+          "file": "rpi-ask-user-question-0.1.10-x86_64-unknown-linux-musl.rpix",
+          "sha256": "0fa64b072132456b78a82aff8dcd2173477f45588a72af80410aefaece85bcd1",
+          "release": "v0.1.10"
+        }
+      ]
+    },
+    {
       "version": "0.1.10-rc.6",
       "rpiAbi": 1,
       "minHostVersion": "0.1.10-rc.6",
