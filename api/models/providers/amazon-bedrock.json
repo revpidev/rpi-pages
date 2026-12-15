@@ -3179,6 +3179,53 @@
       "type": "chat"
     },
     {
+      "id": "global.openai.gpt-6.3-astra",
+      "name": "GPT-6.3 Astra (Global)",
+      "api": "bedrock-converse-stream",
+      "provider": "amazon-bedrock",
+      "baseUrl": "https://bedrock-runtime.us-east-1.amazonaws.com",
+      "reasoning": true,
+      "input": [
+        "text",
+        "image"
+      ],
+      "cost": {
+        "input": 8,
+        "output": 40,
+        "cacheRead": 0.4,
+        "cacheWrite": 10,
+        "tiers": [
+          {
+            "inputTokensAbove": 272000,
+            "input": 16,
+            "output": 60,
+            "cacheRead": 0.8,
+            "cacheWrite": 20
+          }
+        ]
+      },
+      "contextWindow": 1050000,
+      "maxTokens": 128000,
+      "compat": {
+        "supportsStrictMode": true
+      },
+      "thinkingLevelMap": {
+        "xhigh": "xhigh"
+      },
+      "inputLimits": {
+        "images": {
+          "maxPerMessage": 20,
+          "resize": {
+            "maxWidth": 2000,
+            "maxHeight": 2000,
+            "maxBytes": 4718592,
+            "jpegQuality": 80
+          }
+        }
+      },
+      "type": "chat"
+    },
+    {
       "id": "global.xai.grok-4.6",
       "name": "Grok 4.6 (Global)",
       "api": "bedrock-converse-stream",
@@ -3988,6 +4035,46 @@
       },
       "thinkingLevelMap": {
         "max": "max"
+      },
+      "inputLimits": {
+        "images": {
+          "maxPerMessage": 20,
+          "resize": {
+            "maxWidth": 2000,
+            "maxHeight": 2000,
+            "maxBytes": 4718592,
+            "jpegQuality": 80
+          }
+        }
+      },
+      "type": "chat"
+    },
+    {
+      "id": "jp.anthropic.claude-sonnet-5-5",
+      "name": "Claude Sonnet 5.5 (JP)",
+      "api": "bedrock-converse-stream",
+      "provider": "amazon-bedrock",
+      "baseUrl": "https://bedrock-runtime.us-east-1.amazonaws.com",
+      "reasoning": true,
+      "input": [
+        "text",
+        "image"
+      ],
+      "cost": {
+        "input": 2.2,
+        "output": 11,
+        "cacheRead": 0.11,
+        "cacheWrite": 2.75
+      },
+      "contextWindow": 1000000,
+      "maxTokens": 128000,
+      "compat": {
+        "supportsStrictMode": true
+      },
+      "thinkingLevelMap": {
+        "xhigh": "xhigh",
+        "max": "max",
+        "off": null
       },
       "inputLimits": {
         "images": {
@@ -5173,6 +5260,53 @@
             "output": 16.5,
             "cacheRead": 0.22,
             "cacheWrite": 5.5
+          }
+        ]
+      },
+      "contextWindow": 1050000,
+      "maxTokens": 128000,
+      "compat": {
+        "supportsStrictMode": true
+      },
+      "thinkingLevelMap": {
+        "xhigh": "xhigh"
+      },
+      "inputLimits": {
+        "images": {
+          "maxPerMessage": 20,
+          "resize": {
+            "maxWidth": 2000,
+            "maxHeight": 2000,
+            "maxBytes": 4718592,
+            "jpegQuality": 80
+          }
+        }
+      },
+      "type": "chat"
+    },
+    {
+      "id": "openai.gpt-6.3-astra",
+      "name": "GPT-6.3 Astra",
+      "api": "bedrock-converse-stream",
+      "provider": "amazon-bedrock",
+      "baseUrl": "https://bedrock-runtime.us-east-1.amazonaws.com",
+      "reasoning": true,
+      "input": [
+        "text",
+        "image"
+      ],
+      "cost": {
+        "input": 8.8,
+        "output": 44,
+        "cacheRead": 0.44,
+        "cacheWrite": 11,
+        "tiers": [
+          {
+            "inputTokensAbove": 272000,
+            "input": 17.6,
+            "output": 66,
+            "cacheRead": 0.88,
+            "cacheWrite": 22
           }
         ]
       },
@@ -7087,6 +7221,53 @@
             "output": 16.5,
             "cacheRead": 0.22,
             "cacheWrite": 5.5
+          }
+        ]
+      },
+      "contextWindow": 1050000,
+      "maxTokens": 128000,
+      "compat": {
+        "supportsStrictMode": true
+      },
+      "thinkingLevelMap": {
+        "xhigh": "xhigh"
+      },
+      "inputLimits": {
+        "images": {
+          "maxPerMessage": 20,
+          "resize": {
+            "maxWidth": 2000,
+            "maxHeight": 2000,
+            "maxBytes": 4718592,
+            "jpegQuality": 80
+          }
+        }
+      },
+      "type": "chat"
+    },
+    {
+      "id": "us.openai.gpt-6.3-astra",
+      "name": "GPT-6.3 Astra (US)",
+      "api": "bedrock-converse-stream",
+      "provider": "amazon-bedrock",
+      "baseUrl": "https://bedrock-runtime.us-east-1.amazonaws.com",
+      "reasoning": true,
+      "input": [
+        "text",
+        "image"
+      ],
+      "cost": {
+        "input": 8.8,
+        "output": 44,
+        "cacheRead": 0.44,
+        "cacheWrite": 11,
+        "tiers": [
+          {
+            "inputTokensAbove": 272000,
+            "input": 17.6,
+            "output": 66,
+            "cacheRead": 0.88,
+            "cacheWrite": 22
           }
         ]
       },
