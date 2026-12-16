@@ -116,7 +116,8 @@ class PageTests(unittest.TestCase):
         page = self.pages["versions/index.html"]
         order = re.findall(r'<tr class="(?:stable|rc)"><td class="version"><a href="/versions/v([^"]+)">', page)
         self.assertEqual(order, [item["version"] for item in self.versions])
-        self.assertEqual(order[0], "0.1.10")
+        self.assertEqual(order[0], "0.1.11")
+        self.assertEqual(order[1], "0.1.11-rc.1")
         self.assertEqual(page.count('<tr class="rc">'), sum(1 for item in self.versions if item["rc"]))
         self.assertEqual(page.count('<tr class="stable">'), sum(1 for item in self.versions if not item["rc"]))
         self.assertNotIn('class="sub"', page)
