@@ -3,7 +3,7 @@
 
 standard library only; run with `python3 scripts/test_schemas.py`.
 
-The four configuration schemas are generated in the rpi repository by
+The five configuration schemas are generated in the rpi repository by
 `scripts/sync-config-schemas.py` from the typed configuration models, branded to
 `https://revpi.dev/schemas/...` and copied verbatim into this site. These
 tests pin the deployed artifact independently of the source checkout:
@@ -28,6 +28,7 @@ SCHEMAS = (
     "models.schema.json",
     "keybindings.schema.json",
     "theme.schema.json",
+    "mcp.schema.json",
 )
 RPI_REPO = ROOT.parent / "rpi"
 
