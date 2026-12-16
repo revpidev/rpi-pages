@@ -8,6 +8,56 @@
   "official": true,
   "versions": [
     {
+      "version": "0.1.11-rc.1",
+      "rpiAbi": 1,
+      "minHostVersion": "0.1.11-rc.1",
+      "capabilities": [
+        "commands",
+        "ui",
+        "session",
+        "events"
+      ],
+      "yanked": false,
+      "artifacts": [
+        {
+          "target": "aarch64-apple-darwin",
+          "file": "rpi-statusline-0.1.11-rc.1-aarch64-apple-darwin.rpix",
+          "sha256": "c30a81dbbbab7026ceee024ec35f1680274a52b5c51357c92b4ec3c8c6a89eeb",
+          "release": "v0.1.11-rc.1"
+        },
+        {
+          "target": "aarch64-unknown-linux-gnu",
+          "file": "rpi-statusline-0.1.11-rc.1-aarch64-unknown-linux-gnu.rpix",
+          "sha256": "b3c724651acab61f0de34477e91bd30d81c41c6ae882ca84068083decdbe28ef",
+          "release": "v0.1.11-rc.1"
+        },
+        {
+          "target": "aarch64-unknown-linux-musl",
+          "file": "rpi-statusline-0.1.11-rc.1-aarch64-unknown-linux-musl.rpix",
+          "sha256": "c9cffdfbcf7f750a516065d2cdbbe9c7e62b95396550917a78501aa40790913f",
+          "release": "v0.1.11-rc.1"
+        },
+        {
+          "target": "x86_64-pc-windows-msvc",
+          "file": "rpi-statusline-0.1.11-rc.1-x86_64-pc-windows-msvc.rpix",
+          "sha256": "1ffa186c175e210aef73372b294d3ddf1ce669f4a324ce01cfea6c3a59b74353",
+          "release": "v0.1.11-rc.1"
+        },
+        {
+          "target": "x86_64-unknown-linux-gnu",
+          "file": "rpi-statusline-0.1.11-rc.1-x86_64-unknown-linux-gnu.rpix",
+          "sha256": "28438297d8c3d327c6e3be5d9bbe97f42e0096b69d1e49a288c0168ca29fc061",
+          "release": "v0.1.11-rc.1"
+        },
+        {
+          "target": "x86_64-unknown-linux-musl",
+          "file": "rpi-statusline-0.1.11-rc.1-x86_64-unknown-linux-musl.rpix",
+          "sha256": "0997620562927502a3d4841a76276e7b8e7b65057d22d1c8b6ee17172a3c78ce",
+          "release": "v0.1.11-rc.1"
+        }
+      ]
+    },
+    {
       "version": "0.1.10",
       "rpiAbi": 1,
       "minHostVersion": "0.1.10",

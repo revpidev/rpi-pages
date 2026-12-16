@@ -8,6 +8,57 @@
   "official": true,
   "versions": [
     {
+      "version": "0.1.11-rc.1",
+      "rpiAbi": 1,
+      "minHostVersion": "0.1.11-rc.1",
+      "capabilities": [
+        "tools",
+        "commands",
+        "ui",
+        "session",
+        "events"
+      ],
+      "yanked": false,
+      "artifacts": [
+        {
+          "target": "aarch64-apple-darwin",
+          "file": "rpi-todo-0.1.11-rc.1-aarch64-apple-darwin.rpix",
+          "sha256": "0751a5095674b6196d4d650d0523ba44da56167edcaa3116cd2c87583732678a",
+          "release": "v0.1.11-rc.1"
+        },
+        {
+          "target": "aarch64-unknown-linux-gnu",
+          "file": "rpi-todo-0.1.11-rc.1-aarch64-unknown-linux-gnu.rpix",
+          "sha256": "0464253b25448097f6678824faf0fe1f059d6f2523e38ae34621c88cda092b6a",
+          "release": "v0.1.11-rc.1"
+        },
+        {
+          "target": "aarch64-unknown-linux-musl",
+          "file": "rpi-todo-0.1.11-rc.1-aarch64-unknown-linux-musl.rpix",
+          "sha256": "af3c9c575061fe4958c810cc84a497f6e4ef662141143de6497e7ad93d4fdc24",
+          "release": "v0.1.11-rc.1"
+        },
+        {
+          "target": "x86_64-pc-windows-msvc",
+          "file": "rpi-todo-0.1.11-rc.1-x86_64-pc-windows-msvc.rpix",
+          "sha256": "7c9650804930cf0aabd1d79461d670d11ee72f21b991a681e1977bb26942cb0c",
+          "release": "v0.1.11-rc.1"
+        },
+        {
+          "target": "x86_64-unknown-linux-gnu",
+          "file": "rpi-todo-0.1.11-rc.1-x86_64-unknown-linux-gnu.rpix",
+          "sha256": "ba50e46f73d4f20778b6bffd15e6830b7153b6685546e05c8c3331acf3906c18",
+          "release": "v0.1.11-rc.1"
+        },
+        {
+          "target": "x86_64-unknown-linux-musl",
+          "file": "rpi-todo-0.1.11-rc.1-x86_64-unknown-linux-musl.rpix",
+          "sha256": "6bc26d734ebb5549522c676d207d4e4e70e0b1dd75699e38a894c37ff86772c5",
+          "release": "v0.1.11-rc.1"
+        }
+      ]
+    },
+    {
       "version": "0.1.10",
       "rpiAbi": 1,
       "minHostVersion": "0.1.10",

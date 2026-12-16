@@ -8,6 +8,56 @@
   "official": true,
   "versions": [
     {
+      "version": "0.1.11-rc.1",
+      "rpiAbi": 1,
+      "minHostVersion": "0.1.11-rc.1",
+      "capabilities": [
+        "tools",
+        "ui",
+        "session",
+        "events"
+      ],
+      "yanked": false,
+      "artifacts": [
+        {
+          "target": "aarch64-apple-darwin",
+          "file": "rpi-ask-user-question-0.1.11-rc.1-aarch64-apple-darwin.rpix",
+          "sha256": "4e7ac2e1519e423997fd76eb1801d6ccf0c9609b4553a5c7cb6aec0c1b584fbe",
+          "release": "v0.1.11-rc.1"
+        },
+        {
+          "target": "aarch64-unknown-linux-gnu",
+          "file": "rpi-ask-user-question-0.1.11-rc.1-aarch64-unknown-linux-gnu.rpix",
+          "sha256": "fe25305cae0680a8efa1bd2a461e26d02e953323497bd35f9219c7215f2d81be",
+          "release": "v0.1.11-rc.1"
+        },
+        {
+          "target": "aarch64-unknown-linux-musl",
+          "file": "rpi-ask-user-question-0.1.11-rc.1-aarch64-unknown-linux-musl.rpix",
+          "sha256": "fa445253397c61bdc09142c5ee88bbf827f0d6eaa22f016cee1cdd47ec2211db",
+          "release": "v0.1.11-rc.1"
+        },
+        {
+          "target": "x86_64-pc-windows-msvc",
+          "file": "rpi-ask-user-question-0.1.11-rc.1-x86_64-pc-windows-msvc.rpix",
+          "sha256": "6d00eaab0836a4b62b6f13753a2ae17771a2510001ae1451ca59f49d1fe64445",
+          "release": "v0.1.11-rc.1"
+        },
+        {
+          "target": "x86_64-unknown-linux-gnu",
+          "file": "rpi-ask-user-question-0.1.11-rc.1-x86_64-unknown-linux-gnu.rpix",
+          "sha256": "0fe5f52f87566638c35240c3e92737a247b67fcc85ed231ba26e9dc20054c5c7",
+          "release": "v0.1.11-rc.1"
+        },
+        {
+          "target": "x86_64-unknown-linux-musl",
+          "file": "rpi-ask-user-question-0.1.11-rc.1-x86_64-unknown-linux-musl.rpix",
+          "sha256": "e0b07893de9febf20dbbe59b894965f7ae3a748ff8f95ea90da5fa8a7ae2bea4",
+          "release": "v0.1.11-rc.1"
+        }
+      ]
+    },
+    {
       "version": "0.1.10",
       "rpiAbi": 1,
       "minHostVersion": "0.1.10",
