@@ -88,7 +88,7 @@ python3 scripts/generate-site.py
 
 # Configuration schemas (schemas/*.schema.json) are NOT produced here: they are
 # generated in the rpi repository by scripts/sync-config-schemas.py from the
-# pinned Pi v1.4.0 models and copied into this repository's schemas/ directory.
+# typed rpi models and copied into this repository's schemas/ directory.
 # Refresh them from ../rpi, then run the site-side tests and commit:
 python3 ../rpi/scripts/sync-config-schemas.py
 python3 scripts/test_schemas.py
