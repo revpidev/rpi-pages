@@ -342,11 +342,12 @@ def build_history(versions: list[dict]) -> str:
         )
     head = [
         '      <h1><span class="l-zh">完整版本历史</span><span class="l-en">Version history</span></h1>',
+        '      <div class="table-wrap">',
         '      <table class="versions">',
         '        <thead><tr><th><span class="l-zh">版本</span><span class="l-en">Version</span></th><th class="date"><span class="l-zh">日期</span><span class="l-en">Date</span></th><th><span class="l-zh">摘要</span><span class="l-en">Summary</span></th></tr></thead>',
         '        <tbody>',
     ]
-    tail = ['        </tbody>', '      </table>']
+    tail = ['        </tbody>', '      </table>', '      </div>']
     return "\n".join(head + rows + tail) + "\n"
 
 

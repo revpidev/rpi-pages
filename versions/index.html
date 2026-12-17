@@ -105,6 +105,7 @@
     .nav-links a { color: var(--muted); }
     .nav-links a:hover, .nav-links a.active { color: var(--text); text-decoration: none; }
     .lang-toggle {
+      white-space: nowrap;
       font-family: var(--mono);
       font-size: 0.8rem;
       color: var(--muted);
@@ -139,6 +140,7 @@
       padding-top: 3rem;
       padding-bottom: 4.5rem;
     }
+    .docs-content { min-width: 0; }
     .docs-nav {
       position: sticky;
       top: 90px;
@@ -173,7 +175,7 @@
     }
 
     /* ---------- article ---------- */
-    article { max-width: 720px; }
+    article { max-width: 720px; overflow-wrap: anywhere; }
     article h1 {
       font-size: 1.9rem;
       font-weight: 750;
@@ -196,6 +198,7 @@
     article .muted { color: var(--muted); }
     .version-tag {
       display: inline-block;
+      white-space: nowrap;
       font-family: var(--mono);
       font-size: 0.78rem;
       color: var(--green);
@@ -221,7 +224,6 @@
     @media (max-width: 860px) {
       .container { padding: 0 1.1rem; }
       .docs-layout { grid-template-columns: 1fr; gap: 1.6rem; padding-top: 2rem; }
-      .docs-content { min-width: 0; }
       .docs-nav {
         position: static;
         flex-direction: row;
@@ -276,7 +278,7 @@
       .mobile-menu a:hover { color: var(--text); text-decoration: none; }
       article h1 { font-size: 1.55rem; }
       article h2 { font-size: 1.12rem; }
-      article code { word-break: break-all; }
+      table.versions { min-width: 600px; }
     }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
@@ -299,6 +301,7 @@
     .version-tag.rc { color: var(--yellow); background: rgba(251, 191, 36, 0.1); border-color: rgba(251, 191, 36, 0.35); }
     .version-tag.nofrag { color: var(--muted); background: rgba(138, 148, 163, 0.08); border-color: rgba(138, 148, 163, 0.3); }
     .crumbs { font-size: 0.86rem; color: var(--muted); margin-bottom: 1.2rem; }
+    .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
     table.versions { width: 100%; border-collapse: collapse; font-size: 0.92rem; margin: 1rem 0 2rem; }
     table.versions th, table.versions td { text-align: left; vertical-align: top; padding: 0.5rem 0.6rem; border-bottom: 1px solid var(--border-soft); }
     table.versions th { color: var(--muted); font-weight: 600; font-size: 0.84rem; }
@@ -371,6 +374,7 @@
 
     <article>
       <h1><span class="l-zh">完整版本历史</span><span class="l-en">Version history</span></h1>
+      <div class="table-wrap">
       <table class="versions">
         <thead><tr><th><span class="l-zh">版本</span><span class="l-en">Version</span></th><th class="date"><span class="l-zh">日期</span><span class="l-en">Date</span></th><th><span class="l-zh">摘要</span><span class="l-en">Summary</span></th></tr></thead>
         <tbody>
@@ -438,6 +442,7 @@ release.</a></td></tr>
         <tr class="stable"><td class="version"><a href="/versions/v0.1.0"><span class="version-tag ">0.1.0</span></a></td><td class="date">2026-08-15</td><td class="summary"><a href="/versions/v0.1.0"><span class="l-zh">首个版本(2026-08-15)</span><span class="l-en">Initial release (2026-08-15)</span></a></td></tr>
         </tbody>
       </table>
+      </div>
 
     </article>
 
@@ -490,6 +495,21 @@ release.</a></td></tr>
     menu.addEventListener("click", function (e) {
       if (e.target.closest && e.target.closest("a")) { menu.classList.remove("open"); }
     });
+  })();
+
+  // 移动端横向文档导航：把当前项滚入可视范围
+  (function () {
+    var nav = document.getElementById("docs-nav");
+    if (!nav) { return; }
+    function reveal() {
+      var active = nav.querySelector("a.active");
+      if (!active || nav.scrollWidth <= nav.clientWidth) { return; }
+      var nr = nav.getBoundingClientRect();
+      var ar = active.getBoundingClientRect();
+      nav.scrollLeft = Math.max(0, nav.scrollLeft + (ar.left - nr.left) - (nav.clientWidth - ar.width) / 2);
+    }
+    reveal();
+    window.addEventListener("resize", reveal);
   })();
 </script>
 </body>

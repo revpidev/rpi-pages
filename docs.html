@@ -120,6 +120,7 @@
     .nav-links a { color: var(--muted); }
     .nav-links a:hover, .nav-links a.active { color: var(--text); text-decoration: none; }
     .lang-toggle {
+      white-space: nowrap;
       font-family: var(--mono);
       font-size: 0.8rem;
       color: var(--muted);
@@ -154,6 +155,7 @@
       padding-top: 3rem;
       padding-bottom: 4.5rem;
     }
+    .docs-content { min-width: 0; }
     .docs-nav {
       position: sticky;
       top: 90px;
@@ -188,7 +190,7 @@
     }
 
     /* ---------- article ---------- */
-    article { display: none; max-width: 720px; }
+    article { display: none; max-width: 720px; overflow-wrap: anywhere; }
     article.active { display: block; }
     article h1 {
       font-size: 1.9rem;
@@ -232,7 +234,9 @@
     }
     th, td { text-align: left; padding: 0.65rem 0.9rem; border-bottom: 1px solid var(--border); vertical-align: top; }
     th { background: var(--bg-soft); font-weight: 600; font-size: 0.84rem; color: var(--muted); }
+    table code { overflow-wrap: normal; }
     tr:last-child td { border-bottom: none; }
+    .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
 
     /* ---------- footer ---------- */
     footer {
@@ -248,7 +252,6 @@
     @media (max-width: 860px) {
       .container { padding: 0 1.1rem; }
       .docs-layout { grid-template-columns: 1fr; gap: 1.6rem; padding-top: 2rem; }
-      .docs-content { min-width: 0; }
       .docs-nav {
         position: static;
         flex-direction: row;
@@ -303,10 +306,8 @@
       .mobile-menu a:hover { color: var(--text); text-decoration: none; }
       article h1 { font-size: 1.55rem; }
       article h2 { font-size: 1.12rem; }
-      article code { word-break: break-all; }
-      table code { word-break: normal; }
       pre { font-size: 0.78rem; padding: 0.85rem 1rem; }
-      table { display: block; overflow-x: auto; }
+      table { min-width: 600px; }
     }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
@@ -476,6 +477,7 @@
       </p>
 
       <h2><span class="l-zh">5. 四种运行模式</span><span class="l-en">5. Four run modes</span></h2>
+      <div class="table-wrap">
       <table>
         <thead>
           <tr>
@@ -507,6 +509,7 @@
           </tr>
         </tbody>
       </table>
+      </div>
 
       <h2><span class="l-zh">6. （可选）关闭网络请求</span><span class="l-en">6. (Optional) Disable network requests</span></h2>
       <p>
@@ -530,6 +533,7 @@
       </p>
 
       <h2><span class="l-zh">配置文件</span><span class="l-en">Settings files</span></h2>
+      <div class="table-wrap">
       <table>
         <thead>
           <tr>
@@ -548,6 +552,7 @@
           </tr>
         </tbody>
       </table>
+      </div>
       <p>
         <span class="l-zh">交互模式里执行 <code>/settings</code> 可在界面中直接修改常用项;类型写错的键会回退到默认值而不是报错。模型与 API Key 配置在 <a href="#/quickstart">快速开始</a> 一节。</span>
         <span class="l-en">Run <code>/settings</code> inside a session to edit the common items in the UI; a wrongly-typed value silently falls back to the default. Model and API-key setup lives in <a href="#/quickstart">Quickstart</a>.</span>
@@ -574,6 +579,7 @@
       <pre><code>{
   <span class="p">"httpIdleTimeoutMs"</span>: 1800000
 }</code></pre>
+      <div class="table-wrap">
       <table>
         <thead>
           <tr>
@@ -634,8 +640,10 @@
           </tr>
         </tbody>
       </table>
+      </div>
 
       <h2><span class="l-zh">模型与会话</span><span class="l-en">Model &amp; session</span></h2>
+      <div class="table-wrap">
       <table>
         <thead>
           <tr>
@@ -702,8 +710,10 @@
           </tr>
         </tbody>
       </table>
+      </div>
 
       <h2><span class="l-zh">上下文管理</span><span class="l-en">Context management</span></h2>
+      <div class="table-wrap">
       <table>
         <thead>
           <tr>
@@ -746,8 +756,10 @@
           </tr>
         </tbody>
       </table>
+      </div>
 
       <h2><span class="l-zh">界面显示</span><span class="l-en">Display</span></h2>
+      <div class="table-wrap">
       <table>
         <thead>
           <tr>
@@ -880,8 +892,10 @@
           </tr>
         </tbody>
       </table>
+      </div>
 
       <h2><span class="l-zh">Shell 与编辑器</span><span class="l-en">Shell &amp; editor</span></h2>
+      <div class="table-wrap">
       <table>
         <thead>
           <tr>
@@ -924,6 +938,7 @@
           </tr>
         </tbody>
       </table>
+      </div>
 
       <h2><span class="l-zh">隐私与网络</span><span class="l-en">Privacy &amp; network</span></h2>
       <p>
@@ -933,6 +948,7 @@
       <pre><code><span class="p">$</span> export RPI_MODEL_CATALOG_URL=off   <span class="c"># 禁用模型目录在线更新</span>
 <span class="p">$</span> export RPI_VERSION_CHECK_URL=off   <span class="c"># 禁用新版本检查</span>
 <span class="p">$</span> export RPI_REGISTRY_URL=off        <span class="c"># 禁用插件 registry(rpi install 退化为直连渠道)</span></code></pre>
+      <div class="table-wrap">
       <table>
         <thead>
           <tr>
@@ -957,8 +973,10 @@
           </tr>
         </tbody>
       </table>
+      </div>
 
       <h2><span class="l-zh">扩展与包</span><span class="l-en">Extensions &amp; packages</span></h2>
+      <div class="table-wrap">
       <table>
         <thead>
           <tr>
@@ -995,6 +1013,7 @@
           </tr>
         </tbody>
       </table>
+      </div>
       <p class="muted">
         <span class="l-zh">插件的安装与信任模型见 <a href="#/extensions">插件开发指南</a> 与 <code>rpi install --help</code>。</span>
         <span class="l-en">For plugin installation and the trust model see the <a href="#/extensions">plugin guide</a> and <code>rpi install --help</code>.</span>
@@ -1012,6 +1031,7 @@
       </p>
 
       <h2><span class="l-zh">两种插件形态</span><span class="l-en">Two plugin formats</span></h2>
+      <div class="table-wrap">
       <table>
         <thead>
           <tr>
@@ -1033,6 +1053,7 @@
           </tr>
         </tbody>
       </table>
+      </div>
 
       <h2><span class="l-zh">一个插件长什么样</span><span class="l-en">Anatomy of a plugin</span></h2>
       <p>
@@ -1152,6 +1173,15 @@
     var lang = document.documentElement.dataset.lang === "en" ? "en" : "zh";
     document.title = TITLES[currentDoc()][lang];
   }
+  function scrollNavToActive() {
+    var nav = document.getElementById("docs-nav");
+    if (!nav) { return; }
+    var active = nav.querySelector("a.active");
+    if (!active || nav.scrollWidth <= nav.clientWidth) { return; }
+    var nr = nav.getBoundingClientRect();
+    var ar = active.getBoundingClientRect();
+    nav.scrollLeft = Math.max(0, nav.scrollLeft + (ar.left - nr.left) - (nav.clientWidth - ar.width) / 2);
+  }
   function showDoc() {
     var id = currentDoc();
     DOCS.forEach(function (d) {
@@ -1167,9 +1197,11 @@
       a.classList.toggle("active", a.dataset.nav === "docs");
     });
     updateTitle();
+    scrollNavToActive();
     window.scrollTo(0, 0);
   }
   window.addEventListener("hashchange", showDoc);
+  window.addEventListener("resize", scrollNavToActive);
   showDoc();
 </script>
 </body>

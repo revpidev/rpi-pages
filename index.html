@@ -110,6 +110,7 @@
     .brand {
       display: flex;
       align-items: center;
+      flex-shrink: 0;
       gap: 0.6rem;
       font-weight: 700;
       font-size: 1.08rem;
@@ -134,9 +135,10 @@
       padding-bottom: 2px;
     }
     .nav-links { display: flex; align-items: center; gap: 1.5rem; font-size: 0.92rem; }
-    .nav-links a { color: var(--muted); }
+    .nav-links a { color: var(--muted); white-space: nowrap; }
     .nav-links a:hover, .nav-links a.active { color: var(--text); text-decoration: none; }
     .lang-toggle {
+      white-space: nowrap;
       font-family: var(--mono);
       font-size: 0.8rem;
       color: var(--muted);
@@ -282,13 +284,14 @@
     .install-cmd { display: flex; align-items: center; gap: 0.7rem; }
     .install-cmd > code {
       flex: 1;
+      min-width: 0;
       font-size: 0.87rem;
       background: none;
       border: none;
       padding: 0;
       color: var(--text);
-      white-space: nowrap;
-      overflow-x: auto;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
     }
     .copy-btn {
       font-family: var(--mono);
@@ -410,13 +413,14 @@
     /* ---------- quickstart ---------- */
     .steps-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 1.2rem;
       align-items: stretch;
     }
     .step {
       display: flex;
       flex-direction: column;
+      min-width: 0;
       background: var(--bg-soft);
       border: 1px solid var(--border-soft);
       border-radius: 12px;
@@ -475,11 +479,11 @@
     footer a { color: var(--muted); }
     footer a:hover { color: var(--text); text-decoration: none; }
 
-    @media (max-width: 760px) {
+    @media (max-width: 860px) {
       .container { padding: 0 1.1rem; }
       .steps-grid { grid-template-columns: 1fr; }
       .step { min-width: 0; }
-      .step .muted code { word-break: break-all; }
+      .step .muted code { overflow-wrap: anywhere; }
       .step pre { font-size: 0.78rem; padding: 0.85rem 1rem; }
       .nav-links { gap: 0.8rem; font-size: 0.86rem; }
       .nav-links a:not(.nav-gh) { display: none; }

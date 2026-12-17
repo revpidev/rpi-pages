@@ -105,6 +105,7 @@
     .nav-links a { color: var(--muted); }
     .nav-links a:hover, .nav-links a.active { color: var(--text); text-decoration: none; }
     .lang-toggle {
+      white-space: nowrap;
       font-family: var(--mono);
       font-size: 0.8rem;
       color: var(--muted);
@@ -139,6 +140,7 @@
       padding-top: 3rem;
       padding-bottom: 4.5rem;
     }
+    .docs-content { min-width: 0; }
     .docs-nav {
       position: sticky;
       top: 90px;
@@ -173,7 +175,7 @@
     }
 
     /* ---------- article ---------- */
-    article { max-width: 720px; }
+    article { max-width: 720px; overflow-wrap: anywhere; }
     article h1 {
       font-size: 1.9rem;
       font-weight: 750;
@@ -196,6 +198,7 @@
     article .muted { color: var(--muted); }
     .version-tag {
       display: inline-block;
+      white-space: nowrap;
       font-family: var(--mono);
       font-size: 0.78rem;
       color: var(--green);
@@ -221,7 +224,6 @@
     @media (max-width: 860px) {
       .container { padding: 0 1.1rem; }
       .docs-layout { grid-template-columns: 1fr; gap: 1.6rem; padding-top: 2rem; }
-      .docs-content { min-width: 0; }
       .docs-nav {
         position: static;
         flex-direction: row;
@@ -276,7 +278,7 @@
       .mobile-menu a:hover { color: var(--text); text-decoration: none; }
       article h1 { font-size: 1.55rem; }
       article h2 { font-size: 1.12rem; }
-      article code { word-break: break-all; }
+      table.versions { min-width: 600px; }
     }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
@@ -299,6 +301,7 @@
     .version-tag.rc { color: var(--yellow); background: rgba(251, 191, 36, 0.1); border-color: rgba(251, 191, 36, 0.35); }
     .version-tag.nofrag { color: var(--muted); background: rgba(138, 148, 163, 0.08); border-color: rgba(138, 148, 163, 0.3); }
     .crumbs { font-size: 0.86rem; color: var(--muted); margin-bottom: 1.2rem; }
+    .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
     table.versions { width: 100%; border-collapse: collapse; font-size: 0.92rem; margin: 1rem 0 2rem; }
     table.versions th, table.versions td { text-align: left; vertical-align: top; padding: 0.5rem 0.6rem; border-bottom: 1px solid var(--border-soft); }
     table.versions th { color: var(--muted); font-weight: 600; font-size: 0.84rem; }
@@ -447,6 +450,21 @@ The upstream-parity v0.85.0+ behavioral surface (the 18-task list is in <code>ch
     menu.addEventListener("click", function (e) {
       if (e.target.closest && e.target.closest("a")) { menu.classList.remove("open"); }
     });
+  })();
+
+  // 移动端横向文档导航：把当前项滚入可视范围
+  (function () {
+    var nav = document.getElementById("docs-nav");
+    if (!nav) { return; }
+    function reveal() {
+      var active = nav.querySelector("a.active");
+      if (!active || nav.scrollWidth <= nav.clientWidth) { return; }
+      var nr = nav.getBoundingClientRect();
+      var ar = active.getBoundingClientRect();
+      nav.scrollLeft = Math.max(0, nav.scrollLeft + (ar.left - nr.left) - (nav.clientWidth - ar.width) / 2);
+    }
+    reveal();
+    window.addEventListener("resize", reveal);
   })();
 </script>
 </body>
