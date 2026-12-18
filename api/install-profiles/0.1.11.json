@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "version": "0.1.11",
+  "assets": {
+    "rpi-0.1.11-aarch64-apple-darwin-full.tar.gz": "bce3ea62f75226723739cccfb0d5c92c44b56eda25542756b7ac0c383469c626",
+    "rpi-0.1.11-aarch64-apple-darwin-standard.tar.gz": "e1c132f4d98b2faaf1b7dd56d6013cda2341685f0ad52a06e34efe5973e081d9",
+    "rpi-0.1.11-aarch64-unknown-linux-gnu-full.tar.gz": "98e3a82a0962922619b2fc0e711e6d5a42446ded5c2a52165762d9fdaad2bfce",
+    "rpi-0.1.11-aarch64-unknown-linux-gnu-standard.tar.gz": "8fcd26fbc9764d9a7cd911aae6bc683a76adc9a90bbdb675b25bc2d4e0ad371c",
+    "rpi-0.1.11-aarch64-unknown-linux-musl-full.tar.gz": "32778697833c6f8adb48f3a95122f041038fd4c9f8284211a35c5fa874612983",
+    "rpi-0.1.11-aarch64-unknown-linux-musl-standard.tar.gz": "db7af2d3f2b0d5c4b21909ea871b9b74f0e91ca36f5cd4061fb68e57a72d9e25",
+    "rpi-0.1.11-x86_64-pc-windows-msvc-full.zip": "8b592284aec9b114361aeb9e9833cf36b3d81a84dc2941dbc05f273b53089c90",
+    "rpi-0.1.11-x86_64-pc-windows-msvc-standard.zip": "bf01e0b21cd24cd7948a7e42d87b6278997e7b2333dcdfe72cc595bf8e7971c9",
+    "rpi-0.1.11-x86_64-unknown-linux-gnu-full.tar.gz": "b166da9db76da41b8b81f7eb5e3a56c871ceb02dbd378b2c936822eaa532f3eb",
+    "rpi-0.1.11-x86_64-unknown-linux-gnu-standard.tar.gz": "722451c4e37546a8c9e81f4bc394f17e9f14822e206727eb6405ad5d0ad96e79",
+    "rpi-0.1.11-x86_64-unknown-linux-musl-full.tar.gz": "df70300868452243302fe8c3364df7af7aa565bebbb70e31a2a31b2f21caebbb",
+    "rpi-0.1.11-x86_64-unknown-linux-musl-standard.tar.gz": "ee3e1d7366ee5338a4335e423323eb05f2fa3db2cae356047fb181658689a52a"
+  },
+  "sizes": {
+    "rpi-0.1.11-aarch64-apple-darwin-full.tar.gz": 45048520,
+    "rpi-0.1.11-aarch64-apple-darwin-standard.tar.gz": 44491491,
+    "rpi-0.1.11-aarch64-unknown-linux-gnu-full.tar.gz": 46509964,
+    "rpi-0.1.11-aarch64-unknown-linux-gnu-standard.tar.gz": 45940668,
+    "rpi-0.1.11-aarch64-unknown-linux-musl-full.tar.gz": 45574904,
+    "rpi-0.1.11-aarch64-unknown-linux-musl-standard.tar.gz": 45142195,
+    "rpi-0.1.11-x86_64-pc-windows-msvc-full.zip": 53048898,
+    "rpi-0.1.11-x86_64-pc-windows-msvc-standard.zip": 52220934,
+    "rpi-0.1.11-x86_64-unknown-linux-gnu-full.tar.gz": 55340777,
+    "rpi-0.1.11-x86_64-unknown-linux-gnu-standard.tar.gz": 53916611,
+    "rpi-0.1.11-x86_64-unknown-linux-musl-full.tar.gz": 48890789,
+    "rpi-0.1.11-x86_64-unknown-linux-musl-standard.tar.gz": 48426911
+  }
+}

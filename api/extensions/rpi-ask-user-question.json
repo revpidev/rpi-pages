@@ -8,6 +8,56 @@
   "official": true,
   "versions": [
     {
+      "version": "0.1.11",
+      "rpiAbi": 1,
+      "minHostVersion": "0.1.11",
+      "capabilities": [
+        "tools",
+        "ui",
+        "session",
+        "events"
+      ],
+      "yanked": false,
+      "artifacts": [
+        {
+          "target": "aarch64-apple-darwin",
+          "file": "rpi-ask-user-question-0.1.11-aarch64-apple-darwin.rpix",
+          "sha256": "a6b197765ed9c008e42e22cbb5105e32025c3351d9576df4e357294f1bfde22a",
+          "release": "v0.1.11"
+        },
+        {
+          "target": "aarch64-unknown-linux-gnu",
+          "file": "rpi-ask-user-question-0.1.11-aarch64-unknown-linux-gnu.rpix",
+          "sha256": "05bb11384635ead1782704aabc43de2a3ac13781e09d4f57711d09b6db7aeec3",
+          "release": "v0.1.11"
+        },
+        {
+          "target": "aarch64-unknown-linux-musl",
+          "file": "rpi-ask-user-question-0.1.11-aarch64-unknown-linux-musl.rpix",
+          "sha256": "c080df7552d6aa8e9d878afb3686d203b0a6c33504b59802f626bf96553cc43f",
+          "release": "v0.1.11"
+        },
+        {
+          "target": "x86_64-pc-windows-msvc",
+          "file": "rpi-ask-user-question-0.1.11-x86_64-pc-windows-msvc.rpix",
+          "sha256": "280ddbb0b3b926a2b45ce6a5a9cc354049362e52bf9bd2f4ef41e5ebf9b1545f",
+          "release": "v0.1.11"
+        },
+        {
+          "target": "x86_64-unknown-linux-gnu",
+          "file": "rpi-ask-user-question-0.1.11-x86_64-unknown-linux-gnu.rpix",
+          "sha256": "d1aaf4efa39b88ed86c5367a869d73375ef30b64eb6a433e9b13a560e777c80c",
+          "release": "v0.1.11"
+        },
+        {
+          "target": "x86_64-unknown-linux-musl",
+          "file": "rpi-ask-user-question-0.1.11-x86_64-unknown-linux-musl.rpix",
+          "sha256": "93cb96f5803520016b5ea2d1e77668b3dee2e25e484b0101dc338677744d066d",
+          "release": "v0.1.11"
+        }
+      ]
+    },
+    {
       "version": "0.1.11-rc.1",
       "rpiAbi": 1,
       "minHostVersion": "0.1.11-rc.1",
