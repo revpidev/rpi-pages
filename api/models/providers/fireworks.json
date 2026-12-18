@@ -422,6 +422,54 @@
       "type": "chat"
     },
     {
+      "id": "accounts/fireworks/models/minimax-m4",
+      "name": "MiniMax-M4",
+      "api": "anthropic-messages",
+      "provider": "fireworks",
+      "baseUrl": "https://api.fireworks.ai/inference",
+      "reasoning": true,
+      "input": [
+        "text",
+        "image"
+      ],
+      "cost": {
+        "input": 0.8,
+        "output": 3.1,
+        "cacheRead": 0.05,
+        "cacheWrite": 0
+      },
+      "contextWindow": 1048576,
+      "maxTokens": 262144,
+      "compat": {
+        "allowEmptySignature": true,
+        "sendSessionAffinityHeaders": true,
+        "supportsEagerToolInputStreaming": false,
+        "supportsCacheControlOnTools": false,
+        "supportsLongCacheRetention": false,
+        "forceAdaptiveThinking": true
+      },
+      "thinkingLevelMap": {
+        "off": null,
+        "minimal": null,
+        "low": "low",
+        "medium": "medium",
+        "high": "high",
+        "xhigh": "xhigh",
+        "max": "max"
+      },
+      "inputLimits": {
+        "images": {
+          "resize": {
+            "maxWidth": 2000,
+            "maxHeight": 2000,
+            "maxBytes": 4718592,
+            "jpegQuality": 80
+          }
+        }
+      },
+      "type": "chat"
+    },
+    {
       "id": "accounts/fireworks/models/muse-spark-open",
       "name": "Muse Spark Open",
       "api": "anthropic-messages",
@@ -1051,6 +1099,102 @@
       "type": "chat"
     },
     {
+      "id": "accounts/fireworks/routers/deepseek-v4p1-flash-1214-flex",
+      "name": "DeepSeek V4.1 Flash 1214 Flex",
+      "api": "anthropic-messages",
+      "provider": "fireworks",
+      "baseUrl": "https://api.fireworks.ai/inference",
+      "reasoning": true,
+      "input": [
+        "text",
+        "image"
+      ],
+      "cost": {
+        "input": 0.075,
+        "output": 0.6,
+        "cacheRead": 0,
+        "cacheWrite": 0
+      },
+      "contextWindow": 1048576,
+      "maxTokens": 384000,
+      "compat": {
+        "allowEmptySignature": true,
+        "sendSessionAffinityHeaders": true,
+        "supportsEagerToolInputStreaming": false,
+        "supportsCacheControlOnTools": false,
+        "supportsLongCacheRetention": false,
+        "forceAdaptiveThinking": true
+      },
+      "thinkingLevelMap": {
+        "off": "none",
+        "minimal": null,
+        "low": "low",
+        "medium": null,
+        "high": "high",
+        "xhigh": null,
+        "max": "max"
+      },
+      "inputLimits": {
+        "images": {
+          "resize": {
+            "maxWidth": 2000,
+            "maxHeight": 2000,
+            "maxBytes": 4718592,
+            "jpegQuality": 80
+          }
+        }
+      },
+      "type": "chat"
+    },
+    {
+      "id": "accounts/fireworks/routers/deepseek-v4p1-flash-1214-spot",
+      "name": "DeepSeek V4.1 Flash 1214 Spot",
+      "api": "anthropic-messages",
+      "provider": "fireworks",
+      "baseUrl": "https://api.fireworks.ai/inference",
+      "reasoning": true,
+      "input": [
+        "text",
+        "image"
+      ],
+      "cost": {
+        "input": 0.075,
+        "output": 0.3,
+        "cacheRead": 0.0015,
+        "cacheWrite": 0
+      },
+      "contextWindow": 1048576,
+      "maxTokens": 384000,
+      "compat": {
+        "allowEmptySignature": true,
+        "sendSessionAffinityHeaders": true,
+        "supportsEagerToolInputStreaming": false,
+        "supportsCacheControlOnTools": false,
+        "supportsLongCacheRetention": false,
+        "forceAdaptiveThinking": true
+      },
+      "thinkingLevelMap": {
+        "off": "none",
+        "minimal": null,
+        "low": "low",
+        "medium": null,
+        "high": "high",
+        "xhigh": null,
+        "max": "max"
+      },
+      "inputLimits": {
+        "images": {
+          "resize": {
+            "maxWidth": 2000,
+            "maxHeight": 2000,
+            "maxBytes": 4718592,
+            "jpegQuality": 80
+          }
+        }
+      },
+      "type": "chat"
+    },
+    {
       "id": "accounts/fireworks/routers/deepseek-v4p1-flash-1214-ultrafast",
       "name": "DeepSeek V4.1 Flash 1214 Ultra-fast",
       "api": "anthropic-messages",
@@ -1113,6 +1257,54 @@
         "input": 0.1875,
         "output": 0.75,
         "cacheRead": 0.00375,
+        "cacheWrite": 0
+      },
+      "contextWindow": 1048576,
+      "maxTokens": 384000,
+      "compat": {
+        "allowEmptySignature": true,
+        "sendSessionAffinityHeaders": true,
+        "supportsEagerToolInputStreaming": false,
+        "supportsCacheControlOnTools": false,
+        "supportsLongCacheRetention": false,
+        "forceAdaptiveThinking": true
+      },
+      "thinkingLevelMap": {
+        "off": "none",
+        "minimal": null,
+        "low": "low",
+        "medium": null,
+        "high": "high",
+        "xhigh": null,
+        "max": "max"
+      },
+      "inputLimits": {
+        "images": {
+          "resize": {
+            "maxWidth": 2000,
+            "maxHeight": 2000,
+            "maxBytes": 4718592,
+            "jpegQuality": 80
+          }
+        }
+      },
+      "type": "chat"
+    },
+    {
+      "id": "accounts/fireworks/routers/deepseek-v4p1-flash-1214-us-spot",
+      "name": "DeepSeek V4.1 Flash 1214 Spot (US)",
+      "api": "anthropic-messages",
+      "provider": "fireworks",
+      "baseUrl": "https://api.fireworks.ai/inference",
+      "reasoning": true,
+      "input": [
+        "text",
+        "image"
+      ],
+      "cost": {
+        "input": 0.09375,
+        "output": 0.375,
+        "cacheRead": 0.001875,
         "cacheWrite": 0
       },
       "contextWindow": 1048576,

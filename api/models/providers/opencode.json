@@ -1104,7 +1104,7 @@
     },
     {
       "id": "deepseek-v4.1-flash",
-      "name": "DeepSeek V4.1 Flash",
+      "name": "DeepSeek V4.1 Flash 1214",
       "api": "openai-completions",
       "provider": "opencode",
       "baseUrl": "https://opencode.ai/inference/openai/v1",
@@ -1151,7 +1151,7 @@
     },
     {
       "id": "deepseek-v4.1-flash-fast",
-      "name": "DeepSeek V4.1 Flash Fast",
+      "name": "DeepSeek V4.1 Flash 1214 Fast",
       "api": "openai-completions",
       "provider": "opencode",
       "baseUrl": "https://opencode.ai/inference/openai/v1",
@@ -1197,7 +1197,7 @@
     },
     {
       "id": "deepseek-v4.1-flash-free",
-      "name": "DeepSeek V4.1 Flash Free",
+      "name": "DeepSeek V4.1 Flash 1214 Free",
       "api": "openai-completions",
       "provider": "opencode",
       "baseUrl": "https://opencode.ai/inference/openai/v1",
@@ -1243,7 +1243,7 @@
     },
     {
       "id": "deepseek-v4.1-flash-ultra-fast",
-      "name": "DeepSeek V4.1 Flash Ultra Fast",
+      "name": "DeepSeek V4.1 Flash 1214 Ultra Fast",
       "api": "openai-completions",
       "provider": "opencode",
       "baseUrl": "https://opencode.ai/inference/openai/v1",
@@ -1880,40 +1880,6 @@
             "jpegQuality": 80
           }
         }
-      },
-      "type": "chat"
-    },
-    {
-      "id": "tidepool-alpha-free",
-      "name": "Tidepool Alpha Free",
-      "api": "openai-completions",
-      "provider": "opencode",
-      "baseUrl": "https://opencode.ai/inference/openai/v1",
-      "reasoning": true,
-      "input": [
-        "text"
-      ],
-      "cost": {
-        "input": 0,
-        "output": 0,
-        "cacheRead": 0,
-        "cacheWrite": 0
-      },
-      "contextWindow": 1048576,
-      "maxTokens": 131072,
-      "compat": {
-        "supportsStore": false,
-        "supportsStrictMode": true,
-        "maxTokensField": "max_tokens"
-      },
-      "thinkingLevelMap": {
-        "off": null,
-        "minimal": "minimal",
-        "low": "low",
-        "medium": "medium",
-        "high": "high",
-        "xhigh": "xhigh",
-        "max": "max"
       },
       "type": "chat"
     },
@@ -3661,6 +3627,29 @@
       "type": "classifier",
       "id": "gemini-decision-1",
       "name": "Gemini Decision 1",
+      "api": "typesafe-system-one",
+      "provider": "opencode",
+      "baseUrl": "https://opencode.ai/inference/systemone/v1",
+      "input": [
+        "text",
+        "image"
+      ],
+      "cost": {
+        "input": 0.1,
+        "output": 0,
+        "cacheRead": 0,
+        "cacheWrite": 0
+      },
+      "contextWindow": 262144,
+      "compat": {
+        "imageInput": "state-image-urls",
+        "sendImageOptInHeader": false
+      }
+    },
+    {
+      "type": "classifier",
+      "id": "gemini-decision-2",
+      "name": "Gemini Decision 2",
       "api": "typesafe-system-one",
       "provider": "opencode",
       "baseUrl": "https://opencode.ai/inference/systemone/v1",

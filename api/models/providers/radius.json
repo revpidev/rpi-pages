@@ -88,6 +88,35 @@
       "baseUrl": "https://radius.pi.dev/v1"
     },
     {
+      "id": "gemini-decision-2",
+      "name": "Gemini Decision 2",
+      "type": "classifier",
+      "input": [
+        "text",
+        "image"
+      ],
+      "contextWindow": 262144,
+      "cost": {
+        "input": 0.1,
+        "output": 0,
+        "cacheRead": 0,
+        "cacheWrite": 0
+      },
+      "lab": "Google",
+      "enabled": true,
+      "providers": [
+        {
+          "id": "openrouter",
+          "name": "OpenRouter",
+          "credential": "radius",
+          "source": "radius"
+        }
+      ],
+      "api": "pi-decision",
+      "provider": "radius",
+      "baseUrl": "https://radius.pi.dev/v1"
+    },
+    {
       "id": "gpt-6-luna-decisions",
       "name": "GPT 6 Luna Decisions",
       "type": "classifier",
@@ -2573,6 +2602,106 @@
         "input": 0.15,
         "output": 0.6,
         "cacheRead": 0.015,
+        "cacheWrite": 0
+      },
+      "enabled": true,
+      "providers": [
+        {
+          "id": "openrouter",
+          "name": "OpenRouter",
+          "credential": "radius",
+          "source": "radius"
+        }
+      ],
+      "api": "pi-messages",
+      "provider": "radius",
+      "baseUrl": "https://radius.pi.dev/v1",
+      "inputLimits": {
+        "images": {
+          "resize": {
+            "maxWidth": 2000,
+            "maxHeight": 2000,
+            "maxBytes": 4718592,
+            "jpegQuality": 80
+          }
+        }
+      }
+    },
+    {
+      "id": "mistral-5-flash",
+      "name": "Mistral 5 Flash",
+      "reasoning": true,
+      "thinkingLevelMap": {
+        "off": null,
+        "minimal": null,
+        "low": "low",
+        "medium": null,
+        "high": "high",
+        "xhigh": null,
+        "max": "max"
+      },
+      "input": [
+        "text",
+        "image"
+      ],
+      "contextWindow": 1048576,
+      "maxTokens": 262144,
+      "type": "chat",
+      "lab": "Mistral AI",
+      "cost": {
+        "input": 0.21,
+        "output": 0.6,
+        "cacheRead": 0.025,
+        "cacheWrite": 0
+      },
+      "enabled": true,
+      "providers": [
+        {
+          "id": "openrouter",
+          "name": "OpenRouter",
+          "credential": "radius",
+          "source": "radius"
+        }
+      ],
+      "api": "pi-messages",
+      "provider": "radius",
+      "baseUrl": "https://radius.pi.dev/v1",
+      "inputLimits": {
+        "images": {
+          "resize": {
+            "maxWidth": 2000,
+            "maxHeight": 2000,
+            "maxBytes": 4718592,
+            "jpegQuality": 80
+          }
+        }
+      }
+    },
+    {
+      "id": "mistral-5-nano",
+      "name": "Mistral 5 Nano",
+      "reasoning": true,
+      "thinkingLevelMap": {
+        "off": null,
+        "minimal": null,
+        "low": "low",
+        "medium": null,
+        "high": "high",
+        "xhigh": null,
+        "max": "max"
+      },
+      "input": [
+        "text",
+        "image"
+      ],
+      "contextWindow": 1048576,
+      "maxTokens": 262144,
+      "type": "chat",
+      "lab": "Mistral AI",
+      "cost": {
+        "input": 0.105,
+        "output": 0.3,
+        "cacheRead": 0.0125,
         "cacheWrite": 0
       },
       "enabled": true,
